@@ -20,7 +20,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from experiments.revision.conditions import BUDGET, LEGACY, ROUNDS, conditions, key
+from experiments.revision.conditions import ROUNDS, conditions, key
 from experiments.revision.subjects import load_subjects
 from morph_fl.engine import localize
 from morph_fl.evaluation.metrics import metrics
