@@ -1,4 +1,4 @@
-\begin{thebibliography}{72}
+\begin{thebibliography}{73}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -136,6 +136,11 @@
 \bibitem[{Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press and Narasimhan}]{swebench2024}
 \bibinfo{author}{Jimenez, C.E.}, \bibinfo{author}{Yang, J.}, \bibinfo{author}{Wettig, A.}, \bibinfo{author}{Yao, S.}, \bibinfo{author}{Pei, K.}, \bibinfo{author}{Press, O.}, \bibinfo{author}{Narasimhan, K.}, \bibinfo{year}{2024}.
 \newblock \bibinfo{title}{Swe-bench: Can language models resolve real-world github issues?}, in: \bibinfo{booktitle}{International Conference on Learning Representations}, pp. \bibinfo{pages}{54107--54157}.
+%Type = Inproceedings
+\bibitem[{Jim{\'e}nez~Guti{\'e}rrez et~al.(2024)Jim{\'e}nez~Guti{\'e}rrez, Shu, Gu, Yasunaga and Su}]{hipporag2024}
+\bibinfo{author}{Jim{\'e}nez~Guti{\'e}rrez, B.}, \bibinfo{author}{Shu, Y.}, \bibinfo{author}{Gu, Y.}, \bibinfo{author}{Yasunaga, M.}, \bibinfo{author}{Su, Y.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{HippoRAG}: Neurobiologically inspired long-term memory for large language models}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 37 (NeurIPS)}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2405.14831}. \bibinfo{note}{arXiv:2405.14831}.
 %Type = Inproceedings
 \bibitem[{Jones and Harrold(2005)}]{tarantula2005}
 \bibinfo{author}{Jones, J.A.}, \bibinfo{author}{Harrold, M.J.}, \bibinfo{year}{2005}.

@@ -1,0 +1,19 @@
+run_id,tag,name,smoke,task,vars,state,site,rc,elapsed_s,host,gpu,job,out_dir
+e1-smoke__e1__20261204-195426,e1-smoke,e1,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e1-smoke__e1__20261204-195426,e1-smoke,e1,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e2-smoke__e2__20261204-195417,e2-smoke,e2,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,226,fc11006,1 NVIDIA H100 80GB HBM3,8569009_0,hpc/fetched/fir/runs/e2-smoke__e2__20261204-195417/tasks/0/out
+e2-smoke__e2__20261204-195417,e2-smoke,e2,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,107,fc10703,1 NVIDIA H100 80GB HBM3,8569009_1,hpc/fetched/fir/runs/e2-smoke__e2__20261204-195417/tasks/1/out
+e2-smoke__e2__20261204-195735,e2-smoke,e2,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e2-smoke__e2__20261204-195735,e2-smoke,e2,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e2-smoke__e2__20261204-200031,e2-smoke,e2,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e2-smoke__e2__20261204-200031,e2-smoke,e2,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e3-smoke__e3__20261204-195430,e3-smoke,e3,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e3-smoke__e3__20261204-195430,e3-smoke,e3,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e4-smoke__e4__20261204-195435,e4-smoke,e4,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e4-smoke__e4__20261204-195435,e4-smoke,e4,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e5-smoke__e5__20261204-195439,e5-smoke,e5,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e5-smoke__e5__20261204-195439,e5-smoke,e5,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e5-smoke__e5__20261204-195743,e5-smoke,e5,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e5-smoke__e5__20261204-195743,e5-smoke,e5,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e7-smoke__e7__20261204-195442,e7-smoke,e7,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+e7-smoke__e7__20261204-195442,e7-smoke,e7,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
