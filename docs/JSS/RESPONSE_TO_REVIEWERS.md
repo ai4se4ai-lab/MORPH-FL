@@ -135,8 +135,7 @@ locations without an enclosing symbol count only for files.
 (37% power for an 8-point difference at n = 50; n ≈ 145, or 224 with Holm, for the confirmation).
 **3b/3c — a different 50; composition and difficulty.** `[RESULT: subsample distribution; leave-one-repository-out]`
 **3d — larger sample, models, seeds.** As R2-6.
-**4 — framework explanation and running example.** Listing 1 is now numbered per file;
-`[pending: script-generated step trace and JSON request/response snippet]`.
+**4 — framework explanation and running example.** Listing 1 is now numbered per file. A new script runs the running example through the implementation with a scripted LLM and checks every row of the step-by-step trace (Table 4) against the audit log and the recorded requests; all nine rows hold, and the check is part of the test suite. The appendix now shows the actual request of round 5, after the reset (Listing 2), so readers can see what the LLM receives: the behavior model, both hypotheses with their supporting and contradicting observations, the unresolved predictions and the remaining budget, but no dialogue and no scores.
 **5 — ExtractBehavior, Eq. 1 weights, symbols.** ExtractBehavior is defined before Algorithm 1
 (inputs, outputs, replacement semantics, the defect); $h$, $h'$, $S_j$ and $\mathbb{1}[\cdot]$ are
 defined at first use. Eq. 1's weights are now justified (§3.5), and rescoring all saved runs with uniform weights, with source presence at 0.5 or 0, or with execution at 4 changes the Top-1 outcome of at most 4% of the runs of any model and policy. No execution procedures were registered, so the execution weight never applied; the paper says so.

@@ -1,0 +1,43 @@
+{
+  "expected": "the feature is hidden when enabled is false",
+  "observed": "the feature is displayed",
+  "ambiguities": [],
+  "hypotheses": [
+    {
+      "path": "handler.py",
+      "mechanism": "the handler renders the raw option instead of the normalized value",
+      "prediction": {
+        "description": "the handler's return expression mentions options",
+        "predicate": "ast_matches",
+        "expected": true
+      },
+      "probe": {
+        "kind": "ast_query",
+        "path": "handler.py",
+        "line": 4,
+        "query": {
+          "node_type": "Return",
+          "contains": "options"
+        }
+      }
+    },
+    {
+      "path": "config.py",
+      "mechanism": "normalize replaces an explicit false with a default",
+      "prediction": {
+        "description": "a return expression in config.py contains 'or True'",
+        "predicate": "ast_matches",
+        "expected": true
+      },
+      "probe": {
+        "kind": "ast_query",
+        "path": "config.py",
+        "line": 2,
+        "query": {
+          "node_type": "Return",
+          "contains": "or True"
+        }
+      }
+    }
+  ]
+}

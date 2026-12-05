@@ -1,0 +1,211 @@
+{
+  "behavior": {
+    "ambiguities": [],
+    "expected": "the feature is hidden when enabled is false",
+    "invariants": [],
+    "observed": "the feature is displayed",
+    "provenance": "issue_report",
+    "report": "Setting enabled to false still displays the feature.",
+    "status": "conjectured",
+    "trigger": null
+  },
+  "epistemic_status": "Static source observations do not confirm a fault mechanism; unresolved causal predictions remain open",
+  "hypotheses": [
+    {
+      "candidate_locations": [
+        {
+          "line": 2,
+          "path": "config.py",
+          "revision": "example",
+          "symbol": "normalize"
+        }
+      ],
+      "causal_chain": [],
+      "contradiction_observations": [],
+      "epistemic_status": "unverified_cause",
+      "id": "41ff8391c61e16662d73fe99",
+      "predictions": [
+        {
+          "assumptions": [],
+          "description": "a return expression in config.py contains 'or True'",
+          "expected": true,
+          "id": "190c67dc35d827414fbb1b84",
+          "predicate": "ast_matches"
+        }
+      ],
+      "source_observations": [
+        "da3c8bf1ee62ac6d17008534"
+      ],
+      "unverified_mechanism": "normalize replaces an explicit false with a default",
+      "verified_prediction_observations": []
+    },
+    {
+      "candidate_locations": [
+        {
+          "line": 4,
+          "path": "handler.py",
+          "revision": "example",
+          "symbol": "handle"
+        }
+      ],
+      "causal_chain": [],
+      "contradiction_observations": [
+        "678069d3224cf7fcb5fec79e"
+      ],
+      "epistemic_status": "unverified_cause",
+      "id": "e620ad3dc7359342851facac",
+      "predictions": [
+        {
+          "assumptions": [],
+          "description": "the handler's return expression mentions options",
+          "expected": true,
+          "id": "f6dda6375ac240ef4b4494ff",
+          "predicate": "ast_matches"
+        }
+      ],
+      "source_observations": [],
+      "unverified_mechanism": "the handler renders the raw option instead of the normalized value",
+      "verified_prediction_observations": []
+    }
+  ],
+  "investigation_rule": "Recheck recorded contradictions; issue-time trace lines may drift. Quote actual numbered source, not a report excerpt.",
+  "observations": [
+    {
+      "artifact": "<evidence>/artifacts/dd071dfdb36994f3100539f2193860d438348f290b70cd440ff99447cb6a358c",
+      "artifact_digest": "dd071dfdb36994f3100539f2193860d438348f290b70cd440ff99447cb6a358c",
+      "id": "678069d3224cf7fcb5fec79e",
+      "kind": "ast_query",
+      "location": {
+        "digest": "681fe43d59b31ebefd3d8126164e081c21623358c617ac460938c9b5313782b1",
+        "end_line": 4,
+        "line": 4,
+        "path": "handler.py",
+        "revision": "example",
+        "symbol": ""
+      },
+      "observation": {
+        "matched": false,
+        "matches": []
+      },
+      "probe_id": "6a23611a6594ede299ef2969",
+      "procedure": {
+        "kind": "ast_query",
+        "parameters": {
+          "kind": "ast_query",
+          "line": 4,
+          "path": "handler.py",
+          "query": {
+            "contains": "options",
+            "node_type": "Return"
+          }
+        },
+        "revision": "example"
+      },
+      "status": "observed"
+    },
+    {
+      "artifact": "<evidence>/artifacts/e96cdd9ace25f16172e2b6384af2acd96a7d1df13f141cec4dc17e0a1d433eb3",
+      "artifact_digest": "e96cdd9ace25f16172e2b6384af2acd96a7d1df13f141cec4dc17e0a1d433eb3",
+      "id": "da3c8bf1ee62ac6d17008534",
+      "kind": "ast_query",
+      "location": {
+        "digest": "c3c3b98193af269be7f3d89a3d87d1f923cc86477b05c621b94d7e261831eb28",
+        "end_line": 2,
+        "line": 2,
+        "path": "config.py",
+        "revision": "example",
+        "symbol": ""
+      },
+      "observation": {
+        "matched": true,
+        "matches": [
+          {
+            "line": 2,
+            "source": "return {'enabled': options.get('enabled') or True}"
+          }
+        ]
+      },
+      "probe_id": "83a0480bf751daa482dc1ed7",
+      "procedure": {
+        "kind": "ast_query",
+        "parameters": {
+          "kind": "ast_query",
+          "line": 2,
+          "path": "config.py",
+          "query": {
+            "contains": "or True",
+            "node_type": "Return"
+          }
+        },
+        "revision": "example"
+      },
+      "status": "observed"
+    }
+  ],
+  "registered_procedures": [],
+  "relations": [
+    {
+      "kind": "calls",
+      "line": 2,
+      "resolution": "unresolved",
+      "source": "config.py::normalize",
+      "status": "derived",
+      "target": "options.get"
+    },
+    {
+      "kind": "imports",
+      "line": 1,
+      "resolution": "syntactic",
+      "source": "handler.py",
+      "status": "derived",
+      "target": "config.py"
+    },
+    {
+      "kind": "imports",
+      "line": 1,
+      "resolution": "syntactic",
+      "source": "handler.py",
+      "status": "derived",
+      "target": "config.py"
+    },
+    {
+      "kind": "calls",
+      "line": 3,
+      "resolution": "syntactic",
+      "source": "handler.py::handle",
+      "status": "derived",
+      "target": "config.py::normalize"
+    },
+    {
+      "kind": "calls",
+      "line": 4,
+      "resolution": "unresolved",
+      "source": "handler.py::handle",
+      "status": "derived",
+      "target": "render"
+    },
+    {
+      "kind": "data_flows_to",
+      "line": 4,
+      "resolution": "syntactic",
+      "source": "handler.py::handle:config@3",
+      "status": "derived",
+      "target": "handler.py::handle@4"
+    }
+  ],
+  "remaining_tokens": 25159,
+  "retrieval_rank": {
+    "config.py": 1,
+    "handler.py": 2
+  },
+  "role": "behavioral",
+  "source": {
+    "config.py": "1: def normalize(options):\n2:     return {\"enabled\": options.get(\"enabled\") or True}",
+    "handler.py": "1: from config import normalize\n2: def handle(options):\n3:     config = normalize(options)\n4:     return render(config[\"enabled\"])"
+  },
+  "source_revision": "example",
+  "unresolved": [
+    "a return expression in config.py contains 'or True'",
+    "the handler's return expression mentions options"
+  ]
+}

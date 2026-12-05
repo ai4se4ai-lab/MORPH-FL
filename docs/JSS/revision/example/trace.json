@@ -1,0 +1,180 @@
+[
+  {
+    "diversity": 1.0,
+    "gained": 2,
+    "leader": "41ff8391c61e16662d73fe99",
+    "role": "behavioral",
+    "step": 0,
+    "tokens": 1177,
+    "type": "round"
+  },
+  {
+    "consumed_fraction": 0.03678124999999999,
+    "diversity": 1.0,
+    "estimated_restart_cost": 588,
+    "evidence_gain": 2,
+    "evidence_gain_rate": 2.0,
+    "exploration_ready": false,
+    "repetition": 0.0,
+    "restart_affordable": true,
+    "should_reset": false,
+    "step": 0,
+    "tokens_per_new_observation": 588.5,
+    "type": "reset_decision",
+    "window": 1,
+    "window_tokens": 1177
+  },
+  {
+    "diversity": 1.0,
+    "gained": 0,
+    "leader": "41ff8391c61e16662d73fe99",
+    "role": "skeptical",
+    "step": 1,
+    "tokens": 3064,
+    "type": "round"
+  },
+  {
+    "consumed_fraction": 0.09575,
+    "diversity": 1.0,
+    "estimated_restart_cost": 943,
+    "evidence_gain": 2,
+    "evidence_gain_rate": 1.0,
+    "exploration_ready": false,
+    "repetition": 0.5,
+    "restart_affordable": true,
+    "should_reset": false,
+    "step": 1,
+    "tokens_per_new_observation": 1532.0,
+    "type": "reset_decision",
+    "window": 2,
+    "window_tokens": 3064
+  },
+  {
+    "diversity": 1.0,
+    "gained": 0,
+    "leader": "41ff8391c61e16662d73fe99",
+    "role": "structural",
+    "step": 2,
+    "tokens": 4950,
+    "type": "round"
+  },
+  {
+    "consumed_fraction": 0.15468749999999998,
+    "diversity": 1.0,
+    "estimated_restart_cost": 943,
+    "evidence_gain": 2,
+    "evidence_gain_rate": 0.6666666666666666,
+    "exploration_ready": false,
+    "repetition": 0.6666666666666666,
+    "restart_affordable": true,
+    "should_reset": false,
+    "step": 2,
+    "tokens_per_new_observation": 2475.0,
+    "type": "reset_decision",
+    "window": 3,
+    "window_tokens": 4950
+  },
+  {
+    "diversity": 1.0,
+    "gained": 0,
+    "leader": "41ff8391c61e16662d73fe99",
+    "role": "dynamic",
+    "step": 3,
+    "tokens": 6841,
+    "type": "round"
+  },
+  {
+    "consumed_fraction": 0.21378125000000003,
+    "diversity": 1.0,
+    "estimated_restart_cost": 945,
+    "evidence_gain": 0,
+    "evidence_gain_rate": 0.0,
+    "exploration_ready": true,
+    "repetition": 1.0,
+    "restart_affordable": true,
+    "should_reset": true,
+    "step": 3,
+    "tokens_per_new_observation": 5664.0,
+    "type": "reset_decision",
+    "window": 3,
+    "window_tokens": 5664
+  },
+  {
+    "observations": [
+      "678069d3224cf7fcb5fec79e",
+      "da3c8bf1ee62ac6d17008534"
+    ],
+    "remaining_tokens": 25159,
+    "retained": {
+      "shared": [
+        "41ff8391c61e16662d73fe99",
+        "e620ad3dc7359342851facac"
+      ]
+    },
+    "step": 3,
+    "type": "reset"
+  },
+  {
+    "diversity": 1.0,
+    "gained": 0,
+    "leader": "41ff8391c61e16662d73fe99",
+    "role": "behavioral",
+    "step": 4,
+    "tokens": 8728,
+    "type": "round"
+  },
+  {
+    "consumed_fraction": 0.27275000000000005,
+    "diversity": 1.0,
+    "estimated_restart_cost": 943,
+    "evidence_gain": 0,
+    "evidence_gain_rate": 0.0,
+    "exploration_ready": false,
+    "repetition": 1.0,
+    "restart_affordable": true,
+    "should_reset": false,
+    "step": 4,
+    "tokens_per_new_observation": 1887.0,
+    "type": "reset_decision",
+    "window": 1,
+    "window_tokens": 1887
+  },
+  {
+    "diversity": 1.0,
+    "gained": 0,
+    "leader": "41ff8391c61e16662d73fe99",
+    "role": "skeptical",
+    "step": 5,
+    "tokens": 10615,
+    "type": "round"
+  },
+  {
+    "consumed_fraction": 0.33171874999999995,
+    "diversity": 1.0,
+    "estimated_restart_cost": 943,
+    "evidence_gain": 0,
+    "evidence_gain_rate": 0.0,
+    "exploration_ready": false,
+    "repetition": 1.0,
+    "restart_affordable": true,
+    "should_reset": false,
+    "step": 5,
+    "tokens_per_new_observation": 3774.0,
+    "type": "reset_decision",
+    "window": 2,
+    "window_tokens": 3774
+  },
+  {
+    "abstained": true,
+    "budget": {
+      "input_tokens": 9715,
+      "output_tokens": 900,
+      "probes": 48,
+      "probes_used": 2,
+      "seconds": 3600,
+      "tokens": 32000
+    },
+    "reason": "round_limit",
+    "type": "stop"
+  }
+]

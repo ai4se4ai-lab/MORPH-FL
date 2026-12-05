@@ -489,7 +489,7 @@ When the loop ends, \textsc{Rank} orders files by the highest score of a live hy
 The output also contains the observations and assessments, so hypothesis-backed locations can be traced to the checks that support them; retrieval-only entries and unchecked hypotheses have no such support. \tool{} reports no confidence value. Its abstention flag is cleared by any supporting execution-based assessment in the run, including one for a non-leading or pruned hypothesis, so the flag does not certify the leading location. It remains set for source-only runs.
 
 \subsection{The Running Example, End to End}\label{sec:trace}
-Table~\ref{tab:trace} follows the running example through Algorithm~\ref{alg:controller} spells out the reset arithmetic. Scripts in the replication package check both against the implementation. The last row shows what the portfolio adds: with a leader-only bound, the refuted bypass idea could return without the link that records its refutation.
+Table~\ref{tab:trace} follows the running example through Algorithm~\ref{alg:controller}. A script in the replication package runs the example through the implementation with a scripted LLM that proposes $h_b$ and $h_d$ in every round, and checks every row of the table against the audit log and the requests; Listing~\ref{lst:request} in the appendix shows the request of round~5 that it records. The last row shows what the portfolio adds: with a leader-only bound, the refuted bypass idea could return without the link that records its refutation.
 
 \begin{table}[pos=!htbp]
 \caption{The running example traced through \tool{}, with hypotheses $h_b$ (bypass) and $h_d$ (defaulting).}\label{tab:trace}
@@ -850,6 +850,41 @@ A reader who wants to check a claim about \tool{} against its code needs to know
 \emph{Data model and integrity.} The metamodel of Fig.~\ref{fig:metamodel} is implemented in \code{domain/models.py} as the dataclasses \code{BehavioralModel}, \code{SystemModel}, \code{Relation}, \code{SourceLocation}, \code{FaultHypothesis}, \code{Prediction}, \code{Probe}, \code{Evidence} (an observation) and \code{Assessment}, with a \code{Status} enumeration holding the values observed, derived and conjectured. Dataclass annotations are not enforced at runtime, so I2--I4 rest on explicit checks: insertion checks in \code{EvidenceLedger}, digest comparisons in the controller, and a Python assertion after every reset that the set of observation identifiers is unchanged. Every request and response is stored as a content-addressed artifact, and a hash-linked audit log records each step, so a run can be replayed and inspected after the fact.
 
 
+
+\emph{A recorded request.} Listing~\ref{lst:request} abridges the request of round~5 of the running example (Table~\ref{tab:trace}), as recorded by the script that checks the table. The dialogue is gone after the reset, but the request still carries the behavior model, both hypotheses with their links to the observations that support or contradict them, both observations, the unresolved predictions and the remaining budget. Scores are not shown to the LLM.
+
+\begin{figure}[pos=!htbp]
+\refstepcounter{lstlisting}\label{lst:request}
+{\centering\sffamily\footnotesize Listing~\thelstlisting. Abridged request of round~5 of the running example, after the reset (JSON). Identifiers are shortened and the numbered source excerpts are elided; the full request is in the replication package.\par}
+\vspace{3pt}
+\begin{codebox}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,breaklines=true]
+{"role": "behavioral",
+ "behavior": {"expected": "the feature is hidden when enabled is false",
+              "observed": "the feature is displayed", "ambiguities": []},
+ "hypotheses": [
+  {"id": "41ff8391...", "candidate_locations": [{"path": "config.py", "line": 2, "symbol": "normalize"}],
+   "unverified_mechanism": "normalize replaces an explicit false with a default",
+   "predictions": [{"predicate": "ast_matches", "expected": true,
+                    "description": "a return expression in config.py contains 'or True'"}],
+   "source_observations": ["da3c8bf1..."], "contradiction_observations": []},
+  {"id": "e620ad3d...", "candidate_locations": [{"path": "handler.py", "line": 4, "symbol": "handle"}],
+   "unverified_mechanism": "the handler renders the raw option instead of the normalized value",
+   "predictions": [{"predicate": "ast_matches", "expected": true,
+                    "description": "the handler's return expression mentions options"}],
+   "source_observations": [], "contradiction_observations": ["678069d3..."]}],
+ "observations": [
+  {"id": "678069d3...", "kind": "ast_query", "location": {"path": "handler.py", "line": 4},
+   "query": {"node_type": "Return", "contains": "options"}, "observation": {"matched": false}},
+  {"id": "da3c8bf1...", "kind": "ast_query", "location": {"path": "config.py", "line": 2},
+   "query": {"node_type": "Return", "contains": "or True"}, "observation": {"matched": true}}],
+ "unresolved": ["a return expression in config.py contains 'or True'",
+                "the handler's return expression mentions options"],
+ "remaining_tokens": 25159,
+ "source": {"...": "numbered excerpts of config.py and handler.py"}}
+\end{lstlisting}
+\end{codebox}
+\end{figure}
 
 \section*{Declaration on the Use of AI}
 Generative AI tools such as Claude Sonnet 5.5 were used to assist with organizing the repository code and checking the manuscript for grammatical errors. The author reviewed the generated suggestions and takes full responsibility for the accuracy and integrity of all claims, proofs, references, and the final manuscript.

@@ -1,0 +1,92 @@
+{
+ "role": "behavioral",
+ "behavior": {
+  "expected": "the feature is hidden when enabled is false",
+  "observed": "the feature is displayed",
+  "ambiguities": []
+ },
+ "hypotheses": [
+  {
+   "id": "41ff8391…",
+   "candidate_locations": [
+    {
+     "path": "config.py",
+     "line": 2,
+     "symbol": "normalize"
+    }
+   ],
+   "unverified_mechanism": "normalize replaces an explicit false with a default",
+   "predictions": [
+    {
+     "predicate": "ast_matches",
+     "expected": true,
+     "description": "a return expression in config.py contains 'or True'"
+    }
+   ],
+   "source_observations": [
+    "da3c8bf1…"
+   ],
+   "contradiction_observations": []
+  },
+  {
+   "id": "e620ad3d…",
+   "candidate_locations": [
+    {
+     "path": "handler.py",
+     "line": 4,
+     "symbol": "handle"
+    }
+   ],
+   "unverified_mechanism": "the handler renders the raw option instead of the normalized value",
+   "predictions": [
+    {
+     "predicate": "ast_matches",
+     "expected": true,
+     "description": "the handler's return expression mentions options"
+    }
+   ],
+   "source_observations": [],
+   "contradiction_observations": [
+    "678069d3…"
+   ]
+  }
+ ],
+ "observations": [
+  {
+   "id": "678069d3…",
+   "kind": "ast_query",
+   "location": {
+    "path": "handler.py",
+    "line": 4
+   },
+   "query": {
+    "contains": "options",
+    "node_type": "Return"
+   },
+   "observation": {
+    "matched": false
+   }
+  },
+  {
+   "id": "da3c8bf1…",
+   "kind": "ast_query",
+   "location": {
+    "path": "config.py",
+    "line": 2
+   },
+   "query": {
+    "contains": "or True",
+    "node_type": "Return"
+   },
+   "observation": {
+    "matched": true
+   }
+  }
+ ],
+ "unresolved": [
+  "a return expression in config.py contains 'or True'",
+  "the handler's return expression mentions options"
+ ],
+ "remaining_tokens": 25159,
+ "source": "{… numbered excerpts of config.py and handler.py …}"
+}
