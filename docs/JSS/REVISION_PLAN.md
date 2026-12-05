@@ -510,7 +510,10 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | local-e0 | E0c, E0f | local | — | 2026-12-04 | done | n/a | `python -m experiments.revision.offline all` |
 | models | download | fir, narval, rorqual | qwen7b, deepseek7b | 2026-12-04 | fir ✔; narval, rorqual running | — | pinned revisions, `receipt.json` per model |
 | e2-smoke__e2__20261204-195417 | E2 smoke | fir | 2 | 2026-12-04 | ✔ COMPLETED | ✔ | All W3 fields present (component tokens, prefill/decode, phases, runtime tag). Qwen ≈14 s/request decode on H100 MIG 3g.40gb. DeepSeek rich views stop at request 1 only because the smoke budget (6,000) < first request (5,664 tok) + reply; not an issue at 32,000 |
-| e1/e3/e4/e5/e7-smoke | smoke | fir | 2 each | 2026-12-04 | queued (priority) | — | code 20261204-192824-747807b |
+| e1/e3/e4/e5/e7-smoke | smoke | fir | 2 each | 2026-12-04 | ✔ COMPLETED | ✔ | No tracebacks. E1 rows tagged v12-equivalent; E3 all 16 cells × 2 models; E4 all 5 arms × 2 models; E7 24 rows. E5 smoke had no trigger (6k/3 rounds too short) → fork checked by e5-probe |
+| **e3-full__e3__20261204-202402** | **E3** | fir 75, rorqual 52, nibi 23 | 150 (4,800 runs) | 2026-12-04 | submitted | — | `--allow-unsmoked` for rorqual/nibi: same code + same GPU type as fir smoke |
+| **e4-full__e4__20261204-202430** | **E4** | fir 30, rorqual 21, nibi 9 | 60 (1,500 runs) | 2026-12-04 | submitted | — | as E3 |
+| e5-probe__e5probe__20261204-202346 | E5 fork check | fir | 2 (smoke issue, 64k, 32 attempts) | 2026-12-04 | submitted (8586618) | — | verifies trigger → replay → branches on GPU before full E5 |
 | e2/e5-smoke | smoke | narval | 2 each | 2026-12-04 | queued (priority) | — | validates the a100 gres before narval gets full runs |
 | e2-smoke__e2__20261204-200031 | smoke | rorqual | 2 | 2026-12-04 | queued | — | |
 | **e2-full__e2__20261204-200757** | **E2** | fir 39, rorqual 21 | 60 (50 issues × 2 models × 3 seeds × 4 policies = 1,200 runs) | 2026-12-04 | submitted (fir 8577175, rorqual 28576496) | — | |
