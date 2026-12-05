@@ -506,6 +506,8 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-05 | `sympy__sympy-18667` excluded from confirm250 (n = 249). | Pre-registered rule: the patch yields no file target in the pre-fix source. Decided from data preparation only, before any confirmatory run. |
 | 2026-12-05 | Note on E5 Qwen continue arms: they reproduce the shadow run token for token. | At temperature 0.2 Qwen is near-deterministic, so the reseed at the fork changes nothing; the continue arm is still the correct no-reset comparator. DeepSeek branches drift slightly. |
 | 2026-12-05 | E3b on fir runs from code snapshot `20261205-081435-4c3a212`, narval/rorqual from `20261204-192824-747807b`. | The confirm250 deploy created a new snapshot between the two E3b submissions. `git diff 747807b 4c3a212` over `src/`, `run.py`, `conditions.py` is empty, so both snapshots run identical code. |
+| 2026-12-05 | E3 tasks still queued on rorqual (84–126) and nibi (127–149) moved to fir/narval. | E3 is the critical path to the pre-registration; the author reports nibi gives priority too late. Rows are keyed per run, so the partial rorqual output and the moved tasks combine without duplicates. |
+| 2026-12-05 | `experiments/revision/select_cell.py` applies the pre-registered O\* rule mechanically and refuses to select until all 16 cells × 2 models × 3 seeds × 50 issues are present. | Keeps the selection free of judgment; a partial preview was printed while testing the script, which cannot change the outcome because the rule was fixed in advance. |
 ### 13.3 Rebuttals and dropped items
 | ID | Reason | Date |
 |---|---|---|
@@ -519,7 +521,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | models | download | fir, narval, rorqual | qwen7b, deepseek7b | 2026-12-04 | fir ✔; narval, rorqual running | — | pinned revisions, `receipt.json` per model |
 | e2-smoke__e2__20261204-195417 | E2 smoke | fir | 2 | 2026-12-04 | ✔ COMPLETED | ✔ | All W3 fields present (component tokens, prefill/decode, phases, runtime tag). Qwen ≈14 s/request decode on H100 MIG 3g.40gb. DeepSeek rich views stop at request 1 only because the smoke budget (6,000) < first request (5,664 tok) + reply; not an issue at 32,000 |
 | e1/e3/e4/e5/e7-smoke | smoke | fir | 2 each | 2026-12-04 | ✔ COMPLETED | ✔ | No tracebacks. E1 rows tagged v12-equivalent; E3 all 16 cells × 2 models; E4 all 5 arms × 2 models; E7 24 rows. E5 smoke had no trigger (6k/3 rounds too short) → fork checked by e5-probe |
-| **e3-full__e3__20261204-202402** | **E3** | fir 75, rorqual 52, nibi 23 | 150 (4,800 runs) | 2026-12-04 | running (12-05: fir 65/75 done; rorqual, nibi queued) | — | `--allow-unsmoked` for rorqual/nibi: same code + same GPU type as fir smoke |
+| **e3-full__e3__20261204-202402** | **E3** | fir 75, rorqual 52, nibi 23 | 150 (4,800 runs) | 2026-12-04 | fir 74/75 ✔, rorqual 9/52 ✔ (tasks 75–83); rest cancelled 12-05 and moved (rows below) | fir ✔, rorqual ✔ (partial) | `--allow-unsmoked` for rorqual/nibi: same code + same GPU type as fir smoke |
 | **e4-full__e4__20261204-202430** | **E4** | fir 30, rorqual 21, nibi 9 | 60 (1,500 runs) | 2026-12-04 | running (12-05: fir 13/30; rorqual, nibi queued) | — | as E3 |
 | e5-probe__e5probe__20261204-202346 | E5 fork check | fir | 2 (smoke issue, 64k, 32 attempts) | 2026-12-04 | ✔ COMPLETED (8–11 min/issue) | ✔ | Both models: shadow + reset + continue in every setting; replayed 4–5 steps with matching digests; each reset arm reset once |
 | e2/e5-smoke | smoke | narval | 2 each | 2026-12-04 | ✔ COMPLETED | ✔ | No tracebacks on A100; same smoke-budget pattern as fir |
@@ -532,6 +534,8 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | **e3b_deepseek7b-full__e3bdeep__20261205-081602** | **E3b DeepSeek** | fir 14, narval 10, rorqual 6 | 30 (150 runs) | 2026-12-05 | submitted | — | `--pad-chars 2832` |
 | **e5-full__e5__20261205-081339** | **E5** | fir 68, narval 52, rorqual 30 | 150 (50 issues × 2 models × 3 seeds; 2–3 settings × 3 arms) | 2026-12-05 | submitted | — | 64k budget, 32 attempts |
 | **e7-full__e7__20261205-081356** | **E7** | fir 45, narval 35, rorqual 20 | 100 (50 × 2 models × 2 seeds × 4 policies × 3 budgets = 2,400 runs) | 2026-12-05 | submitted | — | |
+| **e3-move__e3__20261205-163015** | **E3 (moved tasks 84–149)** | fir 40, narval 26 | 66 | 2026-12-05 | submitted | — | rorqual/nibi still queued on priority after ~20 h while fir finished 74/75; same spec, same task ids (`--only`), so the matrix entries are unchanged |
+| e3-move74__e3__20261205-163202 | E3 task 74 | fir | 1 | 2026-12-05 | submitted | — | fir task 74 ended CANCELLED while pending on the array task limit; rerun |
 
 ### 13.5 Literature scan log (R1-C3: "has anyone contrasted reset timing with retained content under one implementation?")
 | Date | Source / query | Result |
