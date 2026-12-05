@@ -356,14 +356,14 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R1-C4 | Ambiguity defect asymmetric | An+Ex | E0a, W1, E2 | E0a rates; v12 vs r1 DiD with CI | ◐ | 1 → 4 | Fix in jss-r1 (`ambiguity_dedup`); test `test_v12_grows_ambiguities_r1_does_not` ✔; DiD awaits E1/E2 runs |
 | R1-C5 | DeepSeek null is an empty-pool artifact | An+T | E0d, M-RQ1 | Fallback column; RQ1 answer rewritten | ☐ | 1 → 4 | §6.1 already says this; the abstract and RQ1 do not |
 | R1-C6 | RQ3 measures the ceiling | An+Ex | E0b, W3, E7 | Per-attempt and component token figures; budget-binding attempt | ◐ | 0 → 4 | W3 per-component tokens, prefill/decode, phase times ✔; E7 spec written; runs pending |
-| R1-C7 | "Grounded" in two senses | T | M-TERM | grep "grounded hyp" = 0 | ☐ | 0 → 4 | |
+| R1-C7 | "Grounded" in two senses | T | M-TERM | grep "grounded hyp" = 0 | ✔ | 0 → 4 | "grounded hypotheses" → "source-valid proposals" in abstract, §1, RQ4 answer, conclusion; defined at first use; `grep 'grounded hyp'` = 0 outside comments |
 | R1-C8 | Ordering not licensed by 1 seed | Ex+T | E1, E2, E6, W6 | Variance decomposition; H2 pre-registered result | ◐ | 1 → 4 | E1/E2 specs: 3 seeds × 2 models; runs pending |
 | R1-C9(i) | What is deposited, and where | Ar | A3 | DOI resolves; contents listed in Appendix A | ☐ | 0 → 4 | |
 | R1-C9(ii) | With/without the 132 reused | An+Ex | E0c, E1 | E0c table; all 132 regenerated | ◐ | 0 → 3 | E0c ✔ `docs/JSS/revision/e0/e0c_reuse.md`: 132 = 33 issues × 4; Obs-only gap −11.8 pp fresh vs −6.1 pp reused; resets = continuous in both. E1 regenerates all 132 |
 | R1-C9(iii) | Data availability statement | T | A4 | Section present in the compiled PDF | ☐ | 0 → 4 | Draft is commented out at main.tex:917 |
 | R1-m1 | BM25 = Graph rows | An+T | E0f, M-RQ1 | Explanation + E0f numbers | ✔ | 0 → 4 | E0f numbers + construction sentence in §4 (variants paragraph), commit 8b5a3e1 |
-| R1-m2 | Policy/workflow/configuration terms | T | M-TERM | One term defined; grep audit | ☐ | 0 → 4 | |
-| R1-m3 | Rank one vs Top-1 | T | M-TERM | grep "rank one" ≤ 1 (definition) | ☐ | 0 → 4 | |
+| R1-m2 | Policy/workflow/configuration terms | T | M-TERM | One term defined; grep audit | ✔ | 0 → 4 | One term "context policy" defined in §4.1 (policy = arm; configuration = its option values); 55 "workflow(s)" replaced; Table 5 caption rewritten |
+| R1-m3 | Rank one vs Top-1 | T | M-TERM | grep "rank one" ≤ 1 (definition) | ✔ | 0 → 4 | "rank one" → "Top-1" everywhere (0 left); Top-1 defined at first use in §1 |
 | R1-m4 | Mean-resets denominator | T | M-TAB9 | Header states n = 50 | ☐ | 0 → 4 | |
 | R2-1 | Controlled ablation of prompt components | Ex | W2, E3, E3b | E3/E3b tables | ◐ | 0 → 4 | W2 + E3/E3b code ✔; runs pending |
 | R2-2 | Defect imbalance | An+Ex | E0a, E2 | = R1-C4 | ◐ | 1 → 4 | = R1-C4 |
@@ -372,7 +372,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R2-5 | Framework effectiveness | An+Ex+T | E0d, external adapters, E6-B | Placement table vs Agentless/RGFL/BM25 | ☐ | 0 → 3 | |
 | R2-6 | Sample, models, seed | Ex | E1, E2, E6 | As R1-C8 | ☐ | 1 → 4 | |
 | R2-7 | Architecture vs structured memory | T+Ex | M-ARCH, M-REL, E4 | New §3 paragraph + E4 | ☐ | 0 → 3 | |
-| R2-8 | "Forgetting" term for observation-only | T+An | M-TERM, E0h | Terminology table; E0h | ☐ | 0 → 4 | |
+| R2-8 | "Forgetting" term for observation-only | T+An | M-TERM, E0h | Terminology table; E0h | ◐ | 0 → 4 | forget (delete) vs withhold (omit from requests) defined in §1; observation-only described as withholding; E0h pending E1 data |
 | R3-M1 | Controlled comparison + fix defect | Ex | W1, W2, E2, E3 | = R1-C2/C4 | ◐ | 1 → 4 | = R1-C2/C4 |
 | R3-M2 | Targeted reset validation | Ex | W5, E5 | E5 table incl. retained-observation use | ◐ | 0 → 3 | = R2-3 |
 | R3-M3 | Robustness + independent confirmation | Ex | A2, E6 (+ decontaminated) | Pre-registered H1–H3 results | ◐ | 1 → 4 | confirm250 frozen (W7 ✔, sha256 ddec8e8b…); data prep running; A2 pending |
@@ -425,7 +425,7 @@ Infrastructure and release rows:
 |---|---|---|---|
 | M-ABS | 49 | Rewrite to the confirmed findings only; no ordering claim unless H2 holds; "source-valid proposals"; DeepSeek file-level non-comparability | ☐ |
 | M-CONTRIB | 65, 77-83, 730 | Study first; the instrument validated by E4; artifact with DOI | ☐ |
-| M-TERM | throughout | "context policy"; "Top-1"; "withholds" vs "forgets"; "source-valid"; terminology table in §3.1 | ☐ |
+| M-TERM | throughout | "context policy"; "Top-1"; "withholds" vs "forgets"; "source-valid"; terminology table in §3.1 | ✔ (definitions inline in §1 and §4.1) |
 | M-ORG | 87-130 | Merge §2.1–2.3 into Background and Motivation | ☐ |
 | M-EXAMPLE | 93-127, 484-503 | Numbered listing; step-by-step trace figure; JSON request/response snippet | ☐ |
 | M-ARCH | 277, 361 | Distinction from structured-memory agents; what the metamodel guarantees | ☐ |
