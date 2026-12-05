@@ -1,0 +1,7 @@
+{
+  "source_sha256": "c8084ee01c71a3bc0729fec28f283c81472136c4eab53efe8e683e61db83444a",
+  "case_runs": 72,
+  "ready_for_hpc_smoke": true,
+  "baseline_abstentions": 1,
+  "criteria": "Completed cells, valid decoded inference, MORPH hypotheses/evidence, token caps and source integrity. Baseline localization abstentions remain scored outcomes; no accuracy threshold or significance claim"
+}

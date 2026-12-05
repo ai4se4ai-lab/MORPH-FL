@@ -1,0 +1,4 @@
+instance_id,repo,variant,seed,label_status,eligible,top1,top5,top10,mrr,recall10,input_tokens,output_tokens,seconds,resets,duplicate_probes,abstained,probe_count,hypothesis_switches,mechanism_diversity,set_precision,set_recall,set_f1,function_eligible,function_top1,function_top5,function_top10,function_mrr,function_recall10
+pallets__flask-4045,pallets/flask,morph,1,patch_proxy_requires_manual_review,True,0,1,1,0.3333333333333333,1.0,7751,499,14.415813676998368,0,0,True,4,0,0.4000000000000001,0.2,1.0,0.33333333333333337,True,0,1,1,0.5,0.5
+psf__requests-2317,psf/requests,morph,1,patch_proxy_requires_manual_review,True,0,0,1,0.14285714285714285,1.0,8391,1536,40.21949551299622,0,0,True,0,0,0.0,0.0,0.0,0.0,True,0,0,0,0,0.0
+pytest-dev__pytest-5692,pytest-dev/pytest,morph,1,patch_proxy_requires_manual_review,True,1,1,1,1.0,1.0,8072,537,16.181542936996266,0,0,True,4,0,0.44999999999999996,0.2,1.0,0.33333333333333337,True,0,0,0,0,0.0

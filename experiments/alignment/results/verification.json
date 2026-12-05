@@ -1,0 +1,255 @@
+{
+  "complete": true,
+  "source_sha256": "1ed7c1db0a642a6a0ad5b9c879706336f36a365a4cf389a3a1bccfa709a47258",
+  "case_runs": 6,
+  "resets": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "window": 3,
+      "step": 4,
+      "retained": 2,
+      "followed_by_request": true
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "window": 4,
+      "step": 4,
+      "retained": 1,
+      "followed_by_request": true
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "window": 5,
+      "step": 5,
+      "retained": 1,
+      "followed_by_request": true
+    },
+    {
+      "model": "qwen3-coder:30b",
+      "window": 3,
+      "step": 3,
+      "retained": 3,
+      "followed_by_request": true
+    },
+    {
+      "model": "qwen3-coder:30b",
+      "window": 3,
+      "step": 6,
+      "retained": 3,
+      "followed_by_request": true
+    },
+    {
+      "model": "qwen3-coder:30b",
+      "window": 4,
+      "step": 4,
+      "retained": 4,
+      "followed_by_request": true
+    }
+  ],
+  "provenance": [
+    {
+      "path": "artifacts/alignment/qwen2.5-coder_7b__window3/predictions.jsonl",
+      "sha256": "1056f3bf59939500cabda3514b9bb7d0f29175ff605534ff0eadd5019e49545b",
+      "settings": {
+        "variant": "morph",
+        "seed": 1,
+        "budget": 48000,
+        "rounds": 8,
+        "max_probes": 48,
+        "wall_seconds": 600,
+        "initial_clue": null,
+        "sandbox": null,
+        "backend": {
+          "backend": "ollama",
+          "model": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "quantization": "Q4_K_M",
+          "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "tokenizer_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+          "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+          "context": 16384,
+          "temperature": 0.2,
+          "structured_outputs": true,
+          "server": {
+            "version": "0.32.14"
+          }
+        },
+        "reset_policy": {
+          "reset_window": 3,
+          "reset_min_rounds": 4,
+          "reset_min_fraction": 0.15
+        }
+      }
+    },
+    {
+      "path": "artifacts/alignment/qwen2.5-coder_7b__window4/predictions.jsonl",
+      "sha256": "dc4e41464950df61b3832a772df8abce44c0b3eec7de944c7cc6f1baa4f69eb5",
+      "settings": {
+        "variant": "morph",
+        "seed": 1,
+        "budget": 48000,
+        "rounds": 8,
+        "max_probes": 48,
+        "wall_seconds": 600,
+        "initial_clue": null,
+        "sandbox": null,
+        "backend": {
+          "backend": "ollama",
+          "model": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "quantization": "Q4_K_M",
+          "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "tokenizer_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+          "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+          "context": 16384,
+          "temperature": 0.2,
+          "structured_outputs": true,
+          "server": {
+            "version": "0.32.14"
+          }
+        },
+        "reset_policy": {
+          "reset_window": 4,
+          "reset_min_rounds": 4,
+          "reset_min_fraction": 0.15
+        }
+      }
+    },
+    {
+      "path": "artifacts/alignment/qwen2.5-coder_7b__window5/predictions.jsonl",
+      "sha256": "c8cb2f0543832cbe56df671bd9bc97c2fdb15c51eb285187a006d7505ff99288",
+      "settings": {
+        "variant": "morph",
+        "seed": 1,
+        "budget": 48000,
+        "rounds": 8,
+        "max_probes": 48,
+        "wall_seconds": 600,
+        "initial_clue": null,
+        "sandbox": null,
+        "backend": {
+          "backend": "ollama",
+          "model": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "quantization": "Q4_K_M",
+          "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "tokenizer_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+          "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+          "context": 16384,
+          "temperature": 0.2,
+          "structured_outputs": true,
+          "server": {
+            "version": "0.32.14"
+          }
+        },
+        "reset_policy": {
+          "reset_window": 5,
+          "reset_min_rounds": 4,
+          "reset_min_fraction": 0.15
+        }
+      }
+    },
+    {
+      "path": "artifacts/alignment/qwen3-coder_30b__window3/predictions.jsonl",
+      "sha256": "fb3c2ca00850c00789cb6791d8962c4efedf0590f5e184475375899fb52e5d22",
+      "settings": {
+        "variant": "morph",
+        "seed": 1,
+        "budget": 48000,
+        "rounds": 8,
+        "max_probes": 48,
+        "wall_seconds": 600,
+        "initial_clue": null,
+        "sandbox": null,
+        "backend": {
+          "backend": "ollama",
+          "model": "qwen3-coder:30b",
+          "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+          "quantization": "Q4_K_M",
+          "tokenizer": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+          "tokenizer_sha256": "a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794",
+          "context": 16384,
+          "temperature": 0.2,
+          "structured_outputs": true,
+          "server": {
+            "version": "0.32.14"
+          }
+        },
+        "reset_policy": {
+          "reset_window": 3,
+          "reset_min_rounds": 4,
+          "reset_min_fraction": 0.15
+        }
+      }
+    },
+    {
+      "path": "artifacts/alignment/qwen3-coder_30b__window4/predictions.jsonl",
+      "sha256": "3d266ce11a45711215f347b0aa87de3600f401b0c61b5972b92b7f446d86cceb",
+      "settings": {
+        "variant": "morph",
+        "seed": 1,
+        "budget": 48000,
+        "rounds": 8,
+        "max_probes": 48,
+        "wall_seconds": 600,
+        "initial_clue": null,
+        "sandbox": null,
+        "backend": {
+          "backend": "ollama",
+          "model": "qwen3-coder:30b",
+          "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+          "quantization": "Q4_K_M",
+          "tokenizer": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+          "tokenizer_sha256": "a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794",
+          "context": 16384,
+          "temperature": 0.2,
+          "structured_outputs": true,
+          "server": {
+            "version": "0.32.14"
+          }
+        },
+        "reset_policy": {
+          "reset_window": 4,
+          "reset_min_rounds": 4,
+          "reset_min_fraction": 0.15
+        }
+      }
+    },
+    {
+      "path": "artifacts/alignment/qwen3-coder_30b__window5/predictions.jsonl",
+      "sha256": "15f47f727068a642b6df050a067eae8a97c4b24980c38746a4fb90cf6f3e8b78",
+      "settings": {
+        "variant": "morph",
+        "seed": 1,
+        "budget": 48000,
+        "rounds": 8,
+        "max_probes": 48,
+        "wall_seconds": 600,
+        "initial_clue": null,
+        "sandbox": null,
+        "backend": {
+          "backend": "ollama",
+          "model": "qwen3-coder:30b",
+          "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+          "quantization": "Q4_K_M",
+          "tokenizer": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+          "tokenizer_sha256": "a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794",
+          "context": 16384,
+          "temperature": 0.2,
+          "structured_outputs": true,
+          "server": {
+            "version": "0.32.14"
+          }
+        },
+        "reset_policy": {
+          "reset_window": 5,
+          "reset_min_rounds": 4,
+          "reset_min_fraction": 0.15
+        }
+      }
+    }
+  ]
+}

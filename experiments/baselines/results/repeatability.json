@@ -1,0 +1,73 @@
+{
+  "observation": "Same initial prompt hash and nominal seed produced different response hashes across original and repeated diagnostic; cause not established, fixed seed is not a bitwise determinism guarantee.",
+  "runs": [
+    {
+      "path": "artifacts/local/stress-dev/qwen2.5-coder_7b__morph/predictions.jsonl",
+      "nominal_seed": 1,
+      "first_request_digest": "e2ec7b174adf8438410016055002b0108597c079d4acd1e21cb6aa0cd5a6f1a4",
+      "first_response_digest": "71b49c0eae55dfc50497c348bad35eed534b3ed19e1fd2abf816ea725a69cd97",
+      "probes": 8,
+      "resets": 1,
+      "tokens": 47711,
+      "settings": {
+        "variant": "morph",
+        "seed": 1,
+        "budget": 48000,
+        "rounds": 8,
+        "max_probes": 48,
+        "wall_seconds": 300,
+        "initial_clue": null,
+        "sandbox": null,
+        "backend": {
+          "backend": "ollama",
+          "model": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "quantization": "Q4_K_M",
+          "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "tokenizer_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+          "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+          "context": 16384,
+          "temperature": 0.2,
+          "structured_outputs": true,
+          "server": {
+            "version": "0.32.14"
+          }
+        }
+      }
+    },
+    {
+      "path": "artifacts/baselines/mechanism/qwen2.5-coder_7b__morph/predictions.jsonl",
+      "nominal_seed": 1,
+      "first_request_digest": "e2ec7b174adf8438410016055002b0108597c079d4acd1e21cb6aa0cd5a6f1a4",
+      "first_response_digest": "a9bf8acf6170b2808c56cdcdbd82fd3acb778db0c660244223949eadfc43271c",
+      "probes": 2,
+      "resets": 1,
+      "tokens": 45845,
+      "settings": {
+        "variant": "morph",
+        "seed": 1,
+        "budget": 48000,
+        "rounds": 8,
+        "max_probes": 48,
+        "wall_seconds": 600,
+        "initial_clue": null,
+        "sandbox": null,
+        "backend": {
+          "backend": "ollama",
+          "model": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "quantization": "Q4_K_M",
+          "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "tokenizer_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+          "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+          "context": 16384,
+          "temperature": 0.2,
+          "structured_outputs": true,
+          "server": {
+            "version": "0.32.14"
+          }
+        }
+      }
+    }
+  ]
+}

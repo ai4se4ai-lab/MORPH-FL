@@ -1,0 +1,28 @@
+{
+  "signature": "aafd32ab66639a71cbd01437726766a460a025d80f166c79860376a12b0a21a0",
+  "settings": {
+    "variant": "stateless_summary",
+    "seed": 1,
+    "budget": 16000,
+    "rounds": 2,
+    "max_probes": 48,
+    "wall_seconds": 300,
+    "initial_clue": null,
+    "sandbox": null,
+    "backend": {
+      "backend": "ollama",
+      "model": "qwen3-coder:30b",
+      "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+      "quantization": "Q4_K_M",
+      "tokenizer": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "tokenizer_sha256": "a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794",
+      "context": 16384,
+      "temperature": 0.2,
+      "structured_outputs": true,
+      "server": {
+        "version": "0.32.14"
+      }
+    }
+  }
+}

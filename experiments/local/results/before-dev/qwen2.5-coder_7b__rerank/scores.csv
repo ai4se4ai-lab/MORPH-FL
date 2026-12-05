@@ -1,0 +1,4 @@
+instance_id,repo,variant,seed,label_status,eligible,top1,top5,top10,mrr,recall10,input_tokens,output_tokens,seconds,resets,duplicate_probes,abstained,probe_count,hypothesis_switches,mechanism_diversity,set_precision,set_recall,set_f1,function_eligible,function_top1,function_top5,function_top10,function_mrr,function_recall10
+marshmallow-code__marshmallow-1343,marshmallow-code/marshmallow,rerank,1,patch_proxy_requires_manual_review,True,1,1,1,1.0,1.0,8610,511,14.920522163003625,0,0,True,4,0,0.45146853146853144,0.2,1.0,0.33333333333333337,True,0,0,0,0,0.0
+pvlib__pvlib-python-1854,pvlib/pvlib-python,rerank,1,patch_proxy_requires_manual_review,True,1,1,1,1.0,1.0,9100,573,17.43334591999883,0,0,True,2,0,0.21818181818181817,0.2,1.0,0.33333333333333337,True,1,1,1,1.0,1.0
+pydicom__pydicom-901,pydicom/pydicom,rerank,1,patch_proxy_requires_manual_review,True,1,1,1,1.0,1.0,8146,549,16.452319199997874,0,0,True,4,0,0.4125,0.2,1.0,0.33333333333333337,True,0,0,0,0,0.0

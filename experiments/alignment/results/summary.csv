@@ -1,0 +1,7 @@
+model,window,min_fraction,resets,probes,duplicates,tokens,file_top1,function_top1,stop,calls
+qwen2.5-coder:7b,3,0.15,1,2,24,45849,1,0,round_limit,8
+qwen2.5-coder:7b,4,0.15,1,2,24,43430,1,0,round_limit,8
+qwen2.5-coder:7b,5,0.15,1,1,24,47968,1,0,round_limit,7
+qwen3-coder:30b,3,0.15,2,3,24,42927,1,0,context_or_token_budget,7
+qwen3-coder:30b,4,0.15,1,4,20,43570,1,0,context_or_token_budget,6
+qwen3-coder:30b,5,0.15,0,5,15,37575,1,0,context_or_token_budget,5

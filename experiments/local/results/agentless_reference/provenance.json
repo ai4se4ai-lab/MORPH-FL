@@ -1,0 +1,50 @@
+{
+  "release": "v1.5.0",
+  "upstream_commit": "b150f28",
+  "source_url": "https://github.com/OpenAutoCoder/Agentless/releases/tag/v1.5.0",
+  "archive_sha256": "a7787c0e1f0ed26fe68e938ef1f525b2b533d3b8d332adf9ab9a0ce5fe1faf52",
+  "comparison": "UNMATCHED published artifacts, not a local reproduction",
+  "source_alignment": "Instance-ID mapping to current pinned SWE-bench Lite cases; upstream source hashes not independently revalidated",
+  "limitations": [
+    "GPT-4o rather than local Qwen",
+    "Different retrieval/source scope and token/tool budgets",
+    "Runtime/cost unavailable",
+    "No superiority/significance inference"
+  ],
+  "file_level_settings": {
+    "output_folder": "results/finalized/step_1",
+    "output_file": "results/finalized/step_1/loc_outputs.jsonl",
+    "start_file": null,
+    "file_level": true,
+    "related_level": false,
+    "fine_grain_line_level": false,
+    "top_n": 3,
+    "temperature": 0.0,
+    "num_samples": 1,
+    "compress": false,
+    "merge": false,
+    "add_space": false,
+    "no_line_number": false,
+    "sticky_scroll": false,
+    "related_level_separate_file": false,
+    "context_window": 10,
+    "keep_old_order": false,
+    "irrelevant": false,
+    "num_threads": 10,
+    "target_id": null,
+    "skip_existing": false,
+    "mock": false,
+    "model": "gpt-4o-2024-05-13",
+    "backend": "openai"
+  },
+  "file_level_coverage": {
+    "requested": 3,
+    "found": 3,
+    "missing": []
+  },
+  "combined_coverage": {
+    "requested": 3,
+    "found": 3,
+    "missing": []
+  }
+}

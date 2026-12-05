@@ -1,0 +1,12 @@
+{
+  "run_id": "am-smoke-20261019-012041",
+  "source_sha256": "c8084ee01c71a3bc0729fec28f283c81472136c4eab53efe8e683e61db83444a",
+  "deployment": "/project/def-mbabaei/mbabaei/MORPH-FL-dgxspark-v1",
+  "jobs": {
+    "setup": 24550507,
+    "main": 24550508,
+    "score": 24550509,
+    "collect": 24550511
+  },
+  "scope": "small real-GPU smoke; full study not submitted"
+}

@@ -1,0 +1,5 @@
+# Nibi runtime evidence
+
+All four scheduler jobs report COMPLETED/exit0, and main/score/collect produced artifacts. The step ledger contains eight of nine completions: setup/preflight was interrupted and left a stale running marker. One of two main records has no valid hypotheses; the other has three hypotheses and three static probes. Therefore this is **partial runtime validation**, not a successful every-step method smoke. It is not included in local efficacy comparisons. BF16 Transformers decoding and quantized Ollama structured decoding are separate conditions.
+
+Raw accounting is in accounting.psv; compact validation details are in validation.json. Full logs and collected CSV/Markdown/LaTeX/PNG/PDF artifacts were mirrored under ignored hpc/logs/am-smoke-20261019-012041/. The local audit helper now honors terminal scheduler state and reports incomplete completed jobs as PARTIAL; it does not infer success from scheduler exit alone. The frozen remote model implementation was not overwritten.

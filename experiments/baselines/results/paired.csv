@@ -1,0 +1,17 @@
+phase,model,against,cases,morph_only_correct,baseline_only_correct,both_correct,both_wrong
+test,qwen2.5-coder_7b,agentless_adapted,3,0,2,1,0
+test,qwen2.5-coder_7b,rgfl_adapted,3,0,2,1,0
+test,qwen2.5-coder_7b,stateless_summary,3,0,1,1,1
+test,qwen2.5-coder_7b,bm25,3,0,0,1,2
+test,qwen3-coder_30b,agentless_adapted,3,0,1,2,0
+test,qwen3-coder_30b,rgfl_adapted,3,0,1,2,0
+test,qwen3-coder_30b,stateless_summary,3,1,0,1,1
+test,qwen3-coder_30b,bm25,3,1,0,1,1
+fresh,qwen2.5-coder_7b,agentless_adapted,6,2,0,2,2
+fresh,qwen2.5-coder_7b,rgfl_adapted,6,1,0,3,2
+fresh,qwen2.5-coder_7b,stateless_summary,6,0,0,4,2
+fresh,qwen2.5-coder_7b,bm25,6,1,0,3,2
+fresh,qwen3-coder_30b,agentless_adapted,6,0,2,2,2
+fresh,qwen3-coder_30b,rgfl_adapted,6,0,2,2,2
+fresh,qwen3-coder_30b,stateless_summary,6,0,1,2,3
+fresh,qwen3-coder_30b,bm25,6,0,1,2,3

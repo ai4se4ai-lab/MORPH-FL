@@ -1,0 +1,14 @@
+{
+  "signature": "fee822961c67964da47189cde2086bd1ce9510ffd2a0d31fc67d90f1728a4994",
+  "settings": {
+    "variant": "graph",
+    "seed": 1,
+    "budget": 16000,
+    "rounds": 2,
+    "max_probes": 48,
+    "wall_seconds": 300,
+    "initial_clue": null,
+    "sandbox": null,
+    "backend": null
+  }
+}

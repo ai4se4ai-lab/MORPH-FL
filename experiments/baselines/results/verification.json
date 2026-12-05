@@ -1,0 +1,202 @@
+{
+  "complete": true,
+  "checked": [
+    {
+      "path": "artifacts/baselines/dev__qwen2.5-coder_7b__agentless_adapted.jsonl",
+      "cases": 3,
+      "sha256": "7284f5e1f2d8fd2d7a957298d8f6d6bfafe2e509bbbbc503c88332ba0535bbb8"
+    },
+    {
+      "path": "artifacts/baselines/dev__qwen2.5-coder_7b__rgfl_adapted.jsonl",
+      "cases": 3,
+      "sha256": "86455b50e38b36abdf6dc9799943ec09706528b51347c2353e3d1bff0a30616f"
+    },
+    {
+      "path": "artifacts/baselines/dev__qwen3-coder_30b__agentless_adapted.jsonl",
+      "cases": 3,
+      "sha256": "10d2d19e5c1d49213a755d1b8bff263118a786ae509125ea52b4431188413f80"
+    },
+    {
+      "path": "artifacts/baselines/dev__qwen3-coder_30b__rgfl_adapted.jsonl",
+      "cases": 3,
+      "sha256": "c2a6dab10c7edcf3722e331d4ff2d76e83617094176a11dbf52a83341dbcce49"
+    },
+    {
+      "path": "artifacts/baselines/test__qwen2.5-coder_7b__agentless_adapted.jsonl",
+      "cases": 3,
+      "sha256": "53d8c293f207151e66fffd68947f92bee70101ec2a9c4143d8d49b925a8f2e35"
+    },
+    {
+      "path": "artifacts/baselines/test__qwen2.5-coder_7b__rgfl_adapted.jsonl",
+      "cases": 3,
+      "sha256": "5edd769e7db6a812dbb7cc50ed51b4fccbd7c9ee6aa42163115a03e85ed4135f"
+    },
+    {
+      "path": "artifacts/baselines/test__qwen3-coder_30b__agentless_adapted.jsonl",
+      "cases": 3,
+      "sha256": "f269d984d402eb1d43eed2023dd2f8e9628ada51143eb9261c7127d02bc14b93"
+    },
+    {
+      "path": "artifacts/baselines/test__qwen3-coder_30b__rgfl_adapted.jsonl",
+      "cases": 3,
+      "sha256": "dc8f829aa899c636b0a9ddc27e48c351c8b07dbd4cd90fac89c16203c0a501fa"
+    },
+    {
+      "path": "artifacts/baselines/fresh__qwen2.5-coder_7b__agentless_adapted.jsonl",
+      "cases": 6,
+      "sha256": "94146c0ce68789b6a65af24ad3a1b3ff5843009116e9c9865c61ccb2c3f86b7f"
+    },
+    {
+      "path": "artifacts/baselines/fresh__qwen2.5-coder_7b__rgfl_adapted.jsonl",
+      "cases": 6,
+      "sha256": "69e5914c8f934e86920f31c6533a8ca1f68cd22254c05c38abe56f1d741e7b3b"
+    },
+    {
+      "path": "artifacts/baselines/fresh/qwen2.5-coder_7b__morph/predictions.jsonl",
+      "cases": 6,
+      "sha256": "78c95416af21ce851179e8ab570a92beaa3131e3dcd47140f6790aa5c8e83951"
+    },
+    {
+      "path": "artifacts/baselines/fresh/qwen2.5-coder_7b__stateless_summary/predictions.jsonl",
+      "cases": 6,
+      "sha256": "84cc368b8cea106dba5d7524863c1cc5d1ddce58ec811d4d8c601e4d70acdf52"
+    },
+    {
+      "path": "artifacts/baselines/fresh/qwen2.5-coder_7b__bm25/predictions.jsonl",
+      "cases": 6,
+      "sha256": "beae3f136d64abc948ab266e763a465b0b943d2209d410e83c7fc99401d6fc68"
+    },
+    {
+      "path": "artifacts/baselines/fresh/qwen2.5-coder_7b__graph/predictions.jsonl",
+      "cases": 6,
+      "sha256": "19bbe6f5f1d59b02ba7e4c0e73f480d23d6fe86485a2f02450dcdf99f781e339"
+    },
+    {
+      "path": "artifacts/baselines/fresh__qwen3-coder_30b__agentless_adapted.jsonl",
+      "cases": 6,
+      "sha256": "5f64f3d9818e63eb292ddf1e9a75100d2d4406235fb3524524b4dffc2bf20d19"
+    },
+    {
+      "path": "artifacts/baselines/fresh__qwen3-coder_30b__rgfl_adapted.jsonl",
+      "cases": 6,
+      "sha256": "33c4d1b5cb577796364a122eea38dc30dec5c1835e91ceabeb1fadaaa7a03629"
+    },
+    {
+      "path": "artifacts/baselines/fresh/qwen3-coder_30b__morph/predictions.jsonl",
+      "cases": 6,
+      "sha256": "e2d2189ab18af794253b695ccd47dfeeac4757ae5949a5694c194b0c66158943"
+    },
+    {
+      "path": "artifacts/baselines/fresh/qwen3-coder_30b__stateless_summary/predictions.jsonl",
+      "cases": 6,
+      "sha256": "fc5af2d80c243ea6c299e4939c136f52633cc20769795b195da2910139d3f88a"
+    },
+    {
+      "path": "artifacts/baselines/fresh/qwen3-coder_30b__bm25/predictions.jsonl",
+      "cases": 6,
+      "sha256": "8f8ff0a099ac7be3690ce87c327bda925364a4ae05e60509fdd624a8d3f26138"
+    },
+    {
+      "path": "artifacts/baselines/fresh/qwen3-coder_30b__graph/predictions.jsonl",
+      "cases": 6,
+      "sha256": "26faf0b26b171fe161e8d392ab39124c73bea899ae6e5c4c1535a4b61bd7da76"
+    },
+    {
+      "path": "artifacts/baselines/mechanism/qwen2.5-coder_7b__morph/predictions.jsonl",
+      "cases": 1,
+      "sha256": "4bf87b86a1614fc6323b2ebcf683e6aa956090fc0ac701477be8f11c3859a488"
+    },
+    {
+      "path": "artifacts/baselines/mechanism/qwen2.5-coder_7b__no_forgetting/predictions.jsonl",
+      "cases": 1,
+      "sha256": "8db5ed83f55e5c38040619be2dc9a29c29f77d6b16959c7dbba9a4341f474397"
+    },
+    {
+      "path": "artifacts/baselines/mechanism/qwen2.5-coder_7b__fixed_reset/predictions.jsonl",
+      "cases": 1,
+      "sha256": "26d8202db318671680ec4e43fa10252824b4cc9bc1091ad422afd8723b2a0f81"
+    },
+    {
+      "path": "artifacts/baselines/mechanism/qwen2.5-coder_7b__stateless_summary/predictions.jsonl",
+      "cases": 1,
+      "sha256": "13c28bd7e8ef5206204cf04ceae180797ac8aeb893e78d308f9f3ce0e3f2540c"
+    },
+    {
+      "path": "artifacts/baselines/mechanism/qwen3-coder_30b__morph/predictions.jsonl",
+      "cases": 1,
+      "sha256": "3afd18b26577841cc6aded4a60363ceabec4bcd2fbaec4a62845d6192bbd3385"
+    },
+    {
+      "path": "artifacts/baselines/mechanism/qwen3-coder_30b__no_forgetting/predictions.jsonl",
+      "cases": 1,
+      "sha256": "ff48416e6fda59394d5d00aaa2be6f59f6d813e749b9f1bc476321dc90e4e0fd"
+    },
+    {
+      "path": "artifacts/baselines/mechanism/qwen3-coder_30b__fixed_reset/predictions.jsonl",
+      "cases": 1,
+      "sha256": "8d8e649da7ee837d71c30403f8bbf4b22e84601f8a1adb9e8eaa18ef67e2b491"
+    },
+    {
+      "path": "artifacts/baselines/mechanism/qwen3-coder_30b__stateless_summary/predictions.jsonl",
+      "cases": 1,
+      "sha256": "83c2ce562f579dc096f133733875e44a4332034a1dca4e41dd0ccf8a682095a6"
+    },
+    {
+      "path": "artifacts/baselines/fulltree/qwen2.5-coder_7b__agentless_adapted.jsonl",
+      "cases": 6,
+      "sha256": "4fccc03f26964956c7cde1b6dac8c9ba97c8c8183cd6622e4c3c0040d562b698"
+    },
+    {
+      "path": "artifacts/baselines/fulltree/qwen2.5-coder_7b__rgfl_adapted.jsonl",
+      "cases": 6,
+      "sha256": "1a07d16b9e6b4b13cd006499de345e0efe4874ae56a5eb614be747290d333814"
+    },
+    {
+      "path": "artifacts/baselines/fulltree/qwen3-coder_30b__agentless_adapted.jsonl",
+      "cases": 6,
+      "sha256": "ad25da42bc1a5854a0fe8506b299a1351dae3b754cbb2ec6e682a586a295205f"
+    },
+    {
+      "path": "artifacts/baselines/fulltree/qwen3-coder_30b__rgfl_adapted.jsonl",
+      "cases": 6,
+      "sha256": "269b545ef130dd22cf227833b191663687132f07a1c4e543e1a6c62cea3330ce"
+    }
+  ],
+  "reset_retention": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "variant": "morph",
+      "phase": "mechanism",
+      "case": "pydicom__pydicom-901",
+      "retained_observations": 2
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "variant": "fixed_reset",
+      "phase": "mechanism",
+      "case": "pydicom__pydicom-901",
+      "retained_observations": 2
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "variant": "fixed_reset",
+      "phase": "mechanism",
+      "case": "pydicom__pydicom-901",
+      "retained_observations": 2
+    },
+    {
+      "model": "qwen3-coder:30b",
+      "variant": "fixed_reset",
+      "phase": "mechanism",
+      "case": "pydicom__pydicom-901",
+      "retained_observations": 5
+    },
+    {
+      "model": "qwen3-coder:30b",
+      "variant": "fixed_reset",
+      "phase": "mechanism",
+      "case": "pydicom__pydicom-901",
+      "retained_observations": 5
+    }
+  ]
+}

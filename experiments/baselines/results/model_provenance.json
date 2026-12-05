@@ -1,0 +1,62 @@
+{
+  "qwen2.5-coder:7b:free-text": {
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "quantization": "Q4_K_M",
+    "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "tokenizer_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+    "context": 16384,
+    "temperature": 0.2,
+    "structured_outputs": false,
+    "server": {
+      "version": "0.32.14"
+    }
+  },
+  "qwen3-coder:30b:free-text": {
+    "backend": "ollama",
+    "model": "qwen3-coder:30b",
+    "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+    "quantization": "Q4_K_M",
+    "tokenizer": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+    "tokenizer_sha256": "a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794",
+    "context": 16384,
+    "temperature": 0.2,
+    "structured_outputs": false,
+    "server": {
+      "version": "0.32.14"
+    }
+  },
+  "qwen2.5-coder_7b:structured": {
+    "backend": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "quantization": "Q4_K_M",
+    "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "tokenizer_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "tokenizer_sha256": "f884026e05f6dfffe68b72d580b588006d98b3bc0a128bb1ac425c76f7fc438c",
+    "context": 16384,
+    "temperature": 0.2,
+    "structured_outputs": true,
+    "server": {
+      "version": "0.32.14"
+    }
+  },
+  "qwen3-coder_30b:structured": {
+    "backend": "ollama",
+    "model": "qwen3-coder:30b",
+    "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+    "quantization": "Q4_K_M",
+    "tokenizer": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "tokenizer_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+    "tokenizer_sha256": "a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794",
+    "context": 16384,
+    "temperature": 0.2,
+    "structured_outputs": true,
+    "server": {
+      "version": "0.32.14"
+    }
+  }
+}

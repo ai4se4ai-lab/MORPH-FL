@@ -1,0 +1,105 @@
+{
+  "run_id": "e5-probe__e5probe__20261204-202346",
+  "tag": "e5-probe",
+  "name": "e5probe",
+  "smoke": false,
+  "spec_path": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/experiments/e5probe.json",
+  "spec": {
+    "_doc": "E5 fork check on the smoke issue at full budget (64k, 32 attempts): verifies triggers, replay and branches on GPU.",
+    "name": "e5probe",
+    "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects smoke --model {{model}} --seed {{seed}} --shard {{shard}} --shards 1 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT",
+    "matrix": {
+      "model": [
+        "qwen7b",
+        "deepseek7b"
+      ],
+      "seed": [
+        1
+      ],
+      "shard": [
+        0
+      ]
+    },
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "resources": {
+      "cpus": 4,
+      "mem": "32G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "03:00:00"
+    },
+    "array_parallel": 20
+  },
+  "effective": {
+    "_doc": "E5 fork check on the smoke issue at full budget (64k, 32 attempts): verifies triggers, replay and branches on GPU.",
+    "name": "e5probe",
+    "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects smoke --model {{model}} --seed {{seed}} --shard {{shard}} --shards 1 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT",
+    "matrix": {
+      "model": [
+        "qwen7b",
+        "deepseek7b"
+      ],
+      "seed": [
+        1
+      ],
+      "shard": [
+        0
+      ]
+    },
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "resources": {
+      "cpus": 4,
+      "mem": "32G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "03:00:00"
+    },
+    "array_parallel": 20
+  },
+  "git": {
+    "sha": "93a7b211241aa8d712b2aae6e694a7f9763d8a83",
+    "dirty": true,
+    "branch": "jss-revision-r1"
+  },
+  "created_utc": "2026-12-05T03:23:46Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects smoke --model qwen7b --seed 1 --shard 0 --shards 1 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects smoke --model deepseek7b --seed 1 --shard 0 --shards 1 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# run e4-full__e4__20261204-202430 task 36: {"model": "deepseek7b", "seed": 1, "shard": 6}
+set -euo pipefail
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
+
+PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 6 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT

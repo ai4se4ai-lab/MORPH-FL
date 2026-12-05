@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# run e1-full__e1__20261204-200806 task 13: {"model": "qwen7b", "seed": 2, "shard": 3}
+set -euo pipefail
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
+
+PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e1 --subjects pilot50 --model qwen7b --seed 2 --shard 3 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT

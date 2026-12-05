@@ -1,0 +1,8 @@
+{
+  "before_bytes": 23298252,
+  "after_bytes": 620187,
+  "reduction": 0.9733805351577449,
+  "case_runs": 3,
+  "scope": "Prediction JSON plus complete compressed structural artifacts; all fields restore losslessly",
+  "full_sample_roundtrip_verified": true
+}

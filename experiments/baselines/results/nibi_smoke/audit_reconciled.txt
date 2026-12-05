@@ -1,0 +1,25 @@
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ morph-fl — run audit am-smoke-20261019-012041  [SMOKE]   2026-10-19 11:45:04   commit ?
+ results /home/majid/Documents/PROJECTS/MORPH-FL/artifacts/nibi-smoke/results
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+ cells  ✔ OK 3   ◐ PARTIAL 1   (total 4)
+ steps  8/9 ok, 0 failed     requeues 1     records ████████████████████ 100% 2/2
+
+   STAGE[cell]  CELL                  STATE    GPU             NODE          RUN / LIMIT      WAIT  STEPS  PROGRESS             CURRENT / FAILED  DETAIL  
+─  ───────────  ────────────────────  ───────  ──────────────  ────────────  ───────────────  ────  ─────  ───────────────────  ────────────────  ────────
+◐  setup[0]     -                     PARTIAL  h100_3g.40gb:1  recorded GPU  10m42s / 12m00s  -     3/4    -                    -                 -       
+      └ check_gpu                  OK          0m00s    
+      └ prepare                    OK          4m27s    
+      └ model                      OK          1m08s    
+      └ preflight                  PENDING         -    
+
+✔  main[0]      variant=morph,seed=1  OK       h100_3g.40gb:1  recorded GPU  6m44s / 12m00s   -     2/2    ██████████ 100% 2/2  -                 finished
+      └ localize                   OK          5m44s  ██████████ 100% 2/2  
+      └ compact_models             OK          0m07s    
+
+✔  score[0]     variant=morph,seed=1  OK       h100_1g.10gb:1  recorded GPU  0m46s / 12m00s   -     1/1    -                    -                 finished
+      └ score                      OK          0m01s    
+
+✔  collect[0]   -                     OK       h100_1g.10gb:1  recorded GPU  0m56s / 12m00s   -     2/2    -                    -                 finished
+      └ statistics                 OK          0m01s    
+      └ collect                    OK          0m07s    

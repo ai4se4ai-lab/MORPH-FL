@@ -1,0 +1,179 @@
+{
+  "run_id": "am-smoke-20261019-012041",
+  "time": "2026-10-19 11:45:04",
+  "smoke": true,
+  "project": "morph-fl",
+  "commit": "",
+  "results": "/home/majid/Documents/PROJECTS/MORPH-FL/artifacts/nibi-smoke/results",
+  "rows": [
+    {
+      "stage": "setup",
+      "cell_id": 0,
+      "cell": "-",
+      "job": "24550507",
+      "state": "PARTIAL",
+      "slurm_state": "COMPLETED",
+      "reason": "",
+      "node": "recorded GPU node",
+      "elapsed": 642,
+      "limit": 720,
+      "steps_ok": 3,
+      "steps_total": 4,
+      "current": null,
+      "failed": [],
+      "progress": null,
+      "steps": [
+        {
+          "step": "check_gpu",
+          "status": "OK",
+          "seconds": 0.0,
+          "rc": "0",
+          "note": "",
+          "progress": null,
+          "log": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/logs/am-smoke-20261019-012041/steps/setup/all/check_gpu.log"
+        },
+        {
+          "step": "prepare",
+          "status": "OK",
+          "seconds": 267.0,
+          "rc": "0",
+          "note": "",
+          "progress": null,
+          "log": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/logs/am-smoke-20261019-012041/steps/setup/all/prepare.log"
+        },
+        {
+          "step": "model",
+          "status": "OK",
+          "seconds": 68.0,
+          "rc": "0",
+          "note": "",
+          "progress": null,
+          "log": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/logs/am-smoke-20261019-012041/steps/setup/all/model.log"
+        },
+        {
+          "step": "preflight",
+          "status": "PENDING",
+          "seconds": null,
+          "rc": null,
+          "note": "",
+          "progress": null,
+          "log": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/logs/am-smoke-20261019-012041/steps/setup/all/preflight.log"
+        }
+      ],
+      "gpu": "h100_3g.40gb:1"
+    },
+    {
+      "stage": "main",
+      "cell_id": 0,
+      "cell": "variant=morph,seed=1",
+      "job": "24550508",
+      "state": "OK",
+      "slurm_state": "COMPLETED",
+      "reason": "",
+      "node": "recorded GPU node",
+      "elapsed": 404,
+      "limit": 720,
+      "steps_ok": 2,
+      "steps_total": 2,
+      "current": null,
+      "failed": [],
+      "progress": [
+        2,
+        2.0
+      ],
+      "steps": [
+        {
+          "step": "localize",
+          "status": "OK",
+          "seconds": 344.0,
+          "rc": "0",
+          "note": "",
+          "progress": [
+            2,
+            2.0
+          ],
+          "log": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/logs/am-smoke-20261019-012041/steps/main/morph__1/localize.log"
+        },
+        {
+          "step": "compact_models",
+          "status": "OK",
+          "seconds": 7.0,
+          "rc": "0",
+          "note": "",
+          "progress": null,
+          "log": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/logs/am-smoke-20261019-012041/steps/main/morph__1/compact_models.log"
+        }
+      ],
+      "gpu": "h100_3g.40gb:1"
+    },
+    {
+      "stage": "score",
+      "cell_id": 0,
+      "cell": "variant=morph,seed=1",
+      "job": "24550509",
+      "state": "OK",
+      "slurm_state": "COMPLETED",
+      "reason": "",
+      "node": "recorded GPU node",
+      "elapsed": 46,
+      "limit": 720,
+      "steps_ok": 1,
+      "steps_total": 1,
+      "current": null,
+      "failed": [],
+      "progress": null,
+      "steps": [
+        {
+          "step": "score",
+          "status": "OK",
+          "seconds": 1.0,
+          "rc": "0",
+          "note": "",
+          "progress": null,
+          "log": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/logs/am-smoke-20261019-012041/steps/score/morph__1/score.log"
+        }
+      ],
+      "gpu": "h100_1g.10gb:1"
+    },
+    {
+      "stage": "collect",
+      "cell_id": 0,
+      "cell": "-",
+      "job": "24550511",
+      "state": "OK",
+      "slurm_state": "COMPLETED",
+      "reason": "",
+      "node": "recorded GPU node",
+      "elapsed": 56,
+      "limit": 720,
+      "steps_ok": 2,
+      "steps_total": 2,
+      "current": null,
+      "failed": [],
+      "progress": null,
+      "steps": [
+        {
+          "step": "statistics",
+          "status": "OK",
+          "seconds": 1.0,
+          "rc": "0",
+          "note": "",
+          "progress": null,
+          "log": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/logs/am-smoke-20261019-012041/steps/collect/all/statistics.log"
+        },
+        {
+          "step": "collect",
+          "status": "OK",
+          "seconds": 7.0,
+          "rc": "0",
+          "note": "",
+          "progress": null,
+          "log": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/logs/am-smoke-20261019-012041/steps/collect/all/collect.log"
+        }
+      ],
+      "gpu": "h100_1g.10gb:1"
+    }
+  ],
+  "requeues": 1,
+  "reconciliation": "Offline rendering using mirrored logs and the adjacent captured sacct receipt; not a new scheduler poll."
+}

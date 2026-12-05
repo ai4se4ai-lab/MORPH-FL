@@ -1,12 +1,11 @@
-This is BibTeX, Version 0.99d
+This is BibTeX, Version 0.99e (TeX Live 2026)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
-Reallocating 'name_of_file' (item size: 1) to 17 items.
 The style file: cas-model2-names.bst
-Reallocating 'name_of_file' (item size: 1) to 11 items.
 Database file #1: references.bib
-Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
 Warning--empty pages in swerebench2025
+Warning--empty pages in hipporag2024
 Warning--empty pages in acon2026
 Warning--empty pages in multiturn2025
 Warning--empty pages in complexitytrap2025
@@ -14,45 +13,46 @@ Warning--empty pages in swerank2026
 Warning--empty pages in repomem2026
 Warning--empty pages in openhands2025
 Warning--empty pages in amem2025
-You've used 71 entries,
-            2990 wiz_defined-function locations,
-            1192 strings with 25148 characters,
-and the built_in function-call counts, 62329 in all, are:
-= -- 4644
-> -- 3398
-< -- 36
-+ -- 1319
-- -- 1221
-* -- 7444
-:= -- 8925
-add.period$ -- 248
-call.type$ -- 71
-change.case$ -- 770
-chr.to.int$ -- 68
-cite$ -- 79
-duplicate$ -- 4203
-empty$ -- 3851
-format.name$ -- 1442
-if$ -- 11589
-int.to.chr$ -- 4
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+You've used 73 entries,
+            3002 wiz_defined-function locations,
+            1211 strings with 25566 characters,
+and the built_in function-call counts, 63714 in all, are:
+= -- 4731
+> -- 3450
+< -- 37
++ -- 1336
+- -- 1239
+* -- 7557
+:= -- 9110
+add.period$ -- 255
+call.type$ -- 73
+change.case$ -- 787
+chr.to.int$ -- 73
+cite$ -- 82
+duplicate$ -- 4295
+empty$ -- 4006
+format.name$ -- 1464
+if$ -- 11877
+int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 882
-newline$ -- 405
-num.names$ -- 284
-pop$ -- 1467
+missing$ -- 899
+newline$ -- 416
+num.names$ -- 292
+pop$ -- 1503
 preamble$ -- 1
-purify$ -- 691
+purify$ -- 705
 quote$ -- 0
-skip$ -- 1385
+skip$ -- 1491
 stack$ -- 0
-substring$ -- 2226
-swap$ -- 3560
+substring$ -- 2250
+swap$ -- 3614
 text.length$ -- 24
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 633
-warning$ -- 8
-while$ -- 325
+type$ -- 651
+warning$ -- 9
+while$ -- 331
 width$ -- 0
-write$ -- 1125
-(There were 8 warnings)
+write$ -- 1154
+(There were 9 warnings)

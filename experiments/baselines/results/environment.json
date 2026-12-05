@@ -1,0 +1,14 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1029-nvidia-aarch64-with-glibc2.39",
+  "packages": {
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.2.0",
+    "libcst": "1.9.0",
+    "pyarrow": "26.0.0",
+    "matplotlib": "3.11.2",
+    "morph-fl": "0.1.0"
+  },
+  "gpu": "NVIDIA GB10, 580.173.02",
+  "inference": "sequential local Ollama; no cloud inference"
+}

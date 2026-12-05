@@ -1,0 +1,93 @@
+[
+  {
+    "run": "before-dev",
+    "source": "/home/majid/Documents/PROJECTS/MORPH-FL/artifacts/local/revisions/before/src",
+    "sha256": "0d3941fbcadc6aabb77969e9f399dc89cdcaf5f69c9370469ba7aba0ae89dda2",
+    "phase": "dev",
+    "models": "qwen2.5-coder:7b",
+    "variants": "bm25,graph,rerank,stateless_summary,no_forgetting,morph",
+    "tokens": 16000,
+    "rounds": 2,
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "run": "compact-dev",
+    "source": "/home/majid/Documents/PROJECTS/MORPH-FL/artifacts/local/revisions/compact/src",
+    "sha256": "110ee0ce1d8f9631356012dc979578883d39f8eab16145c02da054fb24d8e513",
+    "phase": "dev",
+    "models": "qwen2.5-coder:7b,qwen3-coder:30b",
+    "variants": "bm25,graph,rerank,stateless_summary,no_forgetting,morph",
+    "tokens": 16000,
+    "rounds": 2,
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "run": "final-dev",
+    "source": "/home/majid/Documents/PROJECTS/MORPH-FL/artifacts/local/revisions/final-317396be209d/src",
+    "sha256": "317396be209d1d37981146616b8294d6adba3f8e4b1c4a58d757b4acd7f014ad",
+    "phase": "dev",
+    "models": "qwen2.5-coder:7b,qwen3-coder:30b",
+    "variants": "bm25,graph,rerank,stateless_summary,no_forgetting,morph",
+    "tokens": 16000,
+    "rounds": 2,
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "run": "validated-dev",
+    "source": "/home/majid/Documents/PROJECTS/MORPH-FL/artifacts/local/revisions/validated-c8084ee01c71/src",
+    "sha256": "c8084ee01c71a3bc0729fec28f283c81472136c4eab53efe8e683e61db83444a",
+    "phase": "dev",
+    "models": "qwen2.5-coder:7b,qwen3-coder:30b",
+    "variants": "bm25,graph,rerank,stateless_summary,no_forgetting,morph",
+    "tokens": 16000,
+    "rounds": 2,
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "run": "validated-test",
+    "source": "/home/majid/Documents/PROJECTS/MORPH-FL/artifacts/local/revisions/validated-c8084ee01c71/src",
+    "sha256": "c8084ee01c71a3bc0729fec28f283c81472136c4eab53efe8e683e61db83444a",
+    "phase": "test",
+    "models": "qwen2.5-coder:7b,qwen3-coder:30b",
+    "variants": "bm25,graph,rerank,stateless_summary,no_forgetting,morph",
+    "tokens": 16000,
+    "rounds": 2,
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "run": "before-test",
+    "source": "/home/majid/Documents/PROJECTS/MORPH-FL/artifacts/local/revisions/before/src",
+    "sha256": "0d3941fbcadc6aabb77969e9f399dc89cdcaf5f69c9370469ba7aba0ae89dda2",
+    "phase": "test",
+    "models": "qwen2.5-coder:7b",
+    "variants": "morph",
+    "tokens": 16000,
+    "rounds": 2,
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "run": "stress-dev",
+    "phase": "development-stress",
+    "source": "artifacts/local/revisions/validated-c8084ee01c71/src",
+    "sha256": "c8084ee01c71a3bc0729fec28f283c81472136c4eab53efe8e683e61db83444a",
+    "models": "qwen2.5-coder:7b",
+    "variants": "no_forgetting,morph",
+    "tokens": 48000,
+    "rounds": 8,
+    "seeds": [
+      1
+    ]
+  }
+]

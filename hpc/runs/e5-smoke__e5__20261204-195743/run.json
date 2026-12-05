@@ -1,0 +1,167 @@
+{
+  "run_id": "e5-smoke__e5__20261204-195743",
+  "tag": "e5-smoke",
+  "name": "e5",
+  "smoke": true,
+  "spec_path": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/experiments/e5.json",
+  "spec": {
+    "_doc": "E5: forked reset counterfactuals (shadow + reset/continue branches from the first trigger), 64k budget, 32 attempts; default, misdirection, and (Qwen) lowered thresholds.",
+    "name": "e5",
+    "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects pilot50 --model {{model}} --seed {{seed}} --shard {{shard}} --shards 25 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT",
+    "matrix": {
+      "model": [
+        "qwen7b",
+        "deepseek7b"
+      ],
+      "seed": [
+        1,
+        2,
+        3
+      ],
+      "shard": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "resources": {
+      "cpus": 4,
+      "mem": "32G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "12:00:00"
+    },
+    "array_parallel": 20,
+    "smoke": {
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects smoke --model {{model}} --seed {{seed}} --shard {{shard}} --shards 25 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT --smoke 1",
+      "matrix": {
+        "model": [
+          "qwen7b",
+          "deepseek7b"
+        ],
+        "seed": [
+          1
+        ],
+        "shard": [
+          0
+        ]
+      },
+      "max_tasks": 2,
+      "time": "00:30:00"
+    }
+  },
+  "effective": {
+    "_doc": "E5: forked reset counterfactuals (shadow + reset/continue branches from the first trigger), 64k budget, 32 attempts; default, misdirection, and (Qwen) lowered thresholds.",
+    "name": "e5",
+    "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects smoke --model {{model}} --seed {{seed}} --shard {{shard}} --shards 25 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT --smoke 1",
+    "matrix": {
+      "model": [
+        "qwen7b",
+        "deepseek7b"
+      ],
+      "seed": [
+        1
+      ],
+      "shard": [
+        0
+      ]
+    },
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "resources": {
+      "cpus": 4,
+      "mem": "32G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "00:30:00"
+    },
+    "array_parallel": 20,
+    "smoke": {
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects smoke --model {{model}} --seed {{seed}} --shard {{shard}} --shards 25 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT --smoke 1",
+      "matrix": {
+        "model": [
+          "qwen7b",
+          "deepseek7b"
+        ],
+        "seed": [
+          1
+        ],
+        "shard": [
+          0
+        ]
+      },
+      "max_tasks": 2,
+      "time": "00:30:00"
+    },
+    "time": "00:30:00",
+    "max_tasks": 2
+  },
+  "git": {
+    "sha": "51f7eac079800b965e713e2d2b5bd8d7e9da59d7",
+    "dirty": true,
+    "branch": "jss-revision-r1"
+  },
+  "created_utc": "2026-12-05T02:57:43Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects smoke --model qwen7b --seed 1 --shard 0 --shards 25 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT --smoke 1"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e5 --subjects smoke --model deepseek7b --seed 1 --shard 0 --shards 25 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT --smoke 1"
+    }
+  ]
+}
