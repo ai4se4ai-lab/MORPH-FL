@@ -47,6 +47,7 @@ ENTRY
     doi
     eprint
     pubmed
+    labelauthor
   }
   {}
   { label extra.label sort.label short.list }
@@ -1426,6 +1427,12 @@ FUNCTION {calc.short.authors}
 
 FUNCTION {calc.label}
 { calc.short.authors
+  % MORPH-FL revision (R4-m6): an optional `labelauthor` field replaces the short author list,
+  % so different first authors sharing a surname are told apart by initials, not a/b suffixes.
+  labelauthor empty$
+    'skip$
+    { labelauthor 'short.list := }
+  if$
   short.list
   "("
   *
