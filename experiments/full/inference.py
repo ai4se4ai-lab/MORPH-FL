@@ -111,6 +111,9 @@ class NativeModel:
 
         set_seed(seed)
 
+    def count_tokens(self, text):
+        return len(self.hf_tokenizer.encode(text, add_special_tokens=False))
+
     def render(self, messages):
         return self.hf_tokenizer.apply_chat_template(
             messages, tokenize=False, add_generation_prompt=True
@@ -126,9 +129,24 @@ class NativeModel:
         maximum = min(max_new, remaining - count, self.context - count)
         if maximum < 64:
             raise BudgetExceeded("Context or cumulative token limit")
+        import time
+
+        from transformers import StoppingCriteria, StoppingCriteriaList
+
+        started = time.monotonic()
+        first = []
+
+        class FirstToken(StoppingCriteria):
+            # Called once per generated token: the first call marks the end of prefill.
+            def __call__(self, input_ids, scores, **kwargs):
+                if not first:
+                    first.append(time.monotonic())
+                return torch.zeros(input_ids.shape[0], dtype=torch.bool, device=input_ids.device)
+
         with torch.inference_mode():
             result = self.model.generate(
                 **inputs,
+                stopping_criteria=StoppingCriteriaList([FirstToken()]),
                 max_new_tokens=maximum,
                 do_sample=True,
                 top_p=0.95,
@@ -136,7 +154,12 @@ class NativeModel:
                 temperature=self.temperature,
                 pad_token_id=self.hf_tokenizer.eos_token_id,
             )
+        finished = time.monotonic()
         generated = result[0, count:]
+        self.last_call = dict(
+            prefill_seconds=(first[0] - started) if first else None,
+            decode_seconds=(finished - first[0]) if first else None,
+        )
         self.input_tokens += count
         self.output_tokens += len(generated)
         text = self.hf_tokenizer.decode(generated, skip_special_tokens=True)

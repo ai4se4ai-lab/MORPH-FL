@@ -19,6 +19,8 @@ from morph_fl.investigation import EvidenceLedger, ProbeExecutor, SandboxConfig
 from morph_fl.program_analysis import analyze_python
 from morph_fl.program_analysis.retrieval import bm25, tokens
 from morph_fl.transformations import (
+    build_view,
+    compact_observations,
     complaint_to_contract,
     compose_slice,
     evidence_update,
@@ -118,6 +120,34 @@ class LocalizationController:
         self.backend = backend
         self.sandbox = sandbox
 
+    def _summarize(self, history: list[dict], budget) -> str | None:
+        """A5: ask the LLM for a short summary of one role's dialogue (charged to the budget)."""
+        responses = "\n---\n".join(m["content"] for m in history if m["role"] == "assistant")
+        if not responses:
+            return None
+        messages = [
+            {"role": "system", "content": "You summarize a fault-localization investigation."},
+            {
+                "role": "user",
+                "content": "In at most 200 words, summarize the investigation below: the "
+                "observations established, the hypotheses still open, and the ideas already "
+                "refuted. Plain text only.\n\n" + responses[-12000:],
+            },
+        ]
+        previous = getattr(self.backend, "text_mode", False)
+        before_in, before_out = self.backend.input_tokens, self.backend.output_tokens
+        self.backend.text_mode = True
+        try:
+            _, raw = self.backend.ask(messages, budget.remaining)
+        except (BudgetExceeded, ValueError, TypeError, KeyError):
+            raw = None
+        finally:
+            budget.charge(
+                self.backend.input_tokens - before_in, self.backend.output_tokens - before_out
+            )
+            self.backend.text_mode = previous
+        return raw[:2000] if isinstance(raw, str) else None
+
     def run(
         self,
         root: Path,
@@ -169,6 +199,16 @@ class LocalizationController:
         invalid = duplicate = resets = switches = 0
         previous_leader = None
         stop_reason = "round_limit"
+        # JSS revision state (inert unless a revision factor is configured).
+        view = cfg.view()
+        hidden: set[str] = set()  # A3: observations removed from later requests
+        observation_log: list[str] = []  # A2: order in which observations were recorded
+        seen_upto: dict[str, int] = {}  # A2: per-role position in observation_log
+        summaries: dict[str, str] = {}  # A5: dialogue summaries written at a reset
+        requests_log: list[dict] = []  # W3: one record per attempt
+        phase = dict(llm=0.0, probes=0.0, summaries=0.0)
+        would_reset_steps: list[int] = []  # E5 shadow mode
+        count_tokens = getattr(self.backend, "count_tokens", None)
 
         def event(value):
             events.append(value)
@@ -199,22 +239,33 @@ class LocalizationController:
             references = scope_evidence.setdefault(scope, set())
             visible_evidence = {eid: ledger.observations[eid] for eid in references}
             retained = select_portfolio(list(pool.values()), cfg.portfolio_size)
-            payload = fresh_context(
-                behavior_by_scope.get(scope, behavior),
-                retained,
-                visible_evidence,
-                budget.remaining,
-                role,
-            )
-            if not cfg.model_memory:
-                payload = dict(
-                    role=role,
-                    report=report,
-                    summary="\n".join(
-                        f"{e.location.path}:{e.location.line}: {json.dumps(e.observation)}"
-                        for e in visible_evidence.values()
-                    ),
+            if cfg.factorial_view:
+                payload = build_view(
+                    behavior_by_scope.get(scope, behavior),
+                    retained,
+                    visible_evidence,
+                    budget.remaining,
+                    role,
+                    report,
+                    show_hypotheses=view["hypotheses"],
+                    show_interpretation=view["interpretation"],
+                    provenance=view["provenance"],
+                    display=(set(references) - hidden) if hidden else None,
                 )
+            else:
+                payload = fresh_context(
+                    behavior_by_scope.get(scope, behavior),
+                    retained,
+                    visible_evidence,
+                    budget.remaining,
+                    role,
+                )
+                if not cfg.model_memory:
+                    payload = dict(
+                        role=role,
+                        report=report,
+                        summary=compact_observations(visible_evidence),
+                    )
             offset = (step * cfg.files_per_round) % len(candidates)
             if step == 0:
                 files = candidates[: cfg.files_per_round]
@@ -231,7 +282,7 @@ class LocalizationController:
             payload["investigation_rule"] = (
                 "Recheck recorded contradictions; issue-time trace lines may drift. Quote actual numbered source, not a report excerpt."
             )
-            if cfg.model_memory:
+            if view["interpretation"]:
                 payload["relations"] = [
                     dict(
                         source=r.source,
@@ -250,7 +301,61 @@ class LocalizationController:
                 payload["initial_clue"] = dict(
                     text=initial_clue, status="unverified_controlled_clue"
                 )
-            messages = sessions.messages(role, payload, cfg.forgetting == "stateless")
+            if cfg.observations_in_dialogue:
+                # A2: facts reach the investigator only as new turns of its transcript.
+                fresh = observation_log[seen_upto.get(role, 0) :]
+                seen_upto[role] = len(observation_log)
+                payload["new_observations"] = compact_observations(
+                    {eid: ledger.observations[eid] for eid in fresh}
+                )
+            if cfg.recall_chars:
+                # A4: evicted responses stay recallable; BM25 selects them against the report.
+                archive = [
+                    m["content"]
+                    for m in sessions.evicted(role, cfg.dialogue_turns)
+                    if m["role"] == "assistant"
+                ]
+                recalled, used = [], 0
+                if archive:
+                    order = bm25(report, {str(i): text for i, text in enumerate(archive)})
+                    for key in order:
+                        text = archive[int(key)]
+                        if used + len(text) > cfg.recall_chars:
+                            continue
+                        recalled.append(text)
+                        used += len(text)
+                payload["recalled_memory"] = recalled
+            if summaries.get(role):
+                payload["dialogue_summary"] = summaries[role]
+            if cfg.pad_chars:
+                line = "(inert padding line; contains no information)\n"
+                payload["padding"] = (line * (cfg.pad_chars // len(line) + 1))[: cfg.pad_chars]
+            messages = sessions.messages(role, payload, not view["dialogue"], cfg.dialogue_turns)
+            current_behavior = behavior_by_scope.get(scope, behavior)
+            chars = {key: len(json.dumps(value, sort_keys=True)) for key, value in payload.items()}
+            chars["_system"] = len(messages[0]["content"])
+            chars["_dialogue"] = sum(len(m["content"]) for m in messages[1:-1])
+            chars["_user"] = len(messages[-1]["content"])
+            record = dict(
+                step=step,
+                role=role,
+                accepted=False,
+                messages=len(messages),
+                chars=chars,
+                ambiguities=len(current_behavior.ambiguities),
+                ambiguity_duplicates=len(current_behavior.ambiguities)
+                - len(set(current_behavior.ambiguities)),
+            )
+            if count_tokens:
+                record["tokens"] = {
+                    key: count_tokens(json.dumps(value, sort_keys=True))
+                    for key, value in payload.items()
+                }
+                record["tokens"]["_system"] = count_tokens(messages[0]["content"])
+                record["tokens"]["_dialogue"] = sum(
+                    count_tokens(m["content"]) for m in messages[1:-1]
+                )
+            requests_log.append(record)
             request_artifact, request_digest = store.put(
                 json.dumps(messages, sort_keys=True).encode()
             )
@@ -264,6 +369,7 @@ class LocalizationController:
                 )
             )
             before_in, before_out = self.backend.input_tokens, self.backend.output_tokens
+            asked = time.monotonic()
             try:
                 response, raw = self.backend.ask(messages, budget.remaining)
             except BudgetExceeded:
@@ -282,6 +388,13 @@ class LocalizationController:
                 budget.charge(
                     self.backend.input_tokens - before_in, self.backend.output_tokens - before_out
                 )
+                record.update(
+                    input_tokens=self.backend.input_tokens - before_in,
+                    output_tokens=self.backend.output_tokens - before_out,
+                    llm_seconds=time.monotonic() - asked,
+                    **getattr(self.backend, "last_call", {}),
+                )
+                phase["llm"] += record["llm_seconds"]
             if (
                 not isinstance(response, dict)
                 or not isinstance(response.get("hypotheses"), list)
@@ -314,8 +427,9 @@ class LocalizationController:
                     response=response,
                 )
             )
+            record["accepted"] = True
             sessions.record(role, messages, raw)
-            behavior_by_scope[scope] = complaint_to_contract(report, response)
+            behavior_by_scope[scope] = complaint_to_contract(report, response, cfg.ambiguity_dedup)
             if not isolated:
                 behavior = behavior_by_scope[scope]
             proposed = []
@@ -372,6 +486,7 @@ class LocalizationController:
             # Independent investigators may repeat a physical observation; only its fact is reused,
             # never another agent's speculative hypothesis or dialogue.
             gained = 0
+            probes_started = time.monotonic()
             if cfg.probes:
                 for probe in rank_probes(
                     proposed, list(pool.values()), set() if isolated else seen
@@ -400,6 +515,8 @@ class LocalizationController:
                             completed_probes[execution_key] = observation
                         novel = observation.id not in references
                         gained += int(novel and not observation.observation.get("blocked"))
+                        if novel:
+                            observation_log.append(observation.id)
                         references.add(observation.id)
                         h = pool[probe.hypothesis_id]
                         if observation.id not in h.support + h.contradictions:
@@ -410,6 +527,8 @@ class LocalizationController:
                     except (ValueError, TypeError, KeyError, SyntaxError, OSError) as exc:
                         invalid += 1
                         event(dict(type="probe_error", step=step, probe=probe.id, error=str(exc)))
+            phase["probes"] += time.monotonic() - probes_started
+            record.update(gained=gained, proposals=len(proposed))
             live = list(pool.values())
             leader = max(live, key=lambda h: h.score).id if live else None
             switches += int(previous_leader is not None and leader != previous_leader)
@@ -439,15 +558,34 @@ class LocalizationController:
                     budget.remaining, max(cfg.reset_min_tokens, round_tokens // 2)
                 )
                 event(dict(type="reset_decision", step=step, **decision))
-                reset |= decision["should_reset"]
+                if cfg.shadow_reset:
+                    if decision["should_reset"]:
+                        would_reset_steps.append(step)
+                        event(dict(type="would_reset", step=step))
+                else:
+                    reset |= decision["should_reset"]
+            if step in cfg.forced_reset_steps:
+                reset = True
             if reset:
                 before_refs = set(ledger.observations)
                 for key, hypotheses in pools.items():
-                    if not cfg.retain_all_models:
+                    if cfg.reset_clears_hypotheses:
+                        pools[key] = {}
+                    elif not cfg.retain_all_models:
                         pools[key] = {
                             h.id: h
                             for h in select_portfolio(list(hypotheses.values()), cfg.portfolio_size)
                         }
+                if cfg.reset_summary:
+                    started_summary = time.monotonic()
+                    for name in list(sessions.dialogues):
+                        text = self._summarize(sessions.history(name), budget)
+                        if text:
+                            summaries[name] = text
+                    phase["summaries"] += time.monotonic() - started_summary
+                if cfg.reset_hides_observations:
+                    for refs in scope_evidence.values():
+                        hidden.update(refs)
                 sessions.forget()
                 monitor.reset()
                 resets += 1
@@ -476,6 +614,7 @@ class LocalizationController:
                     stop_reason = "independent_dynamic_support"
                     break
         all_hypotheses = [h for pool in pools.values() for h in pool.values()]
+        hypothesis_paths = {h.path for h in all_hypotheses}
         if all_hypotheses:
             scores = {
                 path: max((h.score for h in all_hypotheses if h.path == path), default=-1)
@@ -521,6 +660,15 @@ class LocalizationController:
             output_tokens=budget.output_tokens,
             probe_count=budget.probes_used,
             seconds=time.monotonic() - started,
+            runtime="jss-r1" if cfg.ambiguity_dedup else "v12-equivalent",
+            view=view,
+            requests=requests_log,
+            phase_seconds=phase,
+            would_reset_steps=would_reset_steps,
+            ranking_sources=[
+                "hypothesis" if path in hypothesis_paths else "retrieval" for path in ranking[:10]
+            ],
+            top1_hypothesis_backed=bool(ranking) and ranking[0] in hypothesis_paths,
             function_ranking=list(
                 dict.fromkeys(
                     f"{location.path}::{location.symbol}"

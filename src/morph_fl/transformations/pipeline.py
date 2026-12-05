@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import asdict
 from hashlib import sha256
 from typing import Any
@@ -20,18 +21,31 @@ from morph_fl.domain import (
 )
 
 
-def complaint_to_contract(report: str, extraction: dict | None = None) -> BehavioralModel:
+def complaint_to_contract(
+    report: str, extraction: dict | None = None, dedup: bool = True
+) -> BehavioralModel:
+    """ExtractBehavior: (report, accepted response) -> behavior model.
+
+    The latest response replaces trigger, expected and observed behavior, invariants and
+    ambiguities. With dedup=False this reproduces the frozen v12 transformation, in which
+    ambiguities echoed by the LLM were kept with duplicates and the gap note was appended
+    again on every round (the prompt-growth defect reported in the paper)."""
     data = extraction or {}
     model = BehavioralModel(report)
     for key in ("trigger", "expected", "observed"):
         if isinstance(data.get(key), str):
             setattr(model, key, data[key])
     model.invariants = [s for s in data.get("invariants", []) if isinstance(s, str)]
+    unresolved = "Expected/observed behavior has not been independently established"
+    if not dedup:
+        model.ambiguities = [s for s in data.get("ambiguities", []) if isinstance(s, str)]
+        if not model.expected or not model.observed:
+            model.ambiguities.append(unresolved)
+        return model
     model.ambiguities = list(
         dict.fromkeys(s for s in data.get("ambiguities", []) if isinstance(s, str))
     )
     if not model.expected or not model.observed:
-        unresolved = "Expected/observed behavior has not been independently established"
         if unresolved not in model.ambiguities:
             model.ambiguities.append(unresolved)
     return model
@@ -207,3 +221,59 @@ def fresh_context(
         unresolved=unresolved,
         epistemic_status="Static source observations do not confirm a fault mechanism; unresolved causal predictions remain open",
     )
+
+
+def compact_observations(evidence: dict[str, Evidence]) -> str:
+    """One line per observation, as in the observation-only view of the study."""
+    return "\n".join(
+        f"{e.location.path}:{e.location.line}: {json.dumps(e.observation)}"
+        for e in evidence.values()
+    )
+
+
+def build_view(
+    behavior: BehavioralModel,
+    hypotheses: list[FaultHypothesis],
+    evidence: dict[str, Evidence],
+    remaining: int,
+    role: str,
+    report: str,
+    *,
+    show_hypotheses: bool,
+    show_interpretation: bool,
+    provenance: str,
+    display: set[str] | None = None,
+) -> dict:
+    """Factorial request view (E3/E4). The two corners equal the legacy views:
+
+    hypotheses+interpretation+detailed == fresh_context(...);
+    no hypotheses, no interpretation, compact == {role, report, summary}.
+    Relations belong to the interpretation factor and are added by the controller.
+    `display` restricts which observations are shown (A3); validation still uses `evidence`.
+    """
+    shown = {k: v for k, v in evidence.items() if display is None or k in display}
+    full = fresh_context(behavior, hypotheses, evidence, remaining, role)
+    payload: dict = dict(role=role)
+    if show_interpretation:
+        for key in ("behavior", "remaining_tokens", "epistemic_status"):
+            payload[key] = full[key]
+        if show_hypotheses:
+            payload["unresolved"] = full["unresolved"]
+    else:
+        payload["report"] = report
+    if show_hypotheses:
+        views = full["hypotheses"]
+        if display is not None:
+            for view in views:
+                for key in (
+                    "source_observations",
+                    "verified_prediction_observations",
+                    "contradiction_observations",
+                ):
+                    view[key] = [ref for ref in view[key] if ref in shown]
+        payload["hypotheses"] = views
+    if provenance == "detailed":
+        payload["observations"] = [asdict(observation) for observation in shown.values()]
+    elif provenance == "compact":
+        payload["summary"] = compact_observations(shown)
+    return payload

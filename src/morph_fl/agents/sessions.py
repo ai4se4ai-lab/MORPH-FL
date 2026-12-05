@@ -43,10 +43,22 @@ class InvestigatorSessions:
         self.dialogues: dict[str, list[dict]] = {}
         self.generation = 0
 
-    def messages(self, role: str, payload: dict, stateless: bool = False) -> list[dict]:
+    def history(self, role: str, turns: int = 0) -> list[dict]:
+        """The role's dialogue; with turns > 0 only the last `turns` exchanges."""
+        dialogue = self.dialogues.get(role, [])
+        return dialogue[-2 * turns :] if turns else dialogue
+
+    def evicted(self, role: str, turns: int) -> list[dict]:
+        """Exchanges that a bounded window no longer shows (recallable, A4)."""
+        dialogue = self.dialogues.get(role, [])
+        return dialogue[: -2 * turns] if turns and len(dialogue) > 2 * turns else []
+
+    def messages(
+        self, role: str, payload: dict, stateless: bool = False, turns: int = 0
+    ) -> list[dict]:
         return (
             [{"role": "system", "content": SYSTEM + "\n" + GUIDANCE[role]}]
-            + ([] if stateless else self.dialogues.get(role, []))
+            + ([] if stateless else self.history(role, turns))
             + [
                 {
                     "role": "user",

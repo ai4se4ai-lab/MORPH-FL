@@ -1,6 +1,8 @@
 """T1–T7: explicit transformations between the four model layers."""
 
 from .pipeline import (
+    build_view,
+    compact_observations,
     complaint_to_contract,
     compose_slice,
     evidence_update,
@@ -10,6 +12,8 @@ from .pipeline import (
 )
 
 __all__ = [
+    "build_view",
+    "compact_observations",
     "complaint_to_contract",
     "compose_slice",
     "synthesize",

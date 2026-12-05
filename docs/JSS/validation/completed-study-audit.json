@@ -358,9 +358,9 @@
   "manuscript_files": [
     {
       "path": "docs/JSS/main.tex",
-      "sha256": "698feacfaa43f0841aceb4918f8d53cc1f10a071e4d85902d61c486271e16b6f"
+      "sha256": "48f3b3fcbea1b6fa770790456dcd7a5a92c48fe898fc281c38ef385999004d63"
     }
   ],
-  "citation_keys": 71,
+  "citation_keys": 72,
   "highlights": 5
 }
