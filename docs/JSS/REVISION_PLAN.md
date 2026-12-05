@@ -1,0 +1,498 @@
+# MORPH-FL — JSS Major Revision Plan, Tests and Tracker
+
+Manuscript: *Does Forgetting Help? Studying Context Reset Policies in LLM Fault Localization* ([main.tex](main.tex)).
+Reviews: [MORPH_FL_Reviewer_Feedback.md](MORPH_FL_Reviewer_Feedback.md) (R1 Dec 3, R2 Dec 3, R3 Nov 19, R4 Dec 2; all four ask for major revision or more).
+Created 2026-12-04. Owner: author. This file is the single source of truth for the revision. Update the tracker (§9) and the logs (§13) after every working session.
+
+---
+
+## 0. How to use this file
+
+| Symbol | Status |
+|---|---|
+| ☐ | not started |
+| ◐ | in progress |
+| ● | done, not yet verified |
+| ✔ | done and verified by its acceptance test |
+| ✖ | dropped or rebutted (the reason is recorded in §13.3) |
+
+**Extent of addressing** (tracker column "Extent", current → target):
+`0` not addressed · `1` acknowledged in text only · `2` partially addressed (scoped or limited evidence) · `3` substantially addressed (new evidence, residual limits stated) · `4` fully addressed and verified by a test.
+
+Every row in §9 links to work items: **E#** experiment, **W#** code work package, **M#** manuscript edit, **A#** artifact or release task. An item counts as addressed only when its *acceptance test* passes, not when the text has been edited.
+
+---
+
+## 1. Situation snapshot (facts checked on 2026-12-04)
+
+| Fact | Where | Consequence for the plan |
+|---|---|---|
+| The paper's 50-issue study (400 runs + 100 controls, frozen **v12**, seed 1) lives on `origin/main`, not on `dev`. | `origin/main:experiments/pilot/results/analysis/scores.csv`, `pilot.json`, `docs/JSS/scripts/analyze_completed_study.mjs` | Branch the revision from a merge of `main` into `dev` (W0). |
+| The raw v12 traces (requests, responses, audit logs) are on **UFV**, not on Alliance. | `pilot.json` → `source=/home/babaei/morph-ufv/runs/ufv-full-v12-20261020-01/results`, `frozen_root=/home/babaei/projects/MORPH-FL-full-v12-20261020` | The offline analyses (E0) need them. Pull and digest them first (A1). If they cannot be recovered, E1's seed-1 regeneration replaces them. |
+| The frozen v12 code has **no git tag**. Protocol SHA-256 `3afba2e4…f076`. | `pilot.json` | Recover the v12 tree, verify its digest and tag it `jss-v12-frozen` (A1). |
+| **Ambiguity defect mechanism:** the LLM echoes the displayed ambiguities; `complaint_to_contract` keeps them and appends the "Expected/observed…" gap note again, so the list grows with each round. | `dev:src/morph_fl/transformations/pipeline.py:30-34` (defective); `origin/main` (fixed in `e3de5ac` with `dict.fromkeys` deduplication and a guarded append) | The corrected runtime **jss-r1** = v12 + this fix + instrumentation only (W1). |
+| The observation-only view (`stateless_summary` = `forgetting="stateless", model_memory=False`) changes, all at once: dialogue (dropped), hypotheses, behavior, unresolved predictions, budget (replaced by a `summary` string), relations (dropped), provenance format, and resets/pruning (none). | `src/morph_fl/search/controller.py:202-249`, `agents/sessions.py:30-35`, `search/config.py:88-103` | Factor flags (W2) make each switch independent → factorial design E3. |
+| **Graph control**: files in the two-hop slice of the top-5 BM25 seeds come first, in BM25 order. The seeds are BM25 ranks 1–5, so **graph Top-1 and Top-5 always equal BM25**. Only ranks 6 and below can differ. | `controller.py:146-147` | Answers R1-m1 and R3-m1. E0f confirms rank identity on the 50 issues. |
+| **Function ranking**: a stable sort of all live hypotheses by score, keeping the first occurrence of each `path::symbol`. Ties keep the order in which hypotheses were inserted into the pool. There is no lexical fallback. | `controller.py:508-515` | Answers R3-m2 (text). |
+| Existing infrastructure: misdirection track (wrong BM25-rank-2 clue), reset windows 3/4/5, budget curves 16k/32k/48k, a five-family pin set (Qwen2.5-Coder-7B, DeepSeek-Coder-6.7B, CodeLlama-7B, Mistral-NeMo-12B, Granite-3.1-8B), and the `agentless_adapted` and `rgfl_adapted` external adapters. | `experiments/full/README.md`, `suite.py`, `pins.json` | Reuse them for E5, E7 and E6 rather than writing new code. |
+| Four-cluster fleet tooling installed in this repo (from the SHIFT / paper-orchestra-hpc pattern). | `hpc/scripts/ssh-session.sh`, `hpc/scripts/fleet.py`, `hpc/slurm/po_task.sbatch`, `hpc/config/clusters.json`, [hpc/FLEET.md](../../hpc/FLEET.md) | §7. `fleet.py doctor` passes the config check; sessions are DOWN until the user runs `connect all`. |
+| Reference issues: same surname and year for Chang 2025 (`bugcerberus2025`, `llmflsurvey2025`), Wang 2026 (`repomem2026`, `ledger2026`), Xu 2025 (`flexfl2025`, `amem2025`) and Yang 2024 (`llmao2024`, `sweagent2024`). Moreau has a redundant `note` field. | `references.bib:144-147` | M-REF. |
+
+---
+
+## 2. Cross-reviewer themes
+
+Most comments overlap. Each theme is addressed once, and its evidence is cited in every response it supports.
+
+| Theme | What reviewers ask | Comments | Primary work |
+|---|---|---|---|
+| **T1 Confounded contrast** | Separate dialogue, hypothesis visibility, other fields, provenance, pruning and prompt length. | R1-C2, R2-1, R3-M1, R4-1, R4-2 | E3 (factorial), E3b (length control), W2 |
+| **T2 Ambiguity defect** | Quantify it, fix it, rerun under matched conditions. | R1-C4, R2-2, R3-M1, R4-2 | E0a, E2, W1 |
+| **T3 Robustness** | Seeds, more and independent issues, more and larger models, reused predictions. | R1-C8, R1-C9(ii), R2-6, R3-M3, R4-3 | E1, E6, E0c |
+| **T4 Reset effectiveness** | Did resets have a real chance to redirect a stalled investigation? Non-randomized exposure; few Qwen resets. | R2-3, R3-M2, R1-C5 | E5 (forked counterfactual), E0e |
+| **T5 DeepSeek empty pools / effectiveness** | The null result is an artifact of the fallback. Is the framework effective enough to be an instrument? | R1-C5, R2-5 | E0d, E2/E6 reporting, M-RQ1 |
+| **T6 Cost / ceiling** | Tokens are bounded by the ceiling; decompose by component and attempt; phase timing. | R1-C6, R3-m3 | E0b, E7, W3 |
+| **T7 Architecture as contribution** | Novelty vs structured-memory agents; ablate the separation; MemGPT-style eviction; observation preservation untested. | R1-C1, R1-C3, R2-4, R2-7 | E4, M-CONTRIB, M-REL |
+| **T8 Terminology** | "grounded", "forgetting", policy/workflow/configuration, rank one/Top-1. | R1-C7, R1-m2, R1-m3, R2-8 | M-TERM |
+| **T9 Artifact and data availability** | State what is deposited, where, with a DOI; data statement. | R1-C9 | A1–A4 |
+| **T10 Presentation** | Running example, Algorithm I/O, symbols, figures, related-work taxonomy, organization, references. | R4-4…R4-6, R4-m1…m7, R3-m1/m2/t1, R1-m4 | M-* |
+
+---
+
+## 3. Claim strategy and pre-registered decision rules
+
+The revision changes the paper from a post hoc exploratory comparison into a **two-phase study**:
+
+1. **Exploratory phase** (existing v12 data + E0–E4 on the original 50 issues): diagnose the defect, decompose the observation-only view, and fix a *single* best configuration and its hypotheses.
+2. **Confirmatory phase** (E6 on ≥250 untouched issues, 3 seeds, ≥2 models; 4 in Tier B): test the pre-registered hypotheses with pre-specified tests.
+
+**Pre-registration (A2):** before any E6 job is submitted, commit `docs/JSS/PREREGISTRATION.md` (hypotheses, primary metric, analysis, exclusion rules, subject list digest, and the E3-selected configuration). Tag the commit `jss-prereg` and archive it on OSF or Zenodo with a timestamp.
+
+Confirmatory hypotheses (to be frozen in A2):
+
+| ID | Hypothesis | Test | Decision → what the paper claims |
+|---|---|---|---|
+| H1 | Reset policies (adaptive, fixed) do not change file Top-1 relative to continuous context. | Paired TOST equivalence, margin ±5 pp, per model; GLMM marginal effect | Equivalence shown → "resets did not help (equivalent within ±5 pp)". Not shown → "inconclusive", report CIs. A difference → report it, and the abstract changes. |
+| H2 | The observation-only view (and the E3-selected cell O\*) improves file Top-1 over continuous context. | Mixed-effects logistic regression (issue ⊂ repo random intercepts, seed), Holm across the family; McNemar per seed as a robustness check | Supported for ≥2 models → the ordering may appear in the abstract with its scope. Otherwise → descriptive statement only (R1-C2 option b). |
+| H3 | Under the observation-only view, the share of runs with a nonempty final pool is higher, particularly for weaker instruction followers. | GLMM on the binary pool outcome | Reported as a process finding, never as correctness. |
+| H4 | Which factor drives H2 (from E3: dialogue D, hypothesis view H, interpretive fields I, provenance P, reset R). | Factorial main effects and two-way interactions | The paper names the factor(s) responsible, or states that the effect is distributed or interactive. |
+
+**Wording rule (R1-C2, R1-C8):** no ordering of the two mechanisms ("what is shown matters more than when to reset") appears in the abstract or conclusions unless H2 is supported in the confirmatory phase *and* E3 attributes the effect to a request-content factor rather than to the defect or to length.
+
+---
+
+## 4. Experiment program
+
+The cost figures are **planning estimates** derived from the paper's A30 timings (48–140 s per 7B investigation), assuming roughly 120 s per 7B investigation and 480 s per 32B investigation on A100/H100, including overhead. Replace them with smoke-measured throughput (`fleet.py efficiency`) before the full submissions. Each run is one (model, workflow/cell, issue, seed) investigation.
+
+### E0 — Offline analyses of the archived v12 study (no GPU) · Tier A
+Inputs: the v12 raw traces (A1) and `scores.csv`. Script: `experiments/revision/offline.py` (W6). Every sub-analysis writes a CSV and a table or figure under `experiments/revision/results/e0/`.
+
+| Sub | Question | Method | Addresses |
+|---|---|---|---|
+| E0a | How often does the ambiguity defect occur and how large is it? | For every stored request: the number of ambiguity entries, the duplicate count, and the tokens occupied (model tokenizer) and their share of the request; by workflow, model and attempt. Correlate with stop reason and Top-1. | R1-C4, R2-2, R4-2 |
+| E0b | Where does the budget bind? What is each request made of? | Per-request token decomposition: system, report, behavior, hypotheses/portfolio, observations, unresolved predictions, relations, source excerpts, dialogue history, other. Per-attempt cumulative curves; the attempt at which the 32k ceiling is reached; distribution of stop reasons. | R1-C6 |
+| E0c | Do the conclusions depend on the 132 reused Qwen predictions? | Table 7/8/9 recomputed on (i) all 400, (ii) fresh only (268), and (iii) the reused subset; paired contrasts restricted to issues where all four workflows are fresh. | R1-C9(ii) |
+| E0d | How much of each ranking is retrieval fallback? | Per run: whether the final top-1 file comes from a live hypothesis or from the BM25 fallback; the fallback share at Top-1, 5 and 10; a "hypothesis-backed Top-1" metric. | R1-C5, R2-5, T5 |
+| E0e | What did resets act on? | For each reset event: pool size, ḡ, ū and d̄ at the trigger, whether the pool was empty, whether the leader changed in the next 3 rounds, and whether new files were shown. | R2-3, R3-M2 |
+| E0f | Are the BM25 and Graph controls identical? | Rank-by-rank comparison; the first rank at which they differ; the share of issues where the slice covers ≥ the 20-file pool. | R1-m1, R3-m1 |
+| E0g | Sensitivity of Eq. 1 weights | Rescore the saved assessments under alternative weights {(1,1,1), (0.5,1,2), (0.25,1,4), (0,1,2)} and rerank offline. Report the Top-1 changes. | R4-5 |
+| E0h | Is "forgetting" accurate for the observation-only view? | Rerank observation-only runs (1) by the internal pool (as published), (2) with the pool ignored (BM25 only), and (3) with the pool restricted to hypotheses whose observations were shown. Shows how much the hidden pool contributes to ranking. | R2-8 |
+
+**Acceptance tests:** every script asserts full key coverage (400 runs, 100 controls). E0c reproduces the published tables exactly when it is given all records (golden comparison against `generated/*.tex`). Token decomposition sums to within ±1% of the logged input tokens for every request.
+
+### E1 — v12 replication with seeds · Tier A
+Purpose: estimate seed variance on the *published* runtime, and check that the v12 runs regenerate deterministically.
+Matrix: 50 issues × 2 models (Qwen-7B, DeepSeek-6.7B) × 4 workflows × seeds {1 (regenerated), 2, 3} = **1,200 runs ≈ 40 GPU-h**.
+Tests: seed-1 regeneration matches the saved `scores.csv` per key (report the agreement rate; any mismatch is documented as GPU nondeterminism). All 132 reused records are regenerated fresh, which closes R1-C9(ii) at the data level.
+Output: a variance decomposition (issue / seed / workflow) in the Bouthillier et al. style; per-seed paired tables.
+
+### E2 — Corrected runtime jss-r1 (defect fixed, instrumentation added, nothing else) · Tier A
+Matrix: 50 × 2 × 4 workflows × 3 seeds = **1,200 runs ≈ 40 GPU-h**.
+Analysis: v12 vs r1 difference-in-differences by workflow. This isolates how much of the observation-only advantage the defect explains (R1-C4: "quantify the defect and rerun").
+Tests: a golden-request regression check (W1-T2) confirms that r1 requests equal v12 requests whenever no duplicate ambiguity is present.
+
+### E3 — Factorial decomposition of the observation-only view · Tier A
+Factors on jss-r1 (coded −/+):
+
+| Factor | − level | + level |
+|---|---|---|
+| D dialogue | none (stateless) | role dialogue kept |
+| H hypothesis view | portfolio hidden | portfolio shown |
+| I interpretive fields | behavior, unresolved predictions, relations and budget hidden | shown |
+| P provenance | compact one-line observations | detailed structured observations |
+| R reset/prune | never | adaptive reset and pruning |
+
+Design: a 2^(5−1) fractional factorial of **resolution V** with generator **R = −DHIP**. This gives 16 cells, and all main effects and two-way interactions can be estimated. Both published corners are included by construction: D+H+I+P+R− is continuous context, and D−H−I−P−R− is observation-only. Full adaptive comes from E2.
+Matrix: 16 cells × 50 × 2 models × 3 seeds = **4,800 runs ≈ 160 GPU-h** (the two corner cells are shared with E2, so about 4,200 new runs).
+**E3b length control** (R2-1 "shorter prompts"): the observation-only view padded with *inert* filler (non-informative padding lines) up to the median request length of continuous context; and a richer view truncated to the observation-only length. 2 arms × 50 × 2 × 3 = **600 runs ≈ 20 GPU-h**.
+Analysis: logistic GLMM with factor main effects, two-way interactions, issue random effects and seed; effects on Top-1, MRR, function Top-1, pool availability, output tokens and time. **The best cell O\* is chosen by a rule fixed in A2** (highest mean file MRR across both models, with ties going to fewer shown fields). It is frozen before E6.
+Tests: W2-T1 (every legacy variant reproduces its v12 request byte-for-byte with defect-free inputs) and W2-T2 (every one of the 16 cells produces the request fields its coding declares, checked by a schema assertion).
+
+### E4 — Architecture and retention ablations · Tier A
+On jss-r1, 50 × 2 × 3 seeds per arm:
+
+| Arm | Definition | Answers |
+|---|---|---|
+| A1 coupled lifecycle | Hypotheses exist only in the dialogue; a reset clears dialogue *and* the pool (no portfolio survives); observations kept. | R1-C1 ("hypotheses and dialogue share one lifecycle") |
+| A2 transcript-only | No projected models; the dialogue alone with the oldest turns truncated to fit; a reset restarts from the report. | R1-C1, R2-7 (no separation) |
+| A3 observation deletion | As full adaptive, but a reset also removes the recorded observations from all later requests (the ledger is kept for audit but not shown). | R2-4 (is preserving observations useful?) |
+| A4 evict-recallable (MemGPT-style) | A bounded dialogue window (last k = 2 turns per role); evicted turns are archived and BM25-recalled into a `recalled_memory` field of ≤1,500 tokens each request. | R1-C3 (the interior point of the retention space) |
+| A5 summary reset | At a reset, the dialogue is replaced by an LLM-written summary of ≤300 tokens. | R1-C3, R4-6 (compression lineage) |
+
+Matrix: 5 arms × 300 = **1,500 runs ≈ 55 GPU-h**.
+Tests: a unit test per arm asserts the request content before and after a reset (W4-T1…T5); A3 asserts that the I4 assertion still holds for the ledger while the request carries no observation IDs.
+
+### E5 — Targeted reset effectiveness (forked counterfactuals) · Tier A
+Problem: reset exposure is not randomized (R1 RQ2, R3-M2), and Qwen rarely triggers resets (R2-3).
+Design: **fork at the trigger.** Run full adaptive with a longer budget (64k tokens, 32 attempts). Each time the monitor would reset, snapshot the complete controller state (pools, ledger, sessions, monitor, budget and the RNG state) and run two branches from it under identical seeds: **B-reset** (apply the reset) and **B-cont** (do not reset). A paired difference per trigger gives a causal effect of resetting *conditional on stagnation*.
+Subjects that create real plateaus: (i) the 50 original issues; (ii) the same issues with the existing **misdirection clue** (a wrong BM25-rank-2 file shown as an unverified lead); (iii) issues whose r1 continuous-context traces keep a wrong leader for ≥4 rounds. These are selected from E2 *no-reset* traces only, so they carry no outcome information from the reset branch.
+Lowered thresholds are an extra condition for Qwen (θ_u = θ_d = 0.3, W = 2), so that resets occur often enough to study.
+Measures: the leader changes within 3 rounds; new files and new observations after the trigger; post-reset proposals that cite pre-reset observation IDs or recheck recorded contradictions ("retained observations remain useful", R3-M2); recovery to a patch file (proxy); final Top-1 and MRR.
+Matrix: about 100 subject variants × 2 models × 3 seeds × ≈1.5 triggers × 2 branches ≈ **1,800 branch runs ≈ 120 GPU-h** (64k budgets).
+Tests: W5-T1 — the two branches share a byte-identical prefix up to the fork (request digests); W5-T2 — the snapshot round-trips (restore → continue equals uninterrupted continuation under a mocked deterministic backend).
+
+### E6 — Confirmation on independent subjects · Tier A (two original models) / Tier B (additional models)
+Subjects: **250 untouched issues** from SWE-bench Verified ∖ (the 50 study issues ∪ the 13 dev-inspected issues ∪ every issue opened during development). They are repository-stratified and chosen by hash order with the seed string `morph-jss-r1-confirm:` before any label is read. The list digest goes into A2. Optional Tier C: **100 decontaminated issues** from SWE-rebench / SWE-bench-Live created after the model cut-off dates (R4-3, R1-C8, contamination threat).
+Arms: continuous, adaptive, fixed reset, observation-only, O\* (from E3), and the BM25/Graph controls.
+
+**Sample-size justification (R4-3 Q1):** for a paired binary outcome the McNemar sample size is n = [z_{α/2}√ψ + z_β√(ψ−δ²)]²/δ². With the observed Qwen discordance ψ = 0.12 and δ = 8 pp, α = 0.05 and 80% power give n ≈ 144. Holm-adjusted α ≈ 0.008 for six comparisons gives n ≈ 225. **Equivalence** of resets (±5 pp, ψ ≈ 0.04) needs n ≈ 140. **250 issues** cover both, before the extra precision from 3 seeds. The 50 issues of the current paper had about 37% power for δ = 8 pp (α = 0.05, unadjusted).
+
+| Tier | Models | Runs | GPU-h (est.) |
+|---|---|---|---|
+| A | Qwen2.5-Coder-7B, DeepSeek-Coder-6.7B | 250 × 2 × 5 × 3 = 7,500 | ≈ 250 |
+| B | + Qwen2.5-Coder-32B-Instruct (larger scale, 32k context) | 3,750 | ≈ 500 (H100 80 GB, or 2 × A100 40 GB on narval) |
+| B | + one further family from `pins.json` (Mistral-NeMo-12B or Granite-3.1-8B) | 3,750 | ≈ 160 |
+| C | Decontaminated 100 issues × 2 models | 3,000 | ≈ 100 |
+
+### E7 — Budget and ceiling sensitivity · Tier B
+Budgets of 16k, 48k and 64k tokens (32k comes from E2) × 50 × 2 × 4 workflows × 2 seeds = **2,400 runs ≈ 105 GPU-h**. These show whether the policy ordering survives when the ceiling does not bind (R1-C6) and give the token-use curves per attempt.
+
+### E8 — Reset-threshold sensitivity · Tier C (optional)
+Reuse the alignment track: W ∈ {3, 4, 5} and θ ∈ {0.3, 0.5, 0.7} on 50 × 2 × 1 seed. This answers "the thresholds are design parameters" if a reviewer pushes further.
+
+**Totals:** Tier A ≈ 13,000 runs ≈ **700 GPU-h**; Tier B adds ≈ 765 GPU-h; Tier C ≈ 150 GPU-h. Spread over the four clusters with roughly 10–16 concurrent GPUs, Tier A takes about 1–1.5 weeks of wall time once the code is ready.
+
+---
+
+## 5. Code work packages (each with tests)
+
+| WP | Content | Tests (pytest, `tests/unit/test_revision_*.py`) |
+|---|---|---|
+| **W0** | Merge `origin/main` into `dev` (pilot results, JSS scripts, defect fix) on branch `jss-revision-r1`; resolve conflicts with the dev five-family changes. | `pytest` green; `node docs/JSS/scripts/analyze_completed_study.mjs` reproduces the 6 tables. |
+| **W1** | Runtime **jss-r1**: v12 + the ambiguity fix + instrumentation (W3); version string and protocol digest bumped. | T1 duplicate echo → no growth over 16 mocked rounds; T2 golden-request equality with v12 on defect-free inputs; T3 the protocol digest changes. |
+| **W2** | Request factor flags in `SearchConfig`: `show_dialogue`, `show_hypotheses`, `show_interpretation`, `provenance∈{detailed,compact}`, `reset∈{none,adaptive,fixed}`, `prune_on_reset`, `pad_to_tokens`, `truncate_to_tokens`; legacy variants become flag presets. | T1 legacy presets give byte-identical requests; T2 the 16 E3 cells pass a request-schema assertion; T3 padding hits its target to within ±2%. |
+| **W3** | Instrumentation: per-request component token counts (model tokenizer), per-phase timing (prefill, decode, grounding, probes, projection), stop reason, the attempt at which the budget binds, a fallback flag, the ambiguity duplicate count, and observation-ID citations in proposals. | T1 component tokens sum to the logged input; T2 phase times sum to the wall time within ±5%; T3 the fields are present in every scores row. |
+| **W4** | E4 arms A1–A5 (A4 recall index, A5 summarizer prompt). | T1–T5 request content before and after a reset for each arm. |
+| **W5** | State snapshot and fork at a trigger (E5): pickle the controller state plus the RNG; `--fork-at-trigger` runner emits a branch pair. | T1 identical prefix digests; T2 snapshot round-trip with a deterministic mock backend. |
+| **W6** | Analysis in Python (`experiments/revision/analyze.py`): GLMM (statsmodels/`pymer4` or a bootstrap fallback), McNemar, TOST, Vargha–Delaney Â12, Holm, a variance decomposition, a repository-cluster bootstrap (2,000 draws, fixed seed), fallback share, and figures. Keep the `.mjs` audit for v12. | T1 reproduces the published v12 tables exactly; T2 known-answer tests for McNemar, TOST and Â12 on synthetic data; T3 deterministic output digests. |
+| **W7** | Subject selection for E6 (hash order, exclusion list, no label access) + manifest digest. | T1 the selection is reproducible; T2 no overlap with the excluded IDs; T3 the selector does not open label files (monkeypatched file access). |
+| **W8** | Fleet job specs `hpc/experiments/{e1,e2,e3,e3b,e4,e5,e6a,e6b,e7}.json` (command template + matrix + smoke block). | `fleet.py submit --dry-run`, then a smoke run on fir and narval before the full submission (enforced by fleet: no full submit without a smoke run). |
+
+---
+
+## 6. Per-reviewer plans
+
+Format for each comment: **Concern → Response → Actions → Verification (acceptance test) → Manuscript locations**.
+
+### Reviewer 1
+
+**R1-C1 Contributions inconsistent; architecture is unsupported as the primary contribution.**
+- Response: accept. The empirical study becomes the primary contribution and the architecture becomes the *instrument*, and the component evidence the reviewer asks for is supplied (E4 A1/A2).
+- Actions: M-CONTRIB rewrites the 4 contributions so that (1) is the controlled empirical study, (2) is the diagnostic measures, (3) is the instrument with retention specification and invariants, *validated by E4 ablations*, and (4) is the artifact. Align §6.3's last paragraph (main.tex:730) and the conclusion. Add a short E4 section.
+- Verification: a consistency check, by grep across the abstract, §1 and §6, that the contribution statements match; E4 results reported; the R1-C1 row in the response letter cites the E4 table.
+- Locations: main.tex:65, 77-83, 730, 796.
+
+**R1-C2 The causal claim is not identifiable.**
+- Response: both remedies are applied. E3 is the requested one-factor ablation, done as a factorial, and the abstract and conclusions are restricted to what E3 and E6 support (decision rule §3).
+- Actions: E3, E3b, E6; M-ABS, M-DISC.
+- Verification: the E3 main-effects table exists; the wording rule in §3 is checked against the final abstract (a checklist item in §10).
+- Locations: main.tex:49, 75, 713, 719-720, 740.
+
+**R1-C3 Memory lineage is missing from the comparison (HippoRAG, Ledger, MemGPT); no evict-recallable configuration.**
+- Response: add a memory-lineage block to Table 12 (MemGPT, HippoRAG, A-Mem, Ledger, ACON, observation masking/Lindenbauer, HiAgent), state that no cited work contrasts reset timing with retained content under one implementation (checked by a literature scan, logged in §13), and evaluate **E4-A4** (evict-recallable) and **A5** (summary).
+- Actions: add the HippoRAG bib entry (Gutiérrez et al., NeurIPS 2024); restructure Table 12 (with R4-6); E4.
+- Verification: Table 12 has the memory rows; the A4/A5 results are in the E4 table; the literature-scan query log is in §13.
+- Locations: main.tex:520-521 (retention space), 753-770, 785-790.
+
+**R1-C4 The ambiguity defect is asymmetric between configurations.**
+- Response: quantify it (E0a), fix it (jss-r1), rerun (E2), and report v12 vs r1.
+- Verification: the E0a table (occurrence rate and token share per workflow); the E2 DiD estimate with CI; the abstract no longer mentions an unquantified defect.
+- Locations: main.tex:75, 329, 577, 709, 720, 733, 740.
+
+**R1-C5 The DeepSeek null result is an artifact of empty pools.**
+- Response: accept. Report DeepSeek as "not comparable at file level, because 44/50 runs fall back to retrieval", base the reset claim on Qwen plus the confirmatory models, and add a fallback-share column and a hypothesis-backed Top-1 metric (E0d) to Table 7.
+- Verification: the RQ1 answer and the abstract do not use DeepSeek file Top-1 as evidence about resets; Table 7 has a fallback-share column.
+- Locations: main.tex:49, 618, 636-638, 715.
+
+**R1-C6 RQ3 measures the ceiling, not the policy.**
+- Response: E0b (component and per-attempt token decomposition, the point at which the budget binds), W3 phase timing in all new runs, E7 budgets.
+- Verification: a figure of cumulative tokens per attempt by workflow with the ceiling marked; a component stacked bar; a phase-time table; the RQ3 answer rewritten to state where the budget binds.
+- Locations: main.tex:571, 666-688.
+
+**R1-C7 "Grounded" is used in two senses.**
+- Response: replace "grounded hypotheses" with "source-valid proposals" everywhere the result is stated; define it once in §3.3.
+- Verification: `grep -n "grounded hyp" main.tex` returns 0 matches; "grounding" is kept only for the operation name.
+- Locations: main.tex:49, 75, 709 (§5.4), 713-715, 796.
+
+**R1-C8 An ordering is not licensed by one seed and 50 issues.**
+- Response: do both. Add seeds (E1, E2) and independent subjects (E6) analyzed as Arcuri & Briand and Bouthillier et al. recommend (both cited), and move the ordering to a hypothesis unless H2 is confirmed.
+- Verification: the variance-decomposition table; E6 pre-registered results; the citations added to the bib.
+- Locations: main.tex:575, 590, 638, 713, 748.
+
+**R1-C9 Artifact: (i) what is deposited and where, (ii) results with and without reused predictions, (iii) a data-availability statement.**
+- (i) A3: Zenodo deposit with DOI of the frozen v12 and r1 source, configurations, scores, receipts, permissible traces (requests and responses are LLM outputs on public SWE-bench data), selection manifests, and the analysis scripts. Appendix A lists the contents.
+- (ii) E0c table, plus the E1 regeneration of all 132.
+- (iii) A4: a Data Availability section (uncomment and complete main.tex:917-918).
+- Verification: the DOI resolves; a clean-environment reproduction (`make reproduce-tables` in a fresh container) rebuilds every table; the reviewer's three sub-requests are answered as three separate items in the response letter.
+
+**Minors:** R1-m1 Table 7 BM25 = Graph (explain from E0f + controller fact §1; state that the rows are identical by construction at Top-1/Top-5). R1-m2: one term, "context policy" (defined at first use); "configuration" only for factorial cells. R1-m3: use "Top-1" throughout, with "(rank one)" at first use. R1-m4: Table 9 header "Mean resets per run (n = 50)".
+
+### Reviewer 2
+
+| # | Concern | Response and actions | Verification |
+|---|---|---|---|
+| R2-1 | The observation-only gain may be due to shorter prompts or fewer fields; a controlled ablation is needed. | E3 factorial (D, H, I, P, R) + E3b length control. | The E3 effects table; the E3b padded-vs-unpadded contrast reported. |
+| R2-2 | The defect affects only the richer configurations. | E0a + jss-r1 + E2 (= R1-C4). | As R1-C4. |
+| R2-3 | Adaptive resets are rare for Qwen, so there is little chance to evaluate them. | E0e (what resets acted on) + E5 forked counterfactuals with misdirection and lowered thresholds. | E5 paired reset effects per trigger; Qwen trigger count ≥ 100. |
+| R2-4 | Observation preservation is never tested. | E4-A3 (observation deletion at reset) vs full adaptive. | A3 vs adaptive contrast reported; the §4.2 sentence "none of them measures…" replaced by the result. |
+| R2-5 | Is MORPH-FL effective enough to be an instrument? Low Top-1; DeepSeek contributes nothing. | (a) Report hypothesis-backed Top-1 and fallback share (E0d). (b) Add an external reference point: the existing `agentless_adapted` and `rgfl_adapted` adapters on the same 50 (+250) issues with the same models (cheap, already implemented). (c) Larger model (E6-B). (d) Argue explicitly that an instrument for a *within-implementation* contrast needs a nonempty pool, and report the issues where it has one. | A table placing MORPH-FL configurations next to the Agentless/RGFL adaptations and BM25; a statement of absolute performance. |
+| R2-6 | 50 issues, two small LLMs, one seed. | E1, E2 (3 seeds), E6 (250 issues; 4 models in Tier B). | As R1-C8. |
+| R2-7 | Is the architecture distinct from structured-memory agents? What does the metamodel contribute? | Text: a precise distinction (state partitioned by epistemic status, with invariants I1–I4 enforced at insertion and reset, and every request as a model-to-view projection); comparison rows in Table 12; *evidence* from E4-A1/A2. Reduce the claims about MDE novelty. | The new §3 paragraph plus the E4 table. |
+| R2-8 | Is "forgetting" accurate for observation-only when hypotheses stay internal? | Rename: the observation-only view *withholds* hypotheses and dialogue from requests; "forgetting" is reserved for deletion or pruning. Quantify the hidden pool's influence (E0h). | Terminology table in §3.1; the E0h result in §5.4. |
+
+### Reviewer 3
+
+| # | Concern | Response and actions | Verification |
+|---|---|---|---|
+| R3-W1/M1 | A controlled comparison: fix the defect, and vary dialogue, hypothesis display and pruning separately. | jss-r1 + E2 + E3 (the R factor carries pruning). | As R1-C2 and R1-C4. |
+| R3-M2 | Validate reset effectiveness on genuinely stalled investigations, with enough budget afterwards; do retained observations inform later assessments? | E5 (forked, 64k budget, misdirection, plateau subjects); citation and recheck measures of pre-reset observations. | E5 table: leader change, new observations, citations of retained observation IDs, recovery. |
+| R3-M3 | Robustness across models, scenarios and repeated runs; confirm observation-only on independently selected cases. | E1, E2, E6 (untouched 250 + optional decontaminated 100; Tier B models). The pre-registration states that the *qualitative* conclusions are tested, not just more runs. | Pre-registration tag; the E6 results stated against H1–H3. |
+| R3-m1 | How the graph control orders files. | Text in §4.2 (slice first in BM25 order, then the rest; identical to BM25 in the top 5 by construction) + E0f. | The sentence exists; the E0f numbers are cited. |
+| R3-m2 | Function-ranking merge and tie rules. | Text in §3.7: stable sort by score; first occurrence of `path::symbol` kept; ties keep pool insertion order; class-only entries are excluded from exact-function hits. Ties are resolved deterministically by hypothesis identifier in r1 (W1). | The sentence exists; a unit test for the tie order. |
+| R3-m3 | The RQ3 summary over-claims "driven by output volume". | Reword to "plausibly", then replace with W3 phase timing on the r1 runs. | The RQ3 answer cites the measured decode-time share. |
+| R3-t1 | Moreau "luc". | Remove the redundant `note` field from the Moreau entry (references.bib:147) and brace `{L}uc` if needed. | The compiled PDF shows "Luc Moreau and Paolo Missier (Eds.)". |
+
+### Reviewer 4
+
+| # | Concern | Response and actions | Verification |
+|---|---|---|---|
+| R4-1 | The findings need a systematic interpretation: which kinds of forgetting help, which do not, and when. Scope the conclusions. | A new Discussion subsection with a **factor × outcome table**: dialogue removal, hypothesis hiding, observation retention (E4-A3), pruning (R factor) and interpretive fields, each with its effect on Top-1, pool availability, cost and model. Conclusions scoped to the evaluated configurations, models and benchmark. | The table exists; no generalization to "LLM agents" without a scope qualifier (grep check). |
+| R4-2 | Confounds and the defect (= R2-1, R2-2). | E3, E3b, E0a, E2. | As above. |
+| R4-3 | (a) Why 50? (b) Another 50? (c) Composition or difficulty effects? (d) More issues or resampling? More model families and larger sizes; seeds. | (a) The power analysis (§4 E6) and an honest statement that the original 50 was chosen for cost. (b) Subsample-robustness: 1,000 random 50-issue subsamples of the 250 confirmation issues, reporting the distribution of the paired difference. (c) Leave-one-repository-out analysis + a difficulty stratum (BM25 rank of the patch file: 1 / 2–5 / >5) as a moderator. (d) E6 250 issues, E6-B 4 models incl. 32B, 3 seeds. | Each of (a)–(d) answered separately in the response letter; subsample and LORO figures. |
+| R4-4 | The framework's execution is unclear (Figure 1 blocks, roles, how models update); add a full running example. | Extend §2.2/§3.8: a step-by-step trace figure (a swimlane per role: request view → LLM proposals → grounding → probes → assessment → monitor → reset → rank), with concrete JSON snippets of one projected request and one response from the running example, generated by an executable script (`experiments/revision/trace_example.py`) so that it matches the code. Map each Fig. 1 block to Fig. 2 elements and to the Table 13 functions. | The script runs in CI; its output matches the figure text (test). |
+| R4-5 | Algorithm and math clarity: ExtractBehavior before Algorithm 1; Eq. 1 weights justified; h/h′ in Eq. 2; S_j before Eq. 3; the indicator in Eq. 5. | Define ExtractBehavior (input r, z; output b; replace-not-append semantics in r1) in §3.3 before Algorithm 1. Eq. 1: the rationale (ordinal strength of evidence) + the **E0g sensitivity analysis**; note the correlation threat. Eq. 2: "for two hypotheses h, h′ ∈ H". Define S_j before Eq. 3. Define 𝟙[·] at its first use (Eq. 2) and unify `\mathbf{1}` and `\mathbb{1}`. | A symbol-definition checklist (every symbol defined before or at first use); the E0g table. |
+| R4-6 | Related work as a taxonomy that pins down what is new. | Reorganize §8 into 5 categories (LLM-based FL agents; hypothesis-driven debugging and diagnosis; agent memory and context management; context compression and reset; models@runtime/MDE). Each ends with "addressed / open / what MORPH-FL adds". Restructure Table 12 by category with a "contrasts reset timing vs retained content?" column. | Table 12 grouped; each subsection ends with a delta statement. |
+| R4-m1 | Merge §2.1–2.3; reduce Discussion/Threats overlap. | Merge into one "Background and Motivation"; move the confound and defect material to Threats and cross-reference it from the Discussion. | Section count; no paragraph duplicated between §6 and §7 (manual diff). |
+| R4-m2 | Visualizations. | Figures: (1) paired Top-1 dot-plot with CIs per model and policy; (2) fallback share and pool availability bars; (3) cumulative tokens per attempt; (4) E3 factor-effect forest plot; (5) E5 forked-branch outcomes. Generated by W6 from the data (no hand edits). | Figures are generated by the script; the digests are recorded. |
+| R4-m3 | Algorithm Input/Output instead of Require/Ensure. | `\algrenewcommand\algorithmicrequire{\textbf{Input:}}` and the matching Output command; consistent parameter formatting. | Compiled PDF check. |
+| R4-m4 | Generic captions. | Rewrite every figure and table caption so that it stands alone (what is shown, the unit, n, and how to read it). | Caption checklist §10. |
+| R4-m5 | The `config.py:2` notation. | Show line numbers in Listing 1 (`numbers=left` per file, restarting) and write "config.py, line 2". | Compiled PDF check. |
+| R4-m6 | Reference suffixes and incomplete entries. | The 4 same-surname pairs → check that natbib distinguishes them by first author's initial or that the suffixes are correct (they are different first authors, so the suffix should not appear if the full names differ; fix the bst/`\citeauthor` usage). Run `verify_citations.py` (paper-orchestra) + a completeness pass (pages, venue, DOI). | Zero warnings from the bib-check script. |
+| R4-m7 | Concision. | A tightening pass after all content changes; target −10% words in §§3–7 excluding the new results. | Word count before and after recorded in §13. |
+
+---
+
+## 7. HPC execution (four Alliance clusters, SHIFT pattern)
+
+Tooling (installed 2026-12-04): `hpc/scripts/ssh-session.sh`, `hpc/scripts/fleet.py`, `hpc/slurm/po_task.sbatch`, `hpc/config/clusters.json`, [hpc/FLEET.md](../../hpc/FLEET.md), [hpc/STATE.md](../../hpc/STATE.md). The older single-cluster graph (`hpc/slurm/submit.py`, `hpc/config/cluster.env`) stays in place for the frozen pipelines.
+
+**Cluster preference (December 2026):** fir and narval first, rorqual second, nibi last (its priority comes too late). Default weights: `--weights fir=0.4,narval=0.35,rorqual=0.2,nibi=0.05`. 32B models: fir and rorqual (H100 80 GB), or narval with `gres gpu:a100:2`. Use MIG slices (`h100_2g.20gb`) for 7B smoke runs where they are offered (`fleet.py probe`).
+
+Session procedure (each working session):
+```bash
+# 1. you, in a terminal (password + Duo MFA once per cluster; sessions last 12 h)
+bash hpc/scripts/ssh-session.sh connect all          # nibi, fir, narval, rorqual
+bash hpc/scripts/ssh-session.sh status all
+# 2. agent
+python hpc/scripts/fleet.py doctor
+python hpc/scripts/fleet.py probe                     # GPUs, queues, fairshare, quotas -> pick weights
+python hpc/scripts/fleet.py deploy --sites fir,narval,rorqual,nibi
+python hpc/scripts/fleet.py deploy --data <staged models+cases> --sites fir,narval,rorqual,nibi
+python hpc/scripts/fleet.py setup-env --sites fir,narval,rorqual,nibi
+python hpc/scripts/fleet.py submit --spec hpc/experiments/e2.json --tag e2-smoke --smoke --sites fir,narval
+python hpc/scripts/fleet.py watch --tag e2-smoke --interval 120 --max-hours 1
+python hpc/scripts/fleet.py efficiency --tag e2-smoke  # right-size time/mem; update §4 estimates
+python hpc/scripts/fleet.py submit --spec hpc/experiments/e2.json --tag e2 --sites fir,narval,rorqual,nibi \
+       --weights fir=0.4,narval=0.35,rorqual=0.2,nibi=0.05
+python hpc/scripts/fleet.py watch --tag e2            # status + fetch + collect into hpc/results/
+python hpc/scripts/fleet.py retry --run <run_id>      # failed/missing tasks only
+python hpc/scripts/fleet.py accounting                # GPU-hours for the paper
+```
+
+Rules:
+- Compute nodes have no internet. Stage the models (pinned HF revisions from `experiments/full/pins.json`, plus `Qwen2.5-Coder-32B-Instruct` and the chosen fourth family pinned to a commit) and the SWE-bench snapshots on a login node or locally, then `deploy --data`.
+- Every spec writes to `$PO_OUT`, one JSONL record per run with the full W3 instrumentation, and is resumable (it skips completed keys).
+- No full submission without a passing smoke run on the same site (fleet enforces this).
+- Shard by (model, cell, seed) with roughly 25–50 issues per task, so that one task loads one model once and fits a 12 h limit with requeue.
+- After each `watch`, append to `hpc/STATE.md` and the run ledger in §13.4.
+
+Submission order (dependencies): A1 → W0 → W1–W3 → E0 (local) → E1 + E2 (parallel) → E3 + E3b + E4 → freeze O\* → **A2 pre-registration** → E5, E6-A → E6-B, E7 → analysis.
+
+---
+
+## 8. Statistical analysis plan (applies to E1–E7)
+
+- **Unit**: issue × model × policy × seed. Primary outcome: file Top-1 (binary). Secondary outcomes: file MRR, function Top-1 and MRR, hypothesis-backed Top-1, final-pool availability, output tokens, elapsed time, and resets per run (denominator stated).
+- **Primary model**: a mixed-effects logistic regression, `top1 ~ policy (+ factors in E3) + (1|repo/issue) + (1|seed)`, fitted per model. Report marginal effects (pp) with 95% repository-cluster bootstrap CIs (2,000 draws, fixed seed).
+- **Robustness checks**: McNemar per seed; pooled exact discordance counts; leave-one-repository-out; random 50-issue subsamples.
+- **Equivalence**: paired TOST with a ±5 pp margin for the reset policies.
+- **Effect sizes** for continuous outcomes: Vargha–Delaney Â12 with bootstrap CIs (Arcuri & Briand 2014).
+- **Multiplicity**: Holm within each pre-registered family (confirmatory); the exploratory results (E0–E4) are labeled as exploratory and get no p-values.
+- **Variance**: decomposition into issue, seed and policy components (Bouthillier et al. 2021).
+- Two models are never pooled into a single accuracy estimate. Token counts are compared within a model only.
+
+---
+
+## 9. Master tracking table
+
+Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline analysis, Ex = experiment, Ar = artifact) · **Work items** · **Acceptance test** · **Status** · **Extent now → target** · **Evidence / notes**
+
+| ID | Comment (short) | Type | Work | Acceptance test | Status | Extent | Evidence / notes |
+|---|---|---|---|---|---|---|---|
+| R1-C1 | Contributions inconsistent; architecture unsupported | T+Ex | M-CONTRIB, E4 (A1, A2) | Contribution statements consistent; E4 table cited | ☐ | 0 → 4 | |
+| R1-C2 | Causal claim not identifiable | Ex+T | E3, E3b, E6, M-ABS | E3 effects table; §3 wording rule satisfied | ☐ | 0 → 4 | |
+| R1-C3 | Memory lineage + evict-recallable | T+Ex | M-REL, E4 (A4, A5), bib HippoRAG | Table 12 memory rows; A4/A5 results | ☐ | 0 → 4 | |
+| R1-C4 | Ambiguity defect asymmetric | An+Ex | E0a, W1, E2 | E0a rates; v12 vs r1 DiD with CI | ☐ | 1 → 4 | The fix already exists on `main` (`e3de5ac`) |
+| R1-C5 | DeepSeek null is an empty-pool artifact | An+T | E0d, M-RQ1 | Fallback column; RQ1 answer rewritten | ☐ | 1 → 4 | §6.1 already says this; the abstract and RQ1 do not |
+| R1-C6 | RQ3 measures the ceiling | An+Ex | E0b, W3, E7 | Per-attempt and component token figures; budget-binding attempt | ☐ | 0 → 4 | |
+| R1-C7 | "Grounded" in two senses | T | M-TERM | grep "grounded hyp" = 0 | ☐ | 0 → 4 | |
+| R1-C8 | Ordering not licensed by 1 seed | Ex+T | E1, E2, E6, W6 | Variance decomposition; H2 pre-registered result | ☐ | 1 → 4 | |
+| R1-C9(i) | What is deposited, and where | Ar | A3 | DOI resolves; contents listed in Appendix A | ☐ | 0 → 4 | |
+| R1-C9(ii) | With/without the 132 reused | An+Ex | E0c, E1 | E0c table; all 132 regenerated | ☐ | 0 → 4 | |
+| R1-C9(iii) | Data availability statement | T | A4 | Section present in the compiled PDF | ☐ | 0 → 4 | Draft is commented out at main.tex:917 |
+| R1-m1 | BM25 = Graph rows | An+T | E0f, M-RQ1 | Explanation + E0f numbers | ☐ | 0 → 4 | Identical at Top-1/5 by construction (§1) |
+| R1-m2 | Policy/workflow/configuration terms | T | M-TERM | One term defined; grep audit | ☐ | 0 → 4 | |
+| R1-m3 | Rank one vs Top-1 | T | M-TERM | grep "rank one" ≤ 1 (definition) | ☐ | 0 → 4 | |
+| R1-m4 | Mean-resets denominator | T | M-TAB9 | Header states n = 50 | ☐ | 0 → 4 | |
+| R2-1 | Controlled ablation of prompt components | Ex | W2, E3, E3b | E3/E3b tables | ☐ | 0 → 4 | |
+| R2-2 | Defect imbalance | An+Ex | E0a, E2 | = R1-C4 | ☐ | 1 → 4 | |
+| R2-3 | Few Qwen resets | An+Ex | E0e, E5 | ≥100 Qwen triggers in E5; paired effects | ☐ | 0 → 3 | |
+| R2-4 | Observation preservation untested | Ex | E4-A3 | A3 vs adaptive contrast | ☐ | 1 → 4 | |
+| R2-5 | Framework effectiveness | An+Ex+T | E0d, external adapters, E6-B | Placement table vs Agentless/RGFL/BM25 | ☐ | 0 → 3 | |
+| R2-6 | Sample, models, seed | Ex | E1, E2, E6 | As R1-C8 | ☐ | 1 → 4 | |
+| R2-7 | Architecture vs structured memory | T+Ex | M-ARCH, M-REL, E4 | New §3 paragraph + E4 | ☐ | 0 → 3 | |
+| R2-8 | "Forgetting" term for observation-only | T+An | M-TERM, E0h | Terminology table; E0h | ☐ | 0 → 4 | |
+| R3-M1 | Controlled comparison + fix defect | Ex | W1, W2, E2, E3 | = R1-C2/C4 | ☐ | 1 → 4 | |
+| R3-M2 | Targeted reset validation | Ex | W5, E5 | E5 table incl. retained-observation use | ☐ | 0 → 3 | Fork design gives a randomized-equivalent contrast |
+| R3-M3 | Robustness + independent confirmation | Ex | A2, E6 (+ decontaminated) | Pre-registered H1–H3 results | ☐ | 1 → 4 | |
+| R3-m1 | Graph control ordering | T+An | E0f | Sentence + numbers | ☐ | 0 → 4 | |
+| R3-m2 | Function merge/tie rules | T+code | M-RANK, W1 tie-break test | Sentence + unit test | ☐ | 0 → 4 | |
+| R3-m3 | RQ3 "driven by output" | T+Ex | W3 | The answer cites measured phase times | ☐ | 0 → 4 | |
+| R3-t1 | "luc" Moreau | T | M-REF | PDF shows "Luc" | ☐ | 0 → 4 | references.bib:147 |
+| R4-1 | Systematic interpretation | T+Ex | M-DISC (factor table), E3, E4 | Factor × outcome table | ☐ | 0 → 4 | |
+| R4-2 | Confounds + defect | Ex | = R2-1, R2-2 | — | ☐ | 1 → 4 | |
+| R4-3a | Why 50 | T | Power analysis | Paragraph in §4.3 | ☐ | 0 → 4 | n ≈ 144–225 computed (§4 E6) |
+| R4-3b | A different 50? | An | Subsample analysis (E6 data) | Subsample distribution figure | ☐ | 0 → 4 | |
+| R4-3c | Composition / difficulty | An | LORO + difficulty strata | Moderator table | ☐ | 0 → 4 | |
+| R4-3d | Larger sample, more models, seeds | Ex | E6-A/B, E1, E2 | E6 results | ☐ | 0 → 3 | 4 → 3 if Tier B is cut |
+| R4-4 | Framework explanation + running example | T+code | M-EXAMPLE, trace script | Script-generated trace matches the figure | ☐ | 1 → 4 | Table 4 trace exists; extend it |
+| R4-5 | ExtractBehavior, Eq. 1 weights, symbols | T+An | M-MATH, E0g | Symbol checklist; E0g table | ☐ | 0 → 4 | |
+| R4-6 | Related work taxonomy | T | M-REL | Grouped §8 + Table 12 | ☐ | 0 → 4 | |
+| R4-m1 | Organization | T | M-ORG | Merged §2; overlap removed | ☐ | 0 → 4 | |
+| R4-m2 | Visualizations | T+code | W6 figures | 5 generated figures | ☐ | 0 → 4 | |
+| R4-m3 | Input/Output in the algorithm | T | M-ALG | PDF check | ☐ | 0 → 4 | |
+| R4-m4 | Captions | T | M-CAP | Caption checklist | ☐ | 0 → 4 | |
+| R4-m5 | Line-number notation | T | M-EXAMPLE | Numbered listing | ☐ | 0 → 4 | |
+| R4-m6 | References | T | M-REF | Zero bib-check warnings | ☐ | 0 → 4 | 4 same-surname pairs (§1) |
+| R4-m7 | Concision | T | M-TIGHT | −10% words in §§3–7 | ☐ | 0 → 3 | |
+
+Infrastructure and release rows:
+
+| ID | Task | Acceptance test | Status | Notes |
+|---|---|---|---|---|
+| A1 | Recover the v12 frozen tree + raw traces from UFV; verify the protocol SHA; tag `jss-v12-frozen` | The SHA matches `3afba2e4…f076`; all 400 traces present | ☐ | Blocks E0 |
+| A2 | Pre-registration (H1–H4, O\*, subject digest), tagged + timestamped | The tag exists before the first E6 job in the ledger | ☐ | Blocks E6 |
+| A3 | Zenodo deposit with DOI (source, configurations, scores, receipts, traces, manifests, scripts) | Clean-container `make reproduce-tables` passes | ☐ | |
+| A4 | Data-availability, CRediT, competing interests and funding sections | Present in the PDF; no `\authoraction` remains | ☐ | main.tex:917-927 |
+| HPC-0 | Four-cluster fleet tooling installed | `fleet.py doctor` passes the config check | ● | Sessions DOWN until the user connects |
+| HPC-1 | Sessions + probe + deploy + setup-env on all 4 clusters | `doctor` shows UP; `probe.json` saved | ☐ | |
+| W0–W8 | Code packages | Tests in §5 | ☐ | |
+
+---
+
+## 10. Manuscript change checklist (main.tex)
+
+| Code | Location (current lines) | Change | Done |
+|---|---|---|---|
+| M-ABS | 49 | Rewrite to the confirmed findings only; no ordering claim unless H2 holds; "source-valid proposals"; DeepSeek file-level non-comparability | ☐ |
+| M-CONTRIB | 65, 77-83, 730 | Study first; the instrument validated by E4; artifact with DOI | ☐ |
+| M-TERM | throughout | "context policy"; "Top-1"; "withholds" vs "forgets"; "source-valid"; terminology table in §3.1 | ☐ |
+| M-ORG | 87-130 | Merge §2.1–2.3 into Background and Motivation | ☐ |
+| M-EXAMPLE | 93-127, 484-503 | Numbered listing; step-by-step trace figure; JSON request/response snippet | ☐ |
+| M-ARCH | 277, 361 | Distinction from structured-memory agents; what the metamodel guarantees | ☐ |
+| M-MATH | 391-395, 439-453, 580-586 | ExtractBehavior defined before Alg. 1; Eq. 1 rationale + E0g; h, h′, S_j and 𝟙 defined | ☐ |
+| M-ALG | 403-432 | Input/Output | ☐ |
+| M-RANK | 480 | Function tie rules; graph-control ordering | ☐ |
+| M-DESIGN | 508-590 | Two-phase design; factorial; E4/E5; power analysis; subjects for E6; seeds; r1 runtime; statistical plan | ☐ |
+| M-RQ1…4 | 592-709 | New results; Table 7 fallback column; Table 9 denominator; RQ3 decomposition and phase times; figures | ☐ |
+| M-DISC | 711-733 | Factor × outcome interpretation table; scoped implications; next steps updated | ☐ |
+| M-THREATS | 735-748 | Remove overlap with §6; update to the new design | ☐ |
+| M-REL | 750-793 | 5-category taxonomy; Table 12 regrouped with memory lineage + HippoRAG | ☐ |
+| M-CAP | all floats | Self-contained captions | ☐ |
+| M-REF | references.bib | Moreau; suffixes; completeness; add Arcuri & Briand 2014, Bouthillier et al. 2021, HippoRAG 2024 | ☐ |
+| M-DATA | 917-927 | Data availability, CRediT, interests, funding | ☐ |
+| M-TIGHT | all | Concision pass; word counts logged | ☐ |
+
+Final pre-submission checks: compile with no undefined references; every number in the text is generated from the analysis outputs (script check against `generated/*.tex`); all `\authoraction` removed; the tracker shows every row at its target extent or a recorded justification.
+
+---
+
+## 11. Response-letter skeleton
+
+Create `docs/JSS/RESPONSE_TO_REVIEWERS.md` from this structure once the results are in. For every comment: a quote, then **Response** (agree / partly / respectfully disagree + reason), **Changes** (sections, tables, figures, with page numbers), and **New evidence** (E#, with key numbers). Open with a summary of the major changes: the two-phase design, the corrected runtime, the factorial decomposition, the forked reset experiment, the 250-issue pre-registered confirmation, the additional models and seeds, the artifact DOI, and the restructured related work.
+
+---
+
+## 12. Timeline and risks
+
+| Week (from 2026-12-07) | Milestone |
+|---|---|
+| 1 | A1 (UFV data recovery), W0 merge, W1–W3 + tests, E0 offline analyses, HPC-1 |
+| 2 | Smoke and full E1 + E2; W2/W4 tests; E3/E4 specs smoked |
+| 3 | E3, E3b, E4 full; W5; analysis of the exploratory phase; freeze O\*; **A2 pre-registration** |
+| 4–5 | E5, E6-A (+ E6-B, E7 if the allocation allows) |
+| 6 | Analysis (W6), figures, manuscript rewrite (M-*), A3 deposit |
+| 7 | Tightening, response letter, internal check against §9, resubmission |
+
+| Risk | Mitigation |
+|---|---|
+| The UFV raw traces cannot be recovered | E1 seed-1 regeneration with full traces replaces E0 inputs; disclosed in the paper |
+| Queue delays (nibi) | Weights favor fir and narval; nibi gets only a 5% share; specs are resumable |
+| GPU nondeterminism breaks seed-1 regeneration | Report the agreement rate; treat seeds as samples; never mix regenerated and archived records in a single contrast |
+| E3 selects O\* on the same 50 issues (selection bias) | O\* is confirmed only on the untouched 250 (E6); the pre-registration locks it |
+| Confirmation does not support H2 | The paper keeps its negative and diagnostic contribution, with the ordering removed (wording rule §3) |
+| The 32B compute budget is insufficient | Tier B is optional; R4-3d extent is then 3, with the limitation stated |
+| The A4/A5 arms add implementation risk | Unit tests W4; implement A4 with simple BM25 recall, not a learned index |
+
+---
+
+## 13. Logs
+
+### 13.1 Session log
+| Date | Who | What was done | Next |
+|---|---|---|---|
+| 2026-12-04 | Claude (with author) | Read main.tex in full and the 4 reviews; mapped 46 reviewer items to themes T1–T10; inspected the code to establish facts (§1: defect mechanism, graph-control identity, function ranking, the factors bundled in observation-only); found that the pilot data is on `origin/main` and the raw traces are on UFV; installed the four-cluster fleet tooling (`ssh-session.sh`, `fleet.py`, `po_task.sbatch`, `clusters.json` with fir/narval preference, `FLEET.md`, `STATE.md`); `fleet.py doctor` passes the config check (sessions DOWN); wrote this plan. | Author: run `bash hpc/scripts/ssh-session.sh connect all`; confirm the Tier A/B scope and the model choice for E6-B; start A1 and W0. |
+
+### 13.2 Decision log
+| Date | Decision | Rationale |
+|---|---|---|
+| 2026-12-04 | The corrected runtime is named **jss-r1** (not v13). | "v13" already names the five-family protocol on `main`. |
+| 2026-12-04 | E3 uses a 2^(5−1) resolution-V design with R = −DHIP. | It includes both published corners and estimates all main effects and two-way interactions in 16 cells. |
+| 2026-12-04 | Confirmation uses n = 250 untouched issues. | Power for an 8 pp paired difference under Holm correction (n ≈ 225) and ±5 pp equivalence (n ≈ 140). |
+| 2026-12-04 | Cluster weights fir 0.4 / narval 0.35 / rorqual 0.2 / nibi 0.05. | The author reports that fir and narval are faster at present and nibi gives priority too late. |
+
+### 13.3 Rebuttals and dropped items
+| ID | Reason | Date |
+|---|---|---|
+| — | — | — |
+
+### 13.4 Run ledger (summary; the full record is `hpc/ledger/jobs.jsonl`)
+| Run tag | Experiment | Sites | Tasks | Submitted | State | Fetched | Notes |
+|---|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — | — |
+
+### 13.5 Literature scan log (R1-C3: "has anyone contrasted reset timing with retained content under one implementation?")
+| Date | Source / query | Result |
+|---|---|---|
+| — | — | — |

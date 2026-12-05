@@ -79,7 +79,7 @@ This paper makes four contributions:
 \item An investigation-state architecture that gives observations, conjectures and dialogue separate lifetimes, with source provenance, scoped assessments and an explicit obligation to preserve observations across a reset (Section~\ref{sec:approach}).
 \item A complete, paired comparison of four context policies and two retrieval controls with two LLMs, which yields a negative result for stagnation-triggered resets and an exploratory positive result for an observation-only view (Sections~\ref{sec:study} and~\ref{sec:results}).
 \item Evidence that ranking accuracy can conceal failed investigations behind a retrieval fallback, together with process measures---reset exposure, final-pool availability, response diagnostics and resource use---that expose such failures (Section~\ref{sec:rq4}).
-\item A replication analysis that rebuilds every result table from the saved scores and checks the coverage of all study keys (Appendix~\ref{app:reproduction}).
+\item A replication analysis that rebuilds every result table from the saved scores and checks the coverage of all study keys.
 \end{itemize}
 
 The rest of the paper is organized as follows. Section~\ref{sec:background} defines the task and introduces a running example. Section~\ref{sec:approach} presents \tool{}. Section~\ref{sec:study} describes and justifies the study design, and Section~\ref{sec:results} reports its results. Section~\ref{sec:discussion} interprets them, Section~\ref{sec:threats} discusses threats to validity, Section~\ref{sec:related} relates our work to prior research, and Section~\ref{sec:conclusion} concludes.
@@ -137,6 +137,54 @@ The motivating example calls for three capabilities: a record of checked facts t
 
 Figure~\ref{fig:flow} shows how \tool works. Given a report and a repository before the fix, \tool{} builds a behavior model, a structure model, and a fixed set of candidate files. It then proceeds through several rounds. In each round, it uses the current models to create a request for an investigator role, asks the LLM to suggest hypotheses and tests, checks these suggestions against the structure model, runs the tests or reuses previous results, and evaluates the findings. If the progress monitor detects that progress has stalled, the controller resets the context. The process stops when the budget or attempt limit is reached. Finally, \tool{} ranks files and functions based on the scores of the remaining hypotheses.
 
+% \begin{figure}[pos=H]
+% \centering
+% \resizebox{.88\textwidth}{!}{%
+% \begin{tikzpicture}[x=1mm,y=1mm,font=\scriptsize,
+%   stage/.style={draw=black!70,rounded corners=1mm,fill=black!4,align=center,text width=19mm,minimum height=15mm,inner sep=1pt},
+%   arrow/.style={-{Stealth[length=1.6mm]},semithick,draw=black!75},
+%   ctrl/.style={arrow,dashed},
+%   lab/.style={font=\scriptsize,fill=white,inner sep=1pt},
+%   kept/.style={draw=black!80,thick,fill=black!6,rounded corners=.8mm,align=center,text width=23mm,minimum height=14mm,inner sep=1.2pt},
+%   pruned/.style={kept,densely dashed},
+%   cleared/.style={kept,dotted,fill=white}]
+% % One round of the investigation.
+% \node[stage] (prep) at (0,0) {\textbf{Prepare}\\behavior, structure,\\candidate pool};
+% \node[stage] (proj) at (25,0) {\textbf{Project}\\portfolio, observations,\\source excerpts};
+% \node[stage] (ask) at (50,0) {\textbf{Query role}\\LLM proposes\\hypotheses, probes};
+% \node[stage] (ground) at (75,0) {\textbf{Ground, plan}\\validate against\\structure model};
+% \node[stage] (assess) at (100,0) {\textbf{Run, assess}\\execute or reuse;\\update scores};
+% \node[stage] (mon) at (125,0) {\textbf{Monitor}\\gain, repetition,\\diversity, budget};
+% \node[stage] (out) at (150,0) {\textbf{Rank}\\files and functions\\with observations};
+% \node[align=center] (in) at (0,16) {Bug report and\\pre-fix repository};
+% \draw[arrow] (in)--(prep);
+% \foreach \a/\b in {prep/proj,proj/ask,ask/ground,ground/assess,assess/mon} \draw[arrow] (\a)--(\b);
+% \draw[ctrl] (mon)--node[lab,font=\tiny,above=1.5mm]{end}(out);
+% \draw[ctrl] (mon.north)--(125,12)--node[lab,above]{continue}(25,12)--(proj.north);
+% % Investigation state and lifetimes at reset.
+% \draw[draw=black!40,fill=black!1,rounded corners=1mm] (-14,-48) rectangle (114,-24);
+% \node[anchor=north west,font=\scriptsize\bfseries] at (-13,-24.6) {Investigation state};
+% \node[kept] (sbeh) at (0,-38) {\textbf{Behavior model}\\report interpretation\\\emph{kept}};
+% \node[kept] (sstr) at (25,-38) {\textbf{Structure model}\\source snapshot\\\emph{kept}};
+% \node[cleared] (sdia) at (50,-38) {\textbf{Role dialogues}\\request history\\\emph{cleared}};
+% \node[pruned] (shyp) at (75,-38) {\textbf{Hypothesis model}\\hypothesis pool\\\emph{pruned to portfolio}};
+% \node[kept] (sevi) at (100,-38) {\textbf{Evidence model}\\observations,\\assessments, probes\\\emph{kept}};
+% \draw[arrow] (prep.south)--node[lab,right]{build}(0,-24);
+% \draw[arrow] (25,-24)--node[lab,right]{read all}(proj.south);
+% \draw[arrow,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (ask.south)--node[lab,right]{append}(50,-24);
+% \draw[arrow] (ground.south)--node[lab,right]{add}(75,-24);
+% \draw[arrow] (assess.south)--node[lab,right]{record}(100,-24);
+% % Reset.
+% \node[stage,text width=22mm] (reset) at (131,-36) {\textbf{Context reset}\\prune hypotheses,\\clear dialogues};
+% \draw[ctrl] (mon.south)--node[lab,right]{stagnation}(mon.south|-reset.north);
+% \draw[ctrl] (reset.west)--(114,-36);
+% \draw[semithick,draw=black!75,dashed] (reset.east)--(164,-36)--node[lab,left,pos=.32]{next round}(164,12)--(125,12);
+% \node[align=center] at (75,-55) {State borders: solid = kept at reset; dashed = pruned to the portfolio; dotted = cleared.\\Solid arrows carry information; dashed arrows carry control. The budget is cumulative across resets.};
+% \end{tikzpicture}}
+% \caption{Overview of \tool{}. The top row shows one round of the investigation; the bottom panel shows the investigation state and what a context reset does to each part. A reset prunes the hypothesis pool to the portfolio and clears all role dialogues and the progress window; every other part of the state, including budget use, is kept, and the next round projects its request from what remains.}\label{fig:flow}
+% \end{figure}
+
+
 \begin{figure}[pos=H]
 \centering
 \resizebox{.88\textwidth}{!}{%
@@ -147,7 +195,9 @@ Figure~\ref{fig:flow} shows how \tool works. Given a report and a repository bef
   lab/.style={font=\scriptsize,fill=white,inner sep=1pt},
   kept/.style={draw=black!80,thick,fill=black!6,rounded corners=.8mm,align=center,text width=23mm,minimum height=14mm,inner sep=1.2pt},
   pruned/.style={kept,densely dashed},
-  cleared/.style={kept,dotted,fill=white}]
+  cleared/.style={kept,dotted,fill=white},
+  legendbox/.style={draw=black!80,thick,rounded corners=.5mm,minimum width=7mm,minimum height=4mm,inner sep=0pt}]
+
 % One round of the investigation.
 \node[stage] (prep) at (0,0) {\textbf{Prepare}\\behavior, structure,\\candidate pool};
 \node[stage] (proj) at (25,0) {\textbf{Project}\\portfolio, observations,\\source excerpts};
@@ -158,30 +208,68 @@ Figure~\ref{fig:flow} shows how \tool works. Given a report and a repository bef
 \node[stage] (out) at (150,0) {\textbf{Rank}\\files and functions\\with observations};
 \node[align=center] (in) at (0,16) {Bug report and\\pre-fix repository};
 \draw[arrow] (in)--(prep);
-\foreach \a/\b in {prep/proj,proj/ask,ask/ground,ground/assess,assess/mon} \draw[arrow] (\a)--(\b);
+\foreach \a/\b in {prep/proj,proj/ask,ask/ground,ground/assess,assess/mon}
+  \draw[arrow] (\a)--(\b);
 \draw[ctrl] (mon)--node[lab,font=\tiny,above=1.5mm]{end}(out);
 \draw[ctrl] (mon.north)--(125,12)--node[lab,above]{continue}(25,12)--(proj.north);
+
 % Investigation state and lifetimes at reset.
-\draw[draw=black!40,fill=black!1,rounded corners=1mm] (-14,-48) rectangle (114,-24);
-\node[anchor=north west,font=\scriptsize\bfseries] at (-13,-24.6) {Investigation state};
-\node[kept] (sbeh) at (0,-38) {\textbf{Behavior model}\\report interpretation\\\emph{kept}};
-\node[kept] (sstr) at (25,-38) {\textbf{Structure model}\\source snapshot\\\emph{kept}};
-\node[cleared] (sdia) at (50,-38) {\textbf{Role dialogues}\\request history\\\emph{cleared}};
-\node[pruned] (shyp) at (75,-38) {\textbf{Hypothesis model}\\hypothesis pool\\\emph{pruned to portfolio}};
-\node[kept] (sevi) at (100,-38) {\textbf{Evidence model}\\observations,\\assessments, probes\\\emph{kept}};
+\draw[draw=black!40,fill=black!1,rounded corners=1mm]
+  (-14,-48) rectangle (114,-24);
+\node[anchor=north west,font=\scriptsize\bfseries]
+  at (-13,-24.6) {Investigation state};
+\node[kept] (sbeh) at (0,-38)
+  {\textbf{Behavior model}\\report interpretation\\\emph{kept}};
+\node[kept] (sstr) at (25,-38)
+  {\textbf{Structure model}\\source snapshot\\\emph{kept}};
+\node[cleared] (sdia) at (50,-38)
+  {\textbf{Role dialogues}\\request history\\\emph{cleared}};
+\node[pruned] (shyp) at (75,-38)
+  {\textbf{Hypothesis model}\\hypothesis pool\\\emph{pruned to portfolio}};
+\node[kept] (sevi) at (100,-38)
+  {\textbf{Evidence model}\\observations,\\assessments, probes\\\emph{kept}};
 \draw[arrow] (prep.south)--node[lab,right]{build}(0,-24);
 \draw[arrow] (25,-24)--node[lab,right]{read all}(proj.south);
-\draw[arrow,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (ask.south)--node[lab,right]{append}(50,-24);
+\draw[arrow,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}]
+  (ask.south)--node[lab,right]{append}(50,-24);
 \draw[arrow] (ground.south)--node[lab,right]{add}(75,-24);
 \draw[arrow] (assess.south)--node[lab,right]{record}(100,-24);
+
 % Reset.
-\node[stage,text width=22mm] (reset) at (131,-36) {\textbf{Context reset}\\prune hypotheses,\\clear dialogues};
+\node[stage,text width=22mm] (reset) at (131,-36)
+  {\textbf{Context reset}\\prune hypotheses,\\clear dialogues};
 \draw[ctrl] (mon.south)--node[lab,right]{stagnation}(mon.south|-reset.north);
 \draw[ctrl] (reset.west)--(114,-36);
-\draw[semithick,draw=black!75,dashed] (reset.east)--(164,-36)--node[lab,left,pos=.32]{next round}(164,12)--(125,12);
-\node[align=center] at (75,-55) {State borders: solid = kept at reset; dashed = pruned to the portfolio; dotted = cleared.\\Solid arrows carry information; dashed arrows carry control. The budget is cumulative across resets.};
-\end{tikzpicture}}
-\caption{Overview of \tool{}. The top row shows one round of the investigation; the bottom panel shows the investigation state and what a context reset does to each part. A reset prunes the hypothesis pool to the portfolio and clears all role dialogues and the progress window; every other part of the state, including budget use, is kept, and the next round projects its request from what remains.}\label{fig:flow}
+\draw[semithick,draw=black!75,dashed]
+  (reset.east)--(164,-36)--node[lab,left,pos=.32]{next round}(164,12)--(125,12);
+
+% Legend.
+\begin{scope}[shift={(-14,-52)}]
+  \draw[draw=black!40,fill=white,rounded corners=1mm]
+    (0,0) rectangle (178,-23);
+  \node[anchor=west,font=\scriptsize\bfseries] at (3,-4) {Legend};
+
+  \node[legendbox,fill=black!6] at (7,-10) {};
+  \node[anchor=west] at (13,-10) {Kept at reset};
+
+  \node[legendbox,densely dashed,fill=black!6] at (57,-10) {};
+  \node[anchor=west] at (63,-10) {Pruned to portfolio};
+
+  \node[legendbox,dotted,fill=white] at (122,-10) {};
+  \node[anchor=west] at (128,-10) {Cleared at reset};
+
+  \draw[arrow] (3,-17)--(11,-17);
+  \node[anchor=west] at (13,-17) {Information flow};
+
+  \draw[ctrl] (53,-17)--(61,-17);
+  \node[anchor=west] at (63,-17) {Control flow};
+
+  \node[anchor=west] at (118,-17) {Budget remains cumulative.};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Overview of \tool{}. The top row shows one round of the investigation; the bottom panel shows the investigation state and what a context reset does to each part. A reset prunes the hypothesis pool to the portfolio and clears all role dialogues and the progress window; every other part of the state, including budget use, is kept, and the next round projects its request from what remains.}
+\label{fig:flow}
 \end{figure}
 
 Because our argument turns on the difference between a fact and a conjecture, the following terms are used in exactly one sense. A \emph{hypothesis} is a candidate location together with a proposed fault mechanism and at least one \emph{prediction}, a condition that can be checked. A \emph{probe} is a planned check of a prediction, an \emph{observation} is the recorded result of running a probe, and an \emph{assessment} states whether an observation supports, contradicts or is inconclusive for a hypothesis. Probes, observations and assessments together form the \emph{evidence}. An \emph{investigator role} is an LLM instruction persona with its own \emph{dialogue}, the history of its requests and responses. A \emph{context reset} clears all dialogues and prunes the hypotheses to a \emph{portfolio}. Each iteration of the investigation is an \emph{attempt}, and an attempt whose LLM response is accepted is a \emph{round}. The \emph{epistemic status} of a model element records whether it was observed, derived by analysis or conjectured. We write ``LLM'' for the language model and reserve ``model'' for the models of the investigation.
@@ -268,9 +356,9 @@ Separating the models is not enough on its own. An operation that turned a conje
 \item[I1] \emph{Epistemic separation.} The status of an element is set by the operation that creates it, and no operation changes it. Observations are created only by running probes; relations only by structure extraction; behavior fields only from the report and LLM proposals; hypotheses and causal edges only from LLM proposals. Grounding marks every proposed causal edge as conjectured, whatever certainty the LLM claims, and assessment changes a hypothesis's score and links but not its status.
 \item[I2] \emph{Source traceability.} Every hypothesis location and every observation carries the revision and the content digest of its file. The evidence model rejects an observation from another revision, one without procedure and digest provenance, or one whose artifact fails an integrity check, and the controller rejects an observation whose file digest differs from the structure model's.
 \item[I3] \emph{Referential integrity.} Every support or contradiction link of a live hypothesis resolves to a recorded observation. The links are checked against the evidence model after each assessment, and against the observations the role may access whenever the hypothesis is projected into a request.
-\item[I4] \emph{Observation preservation.} Controller operations neither modify nor delete observations. Insertion checks reject changed records under an existing identifier except for the originating probe identifier; nested result dictionaries are not deeply immutable (Appendix~\ref{app:realization}). A context reset leaves the set of observation identifiers unchanged, which the controller asserts at runtime, and it neither refunds nor resets the budget.
+\item[I4] \emph{Observation preservation.} Controller operations neither modify nor delete observations. Insertion checks reject changed records under an existing identifier except for the originating probe identifier; nested result dictionaries are not deeply immutable. A context reset leaves the set of observation identifiers unchanged, which the controller asserts at runtime, and it neither refunds nor resets the budget.
 \end{description}
-The metamodel is implemented as Python dataclasses rather than in a modeling framework such as EMF. I1 holds by construction, because no operation assigns a status after creation and grounding overwrites the status of every proposed causal edge; I2--I4 are enforced by explicit checks in the evidence model, the operations and the controller (Appendix~\ref{app:code-correspondence}). These checks guard the invariants at runtime, but they are not a proof. The I4 assertion, for example, compares the observation identifiers before and after a reset. Because the reset code never touches the evidence model, the assertion guards against future regressions rather than proving a property, and it is removed when Python runs with optimizations (\code{-O}). Status is fixed per element type and keeps facts and conjectures apart in requests and assessments; it does not drive control decisions. Assessments of pruned hypotheses remain in the evidence model as history but are no longer shown.
+The metamodel is implemented as Python dataclasses rather than in a modeling framework such as EMF. I1 holds by construction, because no operation assigns a status after creation and grounding overwrites the status of every proposed causal edge; I2--I4 are enforced by explicit checks in the evidence model, the operations and the controller. These checks guard the invariants at runtime, but they are not a proof. The I4 assertion, for example, compares the observation identifiers before and after a reset. Because the reset code never touches the evidence model, the assertion guards against future regressions rather than proving a property, and it is removed when Python runs with optimizations (\code{-O}). Status is fixed per element type and keeps facts and conjectures apart in requests and assessments; it does not drive control decisions. Assessments of pruned hypotheses remain in the evidence model as history but are no longer shown.
 
 \subsection{Model Operations}\label{sec:operations}
 The models change only through a fixed set of operations, and this is what makes the invariants checkable. Each operation has a declared input and output model, so it is clear which operation may create an observation, which may only create a conjecture and which may only select. In MDE terms, extraction operations are text-to-model and code-to-model transformations, grounding and planning are model-to-model transformations, and projection is a model-to-view transformation whose result is the LLM request. Table~\ref{tab:operations} lists the operations. In its signatures, $r$ is the report, $R$ and $v$ the repository and revision, $z$ an accepted LLM response with proposals $z_j$, and $\psi_j$ the probe parameters of proposal $j$; $s$, $b$, $h$, $p$, $e$ and $a$ denote a structure model, behavior model, hypothesis, probe, observation and assessment, and $H$, $S$, $E$, $B$, $A$ and $\Omega$ the hypothesis pool, portfolio, evidence model, budget, role dialogues and progress window.
@@ -364,7 +452,7 @@ h_{j+1}&=\operatorname*{arg\,max}_{h\in H\setminus S_j}\Bigl[\mathrm{score}(h)+\
 \end{equation}
 with the minimum over an empty set taken as 1, until $|S|=m$ or $H$ is exhausted; ties go to the higher score and then the smaller identifier. The first choice is thus the highest-scored hypothesis, and each later choice trades score against difference from those already chosen. Because $D$ is at most 1, diversity reorders only hypotheses whose scores differ by less than one, the weight of a single AST check, and among those it prefers hypotheses that differ in wording or file from the ones already chosen. The default bound is $m=3$.
 
-Within a round, \tool{} runs every unhandled probe. It orders them by a utility that prefers inexpensive static probes, probes whose prediction contrasts with those of other hypotheses, and probes of hypotheses that differ from the rest of the pool (Appendix~\ref{app:ordering}). The order matters only when the probe or time ceiling is reached in the middle of a round.
+Within a round, \tool{} runs every unhandled probe. It orders them by a utility that prefers inexpensive static probes, probes whose prediction contrasts with those of other hypotheses, and probes of hypotheses that differ from the rest of the pool. The order matters only when the probe or time ceiling is reached in the middle of a round.
 
 \subsection{Stagnation Detection and Context Reset}\label{sec:reset}
 The reset policy is meant to act when observable progress stalls, and its timing involves a trade-off. Resetting too early discards each role's line of reasoning while it is still producing new checks. Resetting too late lets the investigation keep re-proposing the same checks and converging on near-identical explanations, as in rounds 2--4 of the running example. The reset rule therefore watches for the observable signs of the second situation: rounds that add no new observation while the investigation either repeats executed checks or loses diversity among its hypotheses.
@@ -380,7 +468,7 @@ After each accepted round $t$, the monitor records four quantities: the number $
 &&\text{(affordable)},
 \end{aligned}
 \end{equation}
-where $\bar g$, $\bar u$ and $\bar d$ are window means and $B_{\mathrm{rem}}$ is the remaining token budget. The defaults are $W=3$, $n_0=4$, $\theta_g=0$, $\theta_u=\theta_d=0.5$ and a reserve of $\kappa_0=256$ tokens. With $\theta_g=0$, the gain condition requires that the last three rounds produced no new observation at all. Appendix~\ref{app:reset} lists two further conditions: an optional consumed-fraction gate, which is vacuous under the defaults, and a requirement that the window's rounds consumed at least $\kappa_0$ tokens, which realistic LLM rounds satisfy.
+where $\bar g$, $\bar u$ and $\bar d$ are window means and $B_{\mathrm{rem}}$ is the remaining token budget. The defaults are $W=3$, $n_0=4$, $\theta_g=0$, $\theta_u=\theta_d=0.5$ and a reserve of $\kappa_0=256$ tokens. With $\theta_g=0$, the gain condition requires that the last three rounds produced no new observation at all. %Appendix~\ref{app:reset} lists two further conditions: an optional consumed-fraction gate, which is vacuous under the defaults, and a requirement that the window's rounds consumed at least $\kappa_0$ tokens, which realistic LLM rounds satisfy.
 
 Each condition encodes a judgment. Judging gain over a window rather than a single round avoids resetting after one unproductive response. Requiring repetition or low diversity is intended to distinguish an investigation that circles, re-proposing executed checks or converging on similar hypotheses, from one that explores without immediate success. The budget condition requires the remaining tokens to exceed a reserve plus half the tokens of the latest round, a heuristic estimate of the cost of a fresh request that does not guarantee that a full further round fits. The thresholds are design parameters rather than calibrated values, and Section~\ref{sec:rq2} reports how often the default policy acted in practice.
 
@@ -391,10 +479,10 @@ The effects of a reset unfold at two times. Immediately, the next request no lon
 \subsection{Producing the Ranking}\label{sec:output}
 When the loop ends, \textsc{Rank} orders files by the highest score of a live hypothesis in each file. A file without a live hypothesis receives score $-1$, and BM25 order breaks ties, so lexical retrieval serves as the fallback. This rule has a consequence that is central to interpreting our results. A file whose hypothesis was proposed but not yet checked (score 0), or contradicted only by a source-presence check ($-0.25$), still ranks above every uninvestigated file, so the LLM's proposals can reorder the BM25 list without supporting evidence. Conversely, an investigation that ends with no live hypothesis returns exactly the BM25 order. The function ranking lists the enclosing symbols of live hypotheses' locations in decreasing order of score and has no lexical fallback.
 
-The output also contains the observations and assessments, so hypothesis-backed locations can be traced to the checks that support them; retrieval-only entries and unchecked hypotheses have no such support. \tool{} reports no confidence value. Its abstention flag is cleared by any supporting execution-based assessment in the run, including one for a non-leading or pruned hypothesis, so the flag does not certify the leading location (Appendix~\ref{app:termination}). It remains set for source-only runs.
+The output also contains the observations and assessments, so hypothesis-backed locations can be traced to the checks that support them; retrieval-only entries and unchecked hypotheses have no such support. \tool{} reports no confidence value. Its abstention flag is cleared by any supporting execution-based assessment in the run, including one for a non-leading or pruned hypothesis, so the flag does not certify the leading location. It remains set for source-only runs.
 
 \subsection{The Running Example, End to End}\label{sec:trace}
-Table~\ref{tab:trace} follows the running example through Algorithm~\ref{alg:controller}, and Table~\ref{tab:synthetic} in Appendix~\ref{app:reset} spells out the reset arithmetic. Scripts in the replication package check both against the implementation. The last row shows what the portfolio adds: with a leader-only bound, the refuted bypass idea could return without the link that records its refutation.
+Table~\ref{tab:trace} follows the running example through Algorithm~\ref{alg:controller} spells out the reset arithmetic. Scripts in the replication package check both against the implementation. The last row shows what the portfolio adds: with a leader-only bound, the refuted bypass idea could return without the link that records its refutation.
 
 \begin{table}[pos=!htbp]
 \caption{The running example traced through \tool{}, with hypotheses $h_b$ (bypass) and $h_d$ (defaulting).}\label{tab:trace}
@@ -415,13 +503,13 @@ Leader only & With $m=1$, every request shows only $h_d$, and the reset discards
 \end{table}
 
 \subsection{Scope and Assumptions}\label{sec:scope}
-Several boundaries apply throughout. \tool{} targets Python, and its structure model is approximate. Calls are resolved syntactically, dynamic dispatch stays unresolved, and the two-hop neighborhood is a heuristic rather than a semantic slice; because import targets outside the repository are traversed, widely imported standard-library modules act as hubs at the second hop and can make the neighborhood broad. The stagnation monitor counts an observation as new by its identity, which includes the probe parameters, so a slightly reworded quote counts as new evidence. Scores and dissimilarities are heuristics, not probabilities. The fixed candidate pool bounds recall, and retaining every observation does not bound the size of later requests. Finally, a reset preserves observations but not the interpretations attached to pruned hypotheses. Appendix~\ref{app:implementation} documents the remaining operational details.
+Several boundaries apply throughout. \tool{} targets Python, and its structure model is approximate. Calls are resolved syntactically, dynamic dispatch stays unresolved, and the two-hop neighborhood is a heuristic rather than a semantic slice; because import targets outside the repository are traversed, widely imported standard-library modules act as hubs at the second hop and can make the neighborhood broad. The stagnation monitor counts an observation as new by its identity, which includes the probe parameters, so a slightly reworded quote counts as new evidence. Scores and dissimilarities are heuristics, not probabilities. The fixed candidate pool bounds recall, and retaining every observation does not bound the size of later requests. Finally, a reset preserves observations but not the interpretations attached to pruned hypotheses. %Appendix~\ref{app:implementation} documents the remaining operational details.
 
 \section{Study Design}\label{sec:study}
 The study asks how the retention policy of a localization agent affects its rankings, its use of resources and the investigation it actually carries out. It does not ask whether \tool{} outperforms other localizers. This goal, together with the way \tool{} produces its output, shaped three decisions that run through the design. We explain them first and then describe the workflows, subjects, runtime and measures.
 
 \subsection{Design Rationale}\label{sec:rationale}
-\emph{Comparing policies within one implementation.} A comparison of \tool{} against external agents would confound the context policy with differences in tools, prompts, navigation and candidate retrieval, any of which can affect localization accuracy as much as the policy itself. Because \tool{} expresses every workflow as a configuration of the same controller rather than as separate code (Appendix~\ref{app:code-correspondence}), the workflows share grounding, probe execution, scoring, excerpt construction, role instructions and ranking, and they differ only in what requests show and what resets do. The comparison is therefore a controlled contrast of context policies. The price is that it says nothing about competitiveness with complete localization systems, a question we leave to future work.
+\emph{Comparing policies within one implementation.} A comparison of \tool{} against external agents would confound the context policy with differences in tools, prompts, navigation and candidate retrieval, any of which can affect localization accuracy as much as the policy itself. Because \tool{} expresses every workflow as a configuration of the same controller rather than as separate code, the workflows share grounding, probe execution, scoring, excerpt construction, role instructions and ranking, and they differ only in what requests show and what resets do. The comparison is therefore a controlled contrast of context policies. The price is that it says nothing about competitiveness with complete localization systems, a question we leave to future work.
 
 \emph{Pairing on issues.} Localization difficulty can be expected to vary far more between issues than between context policies, so we run every workflow on every issue with each LLM and compare workflows issue by issue. Pairing removes issue difficulty from each contrast and lets us report exactly which issues a workflow gains or loses relative to another, instead of only comparing aggregate rates.
 
@@ -480,11 +568,11 @@ Investigators receive the public report and the pre-fix source. The reference pa
 \subsection{LLMs, Budget and Evidence}\label{sec:runtime}
 \emph{LLMs.} We use two open code LLMs from different model families, Qwen2.5-Coder-7B-Instruct~\citep{qwen25coder2024} and DeepSeek-Coder-6.7B-Instruct~\citep{deepseekcoder2024}. Open checkpoints can be pinned to exact commits and run locally, which keeps the study reproducible and free of the silent updates of hosted APIs, and local inference gives exact token accounting under our own backend. Models of this size are also the setting in which context management should matter most: their effective context is short and their tolerance for long, noisy inputs is limited, so if forgetting helps anywhere, it should help here. Using two families lets us see whether a result depends on the model. Each model runs on one NVIDIA A30 GPU (24\,GB) in BF16; the four roles take turns and are not four concurrent models.
 
-\emph{Budget.} Each investigation has a cumulative ceiling of 32,000 input-plus-output tokens and at most 16 attempts. The per-request limit of 16,384 tokens matches the 16K context window of the DeepSeek checkpoint, so both models face the same request limit, and generation is capped at 1,536 output tokens per request. The ceilings were chosen so that context pressure is real and the reset policy has room to act. The token ceiling is binding in practice, since mean consumption lies between 27,500 and 30,000 tokens for every workflow (Section~\ref{sec:rq3}), and 16 attempts leave room for several resets after the monitor's earliest opportunity at round $n_0=4$. Invalid generations consume their actual tokens. Sampling uses temperature 0.2, top-$p$ 0.95 and top-$k$ 50, which keeps the structured output close to deterministic. The study settings override some library defaults, which Appendix~\ref{app:configuration-catalog} lists in Table~\ref{tab:defaults}.
+\emph{Budget.} Each investigation has a cumulative ceiling of 32,000 input-plus-output tokens and at most 16 attempts. The per-request limit of 16,384 tokens matches the 16K context window of the DeepSeek checkpoint, so both models face the same request limit, and generation is capped at 1,536 output tokens per request. The ceilings were chosen so that context pressure is real and the reset policy has room to act. The token ceiling is binding in practice, since mean consumption lies between 27,500 and 30,000 tokens for every workflow (Section~\ref{sec:rq3}), and 16 attempts leave room for several resets after the monitor's earliest opportunity at round $n_0=4$. Invalid generations consume their actual tokens. Sampling uses temperature 0.2, top-$p$ 0.95 and top-$k$ 50, which keeps the structured output close to deterministic. The study settings override some library defaults.
 
 \emph{Evidence.} All evaluated probes are source or AST checks. Executing tests would require a reproduced environment for every issue, and the SWE-bench tests that expose each failure were written together with the fix, so registering them would leak the target. Static checks, in contrast, are deterministic, inexpensive and available for every issue, which gives all workflows the same evidence channel. The consequence is that every assessment in the study establishes a static fact rather than an execution-based causal validation, and the execution-based stop of Algorithm~\ref{alg:controller} never fires.
 
-\emph{Runtime and provenance.} The evaluated runtime is the frozen v12 release of 20 October 2026, and each investigation uses seed 1. We spent our budget on issues and models rather than on repeated sampling, which means that the study cannot separate workflow effects from sampling variation within an issue; we report exact discordances and descriptive intervals for this reason. Of the 400 predictions, 132 Qwen records were imported from an earlier collection under the same frozen protocol after identity validation, and 268 were newly collected; no record was regenerated or counted twice. A manifest records the selection and protocol digests, and Appendix~\ref{app:reproduction} records the model and dataset pins. Archived finalization verified 400 investigation and 100 control records on 25 October 2026. Later hardening of the checker added protocol, revision and shard-identity checks, and an inspection of the saved configurations found them consistent with those identities, although the raw contents were not revalidated in full under the hardened checker.
+\emph{Runtime and provenance.} The evaluated runtime is the frozen v12 release of 20 October 2026, and each investigation uses seed 1. We spent our budget on issues and models rather than on repeated sampling, which means that the study cannot separate workflow effects from sampling variation within an issue; we report exact discordances and descriptive intervals for this reason. Of the 400 predictions, 132 Qwen records were imported from an earlier collection under the same frozen protocol after identity validation, and 268 were newly collected; no record was regenerated or counted twice. A manifest records the selection and protocol digests. Archived finalization verified 400 investigation and 100 control records. Later hardening of the checker added protocol, revision and shard-identity checks, and an inspection of the saved configurations found them consistent with those identities, although the raw contents were not revalidated in full under the hardened checker.
 
 \emph{A known defect.} The frozen behavior transformation has a prompt-growth defect: repeated unresolved ambiguities can be appended to the behavior model and displayed again. The richer requests show these duplicates, whereas the observation-only view omits the field. We have not quantified how often the defect occurs or how it affects accuracy. A regression-tested correction exists, but it is outside the evaluated runtime and contributes no inference results to this paper.
 
@@ -499,7 +587,7 @@ File measures use $M=50$ and function measures $M=48$. Class-only entries do not
 
 \emph{Process and resource measures.} For RQ2 and RQ4 we count the runs that end with a nonempty hypothesis pool, the runs with at least one reset and the total and mean number of resets, and, for DeepSeek, the accepted and invalid responses and hypothesis events recorded in the audit logs. For RQ3 we report actual tokens and elapsed seconds. Resource figures cover the calls within each completed investigation; they exclude interrupted or retried attempts, setup, energy and developer effort. Because the two LLMs use different tokenizers, token counts are comparable within a model but not across models.
 
-\emph{Analysis.} The per-issue outcome of interest is binary, whether a patch file appears first, so we report paired file Top-1 effects as full adaptive minus comparator in percentage points (pp), together with the number of issues that each side alone localizes. Issues from the same repository share code, conventions and reporting style and are therefore not independent. We quantify uncertainty with 95\% repository-cluster bootstrap intervals that resample the twelve repositories with replacement while keeping all their issues~\citep{efron1993,clusterbootstrap2007}, using 2,000 draws and Python random seed 20261024. The intervals are unadjusted and descriptive. We do not perform significance tests: the preference for the observation-only view emerged after we had seen the outcomes, and testing a hypothesis formed by inspecting the same data would overstate the evidence. The reset-exposure and paired pool analyses were likewise added during revision and are descriptive. All tables are rebuilt from the saved scores by the analysis script described in Appendix~\ref{app:reproduction}.
+\emph{Analysis.} The per-issue outcome of interest is binary, whether a patch file appears first, so we report paired file Top-1 effects as full adaptive minus comparator in percentage points (pp), together with the number of issues that each side alone localizes. Issues from the same repository share code, conventions and reporting style and are therefore not independent. We quantify uncertainty with 95\% repository-cluster bootstrap intervals that resample the twelve repositories with replacement while keeping all their issues~\citep{efron1993,clusterbootstrap2007}, using 2,000 draws and Python random seed 20261024. The intervals are unadjusted and descriptive. We do not perform significance tests: the preference for the observation-only view emerged after we had seen the outcomes, and testing a hypothesis formed by inspecting the same data would overstate the evidence. The reset-exposure and paired pool analyses were likewise added during revision and are descriptive. All tables are rebuilt from the saved scores by the analysis script in the source code~\cite{repo-morphfl}.
 
 \section{Results}\label{sec:results}
 We report the results by research question. Throughout, ``Qwen'' and ``DeepSeek'' denote the two LLMs and all counts refer to the fixed sample of 50 issues.
@@ -707,16 +795,9 @@ MDE research has localized faults in Simulink models and model transformations~\
 \section{Conclusion}\label{sec:conclusion}
 We set out to ask whether forgetting helps an LLM agent localize faults, and we built \tool{} so that the question could be asked precisely: observations, hypotheses and dialogue live in separate runtime models, a reset can clear one while preserving another, and every request is a view of explicit state. On a complete, paired study of 400 investigations with two LLMs and 100 retrieval controls, the answer was not the one the design anticipated. Resetting the dialogue when the investigation stagnated, or on a fixed schedule, did not localize a single additional issue at rank one compared with continuous context. Showing the investigator only its observations, and neither its hypotheses nor its dialogue, raised Qwen's file Top-1 from 42\% to 50\% and turned DeepSeek investigations that almost never left a hypothesis behind into ones that nearly always did, although it took considerably longer.
 
-Two lessons follow. For agent design, what a request shows appears to matter more than when its history is cleared. For evaluation, file rankings alone can hide failed investigations behind a retrieval fallback, so reset exposure, grounded output, function hits and resource use should be reported alongside accuracy. The observation-only result is post hoc and confounded by bundled changes and a known defect; confirming it, and isolating which part of the view is responsible, requires a corrected runtime, factor-isolating designs and independent subjects. We hope the architecture and the replication package make those experiments straightforward to run.
+% Two lessons follow. For agent design, what a request shows appears to matter more than when its history is cleared. For evaluation, file rankings alone can hide failed investigations behind a retrieval fallback, so reset exposure, grounded output, function hits and resource use should be reported alongside accuracy. The observation-only result is post hoc and confounded by bundled changes and a known defect; confirming it, and isolating which part of the view is responsible, requires a corrected runtime, factor-isolating designs and independent subjects. We hope the architecture and the replication package make those experiments straightforward to run.
 
-\appendix
-\section{Implementation Details}\label{app:implementation}
-This appendix documents the operational details of the prototype that the main text summarizes. Paths are relative to \code{src/morph_fl/}.
-
-\subsection{Code Correspondence}\label{app:code-correspondence}
-A reader who wants to check a claim about \tool{} against its code needs to know where each step of the algorithm lives. The prototype is a Python package, \code{morph_fl}, and Table~\ref{tab:impl} maps each line group of Algorithm~\ref{alg:controller} and each operation of Table~\ref{tab:operations} to the function that realizes it. All workflows of Table~\ref{tab:variants} run through the same controller, \code{LocalizationController.run} in \code{search/controller.py}; a workflow is a configuration object (\code{search/config.py}), not separate code. The observation-only view, for example, is the configuration \code{forgetting="stateless", model_memory=False}: the controller still calls \textsc{Project} but replaces the projected view with the report and the list of accessible observations before sending the request, and it rebuilds each request from scratch instead of appending to a dialogue.
-
-\begin{table*}[width=\FullWidth,pos=!htbp]
+\begin{table}[width=\FullWidth,pos=!htbp]
 \caption{Where each step of Algorithm~\ref{alg:controller} is realized in the implementation. Paths are relative to \code{src/morph_fl/}; all steps execute inside \code{LocalizationController.run} (\code{search/controller.py}).}\label{tab:impl}
 \centering\small\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.1}
@@ -735,105 +816,116 @@ Algorithm lines & Step & Implementation & Invariant or check\\\midrule
 \ref{alg:reset} & Reset & reset branch of the controller; \code{select_portfolio} & I4: runtime assertion on observation identifiers\\
 \ref{alg:rank} & \textsc{Rank} & ranking construction at the end of \code{run} & BM25 fallback for files\\
 \bottomrule\end{tabular}
-\end{table*}
+\end{table}
+
+\appendix
+\section{Implementation Details}\label{app:implementation}
+The working repository identifies \url{https://github.com/ai4se4ai-lab/MORPH-FL} as the project location. This appendix documents the operational details of the prototype that the main text summarizes. Paths are relative to \code{src/morph_fl/}.
+
+% \subsection{Code Correspondence}\label{app:code-correspondence}
+
+A reader who wants to check a claim about \tool{} against its code needs to know where each step of the algorithm lives. The prototype is a Python package, \code{morph_fl}, and Table~\ref{tab:impl} maps each line group of Algorithm~\ref{alg:controller} and each operation of Table~\ref{tab:operations} to the function that realizes it. All workflows of Table~\ref{tab:variants} run through the same controller, \code{LocalizationController.run} in \code{search/controller.py}; a workflow is a configuration object (\code{search/config.py}), not separate code. The observation-only view, for example, is the configuration \code{forgetting="stateless", model_memory=False}: the controller still calls \textsc{Project} but replaces the projected view with the report and the list of accessible observations before sending the request, and it rebuilds each request from scratch instead of appending to a dialogue.
+
 
 \emph{Data model and integrity.} The metamodel of Fig.~\ref{fig:metamodel} is implemented in \code{domain/models.py} as the dataclasses \code{BehavioralModel}, \code{SystemModel}, \code{Relation}, \code{SourceLocation}, \code{FaultHypothesis}, \code{Prediction}, \code{Probe}, \code{Evidence} (an observation) and \code{Assessment}, with a \code{Status} enumeration holding the values observed, derived and conjectured. Dataclass annotations are not enforced at runtime, so I2--I4 rest on explicit checks: insertion checks in \code{EvidenceLedger}, digest comparisons in the controller, and a Python assertion after every reset that the set of observation identifiers is unchanged. Every request and response is stored as a content-addressed artifact, and a hash-linked audit log records each step, so a run can be replayed and inspected after the fact.
 
-\emph{Checking the paper against the code.} Two scripts in the replication package check the running example of Table~\ref{tab:trace} and the reset arithmetic of Table~\ref{tab:synthetic} against the implementation, so the worked examples in this paper are executable rather than merely illustrative.
 
-\subsection{Realization of the Ledger and Reset}\label{app:realization}
-Two details complete the mapping of Table~\ref{tab:impl}. The ledger rejects a changed observation under an existing identifier, except for the identifier of the originating probe, and nested result dictionaries are not deeply immutable. The reset itself combines \code{select_portfolio} with the controller's reset branch, which clears the role sessions and the monitor window.
 
-\subsection{Structure Extraction and Requests}
-Structure extraction skips symbolic links, files whose names start with \code{test_}, and the directories \code{tests}, \code{test}, \code{.git}, \code{venv}, \code{.venv}, \code{__pycache__} and \code{node_modules}. A file with a syntax error stays in the source map with a diagnostic but contributes no symbols or relations. Import relations and syntactically resolved calls are marked resolved even when their target lies outside the repository. \textsc{Expand} traverses such targets but returns only repository files, so two files that import the same external module become neighbors at the second hop.
+\section*{Declaration on the Use of AI}
+Generative AI tools such as Claude Sonnet 5.5 were used to assist with organizing the repository code and checking the manuscript for grammatical errors. The author reviewed the generated suggestions and takes full responsibility for the accuracy and integrity of all claims, proofs, references, and the final manuscript.
 
-Each excerpt holds 40 numbered lines, capped at 4,500 characters. When the report names a function of the file, the excerpt starts at that function's body, after any docstring; otherwise it is centered on a stack-trace line for the file, if the report gives one, and else on the line with the greatest identifier overlap with the report. The relations shown are the first twelve import, call or data-flow relations, in extraction order, whose source file is displayed. A proposal's file must be displayed, but its line need only exist in the file. Requests also carry the revision, the identifiers of registered procedures and a fixed instruction to recheck recorded contradictions and to quote numbered source.
+% \emph{Checking the paper against the code.} Two scripts in the replication package check the running example of Table~\ref{tab:trace} and the reset arithmetic of Table~\ref{tab:synthetic} against the implementation, so the worked examples in this paper are executable rather than merely illustrative.
 
-\subsection{Grounding, Identity and Reuse}
-The proposed line defaults to 1. The enclosing symbol is the narrowest class or function whose line range contains the line, so a location inside a class but outside its methods yields a class-only entry. A prediction given as a plain string defaults to the predicate \code{source_contains} with expected value true. Hypothesis identity hashes the file, the case-folded mechanism and the probe kind, so the same mechanism checked by two probe kinds yields two hypotheses. Logical probe identity hashes the hypothesis identity, the kind and the parameters but not the prediction. The physical cache key is the kind, file and parameters, and an observation's identity additionally covers the file digest, the procedure and the result. Handled logical probes survive resets, so changing only a prediction does not cause a probe to run again. Assessment records contain the hypothesis and observation identifiers but no prediction or probe identifier; recovering the exact prediction requires the ordered proposal artifacts in the audit log.
+% \subsection{Realization of the Ledger and Reset}\label{app:realization}
+% Two details complete the mapping of Table~\ref{tab:impl}. The ledger rejects a changed observation under an existing identifier, except for the identifier of the originating probe, and nested result dictionaries are not deeply immutable. The reset itself combines \code{select_portfolio} with the controller's reset branch, which clears the role sessions and the monitor window.
 
-\subsection{Probe Ordering}\label{app:ordering}
-For a probe $p$ of hypothesis $h_p$, let $\alpha(p)$ count the other live hypotheses that, when $p$ was proposed, had a prediction whose predicate or expected value differs from $p$'s prediction. Probes in a round run in decreasing order of
-\begin{equation}\label{eq:utility}
-U(p)=\frac{q(p)\Bigl(\max\{1,\alpha(p)\}+\sum_{h'\in H\setminus\{h_p\}}D(h_p,h')\Bigr)}{\max\{10^{-3},c(p)\}},
-\end{equation}
-with ties broken by identifier. The reliability weight $q(p)$ is 0.9 for a source quote and 0.7 otherwise, and the estimated cost $c(p)$ is 1 for static probes and 30 for tests, traces and counterfactuals. Both are chosen ordering parameters. Because $\alpha(p)$ is captured as proposals are processed, an earlier proposal does not count an alternative introduced later in the same response. Probes stopped by the probe or time ceiling are not marked as handled.
+% \subsection{Structure Extraction and Requests}
+% Structure extraction skips symbolic links, files whose names start with \code{test_}, and the directories \code{tests}, \code{test}, \code{.git}, \code{venv}, \code{.venv}, \code{__pycache__} and \code{node_modules}. A file with a syntax error stays in the source map with a diagnostic but contributes no symbols or relations. Import relations and syntactically resolved calls are marked resolved even when their target lies outside the repository. \textsc{Expand} traverses such targets but returns only repository files, so two files that import the same external module become neighbors at the second hop.
 
-\subsection{Assessment Rules}
-For \code{source_contains}, the observed value is the result's \code{matched} field, whatever the probe kind, and the weight is 0.25; an AST probe paired with this predicate therefore receives source-presence scope. For \code{ast_matches} on an AST query, the value is \code{matched} and the weight is 1. For \code{exit_code}, \code{test_fails} and \code{output_contains} on a test, trace or counterfactual, and for \code{counterfactual_changes_outcome} on a counterfactual, the value comes from the procedure's return code or output, and the weight is 2. Any other combination is inconclusive. AST matching compares against the unparsed node text, which normalizes quotes and spacing.
+% Each excerpt holds 40 numbered lines, capped at 4,500 characters. When the report names a function of the file, the excerpt starts at that function's body, after any docstring; otherwise it is centered on a stack-trace line for the file, if the report gives one, and else on the line with the greatest identifier overlap with the report. The relations shown are the first twelve import, call or data-flow relations, in extraction order, whose source file is displayed. A proposal's file must be displayed, but its line need only exist in the file. Requests also carry the revision, the identifiers of registered procedures and a fixed instruction to recheck recorded contradictions and to quote numbered source.
 
-\subsection{Reset Conditions and Variants}\label{app:reset}
-Besides the conditions of Eq.~\eqref{eq:reset}, the monitor requires that the window's token total reach the reserve $\kappa_0$ and, optionally, that the consumed budget fraction $1-B_{\mathrm{rem}}/B_{\mathrm{tot}}$ reach a threshold $\phi$. With the default $\phi=0$, the second condition always holds. The repetition fraction $u_t$ divides by the number of the round's validly grounded probes, and duplicates within one response do not count against each other. The fixed-reset variant resets after every third attempt, provided that attempt was accepted, and applies none of the monitor's conditions.
+% \subsection{Grounding, Identity and Reuse}
+% The proposed line defaults to 1. The enclosing symbol is the narrowest class or function whose line range contains the line, so a location inside a class but outside its methods yields a class-only entry. A prediction given as a plain string defaults to the predicate \code{source_contains} with expected value true. Hypothesis identity hashes the file, the case-folded mechanism and the probe kind, so the same mechanism checked by two probe kinds yields two hypotheses. Logical probe identity hashes the hypothesis identity, the kind and the parameters but not the prediction. The physical cache key is the kind, file and parameters, and an observation's identity additionally covers the file digest, the procedure and the result. Handled logical probes survive resets, so changing only a prediction does not cause a probe to run again. Assessment records contain the hypothesis and observation identifiers but no prediction or probe identifier; recovering the exact prediction requires the ordered proposal artifacts in the audit log.
 
-Table~\ref{tab:synthetic} checks the reset conditions on the running example with the library defaults. Four accepted rounds each consume 512 tokens. The first yields two observations, and the next three yield none and propose only executed checks, so each recent sample is $(g_t,u_t,d_t,\kappa_t)=(0,1,1,512)$. The 16,000-token budget is the library default, separate from the study's 32,000-token ceiling.
+% \subsection{Probe Ordering}\label{app:ordering}
+% For a probe $p$ of hypothesis $h_p$, let $\alpha(p)$ count the other live hypotheses that, when $p$ was proposed, had a prediction whose predicate or expected value differs from $p$'s prediction. Probes in a round run in decreasing order of
+% \begin{equation}\label{eq:utility}
+% U(p)=\frac{q(p)\Bigl(\max\{1,\alpha(p)\}+\sum_{h'\in H\setminus\{h_p\}}D(h_p,h')\Bigr)}{\max\{10^{-3},c(p)\}},
+% \end{equation}
+% with ties broken by identifier. The reliability weight $q(p)$ is 0.9 for a source quote and 0.7 otherwise, and the estimated cost $c(p)$ is 1 for static probes and 30 for tests, traces and counterfactuals. Both are chosen ordering parameters. Because $\alpha(p)$ is captured as proposals are processed, an earlier proposal does not count an alternative introduced later in the same response. Probes stopped by the probe or time ceiling are not marked as handled.
 
-\begin{table}[pos=!htbp]
-\caption{Constructed reset calculation for the running example.}\label{tab:synthetic}
-\centering\small
-\begin{tabular}{@{}p{.41\columnwidth}p{.52\columnwidth}@{}}\toprule
-Condition or quantity & Value and check\\\midrule
-Accepted rounds, window & $n=4\ge n_0=4$; $|\Omega|=3=W$\\
-Budget total, remaining & $B_{\mathrm{tot}}=16{,}000$; $B_{\mathrm{rem}}=13{,}952$\\
-Consumed fraction & $0.128\ge\phi=0$\\
-Window tokens & $3\times512=1{,}536\ge\kappa_0=256$\\
-Mean gain & $\bar g=0\le\theta_g=0$\\
-Repetition or diversity & $\bar u=1\ge0.5$ holds; $\bar d=1<0.5$ fails\\
-Restart estimate & $\max(256,\lfloor512/2\rfloor)=256$\\
-Affordability & $13{,}952>256+256$\\
-\bottomrule\end{tabular}
-\end{table}
+% \subsection{Assessment Rules}
+% For \code{source_contains}, the observed value is the result's \code{matched} field, whatever the probe kind, and the weight is 0.25; an AST probe paired with this predicate therefore receives source-presence scope. For \code{ast_matches} on an AST query, the value is \code{matched} and the weight is 1. For \code{exit_code}, \code{test_fails} and \code{output_contains} on a test, trace or counterfactual, and for \code{counterfactual_changes_outcome} on a counterfactual, the value comes from the procedure's return code or output, and the weight is 2. Any other combination is inconclusive. AST matching compares against the unparsed node text, which normalizes quotes and spacing.
 
-The library also supports an independent-role configuration, which the study does not evaluate. In it, each role has its own hypothesis pool, behavior model and accessible observations, while the probe cache is shared. A reset prunes every pool and clears every dialogue. Handled-probe filtering is disabled in this configuration, one progress window collects the samples of all roles, and an observation reused from another role's check counts as new for the receiving role's progress sample.
+% \subsection{Reset Conditions and Variants}\label{app:reset}
+% Besides the conditions of Eq.~\eqref{eq:reset}, the monitor requires that the window's token total reach the reserve $\kappa_0$ and, optionally, that the consumed budget fraction $1-B_{\mathrm{rem}}/B_{\mathrm{tot}}$ reach a threshold $\phi$. With the default $\phi=0$, the second condition always holds. The repetition fraction $u_t$ divides by the number of the round's validly grounded probes, and duplicates within one response do not count against each other. The fixed-reset variant resets after every third attempt, provided that attempt was accepted, and applies none of the monitor's conditions.
 
-\subsection{Termination and Output}\label{app:termination}
-A new attempt requires at least 64 remaining tokens, and the probe and time ceilings are tested before each attempt and between probes. The controller does not impose a hard deadline on an LLM call. The execution-based stop requires support for the leading hypothesis from at least two distinct registered procedure identifiers, nonempty assumptions and no contradiction. It does not filter by assessment scope, and because it inspects the pool as it was before a reset in the same round, it sees hypotheses that the reset has just pruned, although the leading hypothesis itself is never pruned. The output's abstention flag is cleared by any supporting execution-based assessment in the run, even for a pruned or non-leading hypothesis, and the confidence field is always empty. Neither the stop nor the flag certifies the leading location. In the \code{no_probes} variant, the $j$-th proposal of a response receives the score $\max(\mathrm{score},0.01(4-j))$ for $j=0,\ldots,3$. A function ranking keeps the first occurrence of each symbol and may contain class-only entries, which exact-function scoring must keep apart from functions. Artifact digests and a hash-linked audit log provide integrity and provenance, not a proof of diagnostic correctness.
+% Table~\ref{tab:synthetic} checks the reset conditions on the running example with the library defaults. Four accepted rounds each consume 512 tokens. The first yields two observations, and the next three yield none and propose only executed checks, so each recent sample is $(g_t,u_t,d_t,\kappa_t)=(0,1,1,512)$. The 16,000-token budget is the library default, separate from the study's 32,000-token ceiling.
 
-\subsection{Library Defaults and Configuration Scope}\label{app:configuration-catalog}
-Table~\ref{tab:defaults} lists the library defaults. The study settings of Section~\ref{sec:runtime} override the ceilings; all other values apply as listed. The library also provides controls outside this article, including \artifactpath{context_only}, \artifactpath{single_hypothesis}, \artifactpath{no_mde} and \artifactpath{independent_agents}; their implementation is not performance evidence.
+% \begin{table}[pos=!htbp]
+% \caption{Constructed reset calculation for the running example.}\label{tab:synthetic}
+% \centering\small
+% \begin{tabular}{@{}p{.41\columnwidth}p{.52\columnwidth}@{}}\toprule
+% Condition or quantity & Value and check\\\midrule
+% Accepted rounds, window & $n=4\ge n_0=4$; $|\Omega|=3=W$\\
+% Budget total, remaining & $B_{\mathrm{tot}}=16{,}000$; $B_{\mathrm{rem}}=13{,}952$\\
+% Consumed fraction & $0.128\ge\phi=0$\\
+% Window tokens & $3\times512=1{,}536\ge\kappa_0=256$\\
+% Mean gain & $\bar g=0\le\theta_g=0$\\
+% Repetition or diversity & $\bar u=1\ge0.5$ holds; $\bar d=1<0.5$ fails\\
+% Restart estimate & $\max(256,\lfloor512/2\rfloor)=256$\\
+% Affordability & $13{,}952>256+256$\\
+% \bottomrule\end{tabular}
+% \end{table}
 
-\begin{table*}[width=\FullWidth,pos=!htbp]
-\caption{Library defaults. All values are chosen, not tuned or calibrated; study settings override some of them.}\label{tab:defaults}
-\centering\small
-\begin{tabular}{@{}p{.31\textwidth}p{.19\textwidth}p{.30\textwidth}p{.12\textwidth}@{}}\toprule
-Parameter & Default & Role & Module\\\midrule
-Attempt / token / probe / time ceilings & 12 / 16,000 / 48 / 3,600\,s & Cumulative limits & config\\
-Portfolio bound $m$ / pool size / files per request & 3 / 20 / 4 & Visible hypotheses and files & config\\
-Seed files / neighborhood hops & 5 / 2 & Candidate preparation & controller, pipeline\\
-Excerpt lines / characters / relations & 40 / 4,500 / 12 & Request excerpts & config, controller\\
-Proposals per response / admission floor & 4 / 64 tokens & Proposal processing; loop admission & controller\\
-$W$, $n_0$, $\kappa_0$, $\phi$ & 3, 4, 256, 0 & Window, rounds, reserve, consumed fraction & config\\
-$\theta_g$, $\theta_u$, $\theta_d$ & 0, 0.5, 0.5 & Gain, repetition, diversity thresholds & config\\
-Fixed reset interval & 3 attempts & \code{fixed_reset} variant & config\\
-Dissimilarity weights (words / file) & 0.6 / 0.4 & Eq.~\eqref{eq:distance} & policies\\
-Probe reliability $q$ (source quote / other) & 0.9 / 0.7 & Eq.~\eqref{eq:utility} & pipeline\\
-Probe cost $c$ (static / execution) & 1 / 30; floor $10^{-3}$ & Eq.~\eqref{eq:utility} & pipeline, policies\\
-Assessment weight $w$ & 0.25 / 1 / 2 & Eq.~\eqref{eq:score}; inconclusive 0 & pipeline\\
-\code{no_probes} proposal scores & $0.01(4-j)$, $j=0,\ldots,3$ & Proposal-order scores & controller\\
-\bottomrule\end{tabular}
-\end{table*}
+% The library also supports an independent-role configuration, which the study does not evaluate. In it, each role has its own hypothesis pool, behavior model and accessible observations, while the probe cache is shared. A reset prunes every pool and clears every dialogue. Handled-probe filtering is disabled in this configuration, one progress window collects the samples of all roles, and an observation reused from another role's check counts as new for the receiving role's progress sample.
 
-\section{Evidence and Reproduction Map}\label{app:reproduction}
-All empirical tables derive from the fixed study under \artifactpath{experiments/pilot/results/analysis/}; paths keep their original collection identifiers. The inputs are \artifactpath{scores.csv}, \artifactpath{summary.json}, \artifactpath{controls.json}, \artifactpath{quality.json}, \artifactpath{completeness.json} and \artifactpath{final-verification.json}, and the selection and protocol identity is recorded in \artifactpath{experiments/pilot/results/pilot.json}. Collection and reuse are documented in \artifactpath{experiments/pilot/README.md}. Together these specify the fifty issue identifiers, the 400 investigation scores and the 100 controls. Earlier benchmark aggregates and other cohorts are not inputs to the tables of this paper.
+% \subsection{Termination and Output}\label{app:termination}
+% A new attempt requires at least 64 remaining tokens, and the probe and time ceilings are tested before each attempt and between probes. The controller does not impose a hard deadline on an LLM call. The execution-based stop requires support for the leading hypothesis from at least two distinct registered procedure identifiers, nonempty assumptions and no contradiction. It does not filter by assessment scope, and because it inspects the pool as it was before a reset in the same round, it sees hypotheses that the reset has just pruned, although the leading hypothesis itself is never pruned. The output's abstention flag is cleared by any supporting execution-based assessment in the run, even for a pruned or non-leading hypothesis, and the confidence field is always empty. Neither the stop nor the flag certifies the leading location. In the \code{no_probes} variant, the $j$-th proposal of a response receives the score $\max(\mathrm{score},0.01(4-j))$ for $j=0,\ldots,3$. A function ranking keeps the first occurrence of each symbol and may contain class-only entries, which exact-function scoring must keep apart from functions. Artifact digests and a hash-linked audit log provide integrity and provenance, not a proof of diagnostic correctness.
 
-From the repository root, \artifactpath{docs/JSS/scripts/analyze_completed_study.mjs} checks every model, workflow, issue and seed key, eligibility, tokens, saved means, controls, reset exposure and paired hit and pool changes. With \code{--write} it emits the six result tables under \artifactpath{docs/JSS/generated/}, which are reproduced verbatim in this paper; otherwise it checks their deterministic reconstruction. It writes \artifactpath{docs/JSS/validation/completed-study-audit.json} with input digests. This is a reconstruction of the score tables, not a fresh validation of raw outputs and signatures, and the original cluster intervals remain tied to their saved report and stated procedure.
+% \subsection{Library Defaults and Configuration Scope}\label{app:configuration-catalog}
+% Table~\ref{tab:defaults} lists the library defaults. The study settings of Section~\ref{sec:runtime} override the ceilings; all other values apply as listed. The library also provides controls outside this article, including \artifactpath{context_only}, \artifactpath{single_hypothesis}, \artifactpath{no_mde} and \artifactpath{independent_agents}; their implementation is not performance evidence.
 
-The frozen protocol SHA-256 is \sourceid{3afba2e46e120a3e35fc585e16ab9ddd474605ec93a5294abd8c618ad740f076}. Model and dataset pins are in \artifactpath{experiments/full/pins.json}. The checkpoint commits are \sourceid{c03e6d358207e414f1eca0bb1891e29f1db0e242} (Qwen) and \sourceid{e5d64addd26a6a1db0f9b863abf6ee3141936807} (DeepSeek), and the dataset commits are \sourceid{6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2} (Lite) and \sourceid{c104f840cc67f8b6eec6f759ebc8b2693d585d4a} (Verified). Large raw archives must be deposited or durably linked. \authoraction{archive exact frozen source/environment, raw predictions and permissible traces, receipts, labels and clean-environment reproduction instructions.}
+% \begin{table*}[width=\FullWidth,pos=!htbp]
+% \caption{Library defaults. All values are chosen, not tuned or calibrated; study settings override some of them.}\label{tab:defaults}
+% \centering\small
+% \begin{tabular}{@{}p{.31\textwidth}p{.19\textwidth}p{.30\textwidth}p{.12\textwidth}@{}}\toprule
+% Parameter & Default & Role & Module\\\midrule
+% Attempt / token / probe / time ceilings & 12 / 16,000 / 48 / 3,600\,s & Cumulative limits & config\\
+% Portfolio bound $m$ / pool size / files per request & 3 / 20 / 4 & Visible hypotheses and files & config\\
+% Seed files / neighborhood hops & 5 / 2 & Candidate preparation & controller, pipeline\\
+% Excerpt lines / characters / relations & 40 / 4,500 / 12 & Request excerpts & config, controller\\
+% Proposals per response / admission floor & 4 / 64 tokens & Proposal processing; loop admission & controller\\
+% $W$, $n_0$, $\kappa_0$, $\phi$ & 3, 4, 256, 0 & Window, rounds, reserve, consumed fraction & config\\
+% $\theta_g$, $\theta_u$, $\theta_d$ & 0, 0.5, 0.5 & Gain, repetition, diversity thresholds & config\\
+% Fixed reset interval & 3 attempts & \code{fixed_reset} variant & config\\
+% Dissimilarity weights (words / file) & 0.6 / 0.4 & Eq.~\eqref{eq:distance} & policies\\
+% Probe reliability $q$ (source quote / other) & 0.9 / 0.7 & Eq.~\eqref{eq:utility} & pipeline\\
+% Probe cost $c$ (static / execution) & 1 / 30; floor $10^{-3}$ & Eq.~\eqref{eq:utility} & pipeline, policies\\
+% Assessment weight $w$ & 0.25 / 1 / 2 & Eq.~\eqref{eq:score}; inconclusive 0 & pipeline\\
+% \code{no_probes} proposal scores & $0.01(4-j)$, $j=0,\ldots,3$ & Proposal-order scores & controller\\
+% \bottomrule\end{tabular}
+% \end{table*}
 
-\section*{Data Availability}
-The working repository identifies \url{https://github.com/ai4se4ai-lab/MORPH-FL} as the project location. Public accessibility and completeness of the evaluated-source and result archive have not been independently established in this revision. Local evidence and analysis are mapped in Appendix~\ref{app:reproduction}. \authoraction{provide the accessible replication-package URL and archival DOI, immutable evaluated code/protocol version, raw predictions and permissible audit traces, label-generation inputs, dependency lock and licenses.} No completed open archival deposit is claimed.
+% \section{Evidence and Reproduction Map}\label{app:reproduction}
+% All empirical tables derive from the fixed study under \artifactpath{experiments/pilot/results/analysis/}; paths keep their original collection identifiers. The inputs are \artifactpath{scores.csv}, \artifactpath{summary.json}, \artifactpath{controls.json}, \artifactpath{quality.json}, \artifactpath{completeness.json} and \artifactpath{final-verification.json}, and the selection and protocol identity is recorded in \artifactpath{experiments/pilot/results/pilot.json}. Collection and reuse are documented in \artifactpath{experiments/pilot/README.md}. Together these specify the fifty issue identifiers, the 400 investigation scores and the 100 controls. Earlier benchmark aggregates and other cohorts are not inputs to the tables of this paper.
 
-\section*{CRediT authorship contribution statement}
-\authoraction{confirm the full author list and each author's applicable CRediT roles.}
+% From the repository root, \artifactpath{docs/JSS/scripts/analyze_completed_study.mjs} checks every model, workflow, issue and seed key, eligibility, tokens, saved means, controls, reset exposure and paired hit and pool changes. With \code{--write} it emits the six result tables under \artifactpath{docs/JSS/generated/}, which are reproduced verbatim in this paper; otherwise it checks their deterministic reconstruction. It writes \artifactpath{docs/JSS/validation/completed-study-audit.json} with input digests. This is a reconstruction of the score tables, not a fresh validation of raw outputs and signatures, and the original cluster intervals remain tied to their saved report and stated procedure.
 
-\section*{Declaration of competing interests}
-\authoraction{provide the verified competing-interest declaration or confirm no competing interests.}
+% The frozen protocol SHA-256 is \sourceid{3afba2e46e120a3e35fc585e16ab9ddd474605ec93a5294abd8c618ad740f076}. Model and dataset pins are in \artifactpath{experiments/full/pins.json}. The checkpoint commits are \sourceid{c03e6d358207e414f1eca0bb1891e29f1db0e242} (Qwen) and \sourceid{e5d64addd26a6a1db0f9b863abf6ee3141936807} (DeepSeek), and the dataset commits are \sourceid{6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2} (Lite) and \sourceid{c104f840cc67f8b6eec6f759ebc8b2693d585d4a} (Verified). Large raw archives must be deposited or durably linked. \authoraction{archive exact frozen source/environment, raw predictions and permissible traces, receipts, labels and clean-environment reproduction instructions.}
 
-\section*{Funding}
-\authoraction{provide funder names, grant numbers and sponsor roles, or confirm no specific funding.}
+% \section*{Data Availability}
+% The working repository identifies \url{https://github.com/ai4se4ai-lab/MORPH-FL} as the project location. Public accessibility and completeness of the evaluated-source and result archive have not been independently established in this revision. 
 
-\Needspace{10\baselineskip}
-\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
-Generative AI tools were used to assist with organizing the repository code and checking the manuscript for grammatical errors. The author reviewed the generated suggestions and takes full responsibility for the accuracy and integrity of all claims, proofs, references, and the final manuscript.
+% \section*{CRediT authorship contribution statement}
+% \authoraction{confirm the full author list and each author's applicable CRediT roles.}
+
+% \section*{Declaration of competing interests}
+% \authoraction{provide the verified competing-interest declaration or confirm no competing interests.}
+
+% \section*{Funding}
+% \authoraction{provide funder names, grant numbers and sponsor roles, or confirm no specific funding.}
+
 
 \bibliographystyle{cas-model2-names}
 \bibliography{references}

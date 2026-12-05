@@ -42,3 +42,6 @@ artifacts/
 /docs/TSE/*.fdb_latexmk
 /docs/TSE/*.synctex.gz
 /docs/TSE/*.xdv
+# Four-cluster fleet (ssh-session.sh / fleet.py): raw fetched outputs stay local, not in git
+hpc/fetched/
+hpc/.ssh/

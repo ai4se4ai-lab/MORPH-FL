@@ -1,0 +1,26 @@
+{
+  "_doc": "Four-cluster fleet config for MORPH-FL (paper-orchestra-hpc / SHIFT pattern). Sessions: `bash hpc/scripts/ssh-session.sh connect all`. Preference for submission weights (Dec 2026): fir and narval first, rorqual second, nibi last (slow priority). Narval GPUs are A100 40GB: 32B models need 2 GPUs there. The older Slurm graph (hpc/slurm/submit.py + hpc/config/cluster.env) is kept for the frozen v12/v5 pipelines.",
+  "username": "mbabaei",
+  "project": "morph-fl",
+  "default_account": "def-mbabaei_gpu",
+  "modules": ["StdEnv/2023", "python/3.11.5", "arrow/24.0.0"],
+  "preferred_weights": "fir=0.4,narval=0.35,rorqual=0.2,nibi=0.05",
+  "clusters": {
+    "fir":     {"enabled": true, "host": "fir.alliancecan.ca",     "gpu_type": "h100", "work": "/scratch/{username}/{project}"},
+    "narval":  {"enabled": true, "host": "narval.alliancecan.ca",  "gpu_type": "a100", "work": "/scratch/{username}/{project}"},
+    "rorqual": {"enabled": true, "host": "rorqual.alliancecan.ca", "gpu_type": "h100", "work": "/scratch/{username}/{project}"},
+    "nibi":    {"enabled": true, "host": "nibi.alliancecan.ca",    "gpu_type": "h100", "work": "/scratch/{username}/{project}"}
+  },
+  "env": {
+    "requirements": "hpc/config/requirements.txt",
+    "setup_commands": ["pip install --no-index --no-deps -e ."]
+  },
+  "sync": {
+    "respect_gitignore": true,
+    "exclude": ["artifacts/", "data/", "datasets/", "hpc/logs/", "hpc/fetched/", "*.ckpt", "*.pt", "*.safetensors", "wandb/", "outputs/", "docs/JSS/*.pdf"],
+    "include": []
+  },
+  "fetch": {
+    "exclude": ["*.ckpt", "*.pt", "*.safetensors"]
+  }
+}

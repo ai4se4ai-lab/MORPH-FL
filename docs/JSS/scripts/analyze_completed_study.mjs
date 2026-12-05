@@ -82,7 +82,7 @@ function expand(rel){
  sourceFiles.push(rel);
  return read(rel).replace(/\\input\{([^}]+)\}/g,(_,name)=>expand('docs/JSS/'+name+(name.endsWith('.tex')?'':'.tex')));
 }
-const manuscript=expand('docs/JSS/main.tex'),bibliography=read('docs/JSS/references.bib');
+const manuscript=expand('docs/JSS/main.tex').replace(/(^|[^\\])%.*$/gm,'$1'),bibliography=read('docs/JSS/references.bib');
 for(const old of ['42.93','46.58','50.36','55.56','63{,}630','99{,}544'])assert.ok(!manuscript.includes(old),'excluded historical result '+old);
 const keys=[...new Set([...manuscript.matchAll(/\\cite\w*\{([^}]+)\}/g)].flatMap(x=>x[1].split(',')))];
 for(const key of keys)assert.ok(new RegExp('@\\w+\\{'+key.trim()+',').test(bibliography),'missing reference '+key);
