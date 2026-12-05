@@ -389,7 +389,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R4-4 | Framework explanation + running example | T+code | M-EXAMPLE, trace script | Script-generated trace matches the figure | ☐ | 1 → 4 | Table 4 trace exists; extend it |
 | R4-5 | ExtractBehavior, Eq. 1 weights, symbols | T+An | M-MATH, E0g | Symbol checklist; E0g table | ◐ | 0 → 4 | ExtractBehavior defined before Alg. 1 (inputs, outputs, replace-not-accumulate, defect); h/h′, S_j, 𝟙[·] defined at first use (8b5a3e1). Eq. 1 weight rationale + E0g sensitivity pending E1 data |
 | R4-6 | Related work taxonomy | T | M-REL | Grouped §8 + Table 12 | ● | 0 → 4 | §8 states per line what it provides / leaves open / what MORPH-FL adds; new §8.6 Positioning names 3 mechanisms claimed as new and the components that are integration only; Table 12 regrouped by line (ii)–(iv) with 6 memory rows |
-| R4-m1 | Organization | T | M-ORG | Merged §2; overlap removed | ☐ | 0 → 4 | |
+| R4-m1 | Organization | T | M-ORG | Merged §2; overlap removed | ◐ | 0 → 4 | §2.1–2.3 merged into one "Background and Motivation" section with paragraph lead-ins (labels kept). Discussion/Threats overlap is removed when both are rewritten with the new results (M-THREATS) |
 | R4-m2 | Visualizations | T+code | W6 figures | 5 generated figures | ☐ | 0 → 4 |  |
 | R4-m3 | Input/Output in the algorithm | T | M-ALG | PDF check | ✔ | 0 → 4 | Algorithm 1 shows Input:/Output: (PDF checked, 8b5a3e1) |
 | R4-m4 | Captions | T | M-CAP | Caption checklist | ◐ | 0 → 4 | Self-contained captions for Fig. 1 (operations and information flow), Tables 1, 2, 3, 5, 9, 12. Results-table captions are rewritten when the tables are regenerated from E1–E7 |
@@ -426,7 +426,7 @@ Infrastructure and release rows:
 | M-ABS | 49 | Rewrite to the confirmed findings only; no ordering claim unless H2 holds; "source-valid proposals"; DeepSeek file-level non-comparability | ☐ |
 | M-CONTRIB | 65, 77-83, 730 | Study first; the instrument validated by E4; artifact with DOI | ☐ |
 | M-TERM | throughout | "context policy"; "Top-1"; "withholds" vs "forgets"; "source-valid"; terminology table in §3.1 | ✔ (definitions inline in §1 and §4.1) |
-| M-ORG | 87-130 | Merge §2.1–2.3 into Background and Motivation | ☐ |
+| M-ORG | 87-130 | Merge §2.1–2.3 into Background and Motivation | ✔ |
 | M-EXAMPLE | 93-127, 484-503 | Numbered listing; step-by-step trace figure; JSON request/response snippet | ◐ numbered listing done; trace figure + JSON snippet pending |
 | M-ARCH | 277, 361 | Distinction from structured-memory agents; what the metamodel guarantees | ✔ |
 | M-MATH | 391-395, 439-453, 580-586 | ExtractBehavior defined before Alg. 1; Eq. 1 rationale + E0g; h, h′, S_j and 𝟙 defined | ◐ (all but Eq. 1/E0g) |
