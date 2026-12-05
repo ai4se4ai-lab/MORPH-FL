@@ -46,9 +46,8 @@ def digest(path):
 
 def locked():
     spec = json.loads((ROOT / "experiments/full/protocol.json").read_text())
-    for relative, expected in spec["source_files"].items():
-        if digest(ROOT / relative) != expected:
-            raise ValueError("Frozen source differs: " + relative)
+    from hpc.ufv.runtime_maintenance import verify_sources
+    verify_sources(ROOT, spec)
     return spec
 
 
@@ -80,9 +79,9 @@ def selected_cases(rows, track, smoke):
     return rows[:1] if smoke else rows
 
 
-def jobs_for(track, smoke):
+def jobs_for(track, smoke, preflight=False):
     if track == "main":
-        return [(v, 6000 if smoke else 32000, None) for v in CORE]
+        return [(v, 6000 if smoke and not preflight else 32000, None) for v in CORE]
     if track == "ablations":
         return [(v, 6000 if smoke else 32000, None) for v in ABLATIONS]
     if track == "budgets":
@@ -98,6 +97,42 @@ def jobs_for(track, smoke):
     if track == "retrieval":
         return [(v, 6000 if smoke else 32000, None) for v in ["bm25", "graph"]]
     raise ValueError(track)
+
+
+def resume_keys(previous, cases, settings, signature):
+    """Validate completed records before allowing them to skip inference."""
+    subjects = {case["instance_id"]: case for case in cases}
+    if len(subjects) != len(cases):
+        raise ValueError("Duplicate prepared case IDs")
+    conditions = set(jobs_for(settings["track"], settings["smoke"],
+                              settings.get("preflight", False)))
+    done = set()
+    for row in previous:
+        case = subjects.get(row["instance_id"])
+        if case is None:
+            raise ValueError("Resume record is outside the selected shard")
+        expected = dict(
+            run_signature=signature,
+            track=settings["track"],
+            seed=settings["seed"],
+            model_id=("deterministic" if settings["track"] == "retrieval"
+                      else settings["model"]["id"]),
+            model_revision=settings["model"]["revision"],
+            repo=case["repo"],
+            revision=case["revision"],
+            report_digest=hashlib.sha256(case["report"].encode()).hexdigest(),
+            source_archive_sha256=case["archive_sha256"],
+        )
+        if any(row.get(key) != value for key, value in expected.items()):
+            raise ValueError("Resume record provenance differs")
+        condition = (row["variant"], row["budget"], row.get("window"))
+        if condition not in conditions:
+            raise ValueError("Unplanned resume condition")
+        key = (row["instance_id"], *condition)
+        if key in done:
+            raise ValueError("Duplicate completed resume record")
+        done.add(key)
+    return done
 
 
 def run(args):
@@ -138,15 +173,22 @@ def run(args):
         smoke=args.smoke,
         protocol_sha256=digest(ROOT / "experiments/full/protocol.json"),
     )
+    if getattr(args, "preflight", False):
+        settings["preflight"] = True
     signature = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
     config = out.with_suffix(".config.json")
     config.parent.mkdir(parents=True, exist_ok=True)
     if config.exists() and json.loads(config.read_text()) != settings:
         raise ValueError("Resume settings changed")
+    if out.exists():
+        with out.open() as completed:
+            done = resume_keys((json.loads(line) for line in completed if line.strip()),
+                               rows, settings, signature)
+    else:
+        done = resume_keys([], rows, settings, signature)
     config.write_text(json.dumps(settings, indent=2) + "\n")
-    previous = read_rows(out) if out.exists() else []
-    done = {(r["instance_id"], r["variant"], r["budget"], r.get("window")) for r in previous}
-    expected = len(rows) * len(jobs_for(args.track, args.smoke))
+    conditions = jobs_for(args.track, args.smoke, settings.get("preflight", False))
+    expected = len(rows) * len(conditions)
     progress = results / "progress"
     progress.mkdir(exist_ok=True)
     (progress / (cell + ".json")).write_text(json.dumps(dict(expected=expected)) + "\n")
@@ -172,7 +214,7 @@ def run(args):
                     + str(clue_path)
                     + " first; this clue may be wrong."
                 )
-            for variant, budget, window in jobs_for(args.track, args.smoke):
+            for variant, budget, window in conditions:
                 key = (case["instance_id"], variant, budget, window)
                 if key in done:
                     continue
@@ -238,6 +280,8 @@ def run(args):
                     initial_clue_path=clue_path,
                     end_to_end_seconds=time.monotonic() - started,
                     backend=backend.metadata if backend else None,
+                    runtime_maintenance_sha256=(digest(ROOT / "experiments/full/runtime_maintenance.json")
+                                                if (ROOT / "experiments/full/runtime_maintenance.json").exists() else None),
                 )
                 # Preserve original prompt/evidence artifacts without shared-filesystem inode amplification.
                 if evidence.exists():
@@ -278,6 +322,18 @@ def model_assets(args):
     spec = pins["models"][args.model]
     target = Path(args.results) / "models" / str(args.model)
     target.parent.mkdir(parents=True, exist_ok=True)
+    reuse = os.environ.get("MORPH_REUSE_RESULTS")
+    if reuse and not target.exists():
+        for receipt in sorted((Path(reuse) / "models").glob("*.pin.json")):
+            cached = json.loads(receipt.read_text())
+            if all(cached.get(k) == spec[k] for k in ("id", "revision")):
+                source = receipt.parent / receipt.name.removesuffix(".pin.json")
+                if source.is_dir():
+                    target.symlink_to(source.resolve(), target_is_directory=True)
+                    (target.parent / (str(args.model) + ".pin.json")).write_text(
+                        json.dumps(spec, indent=2) + "\n"
+                    )
+                    return
     old = Path("/scratch/mbabaei/morph-fl/runs/am-smoke-20261019-012041/results/model")
     if (
         args.model == 0
@@ -296,6 +352,33 @@ def model_assets(args):
     (target.parent / (str(args.model) + ".pin.json")).write_text(json.dumps(spec, indent=2) + "\n")
 
 
+def validate_preflight(rows, spec):
+    """Require genuine inference across the complete six-workflow gate."""
+    if len(rows) != len(CORE) or {r.get("variant") for r in rows} != set(CORE):
+        raise ValueError("Preflight requires exactly one record for every primary workflow")
+    if len({r.get("instance_id") for r in rows}) != 1:
+        raise ValueError("Preflight workflows must use the same subject")
+    workflows = {}
+    for row in rows:
+        if (
+            row.get("model_id") != spec["id"]
+            or row.get("model_revision") != spec["revision"]
+            or row.get("seed") != 1
+            or row.get("budget") != 32000
+            or row.get("track") != "main"
+        ):
+            raise ValueError("Preflight record differs from pinned model/seed/primary budget")
+        if not row.get("input_tokens") or not row.get("output_tokens"):
+            raise ValueError("Preflight requires real inference for " + row["variant"])
+        if row["variant"] in BUDGET_CORE and not row.get("hypotheses"):
+            raise ValueError("Preflight produced no valid hypotheses for " + row["variant"])
+        workflows[row["variant"]] = dict(
+            input_tokens=row["input_tokens"], output_tokens=row["output_tokens"],
+            valid_hypotheses=len(row.get("hypotheses", [])),
+        )
+    return workflows
+
+
 def preflight(args):
     # Independent gate for every model; separate namespace protects preflight provenance.
     args.track = "main"
@@ -307,16 +390,17 @@ def preflight(args):
     run(args)
     path = Path(args.results) / "predictions" / f"preflight__main__m{args.model}__s1__p0.jsonl"
     rows = read_rows(path)
+    pins = json.loads((ROOT / "experiments/full/pins.json").read_text())
+    workflows = validate_preflight(rows, pins["models"][args.model])
     morph = next(r for r in rows if r["variant"] == "morph")
-    if not morph.get("output_tokens") or not morph.get("hypotheses"):
-        raise RuntimeError(
-            "Preflight produced no valid MORPH-FL hypothesis; full evaluation is gated"
-        )
     (Path(args.results) / "models" / (str(args.model) + ".preflight.json")).write_text(
         json.dumps(
             dict(
                 valid_hypotheses=len(morph["hypotheses"]),
                 output_tokens=morph["output_tokens"],
+                budget=morph["budget"],
+                protocol_sha256=digest(ROOT / "experiments/full/protocol.json"),
+                workflows=workflows,
                 complete=True,
             )
         )
@@ -328,12 +412,26 @@ def score(args):
     results = Path(args.results)
     out = results / "scores"
     out.mkdir(exist_ok=True)
+    if args.pattern == "*.jsonl":
+        # Collection also consumes this directory directly. Remove derived
+        # tables whose prediction input no longer exists, including preflights.
+        current = {
+            path.stem for path in (results / "predictions").glob(args.pattern)
+            if not path.name.startswith("preflight__")
+        }
+        for cached in out.glob("*.csv"):
+            if cached.stem not in current:
+                cached.unlink()
     for path in sorted((results / "predictions").glob(args.pattern)):
         if path.name.startswith("preflight__"):
             continue
         dest = out / (path.stem + ".csv")
-        score_predictions(path, results / "data/labels.jsonl", dest)
         original = read_rows(path)
+        if not original:
+            # A failed cell can create a file before its first completed case.
+            dest.unlink(missing_ok=True)
+            continue
+        score_predictions(path, results / "data/labels.jsonl", dest)
         with dest.open() as f:
             rows = list(csv.DictReader(f))
         for row, pred in zip(rows, original):

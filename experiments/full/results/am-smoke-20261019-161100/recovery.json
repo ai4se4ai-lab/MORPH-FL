@@ -1,0 +1,42 @@
+[
+  {
+    "instance_id": "astropy__astropy-12907",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "variant": "morph",
+    "seed": 1,
+    "clue": "astropy/modeling/core.py",
+    "wrong_proxy_lead": true,
+    "first_valid_leader_follows": false,
+    "proxy_recovered": false
+  },
+  {
+    "instance_id": "astropy__astropy-12907",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "variant": "no_forgetting",
+    "seed": 1,
+    "clue": "astropy/modeling/core.py",
+    "wrong_proxy_lead": true,
+    "first_valid_leader_follows": true,
+    "proxy_recovered": false
+  },
+  {
+    "instance_id": "astropy__astropy-12907",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "variant": "fixed_reset",
+    "seed": 1,
+    "clue": "astropy/modeling/core.py",
+    "wrong_proxy_lead": true,
+    "first_valid_leader_follows": false,
+    "proxy_recovered": false
+  },
+  {
+    "instance_id": "astropy__astropy-12907",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "variant": "stateless_summary",
+    "seed": 1,
+    "clue": "astropy/modeling/core.py",
+    "wrong_proxy_lead": true,
+    "first_valid_leader_follows": false,
+    "proxy_recovered": false
+  }
+]

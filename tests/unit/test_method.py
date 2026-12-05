@@ -60,6 +60,20 @@ class MethodTests(unittest.TestCase):
         self.assertEqual(model.status, "conjectured")
         self.assertTrue(complaint_to_contract("unclear").ambiguities)
 
+    def test_t1_repeated_empty_responses_do_not_grow_ambiguities(self):
+        model = complaint_to_contract("unclear")
+        unresolved = model.ambiguities[0]
+        for _ in range(16):
+            model = complaint_to_contract(
+                "unclear",
+                {
+                    "ambiguities": model.ambiguities + ["Needs a runtime trace"] * 2,
+                    "hypotheses": [],
+                },
+            )
+            self.assertEqual(model.ambiguities, [unresolved, "Needs a runtime trace"])
+            self.assertEqual(model.status, "conjectured")
+
     def test_t2_records_calls_data_flow_and_source_versions(self):
         kinds = {r.kind for r in self.system.relations}
         self.assertTrue({"calls", "imports", "reads", "writes", "data_flows_to"} <= kinds)
@@ -117,6 +131,14 @@ class MethodTests(unittest.TestCase):
         a = evidence_update(h, p, e)
         self.assertEqual(a.verdict, "supports")
         self.assertEqual(a.scope, "static_structure_only")
+
+    def test_ast_probe_rejects_non_object_query(self):
+        _, probe = synthesize(self.item(), self.system)
+        for query in ("Call", None, [], 42, True):
+            with self.subTest(query=query):
+                malformed = replace(probe, kind="ast_query", parameters=dict(line=4, query=query))
+                with self.assertRaisesRegex(ValueError, "AST query must be an object"):
+                    self.executor.execute(malformed)
 
     def test_dynamic_without_sandbox_is_inconclusive(self):
         h, p = synthesize(self.item(), self.system)

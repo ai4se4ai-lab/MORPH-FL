@@ -1,0 +1,452 @@
+[
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "no_forgetting",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "no_forgetting",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "no_forgetting",
+    "metric": "tokens",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "fixed_reset",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "fixed_reset",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "fixed_reset",
+    "metric": "tokens",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "stateless_summary",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "stateless_summary",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "stateless_summary",
+    "metric": "tokens",
+    "delta": 768.0,
+    "ci95": [
+      768.0,
+      768.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "agentless_adapted",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "agentless_adapted",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "agentless_adapted",
+    "metric": "tokens",
+    "delta": -822.0,
+    "ci95": [
+      -822.0,
+      -822.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "rgfl_adapted",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "rgfl_adapted",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Lite",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "rgfl_adapted",
+    "metric": "tokens",
+    "delta": -1055.0,
+    "ci95": [
+      -1055.0,
+      -1055.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "no_forgetting",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "no_forgetting",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "no_forgetting",
+    "metric": "tokens",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "fixed_reset",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "fixed_reset",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "fixed_reset",
+    "metric": "tokens",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "stateless_summary",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "stateless_summary",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "stateless_summary",
+    "metric": "tokens",
+    "delta": 768.0,
+    "ci95": [
+      768.0,
+      768.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "agentless_adapted",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "agentless_adapted",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "agentless_adapted",
+    "metric": "tokens",
+    "delta": -822.0,
+    "ci95": [
+      -822.0,
+      -822.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "rgfl_adapted",
+    "metric": "top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "rgfl_adapted",
+    "metric": "function_top1",
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  },
+  {
+    "benchmark": "SWE-bench_Verified",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "left": "morph",
+    "right": "rgfl_adapted",
+    "metric": "tokens",
+    "delta": -1055.0,
+    "ci95": [
+      -1055.0,
+      -1055.0
+    ],
+    "repositories": 1,
+    "paired_cases": 1,
+    "inference": "descriptive clustered interval; no multiplicity-adjusted significance claim"
+  }
+]

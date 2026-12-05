@@ -1,0 +1,117 @@
+{
+  "family": "File Top-1: all model x benchmark x five-comparator comparisons; no unadjusted significance claims",
+  "assumptions": "Independent repository clusters, sign exchangeability; public benchmark overlap disclosed",
+  "comparisons": [
+    {
+      "benchmark": "SWE-bench_Lite",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "no_forgetting",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    },
+    {
+      "benchmark": "SWE-bench_Lite",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "fixed_reset",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    },
+    {
+      "benchmark": "SWE-bench_Lite",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "stateless_summary",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    },
+    {
+      "benchmark": "SWE-bench_Lite",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "agentless_adapted",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    },
+    {
+      "benchmark": "SWE-bench_Lite",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "rgfl_adapted",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    },
+    {
+      "benchmark": "SWE-bench_Verified",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "no_forgetting",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    },
+    {
+      "benchmark": "SWE-bench_Verified",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "fixed_reset",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    },
+    {
+      "benchmark": "SWE-bench_Verified",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "stateless_summary",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    },
+    {
+      "benchmark": "SWE-bench_Verified",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "agentless_adapted",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    },
+    {
+      "benchmark": "SWE-bench_Verified",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "comparator": "rgfl_adapted",
+      "paired_cases": 1,
+      "repositories": 1,
+      "delta": 0.0,
+      "p": 1.0,
+      "holm_p": 1.0,
+      "confirmatory": false
+    }
+  ],
+  "complete": true
+}

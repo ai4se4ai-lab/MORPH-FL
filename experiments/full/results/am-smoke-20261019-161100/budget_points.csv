@@ -1,0 +1,9 @@
+benchmark,model,variant,budget,unique_cases,case_seed_records,file_top1,mean_actual_tokens
+SWE-bench_Lite,Qwen/Qwen2.5-Coder-7B-Instruct,fixed_reset,6000,1,1,1.0,4491.0
+SWE-bench_Lite,Qwen/Qwen2.5-Coder-7B-Instruct,morph,6000,1,1,0.0,4736.0
+SWE-bench_Lite,Qwen/Qwen2.5-Coder-7B-Instruct,no_forgetting,6000,1,1,1.0,4668.0
+SWE-bench_Lite,Qwen/Qwen2.5-Coder-7B-Instruct,stateless_summary,6000,1,1,1.0,4037.0
+SWE-bench_Verified,Qwen/Qwen2.5-Coder-7B-Instruct,fixed_reset,6000,1,1,1.0,4491.0
+SWE-bench_Verified,Qwen/Qwen2.5-Coder-7B-Instruct,morph,6000,1,1,0.0,4736.0
+SWE-bench_Verified,Qwen/Qwen2.5-Coder-7B-Instruct,no_forgetting,6000,1,1,1.0,4668.0
+SWE-bench_Verified,Qwen/Qwen2.5-Coder-7B-Instruct,stateless_summary,6000,1,1,1.0,4037.0

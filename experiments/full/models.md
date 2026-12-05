@@ -1,19 +1,39 @@
 # Five-family model selection (2026-10-20)
 
-The user requested five distinct families before any inference in the superseded four-model full run. That run's pending experiment jobs were cancelled; its completed setup and original protocol remain preserved. Exact checkpoint revisions are in `pins.json`. All five run native BF16 instruction checkpoints, not Ollama quantizations, under identical budgets and three seeds. This is a family-diversity comparison, not a claim to select the five strongest contemporary models.
+The revised study uses exactly five independently trained model families from five
+organizations. Exact checkpoint commits and UFV GPU requests are in `pins.json`.
+Selection uses published software-engineering evidence and available A30 hardware;
+it is not a claim that these are the newest or universally strongest models.
 
-| Family | Pinned checkpoint | Evidence and qualification |
+| Family / checkpoint | Evidence and its scope | License |
 |---|---|---|
-| Qwen | Qwen/Qwen2.5-Coder-7B-Instruct | COSMosFL evaluates Qwen2.5-Coder 7B for fault localization. PROBE (EMSE 2026) also evaluates the code-model family. |
-| DeepSeek | deepseek-ai/deepseek-coder-6.7b-instruct | PInG's ICSE 2025 artifact explicitly uses this instruction checkpoint for code generation/refinement. Direct localization evidence is weaker than for the other families. |
-| CodeLlama | codellama/CodeLlama-7b-Instruct-hf | COSMosFL evaluates CodeLlama 7B in its preliminary fault-localization comparison. Its study uses Ollama 4-bit weights; BF16 instruction-checkpoint equivalence is not claimed. |
-| Mistral | mistralai/Mistral-Nemo-Instruct-2407 | COSMosFL evaluates Mistral NeMo 12B and includes it in its final localization ensemble. Quantization and task setup differ here. |
-| IBM Granite | ibm-granite/granite-3.1-8b-instruct | COSMosFL evaluates Granite **3.0** 8B, not this 3.1 successor. Family-level localization evidence supports inclusion; exact-checkpoint FL evidence is not established. |
+| Alibaba Qwen: `Qwen/Qwen2.5-Coder-7B-Instruct` | COSMosFL explicitly evaluates Qwen2.5-Coder 7B for method-level fault localization on Defects4J. | Apache-2.0 |
+| DeepSeek: `deepseek-ai/deepseek-coder-6.7b-instruct` | PInG uses this exact checkpoint for code generation/refinement. MLM4DNN evaluates it in DNN repair without supplied bug locations. This is related repair/debugging evidence, not evidence of widespread standalone file/function-localization use. | DeepSeek model license (custom) |
+| Meta CodeLlama: `codellama/CodeLlama-7b-Instruct-hf` | COSMosFL evaluates CodeLlama 7B for fault localization. The PLofLBFL artifact explicitly lists the 7B instruction checkpoint for novice-program localization. | Llama 2 community license (custom) |
+| Mistral: `mistralai/Mistral-Nemo-Instruct-2407` (12B) | COSMosFL evaluates Mistral NeMo 12B for fault localization. | Apache-2.0 |
+| IBM Granite: `ibm-granite/granite-3.1-8b-instruct` | COSMosFL includes Granite 3.0 8B. We use its 3.1 8B successor because 3.0 has only 4,096 native context tokens; 3.1 supports the common 16,384-token study limit. This is family-level evidence, not evaluation of this exact checkpoint in that paper. | Apache-2.0 |
 
-Primary sources: [COSMosFL author manuscript, Section III-B](https://coinse.github.io/publications/pdfs/Cho2025aa.pdf), [PInG official artifact](https://github.com/NecoraNyaru/PInG), [PROBE EMSE](https://doi.org/10.1007/s10664-026-10904-5).
+Primary sources:
 
-COSMosFL studies seven SLMs on 353 Defects4J bugs. Its final ensemble contains four models, including two Llama versions; we use five distinct families on SWE-bench localization instead. One study establishes precedent, not widespread adoption of every checkpoint. Granite 3.1 is an explicit successor substitution. No unverified TSE/EMSE/ICSE venue attribution is made for COSMosFL.
+- [COSMosFL author paper](https://coinse.github.io/publications/pdfs/Cho2025aa.pdf) and [artifact](https://github.com/coinse/cosmosfl).
+- [PLofLBFL author artifact](https://github.com/Xucranger/PLofLBFL).
+- [PInG official artifact](https://github.com/NecoraNyaru/PInG).
+- [MLM4DNN author paper / publisher](https://doi.org/10.1145/3715716).
+- [Granite 3.1 official model card](https://huggingface.co/ibm-granite/granite-3.1-8b-instruct).
+- [Mistral NeMo official model card](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407).
 
-These are open-weight checkpoints. Qwen, Mistral NeMo and Granite list Apache-2.0 licenses; CodeLlama lists the Llama 2 community license and DeepSeek uses its model license. They should not collectively be described as OSI-approved open-source models. Each selected repository is publicly downloadable without a gated HF access workflow at verification time.
+All five checkpoints are publicly downloadable without gated access at verification.
+They are open-weight models; the custom DeepSeek and Llama licenses must not be
+presented as Apache/OSI licenses. Published use establishes relevant research
+precedent, not a measured claim that all five checkpoints are widely used for FL.
+COSMosFL used different quantization and task conditions; its scores are not ours.
 
-The native chat template and native context cap are recorded by the inference backend. Every new checkpoint must pass the GPU-residency and valid-hypothesis preflight before benchmark inference is released. Failure is reported rather than silently replacing a model or converting missing hypotheses into successful localization.
+BF16, sampling, seeds, token budgets, workflows and benchmark subjects remain
+unchanged. CodeLlama and Mistral NeMo reserve two A30s; the other models reserve
+one. Per-model real-inference preflights gate the primary and side studies. The
+old three-Qwen design and its outputs remain archived in the original deployment;
+its model jobs were cancelled, with only identical benchmark preparation retained.
+
+Runtime tokenizer validation on UFV supports all five native chat templates and
+contexts. Mistral NeMo explicitly uses `fix_mistral_regex=True` for Transformers
+4.57.6; this correction is pinned and recorded before any five-family inference.

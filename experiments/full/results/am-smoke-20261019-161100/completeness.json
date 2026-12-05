@@ -1,0 +1,27 @@
+{
+  "planned": {
+    "main": 6,
+    "ablations": 8,
+    "budgets": 4,
+    "misdirection": 4,
+    "policy": 1,
+    "retrieval": 2
+  },
+  "observed": {
+    "main": 6,
+    "ablations": 8,
+    "budgets": 4,
+    "misdirection": 4,
+    "policy": 1,
+    "retrieval": 2
+  },
+  "complete": true,
+  "missing_keys": 0,
+  "smoke": true,
+  "unique_subjects": 3,
+  "benchmark_sizes": {
+    "SWE-bench_Lite": 2,
+    "SWE-bench_Verified": 2
+  },
+  "overlap": 1
+}

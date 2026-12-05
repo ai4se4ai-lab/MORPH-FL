@@ -1,0 +1,5 @@
+model,variant,all_case_seed_trajectories,unique_cases,wrong_clue_trajectories,followed_wrong_trajectories,recovered_trajectories,conditional_recovery
+Qwen/Qwen2.5-Coder-7B-Instruct,fixed_reset,1,1,1,0,0,
+Qwen/Qwen2.5-Coder-7B-Instruct,morph,1,1,1,0,0,
+Qwen/Qwen2.5-Coder-7B-Instruct,no_forgetting,1,1,1,1,0,0.0
+Qwen/Qwen2.5-Coder-7B-Instruct,stateless_summary,1,1,1,0,0,
