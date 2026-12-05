@@ -1,0 +1,17 @@
+model,policy,ranking,n,top1_saved,top1,diff_pp,ci,changed,mrr
+deepseek7b,Fixed reset,BM25 only (pool ignored),150,40.0,40.0,0.0,"[-3.9, 4.1]",6,0.547
+deepseek7b,Fixed reset,assessed hypotheses only,150,40.0,40.0,0.0,"[-2.6, 2.7]",4,0.542
+deepseek7b,Full adaptive,BM25 only (pool ignored),150,42.7,40.0,-2.7,"[-7.5, 2.1]",8,0.547
+deepseek7b,Full adaptive,assessed hypotheses only,150,42.7,41.3,-1.3,"[-5.2, 2.8]",6,0.556
+deepseek7b,Continuous,BM25 only (pool ignored),150,37.3,40.0,2.7,"[-0.7, 6.4]",6,0.547
+deepseek7b,Continuous,assessed hypotheses only,150,37.3,39.3,2.0,"[-0.7, 5.6]",5,0.538
+deepseek7b,Observation-only,BM25 only (pool ignored),150,42.7,40.0,-2.7,"[-10.7, 4.9]",32,0.547
+deepseek7b,Observation-only,assessed hypotheses only,150,42.7,39.3,-3.3,"[-6.8, 0.0]",9,0.555
+qwen7b,Fixed reset,BM25 only (pool ignored),150,42.0,40.0,-2.0,"[-14.5, 12.1]",31,0.547
+qwen7b,Fixed reset,assessed hypotheses only,150,42.0,40.0,-2.0,"[-11.1, 8.2]",23,0.549
+qwen7b,Full adaptive,BM25 only (pool ignored),150,42.0,40.0,-2.0,"[-14.7, 11.6]",25,0.547
+qwen7b,Full adaptive,assessed hypotheses only,150,42.0,39.3,-2.7,"[-13.1, 8.3]",20,0.543
+qwen7b,Continuous,BM25 only (pool ignored),150,43.3,40.0,-3.3,"[-14.4, 9.8]",31,0.547
+qwen7b,Continuous,assessed hypotheses only,150,43.3,38.0,-5.3,"[-16.3, 6.9]",28,0.539
+qwen7b,Observation-only,BM25 only (pool ignored),150,50.0,40.0,-10.0,"[-25.2, 7.5]",33,0.547
+qwen7b,Observation-only,assessed hypotheses only,150,50.0,44.0,-6.0,"[-19.0, 6.1]",27,0.577
