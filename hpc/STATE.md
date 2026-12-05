@@ -20,3 +20,10 @@ Next. Keep it short and factual; it is how the next session (or another agent) r
 - Done: setup-env fir/narval/rorqual; models qwen7b+deepseek7b on all 4 sites (pinned, receipt.json); E2 smoke on fir COMPLETED and verified.
 - Running: E1 + E2 full on fir (39 tasks each) and rorqual (21 each); smokes e1/e3/e4/e5/e7 (fir), e2/e5 (narval), e2 (rorqual) queued on priority.
 - Next: when narval smoke passes, add narval to later submissions; after E1/E2: `fleet.py fetch --tag e2-full`, `python -m experiments.revision.analyze hpc/fetched`, E3b pad = median continuous request chars; submit E3+E4 (fir,narval,rorqual), then E5, E7.
+
+## 2026-12-05
+- E2 full ✔ 60/60 (fetched, analyzed). E1: fir 39/39 ✔, rorqual 16/21. e5-probe ✔ (forks verified). narval smokes ✔.
+- E3: fir 65/75 done; rorqual 52 and nibi 23 queued. E4: fir 13/30; rorqual, nibi queued.
+- Submitted: E3b Qwen `…081541` (pad 6985) and DeepSeek `…081602` (pad 2832); E5 full `e5-full__e5__20261205-081339`; E7 full `e7-full__e7__20261205-081356` — all on fir/narval/rorqual (0.45/0.35/0.2).
+- Cancelled: first E3b pair `…081308`/`…081324` (padding doubled by an analysis bug).
+- confirm250 data deploy to `$WORK/data/confirm250` on 4 clusters in progress.

@@ -23,6 +23,9 @@ does withholding the investigator's own hypotheses and dialogue from its request
   archive cannot be built or its patch yields no file target. Exclusions are listed with their
   reason. No exclusion depends on a run outcome. Runs that fail for infrastructure reasons
   (node failure, timeout) are rerun with the same seed; they are not dropped.
+- **Exclusions applied (from data preparation, 2026-12-05, before any confirmatory run):**
+  `sympy__sympy-18667` — the patch yields no file target in the pre-fix source. Analyzed
+  sample: 249 issues.
 
 ## 3. Conditions
 - Runtime: jss-r1 (corrected `ExtractBehavior`), code commit recorded per job in the ledger.

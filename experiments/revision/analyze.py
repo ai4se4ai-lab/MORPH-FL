@@ -310,16 +310,34 @@ def request_profile(rows: list[dict]) -> list[dict]:
                 input_per_request=statistics.mean(q.get("input_tokens") or 0 for q in reqs),
                 output_per_request=statistics.mean(q.get("output_tokens") or 0 for q in reqs),
                 largest_components=", ".join(f"{k} {100 * v / total:.0f}%" for k, v in top),
-                prefill_share=sum(prefill) / (sum(prefill) + sum(decode))
+                # Median of per-request shares: a few requests stalled for minutes on
+                # shared GPUs, and a pooled ratio lets them dominate.
+                prefill_share=statistics.median(
+                    q["prefill_seconds"] / (q["prefill_seconds"] + q["decode_seconds"])
+                    for q in reqs
+                    if q.get("prefill_seconds") is not None
+                    and q.get("decode_seconds") is not None
+                    and q["prefill_seconds"] + q["decode_seconds"] > 0
+                )
                 if prefill and decode
                 else None,
                 llm_share=phases["llm"] / sum(phases.values()) if phases else None,
-                median_request_chars=statistics.median(
-                    sum((q.get("chars") or {}).values()) for q in reqs
-                ),
+                median_request_chars=statistics.median(request_chars(q) for q in reqs),
             )
         )
     return out
+
+
+def request_chars(request: dict) -> int:
+    """Characters sent to the model: system, earlier dialogue and the user message.
+
+    The other entries of `chars` are the payload components inside the user message, so
+    adding all entries would count the payload twice.
+    """
+    chars = request.get("chars") or {}
+    if "_user" in chars:
+        return chars.get("_system", 0) + chars.get("_dialogue", 0) + chars["_user"]
+    return sum(chars.values())
 
 
 def fork_effects(rows: list[dict]) -> list[dict]:

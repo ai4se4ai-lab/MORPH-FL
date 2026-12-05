@@ -351,13 +351,13 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | ID | Comment (short) | Type | Work | Acceptance test | Status | Extent | Evidence / notes |
 |---|---|---|---|---|---|---|---|
 | R1-C1 | Contributions inconsistent; architecture unsupported | T+Ex | M-CONTRIB, E4 (A1, A2) | Contribution statements consistent; E4 table cited | ◐ | 0 → 4 | E4 arms A1/A2 implemented (W4 ✔); runs + M-CONTRIB pending |
-| R1-C2 | Causal claim not identifiable | Ex+T | E3, E3b, E6, M-ABS | E3 effects table; §3 wording rule satisfied | ◐ | 0 → 4 | E3 16 cells + E3b padding implemented and tested (W2 ✔); runs pending |
+| R1-C2 | Causal claim not identifiable | Ex+T | E3, E3b, E6, M-ABS | E3 effects table; §3 wording rule satisfied | ◐ | 0 → 4 | E3 16 cells + E3b padding implemented and tested (W2 ✔); runs pending; **12-05:** E3 running (fir 65/75 done); E3b submitted with corrected padding (Qwen 6,985 / DeepSeek 2,832 chars) |
 | R1-C3 | Memory lineage + evict-recallable | T+Ex | M-REL, E4 (A4, A5), bib HippoRAG | Table 12 memory rows; A4/A5 results | ◐ | 0 → 4 | Text done: HippoRAG + memory lineage in §8.4 and Table 12; §8.6 states that no cited work varies reset timing and retained content in one implementation; evict+recall (A4) and summary reset (A5) announced as arms. Pending: E4 results; systematic search to back the claim (§13.5) |
-| R1-C4 | Ambiguity defect asymmetric | An+Ex | E0a, W1, E2 | E0a rates; v12 vs r1 DiD with CI | ◐ | 1 → 4 | Fix in jss-r1 (`ambiguity_dedup`); test `test_v12_grows_ambiguities_r1_does_not` ✔; DiD awaits E1/E2 runs |
+| R1-C4 | Ambiguity defect asymmetric | An+Ex | E0a, W1, E2 | E0a rates; v12 vs r1 DiD with CI | ◐ | 1 → 4 | Fix in jss-r1 (`ambiguity_dedup`); test `test_v12_grows_ambiguities_r1_does_not` ✔; DiD awaits E1/E2 runs; **12-05:** E2 done (1,200 runs, 0 ambiguity duplicates in jss-r1); E1 fir 39/39, rorqual 16/21 → DiD when E1 completes |
 | R1-C5 | DeepSeek null is an empty-pool artifact | An+T | E0d, M-RQ1 | Fallback column; RQ1 answer rewritten | ☐ | 1 → 4 | §6.1 already says this; the abstract and RQ1 do not |
-| R1-C6 | RQ3 measures the ceiling | An+Ex | E0b, W3, E7 | Per-attempt and component token figures; budget-binding attempt | ◐ | 0 → 4 | W3 per-component tokens, prefill/decode, phase times ✔; E7 spec written; runs pending |
+| R1-C6 | RQ3 measures the ceiling | An+Ex | E0b, W3, E7 | Per-attempt and component token figures; budget-binding attempt | ◐ | 0 → 4 | W3 per-component tokens, prefill/decode, phase times ✔; E7 spec written; runs pending; **12-05:** E2 request profile: source text is 33–69% of request tokens; obs-only requests ≈35% shorter (Qwen 12.9k vs 19.8k chars median); budget stop 87–100% of runs; E7 (16k/48k/64k) submitted, 100 tasks |
 | R1-C7 | "Grounded" in two senses | T | M-TERM | grep "grounded hyp" = 0 | ✔ | 0 → 4 | "grounded hypotheses" → "source-valid proposals" in abstract, §1, RQ4 answer, conclusion; defined at first use; `grep 'grounded hyp'` = 0 outside comments |
-| R1-C8 | Ordering not licensed by 1 seed | Ex+T | E1, E2, E6, W6 | Variance decomposition; H2 pre-registered result | ◐ | 1 → 4 | E1/E2 specs: 3 seeds × 2 models; runs pending |
+| R1-C8 | Ordering not licensed by 1 seed | Ex+T | E1, E2, E6, W6 | Variance decomposition; H2 pre-registered result | ◐ | 1 → 4 | E1/E2 specs: 3 seeds × 2 models; runs pending; **12-05:** E2 seed table: Top-1 varies by up to 8 pp across seeds for one policy (Qwen continuous 40/48/42); 5–10 of 50 issues change outcome across seeds; seed share of variance 9–18% |
 | R1-C9(i) | What is deposited, and where | Ar | A3 | DOI resolves; contents listed in Appendix A | ☐ | 0 → 4 | |
 | R1-C9(ii) | With/without the 132 reused | An+Ex | E0c, E1 | E0c table; all 132 regenerated | ◐ | 0 → 3 | E0c ✔ `docs/JSS/revision/e0/e0c_reuse.md`: 132 = 33 issues × 4; Obs-only gap −11.8 pp fresh vs −6.1 pp reused; resets = continuous in both. E1 regenerates all 132 |
 | R1-C9(iii) | Data availability statement | T | A4 | Section present in the compiled PDF | ☐ | 0 → 4 | Draft is commented out at main.tex:917 |
@@ -365,20 +365,20 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R1-m2 | Policy/workflow/configuration terms | T | M-TERM | One term defined; grep audit | ✔ | 0 → 4 | One term "context policy" defined in §4.1 (policy = arm; configuration = its option values); 55 "workflow(s)" replaced; Table 5 caption rewritten |
 | R1-m3 | Rank one vs Top-1 | T | M-TERM | grep "rank one" ≤ 1 (definition) | ✔ | 0 → 4 | "rank one" → "Top-1" everywhere (0 left); Top-1 defined at first use in §1 |
 | R1-m4 | Mean-resets denominator | T | M-TAB9 | Header states n = 50 | ✔ | 0 → 4 | Table 9 header "Mean resets per run"; caption states n = 50 runs per row and the denominator |
-| R2-1 | Controlled ablation of prompt components | Ex | W2, E3, E3b | E3/E3b tables | ◐ | 0 → 4 | W2 + E3/E3b code ✔; runs pending |
-| R2-2 | Defect imbalance | An+Ex | E0a, E2 | = R1-C4 | ◐ | 1 → 4 | = R1-C4 |
-| R2-3 | Few Qwen resets | An+Ex | E0e, E5 | ≥100 Qwen triggers in E5; paired effects | ◐ | 0 → 3 | W5 fork/replay ✔ (prefix digest verification); E5 spec: 3 settings incl. lowered thresholds for Qwen; runs pending |
+| R2-1 | Controlled ablation of prompt components | Ex | W2, E3, E3b | E3/E3b tables | ◐ | 0 → 4 | W2 + E3/E3b code ✔; runs pending; **12-05:** = R1-C2 |
+| R2-2 | Defect imbalance | An+Ex | E0a, E2 | = R1-C4 | ◐ | 1 → 4 | = R1-C4; **12-05:** = R1-C4 |
+| R2-3 | Few Qwen resets | An+Ex | E0e, E5 | ≥100 Qwen triggers in E5; paired effects | ◐ | 0 → 3 | W5 fork/replay ✔ (prefix digest verification); E5 spec: 3 settings incl. lowered thresholds for Qwen; runs pending; **12-05:** e5-probe ✔ on GPU (branches replay 4–5 steps with verified digests; every reset arm resets once); full E5 submitted (150 tasks, fir/narval/rorqual) |
 | R2-4 | Observation preservation untested | Ex | E4-A3 | A3 vs adaptive contrast | ◐ | 1 → 4 | A3 observation_deletion ✔ (code+test); runs pending |
 | R2-5 | Framework effectiveness | An+Ex+T | E0d, external adapters, E6-B | Placement table vs Agentless/RGFL/BM25 | ☐ | 0 → 3 | |
-| R2-6 | Sample, models, seed | Ex | E1, E2, E6 | As R1-C8 | ☐ | 1 → 4 | |
+| R2-6 | Sample, models, seed | Ex | E1, E2, E6 | As R1-C8 | ◐ | 1 → 4 | **12-05:** 3 seeds × 2 models in E1–E5/E7; confirm250 prepared |
 | R2-7 | Architecture vs structured memory | T+Ex | M-ARCH, M-REL, E4 | New §3 paragraph + E4 | ● | 0 → 3 | New §3.2 paragraph "What the metamodel adds to structured memory" (status fixed per element, typed operations, per-model reset semantics with I4); explicitly no claim that the representation improves localization; E4 adds A1/A2 evidence |
 | R2-8 | "Forgetting" term for observation-only | T+An | M-TERM, E0h | Terminology table; E0h | ◐ | 0 → 4 | forget (delete) vs withhold (omit from requests) defined in §1; observation-only described as withholding; E0h pending E1 data |
 | R3-M1 | Controlled comparison + fix defect | Ex | W1, W2, E2, E3 | = R1-C2/C4 | ◐ | 1 → 4 | = R1-C2/C4 |
-| R3-M2 | Targeted reset validation | Ex | W5, E5 | E5 table incl. retained-observation use | ◐ | 0 → 3 | = R2-3 |
-| R3-M3 | Robustness + independent confirmation | Ex | A2, E6 (+ decontaminated) | Pre-registered H1–H3 results | ◐ | 1 → 4 | confirm250 frozen (W7 ✔, sha256 ddec8e8b…); data prep running; A2 pending |
+| R3-M2 | Targeted reset validation | Ex | W5, E5 | E5 table incl. retained-observation use | ◐ | 0 → 3 | = R2-3; **12-05:** = R2-3 |
+| R3-M3 | Robustness + independent confirmation | Ex | A2, E6 (+ decontaminated) | Pre-registered H1–H3 results | ◐ | 1 → 4 | confirm250 frozen (W7 ✔, sha256 ddec8e8b…); data prep running; A2 pending; **12-05:** confirm250 prepared 250/250; sympy__sympy-18667 excluded by the pre-registered rule (no file target) → 249; data deploy to 4 clusters running |
 | R3-m1 | Graph control ordering | T+An | E0f | Sentence + numbers | ✔ | 0 → 4 | = R1-m1 (8b5a3e1) |
 | R3-m2 | Function merge/tie rules | T+code | M-RANK, W1 tie-break test | Sentence + unit test | ✔ | 0 → 4 | Tie/merge rules in §3.6 (stable sort, first occurrence of path::symbol kept, insertion order on ties); verified against controller.py function_ranking (8b5a3e1) |
-| R3-m3 | RQ3 "driven by output" | T+Ex | W3 | The answer cites measured phase times | ☐ | 0 → 4 | |
+| R3-m3 | RQ3 "driven by output" | T+Ex | W3 | The answer cites measured phase times | ● | 0 → 4 | **12-05:** measured: median prefill share 0.6–6% of LLM time per request; run time is decode-dominated (Qwen ≈600 output tok/request) → supports 'driven by output' with numbers; text pending |
 | R3-t1 | "luc" Moreau | T | M-REF | PDF shows "Luc" | ✔ | 0 → 4 | Redundant lower-case note removed; PDF shows "Moreau, L., Missier, P., 2013" (8b5a3e1) |
 | R4-1 | Systematic interpretation | T+Ex | M-DISC (factor table), E3, E4 | Factor × outcome table | ☐ | 0 → 4 | |
 | R4-2 | Confounds + defect | Ex | = R2-1, R2-2 | — | ☐ | 1 → 4 | |
@@ -406,14 +406,14 @@ Infrastructure and release rows:
 | A3 | Zenodo deposit with DOI (source, configurations, scores, receipts, traces, manifests, scripts) | Clean-container `make reproduce-tables` passes | ☐ | |
 | A4 | Data-availability, CRediT, competing interests and funding sections | Present in the PDF; no `\authoraction` remains | ☐ | main.tex:917-927 |
 | HPC-0 | Four-cluster fleet tooling installed | `fleet.py doctor` passes the config check | ✔ | Sessions UP 2026-12-04 |
-| HPC-1 | Sessions + probe + deploy + setup-env on all 4 clusters | `doctor` shows UP; `probe.json` saved | ◐ | probe ✔ (4/4); code snapshot `20261204-192824-747807b` deployed 4/4; pilot50 data on 4/4; setup-env ENV_OK 4/4; models on 4/4 |
+| HPC-1 | Sessions + probe + deploy + setup-env on all 4 clusters | `doctor` shows UP; `probe.json` saved | ◐ | probe ✔ (4/4); code snapshot `20261204-192824-747807b` deployed 4/4; pilot50 data on 4/4; setup-env ENV_OK 4/4; models on 4/4; **12-05:** narval smokes (e2, e5) ✔ on A100 → narval added to E3b/E5/E7 |
 | W0 | Merge main, baseline | pytest green; .mjs audit reproduces 6 tables | ✔ | 23e0cdf, 851476e; audit fixed to ignore commented labels |
 | W1 | jss-r1 runtime | dedup test; legacy corners byte-identical | ✔ | 4044b58 |
 | W2 | Factor flags + 16 cells + padding | corner identity, cell schema, resolution V, exact padding | ✔ | truncation arm dropped (§13.2) |
 | W3 | Instrumentation | fields present per request/row | ✔ | prefill/decode via first-token hook |
 | W4 | E4 arms A1–A5 | per-arm request tests | ✔ | |
 | W5 | Fork/replay (E5) | prefix digests, divergence detection, branch tests | ✔ | record/replay instead of pickle (§13.2) |
-| W6 | analyze.py | known-answer stats tests | ● | `experiments/revision/analyze.py` + 8 tests (exact McNemar, Holm, Â12, cluster bootstrap, TOST, variance split, planted factorial effect, end-to-end report) — 7727903. GLMM deferred: statsmodels not installed; fixed-effect + cluster bootstrap used meanwhile |
+| W6 | analyze.py | known-answer stats tests | ● | `experiments/revision/analyze.py` + 8 tests (exact McNemar, Holm, Â12, cluster bootstrap, TOST, variance split, planted factorial effect, end-to-end report) — 7727903. GLMM deferred: statsmodels not installed; fixed-effect + cluster bootstrap used meanwhile; **12-05:** fixed `median_request_chars` (payload was counted twice via `_user`) and prefill share now a median of per-request shares (a few requests stalled 200–400 s on shared GPUs); +1 regression test, 155 pass |
 | W7 | confirm250 selection | `test_revision_subjects.py` (3 tests) | ✔ | |
 | W8 | Fleet specs | smoke on fir+narval | ◐ | e1,e2,e3,e4,e5,e7 written; e3b/e6 wait on E2 / O* |
 
@@ -485,6 +485,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-04 (3) | Claude | setup-env done on fir/narval/rorqual (nibi installing); models downloaded to fir, narval/rorqual in progress; six smoke runs queued on fir; W6 analysis + tests (7727903, 152 tests pass); manuscript: Input/Output, ExtractBehavior, symbol definitions, function tie rules, graph-control explanation, reference fixes (8b5a3e1). TinyTeX: `seqsplit` installed so main.tex builds locally (28 pp). | Check smokes → `efficiency` → full E1+E2 with weights; M-TERM, M-EXAMPLE, M-CAP, M-REL, M-ORG; author: CRediT/funding/interests, 3 page ranges, UFV traces if reachable via VPN. |
 | 2026-12-04 (4) | Claude | Terminology pass (6747251); numbered listing + resets denominator (51f7eac); captions (c50a3c1); related-work taxonomy, positioning, metamodel vs structured memory (ea416c7); §2 merged (55033e2); literature scan logged (§13.5); design-section draft + power analysis (8257d6a); PREREGISTRATION draft; response-letter draft (95fe264). E2 smoke verified on fir; **E1 + E2 full submitted** (fir 78 tasks, rorqual 42); remaining smokes queued; confirm250 prep 93/250. | When E1/E2 finish: fetch, `analyze.py`, fill E0a/b/d/e and the DiD; set E3b padding; submit E3+E4 (+narval if its smoke passes), then E5, E7; freeze O\* and tag `jss-prereg`; E6. Author: CRediT/funding/interests, 3 bib page ranges, read the 7 papers in §13.5. |
 
+| 2026-12-05 | Claude | **E2 complete** (1,200 runs) and analyzed → `docs/JSS/revision/e2/summary.md`. Corrected runtime, file Top-1 continuous / full adaptive / fixed reset / observation-only: Qwen 43.3 / 42.0 / 42.0 / 50.0; DeepSeek 37.3 / 42.7 / 40.0 / 42.7. DeepSeek still leaves the pool empty in 79–82% of rich-view runs (vs 9% observation-only). Exploratory, no p-values claimed. **e5-probe** verified forks on GPU. Found and fixed a double-count in `median_request_chars` that had doubled the first E3b padding; cancelled those two runs within minutes and resubmitted. narval smokes ✔. **Submitted:** E3b (2 × 30 tasks), E5 (150), E7 (100) on fir/narval/rorqual. confirm250 prepared (250/250, 1 pre-registered exclusion); deploying. | When E1 finishes: DiD (R1-C4), E0a/b/d/e, E0g/E0h. When E3 finishes: O\* → freeze pre-registration → author deposits → E6. |
 ### 13.2 Decision log
 | Date | Decision | Rationale |
 |---|---|---|
@@ -498,6 +499,11 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-04 | E5 forks at the first trigger only, three arms (shadow, reset, continue); fork by record/replay with digest-verified prefixes rather than state pickling. | Replay is deterministic and testable; later triggers depend on branch history. Settings: default, misdirection (BM25 rank-2 clue), lowered thresholds for Qwen to obtain enough triggers. |
 | 2026-12-04 | Qwen2.5-Coder-32B (rev `381fc969…`) is the candidate E6-B model; already on nibi. | Larger model from the same family; avoids a new download on nibi. |
 
+| 2026-12-05 | E3b padding = median continuous minus median observation-only request characters (system + earlier dialogue + user message) in E2, per model: **Qwen 6,985, DeepSeek 2,832**. | Medians from E2 (Qwen 19,848.5 vs 12,863.5; DeepSeek 14,452 vs 11,620). A first submission used doubled values (13,448 / 5,569) because the payload components were summed together with the whole user message; cancelled (runs `…081308`, `…081324`) and resubmitted (`…081541`, `…081602`). Rows carry `pad_chars` in their key, so the cancelled runs cannot mix in. |
+| 2026-12-05 | Prefill share is reported as the median of per-request shares. | 4 of ~2,000 DeepSeek requests on rorqual took 190–410 s of prefill (shared-GPU stalls), which made the pooled ratio 0.23 instead of ≈0.05. |
+| 2026-12-05 | narval joins E3b/E5/E7 (weights fir 0.45, narval 0.35, rorqual 0.2); nibi only for the E3/E4 share already queued and the 32B tier. | narval smokes passed on A100; per the author's preference. |
+| 2026-12-05 | `sympy__sympy-18667` excluded from confirm250 (n = 249). | Pre-registered rule: the patch yields no file target in the pre-fix source. Decided from data preparation only, before any confirmatory run. |
+| 2026-12-05 | Note on E5 Qwen continue arms: they reproduce the shadow run token for token. | At temperature 0.2 Qwen is near-deterministic, so the reseed at the fork changes nothing; the continue arm is still the correct no-reset comparator. DeepSeek branches drift slightly. |
 ### 13.3 Rebuttals and dropped items
 | ID | Reason | Date |
 |---|---|---|
@@ -511,14 +517,19 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | models | download | fir, narval, rorqual | qwen7b, deepseek7b | 2026-12-04 | fir ✔; narval, rorqual running | — | pinned revisions, `receipt.json` per model |
 | e2-smoke__e2__20261204-195417 | E2 smoke | fir | 2 | 2026-12-04 | ✔ COMPLETED | ✔ | All W3 fields present (component tokens, prefill/decode, phases, runtime tag). Qwen ≈14 s/request decode on H100 MIG 3g.40gb. DeepSeek rich views stop at request 1 only because the smoke budget (6,000) < first request (5,664 tok) + reply; not an issue at 32,000 |
 | e1/e3/e4/e5/e7-smoke | smoke | fir | 2 each | 2026-12-04 | ✔ COMPLETED | ✔ | No tracebacks. E1 rows tagged v12-equivalent; E3 all 16 cells × 2 models; E4 all 5 arms × 2 models; E7 24 rows. E5 smoke had no trigger (6k/3 rounds too short) → fork checked by e5-probe |
-| **e3-full__e3__20261204-202402** | **E3** | fir 75, rorqual 52, nibi 23 | 150 (4,800 runs) | 2026-12-04 | submitted | — | `--allow-unsmoked` for rorqual/nibi: same code + same GPU type as fir smoke |
-| **e4-full__e4__20261204-202430** | **E4** | fir 30, rorqual 21, nibi 9 | 60 (1,500 runs) | 2026-12-04 | submitted | — | as E3 |
-| e5-probe__e5probe__20261204-202346 | E5 fork check | fir | 2 (smoke issue, 64k, 32 attempts) | 2026-12-04 | submitted (8586618) | — | verifies trigger → replay → branches on GPU before full E5 |
-| e2/e5-smoke | smoke | narval | 2 each | 2026-12-04 | queued (priority) | — | validates the a100 gres before narval gets full runs |
-| e2-smoke__e2__20261204-200031 | smoke | rorqual | 2 | 2026-12-04 | queued | — | |
-| **e2-full__e2__20261204-200757** | **E2** | fir 39, rorqual 21 | 60 (50 issues × 2 models × 3 seeds × 4 policies = 1,200 runs) | 2026-12-04 | submitted (fir 8577175, rorqual 28576496) | — | |
-| **e1-full__e1__20261204-200806** | **E1** | fir 39, rorqual 21 | 60 (1,200 runs) | 2026-12-04 | submitted (fir 8577265, rorqual 28576501) | — | `--allow-unsmoked`: identical code path to E2 except `ambiguity_dedup=False` (unit-tested) |
-| prep-confirm250 | data prep | local | 250 issues | 2026-12-04 | running (63/250) | — | `artifacts/revision-data/confirm250`, deploy to `$PO_DATA/confirm250` when done |
+| **e3-full__e3__20261204-202402** | **E3** | fir 75, rorqual 52, nibi 23 | 150 (4,800 runs) | 2026-12-04 | running (12-05: fir 65/75 done; rorqual, nibi queued) | — | `--allow-unsmoked` for rorqual/nibi: same code + same GPU type as fir smoke |
+| **e4-full__e4__20261204-202430** | **E4** | fir 30, rorqual 21, nibi 9 | 60 (1,500 runs) | 2026-12-04 | running (12-05: fir 13/30; rorqual, nibi queued) | — | as E3 |
+| e5-probe__e5probe__20261204-202346 | E5 fork check | fir | 2 (smoke issue, 64k, 32 attempts) | 2026-12-04 | ✔ COMPLETED (8–11 min/issue) | ✔ | Both models: shadow + reset + continue in every setting; replayed 4–5 steps with matching digests; each reset arm reset once |
+| e2/e5-smoke | smoke | narval | 2 each | 2026-12-04 | ✔ COMPLETED | ✔ | No tracebacks on A100; same smoke-budget pattern as fir |
+| e2-smoke__e2__20261204-200031 | smoke | rorqual | 2 | 2026-12-04 | ✔ COMPLETED | — | |
+| **e2-full__e2__20261204-200757** | **E2** | fir 39, rorqual 21 | 60 (50 issues × 2 models × 3 seeds × 4 policies = 1,200 runs) | 2026-12-04 | ✔ COMPLETED 60/60 | ✔ 12-05 | 1,200 rows, no tracebacks; analysis in `docs/JSS/revision/e2/` |
+| **e1-full__e1__20261204-200806** | **E1** | fir 39, rorqual 21 | 60 (1,200 runs) | 2026-12-04 | running (12-05: fir 39/39 ✔, rorqual 16/21) | — | `--allow-unsmoked`: identical code path to E2 except `ambiguity_dedup=False` (unit-tested) |
+| prep-confirm250 | data prep | local | 250 issues | 2026-12-04 | ✔ 250/250 (12-05) | — | 1 pre-registered exclusion (§13.2); deploy to `$WORK/data/confirm250` on 4 clusters started 12-05 |
+| ~~e3b_*-full …081308 / …081324~~ | E3b | fir, narval, rorqual | 2 × 30 | 2026-12-05 | **cancelled** | — | padding doubled by an analysis bug (§13.2) |
+| **e3b_qwen7b-full__e3bqwen__20261205-081541** | **E3b Qwen** | fir 14, narval 10, rorqual 6 | 30 (150 runs) | 2026-12-05 | submitted | — | `--pad-chars 6985`; `--allow-unsmoked` (padding unit-tested; runtime code identical to the smoked snapshot) |
+| **e3b_deepseek7b-full__e3bdeep__20261205-081602** | **E3b DeepSeek** | fir 14, narval 10, rorqual 6 | 30 (150 runs) | 2026-12-05 | submitted | — | `--pad-chars 2832` |
+| **e5-full__e5__20261205-081339** | **E5** | fir 68, narval 52, rorqual 30 | 150 (50 issues × 2 models × 3 seeds; 2–3 settings × 3 arms) | 2026-12-05 | submitted | — | 64k budget, 32 attempts |
+| **e7-full__e7__20261205-081356** | **E7** | fir 45, narval 35, rorqual 20 | 100 (50 × 2 models × 2 seeds × 4 policies × 3 budgets = 2,400 runs) | 2026-12-05 | submitted | — | |
 
 ### 13.5 Literature scan log (R1-C3: "has anyone contrasted reset timing with retained content under one implementation?")
 | Date | Source / query | Result |

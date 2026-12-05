@@ -1,0 +1,9 @@
+model,variant,seeds,top1_by_seed,seed_share,unstable_issues,issues
+deepseek7b,fixed_reset,3,42.0 / 38.0 / 40.0,0.09259259259259262,5,50
+deepseek7b,morph,3,42.0 / 42.0 / 44.0,0.10901162790697677,6,50
+deepseek7b,no_forgetting,3,40.0 / 36.0 / 36.0,0.09498480243161093,5,50
+deepseek7b,stateless_summary,3,44.0 / 44.0 / 40.0,0.16351744186046518,9,50
+qwen7b,fixed_reset,3,42.0 / 40.0 / 44.0,0.16420361247947454,9,50
+qwen7b,morph,3,42.0 / 42.0 / 42.0,0.14595876664842183,8,50
+qwen7b,no_forgetting,3,40.0 / 48.0 / 42.0,0.18099547511312222,10,50
+qwen7b,stateless_summary,3,54.0 / 48.0 / 48.0,0.14222222222222225,8,50

@@ -107,3 +107,11 @@ class ReportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_request_chars_counts_payload_once():
+    from experiments.revision.analyze import request_chars
+
+    q = {"chars": {"source": 900, "report": 100, "_system": 50, "_dialogue": 30, "_user": 1010}}
+    assert request_chars(q) == 50 + 30 + 1010
+    assert request_chars({"chars": {"a": 1, "b": 2}}) == 3
