@@ -392,7 +392,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R4-m1 | Organization | T | M-ORG | Merged §2; overlap removed | ☐ | 0 → 4 | |
 | R4-m2 | Visualizations | T+code | W6 figures | 5 generated figures | ☐ | 0 → 4 |  |
 | R4-m3 | Input/Output in the algorithm | T | M-ALG | PDF check | ✔ | 0 → 4 | Algorithm 1 shows Input:/Output: (PDF checked, 8b5a3e1) |
-| R4-m4 | Captions | T | M-CAP | Caption checklist | ☐ | 0 → 4 | |
+| R4-m4 | Captions | T | M-CAP | Caption checklist | ◐ | 0 → 4 | Self-contained captions for Fig. 1 (operations and information flow), Tables 1, 2, 3, 5, 9, 12. Results-table captions are rewritten when the tables are regenerated from E1–E7 |
 | R4-m5 | Line-number notation | T | M-EXAMPLE | Numbered listing | ✔ | 0 → 4 | Listing 1 split per file with line numbers; text says "line 2 of config.py" and defines file:line notation (PDF p.3 checked) |
 | R4-m6 | References | T | M-REF | Zero bib-check warnings | ◐ | 0 → 4 | a/b suffixes replaced by initials (C. Xu / W. Xu, B. Wang / Z. Wang, A. Z. H. Yang / J. Yang) via `labelauthor` field in the bst; 6 refs added (Arcuri & Briand, Vargha & Delaney, Bouthillier, HippoRAG, Schuirmann, Holm). Remaining: 8 `empty pages` warnings — 6 are ICLR/workshop (unpaginated); NeurIPS 2025 (swerebench, amem) and ICML 2026 (acon) pages to be verified by the author |
 | R4-m7 | Concision | T | M-TIGHT | −10% words in §§3–7 | ☐ | 0 → 3 | |
@@ -437,7 +437,7 @@ Infrastructure and release rows:
 | M-DISC | 711-733 | Factor × outcome interpretation table; scoped implications; next steps updated | ☐ |
 | M-THREATS | 735-748 | Remove overlap with §6; update to the new design | ☐ |
 | M-REL | 750-793 | 5-category taxonomy; Table 12 regrouped with memory lineage + HippoRAG | ☐ |
-| M-CAP | all floats | Self-contained captions | ☐ |
+| M-CAP | all floats | Self-contained captions | ◐ (method floats done; results floats with new tables) |
 | M-REF | references.bib | Moreau; suffixes; completeness; add Arcuri & Briand 2014, Bouthillier et al. 2021, HippoRAG 2024 | ◐ (3 page ranges to verify) |
 | M-DATA | 917-927 | Data availability, CRediT, interests, funding | ☐ needs author input (CRediT roles, funding, interests) and A3 DOI |
 | M-TIGHT | all | Concision pass; word counts logged | ☐ |

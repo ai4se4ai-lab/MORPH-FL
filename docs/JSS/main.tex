@@ -119,7 +119,7 @@ def handle(options):
 Because the report describes what is displayed, an investigator may well suspect the handler first. Two explanations then compete. The \emph{bypass} hypothesis claims that the handler renders the raw option instead of the normalized value; it predicts that the handler's return expression mentions \code{options}. The \emph{defaulting} hypothesis claims that \code{normalize} replaces an explicit false with a default; it predicts a return expression containing \code{or True}. Table~\ref{tab:example_checks} shows one AST check for each prediction. The first contradicts the bypass prediction and the second supports the defaulting prediction. Neither check executes the program, so the defaulting explanation remains a hypothesis, now with structural support.
 
 \begin{table}[pos=!htbp]
-\caption{Two AST checks on Listing~\ref{lst:example}.}\label{tab:example_checks}
+\caption{The two competing hypotheses of the running example (Listing~\ref{lst:example}), the AST query that checks each one's prediction, the query result and the resulting assessment. Neither check executes code, so a supported hypothesis remains a conjecture with structural support.}\label{tab:example_checks}
 \centering\small\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\columnwidth}>{\raggedright\arraybackslash}p{.46\columnwidth}>{\raggedright\arraybackslash}p{.10\columnwidth}>{\raggedright\arraybackslash}p{.19\columnwidth}@{}}\toprule
 Hypothesis & AST query (expected result) & Result & Assessment\\\midrule
@@ -272,7 +272,7 @@ Figure~\ref{fig:flow} shows how \tool works. Given a report and a repository bef
 \end{scope}
 \end{tikzpicture}%
 }
-\caption{Overview of \tool{}. The top row shows one round of the investigation; the bottom panel shows the investigation state and what a context reset does to each part. A reset prunes the hypothesis pool to the portfolio and clears all role dialogues and the progress window; every other part of the state, including budget use, is kept, and the next round projects its request from what remains.}
+\caption{Overview of \tool{}. Top row, left to right: \emph{Prepare} builds the behavior model from the report, the structure model from the pre-fix source and a fixed pool of candidate files (BM25 plus a two-hop dependency neighborhood); each round then \emph{projects} the portfolio of hypotheses, the recorded observations and source excerpts into a request; the current investigator role (behavioral, skeptical, structural or dynamic) \emph{queries} the LLM, which proposes hypotheses with probes; \tool{} \emph{grounds} each proposal against the structure model and plans its probe; it \emph{runs or reuses} the probe and \emph{assesses} the result against the hypothesis's prediction, which updates its score; the \emph{monitor} records new observations, repeated checks, hypothesis diversity and token use. When the budget or attempt limit ends the loop, \emph{Rank} orders files and functions by hypothesis score, with BM25 order as fallback. Bottom panel: the investigation state and what a context reset does to each part. A reset prunes the hypothesis pool to the portfolio and clears all role dialogues and the progress window; every other part of the state, including budget use, is kept, and the next round projects its request from what remains.}
 \label{fig:flow}
 \end{figure}
 
@@ -341,7 +341,7 @@ A reset can keep facts and drop conjectures only if the investigation state says
 Table~\ref{tab:models} summarizes the four models and what a reset does to each. The dialogues of the investigator roles appear as a fifth row because they are the part of the state that a reset clears, but they are deliberately kept outside the metamodel.
 
 \begin{table*}[width=\FullWidth,pos=!htbp]
-\caption{The four models of an investigation and their lifetime at a context reset.}\label{tab:models}
+\caption{The four runtime models of an investigation: what each holds, what it is used for, whether its content is conjectured (LLM-derived), derived (extracted from source) or observed (probe results), and what a context reset does to it. Role dialogues, which a reset clears, are not a model; Figure~\ref{fig:flow} shows them with the models.}\label{tab:models}
 \centering\small\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.11\textwidth}>{\raggedright\arraybackslash}p{.13\textwidth}@{}}\toprule
@@ -368,7 +368,7 @@ The metamodel is implemented as Python dataclasses rather than in a modeling fra
 The models change only through a fixed set of operations, and this is what makes the invariants checkable. Each operation has a declared input and output model, so it is clear which operation may create an observation, which may only create a conjecture and which may only select. In MDE terms, extraction operations are text-to-model and code-to-model transformations, grounding and planning are model-to-model transformations, and projection is a model-to-view transformation whose result is the LLM request. Table~\ref{tab:operations} lists the operations. In its signatures, $r$ is the report, $R$ and $v$ the repository and revision, $z$ an accepted LLM response with proposals $z_j$, and $\psi_j$ the probe parameters of proposal $j$; $s$, $b$, $h$, $p$, $e$ and $a$ denote a structure model, behavior model, hypothesis, probe, observation and assessment, and $H$, $S$, $E$, $B$, $A$ and $\Omega$ the hypothesis pool, portfolio, evidence model, budget, role dialogues and progress window.
 
 \begin{table*}[width=\FullWidth,pos=!htbp]
-\caption{Model operations of \tool{}.}\label{tab:operations}
+\caption{The operations that create or change the runtime models. Kind gives the model-driven engineering transformation type; Signature uses the symbols defined in Section~\ref{sec:operations} ($r$ report, $R$ repository at revision $v$, $z$ accepted response with proposals $z_j$, $\psi_j$ probe parameters, $s$ structure, $b$ behavior, $h$ hypothesis, $p$ probe); Responsibility states what the operation may create or change.}\label{tab:operations}
 \centering\small\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.2\textwidth}>{\raggedright\arraybackslash}p{.47\textwidth}@{}}\toprule
@@ -757,7 +757,7 @@ Paired counts are exact for the saved outputs, but their generalization is uncer
 We relate \tool{} to five lines of work: techniques that rank locations from fixed evidence, LLM-based localization agents, hypothesis-driven debugging, memory and context management for LLM agents, and models in fault localization and at runtime. Table~\ref{tab:closest} summarizes how the approaches closest to ours manage state, as described in the versions we examined.
 
 \begin{table*}[width=\FullWidth,pos=!htbp]
-\caption{State and context policies of closely related approaches, as described in the examined versions.}\label{tab:closest}
+\caption{State and context policies of closely related approaches, as described in the examined versions: the information each approach retains during an investigation, how it manages the context (its context policy), and how it differs from \tool{}.}\label{tab:closest}
 \centering\small\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}@{}}\toprule
