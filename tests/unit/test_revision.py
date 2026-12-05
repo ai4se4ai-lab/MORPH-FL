@@ -42,7 +42,7 @@ class ScriptedBackend:
         return len(text) // 4
 
     def ask(self, messages, remaining):
-        self.input_tokens += 60
+        self.input_tokens += 100  # rounds must exceed the monitor's 256-token window floor
         self.output_tokens += 20
         self.calls.append(messages)
         if self.text_mode:
