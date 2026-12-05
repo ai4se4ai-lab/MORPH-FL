@@ -26,4 +26,4 @@ Next. Keep it short and factual; it is how the next session (or another agent) r
 - E3: fir 65/75 done; rorqual 52 and nibi 23 queued. E4: fir 13/30; rorqual, nibi queued.
 - Submitted: E3b Qwen `…081541` (pad 6985) and DeepSeek `…081602` (pad 2832); E5 full `e5-full__e5__20261205-081339`; E7 full `e7-full__e7__20261205-081356` — all on fir/narval/rorqual (0.45/0.35/0.2).
 - Cancelled: first E3b pair `…081308`/`…081324` (padding doubled by an analysis bug).
-- confirm250 data deploy to `$WORK/data/confirm250` on 4 clusters in progress.
+- confirm250 deployed 4/4, digests verified. New code snapshot `20261205-081435-4c3a212` (runtime identical to 747807b).

@@ -504,6 +504,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-05 | narval joins E3b/E5/E7 (weights fir 0.45, narval 0.35, rorqual 0.2); nibi only for the E3/E4 share already queued and the 32B tier. | narval smokes passed on A100; per the author's preference. |
 | 2026-12-05 | `sympy__sympy-18667` excluded from confirm250 (n = 249). | Pre-registered rule: the patch yields no file target in the pre-fix source. Decided from data preparation only, before any confirmatory run. |
 | 2026-12-05 | Note on E5 Qwen continue arms: they reproduce the shadow run token for token. | At temperature 0.2 Qwen is near-deterministic, so the reseed at the fork changes nothing; the continue arm is still the correct no-reset comparator. DeepSeek branches drift slightly. |
+| 2026-12-05 | E3b on fir runs from code snapshot `20261205-081435-4c3a212`, narval/rorqual from `20261204-192824-747807b`. | The confirm250 deploy created a new snapshot between the two E3b submissions. `git diff 747807b 4c3a212` over `src/`, `run.py`, `conditions.py` is empty, so both snapshots run identical code. |
 ### 13.3 Rebuttals and dropped items
 | ID | Reason | Date |
 |---|---|---|
@@ -524,7 +525,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | e2-smoke__e2__20261204-200031 | smoke | rorqual | 2 | 2026-12-04 | ✔ COMPLETED | — | |
 | **e2-full__e2__20261204-200757** | **E2** | fir 39, rorqual 21 | 60 (50 issues × 2 models × 3 seeds × 4 policies = 1,200 runs) | 2026-12-04 | ✔ COMPLETED 60/60 | ✔ 12-05 | 1,200 rows, no tracebacks; analysis in `docs/JSS/revision/e2/` |
 | **e1-full__e1__20261204-200806** | **E1** | fir 39, rorqual 21 | 60 (1,200 runs) | 2026-12-04 | running (12-05: fir 39/39 ✔, rorqual 16/21) | — | `--allow-unsmoked`: identical code path to E2 except `ambiguity_dedup=False` (unit-tested) |
-| prep-confirm250 | data prep | local | 250 issues | 2026-12-04 | ✔ 250/250 (12-05) | — | 1 pre-registered exclusion (§13.2); deploy to `$WORK/data/confirm250` on 4 clusters started 12-05 |
+| prep-confirm250 | data prep | local | 250 issues | 2026-12-04 | ✔ 250/250 (12-05) | — | 1 pre-registered exclusion (§13.2); deployed to `$WORK/data/confirm250` on 4/4 clusters (12-05); sha256 of cases/labels/manifest and 750 archives verified on each |
 | ~~e3b_*-full …081308 / …081324~~ | E3b | fir, narval, rorqual | 2 × 30 | 2026-12-05 | **cancelled** | — | padding doubled by an analysis bug (§13.2) |
 | **e3b_qwen7b-full__e3bqwen__20261205-081541** | **E3b Qwen** | fir 14, narval 10, rorqual 6 | 30 (150 runs) | 2026-12-05 | submitted | — | `--pad-chars 6985`; `--allow-unsmoked` (padding unit-tested; runtime code identical to the smoked snapshot) |
 | **e3b_deepseek7b-full__e3bdeep__20261205-081602** | **E3b DeepSeek** | fir 14, narval 10, rorqual 6 | 30 (150 runs) | 2026-12-05 | submitted | — | `--pad-chars 2832` |
