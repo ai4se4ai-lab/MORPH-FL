@@ -361,7 +361,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R1-C9(i) | What is deposited, and where | Ar | A3 | DOI resolves; contents listed in Appendix A | ☐ | 0 → 4 | |
 | R1-C9(ii) | With/without the 132 reused | An+Ex | E0c, E1 | E0c table; all 132 regenerated | ◐ | 0 → 3 | E0c ✔ `docs/JSS/revision/e0/e0c_reuse.md`: 132 = 33 issues × 4; Obs-only gap −11.8 pp fresh vs −6.1 pp reused; resets = continuous in both. E1 regenerates all 132 |
 | R1-C9(iii) | Data availability statement | T | A4 | Section present in the compiled PDF | ☐ | 0 → 4 | Draft is commented out at main.tex:917 |
-| R1-m1 | BM25 = Graph rows | An+T | E0f, M-RQ1 | Explanation + E0f numbers | ● | 0 → 4 | E0f ✔ `e0f_controls.md`: Top-5 identical 50/50 by construction; first differing rank ≥6 (median 44); MRR .5466 vs .5469; patch-file rank differs on 3 issues. Text pending |
+| R1-m1 | BM25 = Graph rows | An+T | E0f, M-RQ1 | Explanation + E0f numbers | ✔ | 0 → 4 | E0f numbers + construction sentence in §4 (variants paragraph), commit 8b5a3e1 |
 | R1-m2 | Policy/workflow/configuration terms | T | M-TERM | One term defined; grep audit | ☐ | 0 → 4 | |
 | R1-m3 | Rank one vs Top-1 | T | M-TERM | grep "rank one" ≤ 1 (definition) | ☐ | 0 → 4 | |
 | R1-m4 | Mean-resets denominator | T | M-TAB9 | Header states n = 50 | ☐ | 0 → 4 | |
@@ -376,10 +376,10 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R3-M1 | Controlled comparison + fix defect | Ex | W1, W2, E2, E3 | = R1-C2/C4 | ◐ | 1 → 4 | = R1-C2/C4 |
 | R3-M2 | Targeted reset validation | Ex | W5, E5 | E5 table incl. retained-observation use | ◐ | 0 → 3 | = R2-3 |
 | R3-M3 | Robustness + independent confirmation | Ex | A2, E6 (+ decontaminated) | Pre-registered H1–H3 results | ◐ | 1 → 4 | confirm250 frozen (W7 ✔, sha256 ddec8e8b…); data prep running; A2 pending |
-| R3-m1 | Graph control ordering | T+An | E0f | Sentence + numbers | ● | 0 → 4 | = R1-m1 (E0f numbers ready; sentence pending) |
-| R3-m2 | Function merge/tie rules | T+code | M-RANK, W1 tie-break test | Sentence + unit test | ☐ | 0 → 4 | |
+| R3-m1 | Graph control ordering | T+An | E0f | Sentence + numbers | ✔ | 0 → 4 | = R1-m1 (8b5a3e1) |
+| R3-m2 | Function merge/tie rules | T+code | M-RANK, W1 tie-break test | Sentence + unit test | ✔ | 0 → 4 | Tie/merge rules in §3.6 (stable sort, first occurrence of path::symbol kept, insertion order on ties); verified against controller.py function_ranking (8b5a3e1) |
 | R3-m3 | RQ3 "driven by output" | T+Ex | W3 | The answer cites measured phase times | ☐ | 0 → 4 | |
-| R3-t1 | "luc" Moreau | T | M-REF | PDF shows "Luc" | ☐ | 0 → 4 | references.bib:147 |
+| R3-t1 | "luc" Moreau | T | M-REF | PDF shows "Luc" | ✔ | 0 → 4 | Redundant lower-case note removed; PDF shows "Moreau, L., Missier, P., 2013" (8b5a3e1) |
 | R4-1 | Systematic interpretation | T+Ex | M-DISC (factor table), E3, E4 | Factor × outcome table | ☐ | 0 → 4 | |
 | R4-2 | Confounds + defect | Ex | = R2-1, R2-2 | — | ☐ | 1 → 4 | |
 | R4-3a | Why 50 | T | Power analysis | Paragraph in §4.3 | ☐ | 0 → 4 | n ≈ 144–225 computed (§4 E6) |
@@ -387,14 +387,14 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R4-3c | Composition / difficulty | An | LORO + difficulty strata | Moderator table | ☐ | 0 → 4 | |
 | R4-3d | Larger sample, more models, seeds | Ex | E6-A/B, E1, E2 | E6 results | ◐ | 0 → 3 | confirm250 frozen; 32B model available on nibi |
 | R4-4 | Framework explanation + running example | T+code | M-EXAMPLE, trace script | Script-generated trace matches the figure | ☐ | 1 → 4 | Table 4 trace exists; extend it |
-| R4-5 | ExtractBehavior, Eq. 1 weights, symbols | T+An | M-MATH, E0g | Symbol checklist; E0g table | ☐ | 0 → 4 | |
+| R4-5 | ExtractBehavior, Eq. 1 weights, symbols | T+An | M-MATH, E0g | Symbol checklist; E0g table | ◐ | 0 → 4 | ExtractBehavior defined before Alg. 1 (inputs, outputs, replace-not-accumulate, defect); h/h′, S_j, 𝟙[·] defined at first use (8b5a3e1). Eq. 1 weight rationale + E0g sensitivity pending E1 data |
 | R4-6 | Related work taxonomy | T | M-REL | Grouped §8 + Table 12 | ☐ | 0 → 4 | |
 | R4-m1 | Organization | T | M-ORG | Merged §2; overlap removed | ☐ | 0 → 4 | |
 | R4-m2 | Visualizations | T+code | W6 figures | 5 generated figures | ☐ | 0 → 4 |  |
-| R4-m3 | Input/Output in the algorithm | T | M-ALG | PDF check | ☐ | 0 → 4 | |
+| R4-m3 | Input/Output in the algorithm | T | M-ALG | PDF check | ✔ | 0 → 4 | Algorithm 1 shows Input:/Output: (PDF checked, 8b5a3e1) |
 | R4-m4 | Captions | T | M-CAP | Caption checklist | ☐ | 0 → 4 | |
 | R4-m5 | Line-number notation | T | M-EXAMPLE | Numbered listing | ☐ | 0 → 4 | |
-| R4-m6 | References | T | M-REF | Zero bib-check warnings | ☐ | 0 → 4 | 4 same-surname pairs (§1) |
+| R4-m6 | References | T | M-REF | Zero bib-check warnings | ◐ | 0 → 4 | a/b suffixes replaced by initials (C. Xu / W. Xu, B. Wang / Z. Wang, A. Z. H. Yang / J. Yang) via `labelauthor` field in the bst; 6 refs added (Arcuri & Briand, Vargha & Delaney, Bouthillier, HippoRAG, Schuirmann, Holm). Remaining: 8 `empty pages` warnings — 6 are ICLR/workshop (unpaginated); NeurIPS 2025 (swerebench, amem) and ICML 2026 (acon) pages to be verified by the author |
 | R4-m7 | Concision | T | M-TIGHT | −10% words in §§3–7 | ☐ | 0 → 3 | |
 
 Infrastructure and release rows:
@@ -413,7 +413,7 @@ Infrastructure and release rows:
 | W3 | Instrumentation | fields present per request/row | ✔ | prefill/decode via first-token hook |
 | W4 | E4 arms A1–A5 | per-arm request tests | ✔ | |
 | W5 | Fork/replay (E5) | prefix digests, divergence detection, branch tests | ✔ | record/replay instead of pickle (§13.2) |
-| W6 | analyze.py | known-answer stats tests | ◐ | offline.py (E0c, E0f) done; analyze.py next |
+| W6 | analyze.py | known-answer stats tests | ● | `experiments/revision/analyze.py` + 8 tests (exact McNemar, Holm, Â12, cluster bootstrap, TOST, variance split, planted factorial effect, end-to-end report) — 7727903. GLMM deferred: statsmodels not installed; fixed-effect + cluster bootstrap used meanwhile |
 | W7 | confirm250 selection | `test_revision_subjects.py` (3 tests) | ✔ | |
 | W8 | Fleet specs | smoke on fir+narval | ◐ | e1,e2,e3,e4,e5,e7 written; e3b/e6 wait on E2 / O* |
 
@@ -429,17 +429,17 @@ Infrastructure and release rows:
 | M-ORG | 87-130 | Merge §2.1–2.3 into Background and Motivation | ☐ |
 | M-EXAMPLE | 93-127, 484-503 | Numbered listing; step-by-step trace figure; JSON request/response snippet | ☐ |
 | M-ARCH | 277, 361 | Distinction from structured-memory agents; what the metamodel guarantees | ☐ |
-| M-MATH | 391-395, 439-453, 580-586 | ExtractBehavior defined before Alg. 1; Eq. 1 rationale + E0g; h, h′, S_j and 𝟙 defined | ☐ |
-| M-ALG | 403-432 | Input/Output | ☐ |
-| M-RANK | 480 | Function tie rules; graph-control ordering | ☐ |
+| M-MATH | 391-395, 439-453, 580-586 | ExtractBehavior defined before Alg. 1; Eq. 1 rationale + E0g; h, h′, S_j and 𝟙 defined | ◐ (all but Eq. 1/E0g) |
+| M-ALG | 403-432 | Input/Output | ✔ 8b5a3e1 |
+| M-RANK | 480 | Function tie rules; graph-control ordering | ✔ 8b5a3e1 |
 | M-DESIGN | 508-590 | Two-phase design; factorial; E4/E5; power analysis; subjects for E6; seeds; r1 runtime; statistical plan | ☐ |
 | M-RQ1…4 | 592-709 | New results; Table 7 fallback column; Table 9 denominator; RQ3 decomposition and phase times; figures | ☐ |
 | M-DISC | 711-733 | Factor × outcome interpretation table; scoped implications; next steps updated | ☐ |
 | M-THREATS | 735-748 | Remove overlap with §6; update to the new design | ☐ |
 | M-REL | 750-793 | 5-category taxonomy; Table 12 regrouped with memory lineage + HippoRAG | ☐ |
 | M-CAP | all floats | Self-contained captions | ☐ |
-| M-REF | references.bib | Moreau; suffixes; completeness; add Arcuri & Briand 2014, Bouthillier et al. 2021, HippoRAG 2024 | ☐ |
-| M-DATA | 917-927 | Data availability, CRediT, interests, funding | ☐ |
+| M-REF | references.bib | Moreau; suffixes; completeness; add Arcuri & Briand 2014, Bouthillier et al. 2021, HippoRAG 2024 | ◐ (3 page ranges to verify) |
+| M-DATA | 917-927 | Data availability, CRediT, interests, funding | ☐ needs author input (CRediT roles, funding, interests) and A3 DOI |
 | M-TIGHT | all | Concision pass; word counts logged | ☐ |
 
 Final pre-submission checks: compile with no undefined references; every number in the text is generated from the analysis outputs (script check against `generated/*.tex`); all `\authoraction` removed; the tracker shows every row at its target extent or a recorded justification.
@@ -482,6 +482,7 @@ Create `docs/JSS/RESPONSE_TO_REVIEWERS.md` from this structure once the results 
 |---|---|---|---|
 | 2026-12-04 | Claude (with author) | Read main.tex in full and the 4 reviews; mapped 46 reviewer items to themes T1–T10; inspected the code to establish facts (§1: defect mechanism, graph-control identity, function ranking, the factors bundled in observation-only); found that the pilot data is on `origin/main` and the raw traces are on UFV; installed the four-cluster fleet tooling (`ssh-session.sh`, `fleet.py`, `po_task.sbatch`, `clusters.json` with fir/narval preference, `FLEET.md`, `STATE.md`); `fleet.py doctor` passes the config check (sessions DOWN); wrote this plan. | Author: run `bash hpc/scripts/ssh-session.sh connect all`; confirm the Tier A/B scope and the model choice for E6-B; start A1 and W0. |
 | 2026-12-04 (2) | Claude | **Code:** W0 merge + baseline (23e0cdf, 851476e); jss-r1 runtime with factor flags, E3 cells, E4 arms A1–A5, E3b padding, instrumentation, record/replay forks (4044b58); revision runner, conditions, subject lists, data prep (201b384, de2cc74); private evidence dir after security review (747807b); 146 unit tests pass. **Subjects:** confirm250 frozen (sha256 `ddec8e8b…`), disjoint from 742 touched IDs and from Lite/Verified. **Offline:** E0c and E0f done (`docs/JSS/revision/e0/`). **HPC:** sessions UP, probe 4/4, code snapshot `20261204-192824-747807b` and pilot50 data deployed 4/4, models symlinked on nibi, setup-env running; specs e1–e5, e7 written. **Blocked:** A1 (UFV unreachable) → fallback in §13.2. | Finish setup-env; download pinned models to fir/narval/rorqual; smoke E2 on fir+narval; then E1+E2 full; write analyze.py; non-result manuscript edits (M-TERM, M-REF, M-ALG, M-MATH, M-RANK, M-DATA, captions). |
+| 2026-12-04 (3) | Claude | setup-env done on fir/narval/rorqual (nibi installing); models downloaded to fir, narval/rorqual in progress; six smoke runs queued on fir; W6 analysis + tests (7727903, 152 tests pass); manuscript: Input/Output, ExtractBehavior, symbol definitions, function tie rules, graph-control explanation, reference fixes (8b5a3e1). TinyTeX: `seqsplit` installed so main.tex builds locally (28 pp). | Check smokes → `efficiency` → full E1+E2 with weights; M-TERM, M-EXAMPLE, M-CAP, M-REL, M-ORG; author: CRediT/funding/interests, 3 page ranges, UFV traces if reachable via VPN. |
 
 ### 13.2 Decision log
 | Date | Decision | Rationale |
@@ -506,7 +507,9 @@ Create `docs/JSS/RESPONSE_TO_REVIEWERS.md` from this structure once the results 
 | Run tag | Experiment | Sites | Tasks | Submitted | State | Fetched | Notes |
 |---|---|---|---|---|---|---|---|
 | local-e0 | E0c, E0f | local | — | 2026-12-04 | done | n/a | `python -m experiments.revision.offline all` |
-| prep-confirm250 | data prep | local | 250 issues | 2026-12-04 | running (50/250) | — | `artifacts/revision-data/confirm250`, deploy to `$PO_DATA/confirm250` when done |
+| models | download | fir, narval, rorqual | qwen7b, deepseek7b | 2026-12-04 | fir ✔; narval, rorqual running | — | pinned revisions, `receipt.json` per model |
+| e1/e2/e3/e4/e5/e7-smoke | smoke | fir | 2 each | 2026-12-04 | queued (jobs 8569009, 8569104, 8569127, 8569187, 8569211, 8569302) | — | code 20261204-192824-747807b |
+| prep-confirm250 | data prep | local | 250 issues | 2026-12-04 | running (63/250) | — | `artifacts/revision-data/confirm250`, deploy to `$PO_DATA/confirm250` when done |
 
 ### 13.5 Literature scan log (R1-C3: "has anyone contrasted reset timing with retained content under one implementation?")
 | Date | Source / query | Result |
