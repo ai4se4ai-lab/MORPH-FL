@@ -15,3 +15,8 @@ Next. Keep it short and factual; it is how the next session (or another agent) r
 - Running: setup-env on 4 sites (local background); confirm250 data prep locally (50/250).
 - Blocked: UFV v12 traces unreachable (no route to host).
 - Next: verify ENV_OK; download pinned models to fir/narval/rorqual (login node); `fleet.py submit --spec hpc/experiments/e2.json --tag e2-smoke --smoke --sites fir,narval`; then e1/e2 full with weights.
+
+## 2026-12-04 (evening)
+- Done: setup-env fir/narval/rorqual; models qwen7b+deepseek7b on all 4 sites (pinned, receipt.json); E2 smoke on fir COMPLETED and verified.
+- Running: E1 + E2 full on fir (39 tasks each) and rorqual (21 each); smokes e1/e3/e4/e5/e7 (fir), e2/e5 (narval), e2 (rorqual) queued on priority.
+- Next: when narval smoke passes, add narval to later submissions; after E1/E2: `fleet.py fetch --tag e2-full`, `python -m experiments.revision.analyze hpc/fetched`, E3b pad = median continuous request chars; submit E3+E4 (fir,narval,rorqual), then E5, E7.

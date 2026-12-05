@@ -402,7 +402,7 @@ Infrastructure and release rows:
 | ID | Task | Acceptance test | Status | Notes |
 |---|---|---|---|---|
 | A1 | Recover the v12 frozen tree + raw traces from UFV; verify the protocol SHA; tag `jss-v12-frozen` | The SHA matches `3afba2e4…f076`; all 400 traces present | ✖→fallback | UFV host unreachable (no route; VPN?). Fallback: v12-equivalent runtime (jss-r1 with dedup off, verified by git diff) regenerates traces in E1; E0a/b/d/e/g/h run on E1 seed-1. Author may still supply the traces |
-| A2 | Pre-registration (H1–H4, O\*, subject digest), tagged + timestamped | The tag exists before the first E6 job in the ledger | ☐ | Blocks E6 |
+| A2 | Pre-registration (H1–H4, O\*, subject digest), tagged + timestamped | The tag exists before the first E6 job in the ledger | ◐ | Draft `docs/JSS/PREREGISTRATION.md` (subjects, digest, exclusions, O\* rule, tests, decision rules); O\* blank until E3; then tag `jss-prereg` + deposit. Blocks E6 |
 | A3 | Zenodo deposit with DOI (source, configurations, scores, receipts, traces, manifests, scripts) | Clean-container `make reproduce-tables` passes | ☐ | |
 | A4 | Data-availability, CRediT, competing interests and funding sections | Present in the PDF; no `\authoraction` remains | ☐ | main.tex:917-927 |
 | HPC-0 | Four-cluster fleet tooling installed | `fleet.py doctor` passes the config check | ✔ | Sessions UP 2026-12-04 |
@@ -508,7 +508,12 @@ Create `docs/JSS/RESPONSE_TO_REVIEWERS.md` from this structure once the results 
 |---|---|---|---|---|---|---|---|
 | local-e0 | E0c, E0f | local | — | 2026-12-04 | done | n/a | `python -m experiments.revision.offline all` |
 | models | download | fir, narval, rorqual | qwen7b, deepseek7b | 2026-12-04 | fir ✔; narval, rorqual running | — | pinned revisions, `receipt.json` per model |
-| e1/e2/e3/e4/e5/e7-smoke | smoke | fir | 2 each | 2026-12-04 | queued (jobs 8569009, 8569104, 8569127, 8569187, 8569211, 8569302) | — | code 20261204-192824-747807b |
+| e2-smoke__e2__20261204-195417 | E2 smoke | fir | 2 | 2026-12-04 | ✔ COMPLETED | ✔ | All W3 fields present (component tokens, prefill/decode, phases, runtime tag). Qwen ≈14 s/request decode on H100 MIG 3g.40gb. DeepSeek rich views stop at request 1 only because the smoke budget (6,000) < first request (5,664 tok) + reply; not an issue at 32,000 |
+| e1/e3/e4/e5/e7-smoke | smoke | fir | 2 each | 2026-12-04 | queued (priority) | — | code 20261204-192824-747807b |
+| e2/e5-smoke | smoke | narval | 2 each | 2026-12-04 | queued (priority) | — | validates the a100 gres before narval gets full runs |
+| e2-smoke__e2__20261204-200031 | smoke | rorqual | 2 | 2026-12-04 | queued | — | |
+| **e2-full__e2__20261204-200757** | **E2** | fir 39, rorqual 21 | 60 (50 issues × 2 models × 3 seeds × 4 policies = 1,200 runs) | 2026-12-04 | submitted (fir 8577175, rorqual 28576496) | — | |
+| **e1-full__e1__20261204-200806** | **E1** | fir 39, rorqual 21 | 60 (1,200 runs) | 2026-12-04 | submitted (fir 8577265, rorqual 28576501) | — | `--allow-unsmoked`: identical code path to E2 except `ambiguity_dedup=False` (unit-tested) |
 | prep-confirm250 | data prep | local | 250 issues | 2026-12-04 | running (63/250) | — | `artifacts/revision-data/confirm250`, deploy to `$PO_DATA/confirm250` when done |
 
 ### 13.5 Literature scan log (R1-C3: "has anyone contrasted reset timing with retained content under one implementation?")
