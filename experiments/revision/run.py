@@ -51,6 +51,19 @@ def extract_python(archive, destination):
                     shutil.copyfileobj(src, out)
 
 
+_EVIDENCE_ROOT: Path | None = None
+
+
+def evidence_root() -> Path:
+    """A private (0700) per-process directory for evidence; never a predictable shared path.
+
+    Paths inside it are stable for the process, which the forked replay (E5) relies on."""
+    global _EVIDENCE_ROOT
+    if _EVIDENCE_ROOT is None:
+        _EVIDENCE_ROOT = Path(tempfile.mkdtemp(prefix="morph-evidence-"))
+    return _EVIDENCE_ROOT
+
+
 def append(path: Path, row: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as f:
@@ -235,7 +248,7 @@ def main(argv=None) -> int:
                     backend.input_tokens = backend.output_tokens = 0
                     backend.set_seed(case_seed(a.seed, iid))
                 name = hashlib.sha256(k.encode()).hexdigest()[:24]
-                evidence = Path(tempfile.gettempdir()) / "morph-evidence" / name
+                evidence = evidence_root() / name
                 started = time.monotonic()
                 result = localize(
                     Path(tmp),
@@ -297,7 +310,7 @@ def run_fork_experiment(a, case, root, backend, label, rows_path, out, done, smo
         base = dict(shadow_reset=True, **policy)
         k_shadow = key(iid, "morph", budget, base, a.seed, a.model, dict(e5=setting, arm="shadow"))
         name = hashlib.sha256(k_shadow.encode()).hexdigest()[:24]
-        evidence = Path(tempfile.gettempdir()) / "morph-evidence" / name
+        evidence = evidence_root() / name
         backend.input_tokens = backend.output_tokens = 0
         backend.set_seed(case_seed(a.seed, iid))
         recorder = RecordingBackend(backend)
