@@ -448,7 +448,7 @@ Final pre-submission checks: compile with no undefined references; every number 
 
 ## 11. Response-letter skeleton
 
-Create `docs/JSS/RESPONSE_TO_REVIEWERS.md` from this structure once the results are in. For every comment: a quote, then **Response** (agree / partly / respectfully disagree + reason), **Changes** (sections, tables, figures, with page numbers), and **New evidence** (E#, with key numbers). Open with a summary of the major changes: the two-phase design, the corrected runtime, the factorial decomposition, the forked reset experiment, the 250-issue pre-registered confirmation, the additional models and seeds, the artifact DOI, and the restructured related work.
+Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (text-only items answered; `[RESULT]` placeholders for experiment items). For every comment: a quote, then **Response** (agree / partly / respectfully disagree + reason), **Changes** (sections, tables, figures, with page numbers), and **New evidence** (E#, with key numbers). Open with a summary of the major changes: the two-phase design, the corrected runtime, the factorial decomposition, the forked reset experiment, the 250-issue pre-registered confirmation, the additional models and seeds, the artifact DOI, and the restructured related work.
 
 ---
 

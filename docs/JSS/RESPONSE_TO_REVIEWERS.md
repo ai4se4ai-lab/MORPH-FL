@@ -1,0 +1,157 @@
+# Response to the reviewers — JSS manuscript "Does Forgetting Help? Studying Context Reset Policies in LLM Fault Localization"
+
+**DRAFT.** Responses to text-only comments are final drafts. Responses that depend on new
+experiments carry `[RESULT: …]` placeholders filled from `docs/JSS/revision/*/summary.md`.
+Status per item is tracked in `docs/JSS/REVISION_PLAN.md` §9. Page numbers are filled at the end.
+
+## Summary of the main changes
+1. **Two-phase design.** Exploration on the original 50 issues, then a pre-registered
+   confirmation on 250 issues that played no role in any earlier run or inspection
+   (`PREREGISTRATION.md`, tagged before the first confirmatory job).
+2. **Corrected runtime.** The ambiguity defect is fixed; every policy is rerun on both runtimes
+   with three seeds, and the defect's contribution is estimated as a difference in differences.
+3. **Factorial decomposition** of the observation-only view (16-configuration resolution-V
+   fraction over dialogue, hypotheses, interpretive fields, provenance and reset) plus a
+   request-length control.
+4. **Retention architectures.** Coupled lifecycle, transcript-only, observation deletion,
+   MemGPT-style evict-and-recall and summarizing reset.
+5. **Forked counterfactuals** at the first reset trigger, which give a paired effect of resetting
+   conditional on stagnation.
+6. **More models and seeds.** Seeds 1–3 throughout; Qwen2.5-Coder-32B in the confirmation.
+7. **Writing.** One terminology (context policy, Top-1, source-valid proposals, forget vs
+   withhold); ExtractBehavior and all symbols defined before use; numbered running example;
+   self-contained captions; related work organized into five lines with a positioning section;
+   reference fixes.
+
+---
+
+## Reviewer 1
+
+**C1 — contributions inconsistent; architecture unsupported.**
+*Response:* Agree. The contribution statements now present the study first and the framework
+as the instrument that makes it possible. The architectural claim is tested by E4 arms A1
+(coupled lifecycle) and A2 (transcript only). *New evidence:* `[RESULT: E4 A1/A2 vs full adaptive]`.
+
+**C2 — the causal claim is not identifiable.**
+*Response:* Agree. We removed the claim that what is shown matters more than when to reset. The
+revised design decomposes the observation-only view factorially (§4.3), controls request length
+(E3b) and confirms the selected configuration on independent issues under pre-registered
+hypotheses. An ordering appears only if H2 holds and E3 attributes the effect to request content.
+*New evidence:* `[RESULT: E3 effects; E3b; E6 H2]`.
+
+**C3 — memory lineage and evict-recallable configuration.**
+*Response:* Agree. §8.4 now continues the lineage to HippoRAG, A-Mem and Generative Agents;
+Table 12 is grouped by line of work and includes six memory/context-management rows; §8.6 states
+that none of the cited works varies reset timing and retained content in one implementation. We
+evaluate the interior point the reviewer describes as arm A4 (last two turns visible, evicted
+turns recalled by BM25 into a bounded field), plus a summarizing reset (A5).
+*New evidence:* `[RESULT: E4 A4/A5]`.
+
+**C4 — ambiguity defect is asymmetric.**
+*Response:* Agree. The corrected runtime removes duplicates; all policies were rerun on both
+runtimes with three seeds. *New evidence:* `[RESULT: E1 vs E2 difference in differences, per model, with CI; ambiguity duplicates per request]`.
+
+**C5 — DeepSeek null is an empty-pool artifact.**
+*Response:* Agree. The abstract and RQ1 answer now say that for DeepSeek the policies could not be
+compared at file level because most investigations left nothing to rank, and report the share of
+Top-1 hits that come from the retrieval fallback. *New evidence:* `[RESULT: fallback_top1 and hypothesis-backed Top-1 per policy]`.
+
+**C6 — RQ3 measures the ceiling.**
+*Response:* Agree. We now log per-request component tokens and prefill/decode times, report where
+the budget binds, and repeat the comparison at 16k, 48k and 64k tokens (E7).
+*New evidence:* `[RESULT: E2 request profile; E7]`.
+
+**C7 — "grounded" used in two senses.**
+*Response:* Agree. "Grounded hypotheses" is replaced by "source-valid proposals" in the abstract,
+introduction, RQ4 answer and conclusion, with a definition at first use (a hypothesis whose cited
+file and line exist in the shown source; not necessarily a correct explanation).
+
+**C8 — the ordering is not licensed by one seed.**
+*Response:* Agree. Every configuration now runs with seeds 1–3; we report the share of outcome
+variance within issues across seeds and test the ordering only in the pre-registered phase.
+*New evidence:* `[RESULT: seed stability table]`.
+
+**C9 (i) — what is deposited and where.** `[A3: DOI and contents list]`.
+
+**C9 (ii) — with and without the 132 reused predictions.**
+*Response:* Agree. The 132 reused records are 33 issues × 4 policies. On the original data, the
+observation-only gap is −11.8 pp on the 17 fresh issues and −6.1 pp on the 33 reused issues, and
+the three reset/continuous policies hit identical issues in both subsets
+(`docs/JSS/revision/e0/e0c_reuse.md`). All 132 are regenerated fresh in E1.
+
+**C9 (iii) — data availability statement.** `[A4: needs author input]`.
+
+**m1 — BM25 and Graph rows identical.**
+*Response:* The graph control puts the two-hop neighborhood of the five BM25 seeds first, in BM25
+order, and the seeds are BM25 ranks 1–5, so the two controls agree on the first five positions by
+construction. On the 50 issues the rankings first differ at rank 6 at the earliest (median 44),
+the patch file's rank differs on 3 issues, and MRR is 0.547 for both. §4.2 now explains this.
+
+**m2 — policy/workflow/configuration.** One term, *context policy*, defined in §4.1; a policy is
+implemented as a configuration of the controller. "Workflow" no longer appears.
+
+**m3 — rank one vs Top-1.** "Top-1" is used throughout and defined at first use.
+
+**m4 — mean-resets denominator.** Table 9 now reads "Mean resets per run", and the caption states
+that the denominator is all 50 runs per row.
+
+## Reviewer 2
+
+**1 — controlled ablation of prompt components.** As R1-C2 (E3, E3b). `[RESULT]`
+**2 — defect imbalance.** As R1-C4. `[RESULT]`
+**3 — few Qwen resets.** E5 forks at the first trigger, with a misleading-clue setting and
+lowered thresholds for Qwen. `[RESULT: triggers per setting; paired reset effect]`
+**4 — observation preservation untested.** Arm A3 removes earlier observations from requests
+after a reset. `[RESULT: A3 vs full adaptive]`
+**5 — effectiveness of the framework.** `[RESULT: placement against BM25 / adapted baselines; scope statement]`
+**6 — sample, models, seed.** 250 confirmation issues (power analysis in §4.6), three seeds, a 32B
+model. `[RESULT]`
+**7 — architecture vs structured memory.** New paragraph in §3.2: element status fixed at
+creation (I1), operations typed by the models they may write, per-model reset semantics with a
+checked preservation obligation (I4); we state explicitly that the representation itself is not
+claimed to improve localization. E4 A1/A2 provide the evidence. `[RESULT]`
+**8 — "forgetting" for the observation-only view.** We now distinguish *forgetting* (deleting
+state, as a reset does) from *withholding* (keeping state but omitting it from requests), and
+describe the observation-only view as withholding. `[RESULT: E0h, contribution of the hidden pool to the ranking]`
+
+## Reviewer 3
+
+**M1 — controlled comparison and defect fix.** As R1-C2/C4. `[RESULT]`
+**M2 — targeted reset validation.** E5. `[RESULT]`
+**M3 — robustness and independent confirmation.** Pre-registered confirmation (E6). `[RESULT]`
+**m1 — graph control ordering.** As R1-m1.
+**m2 — function merge and tie rules.** §3.6 now states them: hypotheses are sorted by score with a
+stable sort (ties keep pool insertion order); a function (file and qualified symbol) is listed
+once, at the position of the highest-scored hypothesis naming it; later mentions are dropped;
+locations without an enclosing symbol count only for files.
+**m3 — "driven by output".** `[RESULT: prefill vs decode share from W3]`
+**t1 — "luc" Moreau.** Fixed.
+
+## Reviewer 4
+
+**1 — systematic interpretation.** `[RESULT: factor × outcome table in §6]`
+**2 — confounds and defect.** As R2-1/R2-2.
+**3a — why 50?** The 50 issues were sized for feasibility; §4.6 now gives the power analysis
+(37% power for an 8-point difference at n = 50; n ≈ 145, or 224 with Holm, for the confirmation).
+**3b/3c — a different 50; composition and difficulty.** `[RESULT: subsample distribution; leave-one-repository-out]`
+**3d — larger sample, models, seeds.** As R2-6.
+**4 — framework explanation and running example.** Listing 1 is now numbered per file;
+`[pending: script-generated step trace and JSON request/response snippet]`.
+**5 — ExtractBehavior, Eq. 1 weights, symbols.** ExtractBehavior is defined before Algorithm 1
+(inputs, outputs, replacement semantics, the defect); $h$, $h'$, $S_j$ and $\mathbb{1}[\cdot]$ are
+defined at first use. `[RESULT: E0g weight sensitivity]`
+**6 — related-work taxonomy.** §8 is organized into five lines, each with what it provides, what
+it leaves open and MORPH-FL's response; §8.6 names the three mechanisms claimed as new and the
+components that only integrate existing ideas; Table 12 is grouped accordingly.
+**m1 — organization.** §2.1–2.3 merged into one Background and Motivation section;
+`[pending: Discussion/Threats overlap with the rewrite]`.
+**m2 — visualizations.** `[pending: generated figures]`
+**m3 — Input/Output in the algorithm.** Done.
+**m4 — captions.** Figure 1 and the method tables now have self-contained captions;
+`[results tables with the regenerated tables]`.
+**m5 — line-number notation.** Listing 1 shows line numbers; the text says "line 2 of
+config.py" and defines the `file:line` shorthand.
+**m6 — references.** Different first authors with the same surname are now distinguished by
+initials instead of a/b suffixes; the Moreau entry is fixed; `[pending: page ranges for three
+proceedings entries]`.
+**m7 — concision.** `[pending: M-TIGHT]`
