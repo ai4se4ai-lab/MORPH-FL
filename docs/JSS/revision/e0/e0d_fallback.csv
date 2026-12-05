@@ -1,0 +1,17 @@
+runtime,model,policy,fallback_at_1,fallback_in_5,fallback_in_10,top1,hypothesis_backed_top1,fallback_top1
+v12-equivalent,deepseek7b,Fixed reset,0.84,0.968,0.984,0.38,0.047,0.333
+v12-equivalent,deepseek7b,Full adaptive,0.847,0.969,0.985,0.393,0.053,0.34
+v12-equivalent,deepseek7b,Continuous,0.853,0.971,0.985,0.4,0.047,0.353
+v12-equivalent,deepseek7b,Observation-only,0.113,0.767,0.883,0.44,0.407,0.033
+v12-equivalent,qwen7b,Fixed reset,0.04,0.689,0.843,0.427,0.427,0
+v12-equivalent,qwen7b,Full adaptive,0.067,0.661,0.83,0.427,0.427,0
+v12-equivalent,qwen7b,Continuous,0.08,0.675,0.836,0.407,0.4,0.007
+v12-equivalent,qwen7b,Observation-only,0.007,0.527,0.732,0.493,0.493,0
+jss-r1,deepseek7b,Fixed reset,0.793,0.959,0.979,0.4,0.093,0.307
+jss-r1,deepseek7b,Full adaptive,0.807,0.961,0.981,0.427,0.093,0.333
+jss-r1,deepseek7b,Continuous,0.82,0.964,0.982,0.373,0.06,0.313
+jss-r1,deepseek7b,Observation-only,0.093,0.741,0.87,0.427,0.393,0.033
+jss-r1,qwen7b,Fixed reset,0.027,0.688,0.841,0.42,0.42,0
+jss-r1,qwen7b,Full adaptive,0.047,0.661,0.829,0.42,0.413,0.007
+jss-r1,qwen7b,Continuous,0.047,0.671,0.834,0.433,0.42,0.013
+jss-r1,qwen7b,Observation-only,0,0.512,0.726,0.5,0.5,0

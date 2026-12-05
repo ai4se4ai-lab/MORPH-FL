@@ -1,0 +1,9 @@
+runtime,model,policy,resets,runs,consumed_at_reset,gain_rate,repetition,empty_pool,retained,with_rounds_after,new_observations_after,leader_changed
+jss-r1,deepseek7b,Fixed reset,228,134,–,0,0,0.877,0.132,0.706,0.066,0.075
+jss-r1,deepseek7b,Full adaptive,93,91,0.654,0,0.075,0.925,0.075,0.849,0.032,0.032
+jss-r1,qwen7b,Fixed reset,155,148,–,0,0,0.045,2.781,0.8,0.161,0.594
+jss-r1,qwen7b,Full adaptive,41,40,0.746,0,0.6,0.098,2.561,0.585,0.049,0.366
+v12-equivalent,deepseek7b,Fixed reset,226,135,–,0,0,0.903,0.106,0.69,0.031,0.035
+v12-equivalent,deepseek7b,Full adaptive,85,82,0.654,0,0.035,0.965,0.047,0.824,0.035,0.035
+v12-equivalent,qwen7b,Fixed reset,155,147,–,0,0,0.065,2.748,0.826,0.103,0.561
+v12-equivalent,qwen7b,Full adaptive,50,44,0.756,0,0.512,0.24,2.2,0.58,0,0.28

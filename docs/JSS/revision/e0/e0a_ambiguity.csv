@@ -1,0 +1,17 @@
+runtime,model,policy,ambiguities_per_request,duplicates_per_request,max_duplicates,behavior_tokens,behavior_share,runs_with_duplicates,top1_with,top1_without
+v12-equivalent,deepseek7b,Fixed reset,3.169,2.167,7,783,0.148,138,0.406,0.083
+v12-equivalent,deepseek7b,Full adaptive,3.081,2.081,7,785,0.148,141,0.397,0.333
+v12-equivalent,deepseek7b,Continuous,2.795,1.795,5,801,0.145,144,0.41,0.167
+v12-equivalent,deepseek7b,Observation-only,1.169,0,0,0,0.0,0,–,0.44
+v12-equivalent,qwen7b,Fixed reset,1.133,0.416,8,667,0.114,31,0.387,0.437
+v12-equivalent,qwen7b,Full adaptive,1.188,0.442,8,674,0.114,32,0.375,0.441
+v12-equivalent,qwen7b,Continuous,1.058,0.324,6,684,0.115,34,0.412,0.405
+v12-equivalent,qwen7b,Observation-only,0.834,0,0,0,0.0,0,–,0.493
+jss-r1,deepseek7b,Fixed reset,1,0,0,754,0.145,0,–,0.4
+jss-r1,deepseek7b,Full adaptive,0.995,0,0,755,0.144,0,–,0.427
+jss-r1,deepseek7b,Continuous,1.002,0,0,776,0.142,0,–,0.373
+jss-r1,deepseek7b,Observation-only,1.189,0,0,0,0.0,0,–,0.427
+jss-r1,qwen7b,Fixed reset,0.689,0,0,665,0.111,0,–,0.42
+jss-r1,qwen7b,Full adaptive,0.716,0,0,678,0.113,0,–,0.42
+jss-r1,qwen7b,Continuous,0.724,0,0,684,0.114,0,–,0.433
+jss-r1,qwen7b,Observation-only,0.871,0,0,0,0.0,0,–,0.5

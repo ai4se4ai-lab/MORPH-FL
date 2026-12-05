@@ -1,0 +1,17 @@
+runtime,model,policy,attempts,accepted,input_per_request,first_request,largest,stops
+v12-equivalent,deepseek7b,Fixed reset,6.787,4.567,4184,4828,"source 56%, behavior 17%, relations 15%, _system 5%, retrieval_rank 1%","context_or_token_budget 136, budget_exhausted 14"
+v12-equivalent,deepseek7b,Full adaptive,6.66,4.287,4207,4828,"source 53%, behavior 16%, relations 14%, _dialogue 7%, _system 5%","context_or_token_budget 142, budget_exhausted 8"
+v12-equivalent,deepseek7b,Continuous,6.093,3.94,4432,4828,"source 45%, _dialogue 20%, behavior 14%, relations 12%, _system 4%",context_or_token_budget 150
+v12-equivalent,deepseek7b,Observation-only,7.813,5.913,3517,4050,"source 69%, report 18%, _system 7%, summary 2%, retrieval_rank 2%","context_or_token_budget 136, budget_exhausted 14"
+v12-equivalent,qwen7b,Fixed reset,5.267,4.247,4774,4141,"source 39%, observations 22%, behavior 12%, hypotheses 11%, relations 10%","context_or_token_budget 137, budget_exhausted 13"
+v12-equivalent,qwen7b,Full adaptive,5.147,4.12,4804,4141,"source 35%, observations 21%, behavior 11%, hypotheses 10%, relations 9%","context_or_token_budget 142, budget_exhausted 8"
+v12-equivalent,qwen7b,Continuous,4.933,3.907,4781,4141,"source 33%, observations 20%, _dialogue 13%, behavior 10%, hypotheses 10%","context_or_token_budget 146, budget_exhausted 4"
+v12-equivalent,qwen7b,Observation-only,6.847,5.74,3512,3464,"source 55%, summary 23%, report 14%, _system 5%, retrieval_rank 1%","context_or_token_budget 131, budget_exhausted 19"
+jss-r1,deepseek7b,Fixed reset,6.933,4.713,4124,4826,"source 56%, behavior 17%, relations 15%, _system 5%, _dialogue 1%","context_or_token_budget 147, budget_exhausted 3"
+jss-r1,deepseek7b,Full adaptive,6.787,4.527,4142,4826,"source 54%, behavior 16%, relations 14%, _dialogue 6%, _system 5%","context_or_token_budget 149, budget_exhausted 1"
+jss-r1,deepseek7b,Continuous,6.027,3.947,4394,4826,"source 46%, _dialogue 19%, behavior 14%, relations 12%, _system 4%",context_or_token_budget 150
+jss-r1,deepseek7b,Observation-only,7.82,5.953,3509,4048,"source 69%, report 18%, _system 6%, summary 2%, retrieval_rank 2%","context_or_token_budget 140, budget_exhausted 10"
+jss-r1,qwen7b,Fixed reset,5.207,4.2,4826,4139,"source 38%, observations 23%, behavior 11%, hypotheses 11%, relations 10%","context_or_token_budget 135, budget_exhausted 15"
+jss-r1,qwen7b,Full adaptive,5.053,4.033,4801,4139,"source 35%, observations 21%, behavior 11%, hypotheses 10%, relations 9%","context_or_token_budget 139, budget_exhausted 11"
+jss-r1,qwen7b,Continuous,4.973,3.953,4807,4139,"source 33%, observations 20%, _dialogue 13%, behavior 10%, hypotheses 9%","context_or_token_budget 144, budget_exhausted 6"
+jss-r1,qwen7b,Observation-only,6.867,5.667,3505,3462,"source 55%, summary 24%, report 14%, _system 5%, retrieval_rank 1%","context_or_token_budget 131, budget_exhausted 19"
