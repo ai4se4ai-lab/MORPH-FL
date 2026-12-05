@@ -1,0 +1,227 @@
+"""Figures for the revised paper (R4-m2), generated from run records only — no hand edits.
+
+    python -m experiments.revision.figures ROWS_DIR... [--experiment e2] [--out docs/JSS/figures]
+
+F1 paired file Top-1 difference to continuous context, per policy and model, with 95%
+   repository-cluster bootstrap intervals.
+F2 file Top-1 split into hypothesis-backed hits and retrieval-fallback hits, with the share of
+   runs that end with a nonempty hypothesis pool.
+F3 median cumulative tokens by attempt, with the budget.
+(F4, the E3 factor effects, and F5, the E5 forked branches, are added when those runs finish.)
+
+Every figure is written as PDF; their SHA-256 digests go to figures.json next to them.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import statistics
+from collections import defaultdict
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+from experiments.revision.analyze import cluster_bootstrap, load  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs/JSS/figures"
+# Fixed categorical order (validated: CVD and normal-vision separation pass; contrast below 3:1
+# for slots 2-4, so every mark is also labeled and has its own marker shape).
+POLICIES = [
+    ("no_forgetting", "Continuous", "#257de0", "o"),
+    ("morph", "Full adaptive", "#f47230", "s"),
+    ("fixed_reset", "Fixed reset", "#00b894", "D"),
+    ("stateless_summary", "Observation-only", "#f2a600", "^"),
+]
+MODELS = [("qwen7b", "Qwen2.5-Coder-7B"), ("deepseek7b", "DeepSeek-Coder-6.7B")]
+TEXT, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
+BUDGET = 32000
+ATTEMPTS = 10
+
+plt.rcParams.update(
+    {
+        "font.family": "sans-serif",
+        "font.size": 8,
+        "axes.edgecolor": MUTED,
+        "axes.labelcolor": TEXT,
+        "xtick.color": MUTED,
+        "ytick.color": MUTED,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "pdf.fonttype": 42,
+        "svg.hashsalt": "morph-fl",
+    }
+)
+
+
+def by_cell(rows):
+    out = defaultdict(list)
+    for r in rows:
+        out[(r["model"], r["variant"])].append(r)
+    return out
+
+
+def paired_diff(rows, model, variant, reference="no_forgetting"):
+    pairs = defaultdict(dict)
+    for r in rows:
+        if r["model"] == model and r["variant"] in (variant, reference):
+            pairs[(r["instance_id"], r["seed"])][r["variant"]] = r
+    units = defaultdict(list)
+    for p in pairs.values():
+        if variant in p and reference in p:
+            units[p[variant]["repo"]].append(p[variant]["top1"] - p[reference]["top1"])
+    return cluster_bootstrap(dict(units))
+
+
+def f1(rows, ax_row):
+    for ax, (model, title) in zip(ax_row, MODELS):
+        ys = []
+        for y, (variant, label, color, marker) in enumerate(POLICIES[1:]):
+            mean, lo, hi = paired_diff(rows, model, variant)
+            ax.plot([100 * lo, 100 * hi], [y, y], color=color, lw=2, solid_capstyle="round")
+            ax.plot(100 * mean, y, marker=marker, ms=7, color=color, mec="white", mew=1.5)
+            ax.annotate(
+                f"{100 * mean:+.1f}",
+                (100 * hi, y),
+                xytext=(4, 0),
+                textcoords="offset points",
+                va="center",
+                color=TEXT,
+            )
+            ys.append(label)
+        ax.axvline(0, color=MUTED, lw=1)
+        ax.set_yticks(range(len(ys)), ys)
+        ax.set_ylim(-0.6, len(ys) - 0.4)
+        ax.invert_yaxis()
+        ax.set_title(title, color=TEXT, loc="left", fontsize=9)
+        ax.set_xlabel("Top-1 minus continuous context (percentage points)")
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+
+
+def f2(rows, ax_row):
+    cells = by_cell(rows)
+    for ax, (model, title) in zip(ax_row, MODELS):
+        for y, (variant, label, color, _) in enumerate(POLICIES):
+            g = cells[(model, variant)]
+            backed = 100 * statistics.mean(
+                bool(r["top1"] and r["top1_hypothesis_backed"]) for r in g
+            )
+            total = 100 * statistics.mean(r["top1"] for r in g)
+            pools = 100 * statistics.mean(bool(r["has_hypotheses"]) for r in g)
+            ax.barh(y, backed, color=color, height=0.6)
+            ax.barh(
+                y,
+                total - backed,
+                left=backed + 0.4,
+                color="white",
+                edgecolor=color,
+                hatch="////",
+                height=0.6,
+                lw=1,
+            )
+            ax.annotate(
+                f"{total:.0f}%  (pool {pools:.0f}%)",
+                (total, y),
+                xytext=(4, 0),
+                textcoords="offset points",
+                va="center",
+                color=TEXT,
+            )
+        ax.set_yticks(range(len(POLICIES)), [p[1] for p in POLICIES])
+        ax.invert_yaxis()
+        ax.set_xlim(0, 75)
+        ax.set_title(title, color=TEXT, loc="left", fontsize=9)
+        ax.set_xlabel("File Top-1 (% of runs)")
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+
+
+def f3(rows, ax_row):
+    cells = by_cell(rows)
+    for ax, (model, title) in zip(ax_row, MODELS):
+        for variant, label, color, marker in POLICIES:
+            curves = []
+            for r in cells[(model, variant)]:
+                total, curve = 0, []
+                for q in r["requests"]:
+                    total += (q.get("input_tokens") or 0) + (q.get("output_tokens") or 0)
+                    curve.append(total)
+                curves.append(curve)
+            # A run that has stopped keeps its final total: the curve is the median token use
+            # after k attempts over all runs, not over the runs still going (no survivorship).
+            xs = list(range(1, ATTEMPTS + 1))
+            ys = [
+                statistics.median(c[min(k, len(c)) - 1] if c else 0 for c in curves) / 1000
+                for k in xs
+            ]
+            ax.plot(xs, ys, color=color, lw=2, marker=marker, ms=5, mec="white", mew=1, label=label)
+        ax.axhline(BUDGET / 1000, color=MUTED, lw=1, ls=(0, (4, 3)))
+        ax.annotate("budget", (1, BUDGET / 1000), xytext=(0, 3), textcoords="offset points")
+        ax.set_title(title, color=TEXT, loc="left", fontsize=9)
+        ax.set_xlabel("Attempt")
+        ax.set_ylabel("Median cumulative tokens (thousands)")
+        ax.set_xlim(0.5, ATTEMPTS + 0.5)
+        ax.grid(axis="y", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+
+
+def draw(name, builder, rows, out: Path, height: float) -> Path:
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, height), sharex=True)
+    builder(rows, axes)
+    if builder is f3:
+        handles, labels = axes[0].get_legend_handles_labels()
+        fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False)
+        fig.tight_layout(rect=(0, 0, 1, 0.9))
+    elif builder is f2:
+        from matplotlib.patches import Patch
+
+        fig.legend(
+            [
+                Patch(facecolor=MUTED),
+                Patch(facecolor="white", edgecolor=MUTED, hatch="////"),
+            ],
+            ["hit from a hypothesis", "hit from the retrieval fallback"],
+            loc="upper center",
+            ncol=2,
+            frameon=False,
+        )
+        fig.tight_layout(rect=(0, 0, 1, 0.9))
+    else:
+        fig.tight_layout()
+    path = out / f"{name}.pdf"
+    fig.savefig(path, metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(out / f"{name}.png", dpi=110)
+    plt.close(fig)
+    return path
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("rows", nargs="+", type=Path)
+    p.add_argument("--experiment", default="e2")
+    p.add_argument("--out", type=Path, default=OUT)
+    a = p.parse_args(argv)
+    rows = [r for r in load(a.rows) if r["experiment"] == a.experiment]
+    a.out.mkdir(parents=True, exist_ok=True)
+    made = [
+        draw(f"rev_f1_top1_diff_{a.experiment}", f1, rows, a.out, 2.0),
+        draw(f"rev_f2_fallback_{a.experiment}", f2, rows, a.out, 2.2),
+        draw(f"rev_f3_tokens_{a.experiment}", f3, rows, a.out, 2.6),
+    ]
+    digests = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in made}
+    index = a.out / "figures.json"
+    old = json.loads(index.read_text()) if index.exists() else {}
+    index.write_text(json.dumps(old | digests, indent=2, sort_keys=True) + "\n")
+    for p in made:
+        print(p.relative_to(ROOT), digests[p.name][:12])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
