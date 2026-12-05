@@ -406,7 +406,7 @@ Infrastructure and release rows:
 | A3 | Zenodo deposit with DOI (source, configurations, scores, receipts, traces, manifests, scripts) | Clean-container `make reproduce-tables` passes | ☐ | |
 | A4 | Data-availability, CRediT, competing interests and funding sections | Present in the PDF; no `\authoraction` remains | ☐ | main.tex:917-927 |
 | HPC-0 | Four-cluster fleet tooling installed | `fleet.py doctor` passes the config check | ✔ | Sessions UP 2026-12-04 |
-| HPC-1 | Sessions + probe + deploy + setup-env on all 4 clusters | `doctor` shows UP; `probe.json` saved | ◐ | probe ✔ (4/4); code snapshot `20261204-192824-747807b` deployed 4/4; pilot50 data on 4/4; setup-env running; models: nibi ✔, fir/narval/rorqual to download |
+| HPC-1 | Sessions + probe + deploy + setup-env on all 4 clusters | `doctor` shows UP; `probe.json` saved | ◐ | probe ✔ (4/4); code snapshot `20261204-192824-747807b` deployed 4/4; pilot50 data on 4/4; setup-env ENV_OK 4/4; models on 4/4 |
 | W0 | Merge main, baseline | pytest green; .mjs audit reproduces 6 tables | ✔ | 23e0cdf, 851476e; audit fixed to ignore commented labels |
 | W1 | jss-r1 runtime | dedup test; legacy corners byte-identical | ✔ | 4044b58 |
 | W2 | Factor flags + 16 cells + padding | corner identity, cell schema, resolution V, exact padding | ✔ | truncation arm dropped (§13.2) |
