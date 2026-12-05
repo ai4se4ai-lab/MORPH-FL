@@ -49,17 +49,17 @@ turns recalled by BM25 into a bounded field), plus a summarizing reset (A5).
 
 **C4 — ambiguity defect is asymmetric.**
 *Response:* Agree. The corrected runtime removes duplicates; all policies were rerun on both
-runtimes with three seeds. *New evidence:* `[RESULT: E1 vs E2 difference in differences, per model, with CI; ambiguity duplicates per request]`.
+runtimes with three seeds. *New evidence (exploratory phase, 50 issues × 3 seeds):* the defect put 1.8–2.2 duplicate ambiguities into every DeepSeek rich-view request (0.3–0.4 for Qwen) and none into observation-only requests, which do not show the behavior model, so it was indeed asymmetric. Removing it changed the gap between full adaptive and observation-only by −1.3 points for Qwen (95% repository-cluster interval −6.7 to 4.8) and +4.7 points for DeepSeek (−1.3 to 10.2). On the corrected runtime, Qwen's observation-only view still leads continuous context by 6.7 points (8.7 before the fix); for DeepSeek the gap between full adaptive and observation-only closes (from −4.7 to 0.0 points). We report this in §5 and test the observation-only advantage only in the pre-registered confirmation.
 
 **C5 — DeepSeek null is an empty-pool artifact.**
 *Response:* Agree. The abstract and RQ1 answer now say that for DeepSeek the policies could not be
 compared at file level because most investigations left nothing to rank, and report the share of
-Top-1 hits that come from the retrieval fallback. *New evidence:* `[RESULT: fallback_top1 and hypothesis-backed Top-1 per policy]`.
+Top-1 hits that come from the retrieval fallback. *New evidence:* in DeepSeek's rich-view runs a retrieval-only file is ranked first in 79–85% of runs, and 31–35% of runs reach Top-1 only through the retrieval fallback, against 5–9% through a hypothesis; with the observation-only view, 39–41% of runs reach a hypothesis-backed Top-1. The revised tables report hypothesis-backed Top-1 for every policy.
 
 **C6 — RQ3 measures the ceiling.**
 *Response:* Agree. We now log per-request component tokens and prefill/decode times, report where
 the budget binds, and repeat the comparison at 16k, 48k and 64k tokens (E7).
-*New evidence:* `[RESULT: E2 request profile; E7]`.
+*New evidence:* runs make 5–8 attempts of 3.5–4.8k input tokens each, and 87–100% stop because the next request no longer fits the budget; source excerpts are the largest component (33–69% of request tokens), followed by observations or the behavior model. `[RESULT: E7 at 16k/48k/64k]`.
 
 **C7 — "grounded" used in two senses.**
 *Response:* Agree. "Grounded hypotheses" is replaced by "source-valid proposals" in the abstract,
@@ -69,7 +69,7 @@ file and line exist in the shown source; not necessarily a correct explanation).
 **C8 — the ordering is not licensed by one seed.**
 *Response:* Agree. Every configuration now runs with seeds 1–3; we report the share of outcome
 variance within issues across seeds and test the ordering only in the pre-registered phase.
-*New evidence:* `[RESULT: seed stability table]`.
+*New evidence:* across three seeds, the Top-1 rate of a single policy varies by up to 8 points (Qwen continuous context: 40, 48, 42%), and 5–10 of the 50 issues change outcome between seeds. One seed could therefore not support an ordering of policies a few points apart.
 
 **C9 (i) — what is deposited and where.** `[A3: DOI and contents list]`.
 
@@ -112,7 +112,7 @@ checked preservation obligation (I4); we state explicitly that the representatio
 claimed to improve localization. E4 A1/A2 provide the evidence. `[RESULT]`
 **8 — "forgetting" for the observation-only view.** We now distinguish *forgetting* (deleting
 state, as a reset does) from *withholding* (keeping state but omitting it from requests), and
-describe the observation-only view as withholding. `[RESULT: E0h, contribution of the hidden pool to the ranking]`
+describe the observation-only view as withholding. Re-ranking the saved runs shows that the withheld hypotheses still shape the result: ignoring them (BM25 only) lowers Qwen's observation-only Top-1 from 50.0% to 40.0% and changes the outcome of 33 of 150 runs. The view therefore withholds rather than forgets.
 
 ## Reviewer 3
 
@@ -124,7 +124,7 @@ describe the observation-only view as withholding. `[RESULT: E0h, contribution o
 stable sort (ties keep pool insertion order); a function (file and qualified symbol) is listed
 once, at the position of the highest-scored hypothesis naming it; later mentions are dropped;
 locations without an enclosing symbol count only for files.
-**m3 — "driven by output".** `[RESULT: prefill vs decode share from W3]`
+**m3 — "driven by output".** We now measure it: the median share of prefill in the LLM time of a request is 0.6–6%; decoding takes the rest, and Qwen writes about 600–770 output tokens per request against about 125–320 for DeepSeek. The RQ3 answer cites these figures.
 **t1 — "luc" Moreau.** Fixed.
 
 ## Reviewer 4
@@ -139,7 +139,7 @@ locations without an enclosing symbol count only for files.
 `[pending: script-generated step trace and JSON request/response snippet]`.
 **5 — ExtractBehavior, Eq. 1 weights, symbols.** ExtractBehavior is defined before Algorithm 1
 (inputs, outputs, replacement semantics, the defect); $h$, $h'$, $S_j$ and $\mathbb{1}[\cdot]$ are
-defined at first use. `[RESULT: E0g weight sensitivity]`
+defined at first use. Eq. 1's weights are now justified (§3.5), and rescoring all saved runs with uniform weights, with source presence at 0.5 or 0, or with execution at 4 changes the Top-1 outcome of at most 4% of the runs of any model and policy. No execution procedures were registered, so the execution weight never applied; the paper says so.
 **6 — related-work taxonomy.** §8 is organized into five lines, each with what it provides, what
 it leaves open and MORPH-FL's response; §8.6 names the three mechanisms claimed as new and the
 components that only integrate existing ideas; Table 12 is grouped accordingly.
