@@ -352,7 +352,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 |---|---|---|---|---|---|---|---|
 | R1-C1 | Contributions inconsistent; architecture unsupported | T+Ex | M-CONTRIB, E4 (A1, A2) | Contribution statements consistent; E4 table cited | ◐ | 0 → 4 | E4 arms A1/A2 implemented (W4 ✔); runs + M-CONTRIB pending |
 | R1-C2 | Causal claim not identifiable | Ex+T | E3, E3b, E6, M-ABS | E3 effects table; §3 wording rule satisfied | ◐ | 0 → 4 | E3 16 cells + E3b padding implemented and tested (W2 ✔); runs pending |
-| R1-C3 | Memory lineage + evict-recallable | T+Ex | M-REL, E4 (A4, A5), bib HippoRAG | Table 12 memory rows; A4/A5 results | ◐ | 0 → 4 | A4 evict_recall + A5 summary_reset implemented and tested (W4 ✔); runs + M-REL pending |
+| R1-C3 | Memory lineage + evict-recallable | T+Ex | M-REL, E4 (A4, A5), bib HippoRAG | Table 12 memory rows; A4/A5 results | ◐ | 0 → 4 | Text done: HippoRAG + memory lineage in §8.4 and Table 12; §8.6 states that no cited work varies reset timing and retained content in one implementation; evict+recall (A4) and summary reset (A5) announced as arms. Pending: E4 results; systematic search to back the claim (§13.5) |
 | R1-C4 | Ambiguity defect asymmetric | An+Ex | E0a, W1, E2 | E0a rates; v12 vs r1 DiD with CI | ◐ | 1 → 4 | Fix in jss-r1 (`ambiguity_dedup`); test `test_v12_grows_ambiguities_r1_does_not` ✔; DiD awaits E1/E2 runs |
 | R1-C5 | DeepSeek null is an empty-pool artifact | An+T | E0d, M-RQ1 | Fallback column; RQ1 answer rewritten | ☐ | 1 → 4 | §6.1 already says this; the abstract and RQ1 do not |
 | R1-C6 | RQ3 measures the ceiling | An+Ex | E0b, W3, E7 | Per-attempt and component token figures; budget-binding attempt | ◐ | 0 → 4 | W3 per-component tokens, prefill/decode, phase times ✔; E7 spec written; runs pending |
@@ -371,7 +371,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R2-4 | Observation preservation untested | Ex | E4-A3 | A3 vs adaptive contrast | ◐ | 1 → 4 | A3 observation_deletion ✔ (code+test); runs pending |
 | R2-5 | Framework effectiveness | An+Ex+T | E0d, external adapters, E6-B | Placement table vs Agentless/RGFL/BM25 | ☐ | 0 → 3 | |
 | R2-6 | Sample, models, seed | Ex | E1, E2, E6 | As R1-C8 | ☐ | 1 → 4 | |
-| R2-7 | Architecture vs structured memory | T+Ex | M-ARCH, M-REL, E4 | New §3 paragraph + E4 | ☐ | 0 → 3 | |
+| R2-7 | Architecture vs structured memory | T+Ex | M-ARCH, M-REL, E4 | New §3 paragraph + E4 | ● | 0 → 3 | New §3.2 paragraph "What the metamodel adds to structured memory" (status fixed per element, typed operations, per-model reset semantics with I4); explicitly no claim that the representation improves localization; E4 adds A1/A2 evidence |
 | R2-8 | "Forgetting" term for observation-only | T+An | M-TERM, E0h | Terminology table; E0h | ◐ | 0 → 4 | forget (delete) vs withhold (omit from requests) defined in §1; observation-only described as withholding; E0h pending E1 data |
 | R3-M1 | Controlled comparison + fix defect | Ex | W1, W2, E2, E3 | = R1-C2/C4 | ◐ | 1 → 4 | = R1-C2/C4 |
 | R3-M2 | Targeted reset validation | Ex | W5, E5 | E5 table incl. retained-observation use | ◐ | 0 → 3 | = R2-3 |
@@ -388,7 +388,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R4-3d | Larger sample, more models, seeds | Ex | E6-A/B, E1, E2 | E6 results | ◐ | 0 → 3 | confirm250 frozen; 32B model available on nibi |
 | R4-4 | Framework explanation + running example | T+code | M-EXAMPLE, trace script | Script-generated trace matches the figure | ☐ | 1 → 4 | Table 4 trace exists; extend it |
 | R4-5 | ExtractBehavior, Eq. 1 weights, symbols | T+An | M-MATH, E0g | Symbol checklist; E0g table | ◐ | 0 → 4 | ExtractBehavior defined before Alg. 1 (inputs, outputs, replace-not-accumulate, defect); h/h′, S_j, 𝟙[·] defined at first use (8b5a3e1). Eq. 1 weight rationale + E0g sensitivity pending E1 data |
-| R4-6 | Related work taxonomy | T | M-REL | Grouped §8 + Table 12 | ☐ | 0 → 4 | |
+| R4-6 | Related work taxonomy | T | M-REL | Grouped §8 + Table 12 | ● | 0 → 4 | §8 states per line what it provides / leaves open / what MORPH-FL adds; new §8.6 Positioning names 3 mechanisms claimed as new and the components that are integration only; Table 12 regrouped by line (ii)–(iv) with 6 memory rows |
 | R4-m1 | Organization | T | M-ORG | Merged §2; overlap removed | ☐ | 0 → 4 | |
 | R4-m2 | Visualizations | T+code | W6 figures | 5 generated figures | ☐ | 0 → 4 |  |
 | R4-m3 | Input/Output in the algorithm | T | M-ALG | PDF check | ✔ | 0 → 4 | Algorithm 1 shows Input:/Output: (PDF checked, 8b5a3e1) |
@@ -428,7 +428,7 @@ Infrastructure and release rows:
 | M-TERM | throughout | "context policy"; "Top-1"; "withholds" vs "forgets"; "source-valid"; terminology table in §3.1 | ✔ (definitions inline in §1 and §4.1) |
 | M-ORG | 87-130 | Merge §2.1–2.3 into Background and Motivation | ☐ |
 | M-EXAMPLE | 93-127, 484-503 | Numbered listing; step-by-step trace figure; JSON request/response snippet | ◐ numbered listing done; trace figure + JSON snippet pending |
-| M-ARCH | 277, 361 | Distinction from structured-memory agents; what the metamodel guarantees | ☐ |
+| M-ARCH | 277, 361 | Distinction from structured-memory agents; what the metamodel guarantees | ✔ |
 | M-MATH | 391-395, 439-453, 580-586 | ExtractBehavior defined before Alg. 1; Eq. 1 rationale + E0g; h, h′, S_j and 𝟙 defined | ◐ (all but Eq. 1/E0g) |
 | M-ALG | 403-432 | Input/Output | ✔ 8b5a3e1 |
 | M-RANK | 480 | Function tie rules; graph-control ordering | ✔ 8b5a3e1 |
@@ -436,7 +436,7 @@ Infrastructure and release rows:
 | M-RQ1…4 | 592-709 | New results; Table 7 fallback column; Table 9 denominator; RQ3 decomposition and phase times; figures | ☐ |
 | M-DISC | 711-733 | Factor × outcome interpretation table; scoped implications; next steps updated | ☐ |
 | M-THREATS | 735-748 | Remove overlap with §6; update to the new design | ☐ |
-| M-REL | 750-793 | 5-category taxonomy; Table 12 regrouped with memory lineage + HippoRAG | ☐ |
+| M-REL | 750-793 | 5-category taxonomy; Table 12 regrouped with memory lineage + HippoRAG | ● (E4 numbers to add) |
 | M-CAP | all floats | Self-contained captions | ◐ (method floats done; results floats with new tables) |
 | M-REF | references.bib | Moreau; suffixes; completeness; add Arcuri & Briand 2014, Bouthillier et al. 2021, HippoRAG 2024 | ◐ (3 page ranges to verify) |
 | M-DATA | 917-927 | Data availability, CRediT, interests, funding | ☐ needs author input (CRediT roles, funding, interests) and A3 DOI |
@@ -514,4 +514,4 @@ Create `docs/JSS/RESPONSE_TO_REVIEWERS.md` from this structure once the results 
 ### 13.5 Literature scan log (R1-C3: "has anyone contrasted reset timing with retained content under one implementation?")
 | Date | Source / query | Result |
 |---|---|---|
-| — | — | — |
+| 2026-12-04 | The 60+ works cited in main.tex (§8) | None varies reset timing and retained content within one implementation; closest are Complexity Trap (masking vs summarization, fixed timing) and discovery forgetting (restart vs continue). §8.6 restricts the claim to cited works. A systematic search (Scholar/arXiv 2023–2026: "context reset" agent, "memory management" ablation agent, "observation masking") is still to do before the claim is widened. |
