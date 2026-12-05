@@ -1,0 +1,111 @@
+% Draft of the revised Study Design (M-DESIGN). It replaces the single-seed design of the
+% submitted Section 4 when the E1-E7 results are integrated; until then it is not \input
+% into main.tex, so the compiled paper stays internally consistent.
+% Addresses R1-C2, R1-C4, R1-C6, R1-C8, R2-1, R2-3, R2-4, R2-6, R3-M1..M3, R4-2, R4-3a.
+% Numbers in [brackets] are filled from experiments/revision/analyze.py outputs.
+
+\subsection{Two-Phase Design}\label{sec:two-phase}
+The submitted version of this study compared four context policies on 50 issues with one
+seed, and it singled out the observation-only view after seeing the outcomes. The revised
+study separates exploration from confirmation. The \emph{exploratory phase} reuses the 50
+issues of the original sample to diagnose the ambiguity defect, to decompose the
+observation-only view into its components and to test alternative retention designs; it ends
+by fixing a single candidate configuration $O^\ast$ by a rule written down in advance. The
+\emph{confirmatory phase} then tests pre-registered hypotheses on 250 issues that played no
+role in any earlier run, inspection or development step. The hypotheses, the primary outcome,
+the analysis, the selection rule for $O^\ast$ and the digest of the subject list were committed
+and time-stamped before the first confirmatory job was submitted~\citep{repo-morphfl}.
+Exploratory results are reported with intervals but without $p$-values.
+
+\subsection{Runtimes}\label{sec:runtime-r1}
+All runs use the same controller. The \emph{v12-equivalent} runtime reproduces the evaluated
+system, including its prompt-growth defect: \textsc{ExtractBehavior} keeps ambiguities that the
+LLM echoes back and appends the gap note on every round. The \emph{corrected runtime} differs
+only in that \textsc{ExtractBehavior} removes duplicate ambiguities and adds the gap note at
+most once, and in added instrumentation that records, for every request, the characters and
+tokens of each request component, the prefill and decoding time of the LLM call, and the
+ambiguity count. A regression test checks that the two runtimes issue byte-identical requests
+whenever no duplicate ambiguity is present. Running the four policies on both runtimes (E1 and
+E2) estimates how much of each policy's outcome the defect explains, as a
+difference-in-differences of the full-adaptive-minus-observation-only gap.
+
+\subsection{Decomposing the Observation-Only View}\label{sec:factorial}
+The observation-only view differs from continuous context in five respects at once. We code
+them as two-level factors: \emph{D}, whether the role's dialogue is shown; \emph{H}, whether the
+hypothesis portfolio is shown; \emph{I}, whether the interpretive fields (behavior model,
+unresolved predictions, structural relations, remaining budget) are shown; \emph{P}, whether
+observations are given with detailed structured provenance or as a compact one-line summary;
+and \emph{R}, whether adaptive reset and pruning are active. Continuous context is
+$D{+}H{+}I{+}P{+}R{-}$ and the observation-only view is $D{-}H{-}I{-}P{-}R{-}$. A full
+factorial would need 32 configurations; we use the half fraction of resolution~V with generator
+$R=-DHIP$ (16 configurations, E3), which contains both published corners and estimates every
+main effect and every two-factor interaction free of each other~\citep{montgomery2017}. A
+length control (E3b) pads the observation-only request with inert filler lines to the median
+request length of continuous context, which separates the effect of what is shown from the
+effect of how long the request is; request length also enters the factorial model as a
+covariate.
+
+\subsection{Retention Architectures}\label{sec:arms}
+Five further policies test whether the separation of investigation state matters and fill the
+interior of the retention space (E4). \emph{Coupled lifecycle} clears the hypothesis pool
+together with the dialogue at every reset, as if hypotheses lived only in the conversation.
+\emph{Transcript only} removes the projected models: requests carry the report, the latest six
+dialogue turns and the new observations as dialogue text. \emph{Observation deletion} keeps the
+evidence model for audit but removes all earlier observations from requests after a reset,
+which tests whether preserving observations through a reset is useful. \emph{Evict and recall}
+follows MemGPT~\citep{memgpt2024}: each role sees only its last two dialogue turns, and evicted
+turns are retrieved by BM25 into a bounded recalled-memory field of each request.
+\emph{Summary reset} replaces the dialogue at a reset with an LLM-written summary of at most 200
+words, whose tokens are charged to the budget.
+
+\subsection{Does a Reset Help When It Is Triggered?}\label{sec:forks}
+Comparing runs with and without resets does not estimate the effect of a reset, because the
+monitor resets exactly the runs that stagnate. E5 therefore forks each investigation at the
+moment the monitor first decides to reset. A \emph{shadow} run with adaptive monitoring records
+every request and response but does not reset. From the first trigger, two branches replay the
+recorded prefix exactly, verified by request digests, and then continue under the same new
+random seed: one applies the reset and one does not. The paired difference estimates the effect
+of resetting conditional on the stagnation that triggered it. To obtain enough triggers, E5 uses
+a larger budget (64,000 tokens and 32 attempts) and three settings: the original issues, the
+same issues with a misleading clue (the BM25 rank-2 file presented as an unverified lead), and,
+for Qwen, lowered thresholds ($\theta_u=\theta_d=0.3$, $W=2$).
+
+\subsection{Subjects, Seeds and Sample Size}\label{sec:sample}
+The original 50 issues were sized for feasibility, not for power. For a paired binary outcome,
+the number of issues a McNemar test needs is
+$n=\bigl[z_{1-\alpha/2}\sqrt{\psi}+z_{1-\beta}\sqrt{\psi-\delta^2}\bigr]^2/\delta^2$, where
+$\psi$ is the share of discordant issues and $\delta$ the difference to detect~\citep{connor1987}.
+With the discordance observed for Qwen ($\psi=0.12$), a difference of 8 percentage points, a
+two-sided $\alpha=0.05$ and 80\% power, $n\approx145$; with Holm's correction over six
+comparisons, $n\approx224$. Showing that the reset policies are equivalent to continuous context
+within $\pm5$ points ($\psi\approx0.04$) needs $n\approx137$. The original sample had about 37\%
+power for an 8-point difference. The confirmation sample therefore has 250 issues.
+
+They were selected from the full SWE-bench test split~\citep{swebench2024} at a pinned revision,
+after excluding every issue that appears anywhere in our earlier results, reports or development
+artifacts (742 issues, including all of SWE-bench Lite and Verified). Selection used only issue
+identifiers and repository names: repositories in alphabetical order, issues within a repository
+in the order of a salted SHA-256 hash, taken round-robin. The resulting sample covers 12
+repositories with 7 to 23 issues each. Every configuration runs with seeds 1--3 on
+Qwen2.5-Coder-7B and DeepSeek-Coder-6.7B, and the confirmatory policies also run on
+Qwen2.5-Coder-32B.
+
+\subsection{Pre-Registered Hypotheses and Analysis}\label{sec:analysis-plan}
+\textbf{H1} The adaptive and fixed reset policies are equivalent to continuous context in file
+Top-1 within $\pm5$ percentage points (two one-sided tests at $\alpha=0.05$, per model).
+\textbf{H2} The observation-only view and $O^\ast$ improve file Top-1 over continuous context
+(paired comparison per model, Holm-corrected within the family).
+\textbf{H3} The observation-only view more often ends with a nonempty hypothesis pool, which we
+report as a process measure and never as correctness.
+\textbf{H4} (exploratory, from E3) Which factors carry the difference in H2.
+
+The primary outcome is file Top-1 per issue, model, policy and seed. Effects are paired
+differences in percentage points with 95\% repository-cluster bootstrap intervals (2,000 draws,
+fixed seed), which respect the dependence of issues from the same repository; discordant counts
+are tested with the exact McNemar test; continuous outcomes such as MRR, tokens and time are
+summarized with the Vargha--Delaney $\hat{A}_{12}$~\citep{vargha2000critique,arcuri2014hitchhiker};
+and families of comparisons are Holm-corrected~\citep{holm1979}. Equivalence uses two one-sided
+tests~\citep{schuirmann1987tost}. Seed variability is reported as the share of outcome variance
+within issues across seeds~\citep{bouthillier2021variance}. The two models are never pooled.
+No ordering of resetting and showing appears in our conclusions unless H2 holds and E3
+attributes the difference to request content rather than to the defect or to request length.

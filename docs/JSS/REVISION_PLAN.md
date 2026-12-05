@@ -125,7 +125,7 @@ Factors on jss-r1 (coded −/+):
 
 Design: a 2^(5−1) fractional factorial of **resolution V** with generator **R = −DHIP**. This gives 16 cells, and all main effects and two-way interactions can be estimated. Both published corners are included by construction: D+H+I+P+R− is continuous context, and D−H−I−P−R− is observation-only. Full adaptive comes from E2.
 Matrix: 16 cells × 50 × 2 models × 3 seeds = **4,800 runs ≈ 160 GPU-h** (the two corner cells are shared with E2, so about 4,200 new runs).
-**E3b length control** (R2-1 "shorter prompts"): the observation-only view padded with *inert* filler (non-informative padding lines) up to the median request length of continuous context; and a richer view truncated to the observation-only length. 2 arms × 50 × 2 × 3 = **600 runs ≈ 20 GPU-h**.
+**E3b length control** (R2-1 "shorter prompts"): the observation-only view padded with *inert* filler (non-informative padding lines) up to the median request length of continuous context; ~~and a richer view truncated to the observation-only length~~ (dropped, §13.2; request length enters the E3 model as a covariate). 1 arm × 50 × 2 × 3 = **300 runs ≈ 10 GPU-h**.
 Analysis: logistic GLMM with factor main effects, two-way interactions, issue random effects and seed; effects on Top-1, MRR, function Top-1, pool availability, output tokens and time. **The best cell O\* is chosen by a rule fixed in A2** (highest mean file MRR across both models, with ties going to fewer shown fields). It is frozen before E6.
 Tests: W2-T1 (every legacy variant reproduces its v12 request byte-for-byte with defect-free inputs) and W2-T2 (every one of the 16 cells produces the request fields its coding declares, checked by a schema assertion).
 
@@ -153,7 +153,7 @@ Matrix: about 100 subject variants × 2 models × 3 seeds × ≈1.5 triggers × 
 Tests: W5-T1 — the two branches share a byte-identical prefix up to the fork (request digests); W5-T2 — the snapshot round-trips (restore → continue equals uninterrupted continuation under a mocked deterministic backend).
 
 ### E6 — Confirmation on independent subjects · Tier A (two original models) / Tier B (additional models)
-Subjects: **250 untouched issues** from SWE-bench Verified ∖ (the 50 study issues ∪ the 13 dev-inspected issues ∪ every issue opened during development). They are repository-stratified and chosen by hash order with the seed string `morph-jss-r1-confirm:` before any label is read. The list digest goes into A2. Optional Tier C: **100 decontaminated issues** from SWE-rebench / SWE-bench-Live created after the model cut-off dates (R4-3, R1-C8, contamination threat).
+Subjects: **250 untouched issues** — *amended 2026-12-04 (§13.2)*: drawn from the full SWE-bench test split ∖ every ID touched anywhere in the repository (742 IDs, including all Lite/Verified), because only 127 Lite/Verified issues were untouched. Frozen in `experiments/revision/subjects/confirm250.json` (sha256 `ddec8e8b…`). They are repository-stratified and chosen by hash order with the seed string `morph-jss-r1-confirm:` before any label is read. The list digest goes into A2. Optional Tier C: **100 decontaminated issues** from SWE-rebench / SWE-bench-Live created after the model cut-off dates (R4-3, R1-C8, contamination threat).
 Arms: continuous, adaptive, fixed reset, observation-only, O\* (from E3), and the BM25/Graph controls.
 
 **Sample-size justification (R4-3 Q1):** for a paired binary outcome the McNemar sample size is n = [z_{α/2}√ψ + z_β√(ψ−δ²)]²/δ². With the observed Qwen discordance ψ = 0.12 and δ = 8 pp, α = 0.05 and 80% power give n ≈ 144. Holm-adjusted α ≈ 0.008 for six comparisons gives n ≈ 225. **Equivalence** of resets (±5 pp, ψ ≈ 0.04) needs n ≈ 140. **250 issues** cover both, before the extra precision from 3 seeds. The 50 issues of the current paper had about 37% power for δ = 8 pp (α = 0.05, unadjusted).
@@ -382,7 +382,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R3-t1 | "luc" Moreau | T | M-REF | PDF shows "Luc" | ✔ | 0 → 4 | Redundant lower-case note removed; PDF shows "Moreau, L., Missier, P., 2013" (8b5a3e1) |
 | R4-1 | Systematic interpretation | T+Ex | M-DISC (factor table), E3, E4 | Factor × outcome table | ☐ | 0 → 4 | |
 | R4-2 | Confounds + defect | Ex | = R2-1, R2-2 | — | ☐ | 1 → 4 | |
-| R4-3a | Why 50 | T | Power analysis | Paragraph in §4.3 | ☐ | 0 → 4 | n ≈ 144–225 computed (§4 E6) |
+| R4-3a | Why 50 | T | Power analysis | Paragraph in §4.3 | ● | 0 → 4 | Power paragraph drafted (`docs/JSS/revision/design_section.tex` §Subjects: McNemar n≈145 / 224 Holm, TOST n≈137, 37% power at n=50; Connor 1987); enters main.tex with the results |
 | R4-3b | A different 50? | An | Subsample analysis (E6 data) | Subsample distribution figure | ☐ | 0 → 4 | |
 | R4-3c | Composition / difficulty | An | LORO + difficulty strata | Moderator table | ☐ | 0 → 4 | |
 | R4-3d | Larger sample, more models, seeds | Ex | E6-A/B, E1, E2 | E6 results | ◐ | 0 → 3 | confirm250 frozen; 32B model available on nibi |
@@ -432,7 +432,7 @@ Infrastructure and release rows:
 | M-MATH | 391-395, 439-453, 580-586 | ExtractBehavior defined before Alg. 1; Eq. 1 rationale + E0g; h, h′, S_j and 𝟙 defined | ◐ (all but Eq. 1/E0g) |
 | M-ALG | 403-432 | Input/Output | ✔ 8b5a3e1 |
 | M-RANK | 480 | Function tie rules; graph-control ordering | ✔ 8b5a3e1 |
-| M-DESIGN | 508-590 | Two-phase design; factorial; E4/E5; power analysis; subjects for E6; seeds; r1 runtime; statistical plan | ☐ |
+| M-DESIGN | 508-590 | Two-phase design; factorial; E4/E5; power analysis; subjects for E6; seeds; r1 runtime; statistical plan | ● drafted in `docs/JSS/revision/design_section.tex` (compiles; \\input with results) |
 | M-RQ1…4 | 592-709 | New results; Table 7 fallback column; Table 9 denominator; RQ3 decomposition and phase times; figures | ☐ |
 | M-DISC | 711-733 | Factor × outcome interpretation table; scoped implications; next steps updated | ☐ |
 | M-THREATS | 735-748 | Remove overlap with §6; update to the new design | ☐ |
