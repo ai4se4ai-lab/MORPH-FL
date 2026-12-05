@@ -350,33 +350,33 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 
 | ID | Comment (short) | Type | Work | Acceptance test | Status | Extent | Evidence / notes |
 |---|---|---|---|---|---|---|---|
-| R1-C1 | Contributions inconsistent; architecture unsupported | T+Ex | M-CONTRIB, E4 (A1, A2) | Contribution statements consistent; E4 table cited | ☐ | 0 → 4 | |
-| R1-C2 | Causal claim not identifiable | Ex+T | E3, E3b, E6, M-ABS | E3 effects table; §3 wording rule satisfied | ☐ | 0 → 4 | |
-| R1-C3 | Memory lineage + evict-recallable | T+Ex | M-REL, E4 (A4, A5), bib HippoRAG | Table 12 memory rows; A4/A5 results | ☐ | 0 → 4 | |
-| R1-C4 | Ambiguity defect asymmetric | An+Ex | E0a, W1, E2 | E0a rates; v12 vs r1 DiD with CI | ☐ | 1 → 4 | The fix already exists on `main` (`e3de5ac`) |
+| R1-C1 | Contributions inconsistent; architecture unsupported | T+Ex | M-CONTRIB, E4 (A1, A2) | Contribution statements consistent; E4 table cited | ◐ | 0 → 4 | E4 arms A1/A2 implemented (W4 ✔); runs + M-CONTRIB pending |
+| R1-C2 | Causal claim not identifiable | Ex+T | E3, E3b, E6, M-ABS | E3 effects table; §3 wording rule satisfied | ◐ | 0 → 4 | E3 16 cells + E3b padding implemented and tested (W2 ✔); runs pending |
+| R1-C3 | Memory lineage + evict-recallable | T+Ex | M-REL, E4 (A4, A5), bib HippoRAG | Table 12 memory rows; A4/A5 results | ◐ | 0 → 4 | A4 evict_recall + A5 summary_reset implemented and tested (W4 ✔); runs + M-REL pending |
+| R1-C4 | Ambiguity defect asymmetric | An+Ex | E0a, W1, E2 | E0a rates; v12 vs r1 DiD with CI | ◐ | 1 → 4 | Fix in jss-r1 (`ambiguity_dedup`); test `test_v12_grows_ambiguities_r1_does_not` ✔; DiD awaits E1/E2 runs |
 | R1-C5 | DeepSeek null is an empty-pool artifact | An+T | E0d, M-RQ1 | Fallback column; RQ1 answer rewritten | ☐ | 1 → 4 | §6.1 already says this; the abstract and RQ1 do not |
-| R1-C6 | RQ3 measures the ceiling | An+Ex | E0b, W3, E7 | Per-attempt and component token figures; budget-binding attempt | ☐ | 0 → 4 | |
+| R1-C6 | RQ3 measures the ceiling | An+Ex | E0b, W3, E7 | Per-attempt and component token figures; budget-binding attempt | ◐ | 0 → 4 | W3 per-component tokens, prefill/decode, phase times ✔; E7 spec written; runs pending |
 | R1-C7 | "Grounded" in two senses | T | M-TERM | grep "grounded hyp" = 0 | ☐ | 0 → 4 | |
-| R1-C8 | Ordering not licensed by 1 seed | Ex+T | E1, E2, E6, W6 | Variance decomposition; H2 pre-registered result | ☐ | 1 → 4 | |
+| R1-C8 | Ordering not licensed by 1 seed | Ex+T | E1, E2, E6, W6 | Variance decomposition; H2 pre-registered result | ◐ | 1 → 4 | E1/E2 specs: 3 seeds × 2 models; runs pending |
 | R1-C9(i) | What is deposited, and where | Ar | A3 | DOI resolves; contents listed in Appendix A | ☐ | 0 → 4 | |
-| R1-C9(ii) | With/without the 132 reused | An+Ex | E0c, E1 | E0c table; all 132 regenerated | ☐ | 0 → 4 | |
+| R1-C9(ii) | With/without the 132 reused | An+Ex | E0c, E1 | E0c table; all 132 regenerated | ◐ | 0 → 3 | E0c ✔ `docs/JSS/revision/e0/e0c_reuse.md`: 132 = 33 issues × 4; Obs-only gap −11.8 pp fresh vs −6.1 pp reused; resets = continuous in both. E1 regenerates all 132 |
 | R1-C9(iii) | Data availability statement | T | A4 | Section present in the compiled PDF | ☐ | 0 → 4 | Draft is commented out at main.tex:917 |
-| R1-m1 | BM25 = Graph rows | An+T | E0f, M-RQ1 | Explanation + E0f numbers | ☐ | 0 → 4 | Identical at Top-1/5 by construction (§1) |
+| R1-m1 | BM25 = Graph rows | An+T | E0f, M-RQ1 | Explanation + E0f numbers | ● | 0 → 4 | E0f ✔ `e0f_controls.md`: Top-5 identical 50/50 by construction; first differing rank ≥6 (median 44); MRR .5466 vs .5469; patch-file rank differs on 3 issues. Text pending |
 | R1-m2 | Policy/workflow/configuration terms | T | M-TERM | One term defined; grep audit | ☐ | 0 → 4 | |
 | R1-m3 | Rank one vs Top-1 | T | M-TERM | grep "rank one" ≤ 1 (definition) | ☐ | 0 → 4 | |
 | R1-m4 | Mean-resets denominator | T | M-TAB9 | Header states n = 50 | ☐ | 0 → 4 | |
-| R2-1 | Controlled ablation of prompt components | Ex | W2, E3, E3b | E3/E3b tables | ☐ | 0 → 4 | |
-| R2-2 | Defect imbalance | An+Ex | E0a, E2 | = R1-C4 | ☐ | 1 → 4 | |
-| R2-3 | Few Qwen resets | An+Ex | E0e, E5 | ≥100 Qwen triggers in E5; paired effects | ☐ | 0 → 3 | |
-| R2-4 | Observation preservation untested | Ex | E4-A3 | A3 vs adaptive contrast | ☐ | 1 → 4 | |
+| R2-1 | Controlled ablation of prompt components | Ex | W2, E3, E3b | E3/E3b tables | ◐ | 0 → 4 | W2 + E3/E3b code ✔; runs pending |
+| R2-2 | Defect imbalance | An+Ex | E0a, E2 | = R1-C4 | ◐ | 1 → 4 | = R1-C4 |
+| R2-3 | Few Qwen resets | An+Ex | E0e, E5 | ≥100 Qwen triggers in E5; paired effects | ◐ | 0 → 3 | W5 fork/replay ✔ (prefix digest verification); E5 spec: 3 settings incl. lowered thresholds for Qwen; runs pending |
+| R2-4 | Observation preservation untested | Ex | E4-A3 | A3 vs adaptive contrast | ◐ | 1 → 4 | A3 observation_deletion ✔ (code+test); runs pending |
 | R2-5 | Framework effectiveness | An+Ex+T | E0d, external adapters, E6-B | Placement table vs Agentless/RGFL/BM25 | ☐ | 0 → 3 | |
 | R2-6 | Sample, models, seed | Ex | E1, E2, E6 | As R1-C8 | ☐ | 1 → 4 | |
 | R2-7 | Architecture vs structured memory | T+Ex | M-ARCH, M-REL, E4 | New §3 paragraph + E4 | ☐ | 0 → 3 | |
 | R2-8 | "Forgetting" term for observation-only | T+An | M-TERM, E0h | Terminology table; E0h | ☐ | 0 → 4 | |
-| R3-M1 | Controlled comparison + fix defect | Ex | W1, W2, E2, E3 | = R1-C2/C4 | ☐ | 1 → 4 | |
-| R3-M2 | Targeted reset validation | Ex | W5, E5 | E5 table incl. retained-observation use | ☐ | 0 → 3 | Fork design gives a randomized-equivalent contrast |
-| R3-M3 | Robustness + independent confirmation | Ex | A2, E6 (+ decontaminated) | Pre-registered H1–H3 results | ☐ | 1 → 4 | |
-| R3-m1 | Graph control ordering | T+An | E0f | Sentence + numbers | ☐ | 0 → 4 | |
+| R3-M1 | Controlled comparison + fix defect | Ex | W1, W2, E2, E3 | = R1-C2/C4 | ◐ | 1 → 4 | = R1-C2/C4 |
+| R3-M2 | Targeted reset validation | Ex | W5, E5 | E5 table incl. retained-observation use | ◐ | 0 → 3 | = R2-3 |
+| R3-M3 | Robustness + independent confirmation | Ex | A2, E6 (+ decontaminated) | Pre-registered H1–H3 results | ◐ | 1 → 4 | confirm250 frozen (W7 ✔, sha256 ddec8e8b…); data prep running; A2 pending |
+| R3-m1 | Graph control ordering | T+An | E0f | Sentence + numbers | ● | 0 → 4 | = R1-m1 (E0f numbers ready; sentence pending) |
 | R3-m2 | Function merge/tie rules | T+code | M-RANK, W1 tie-break test | Sentence + unit test | ☐ | 0 → 4 | |
 | R3-m3 | RQ3 "driven by output" | T+Ex | W3 | The answer cites measured phase times | ☐ | 0 → 4 | |
 | R3-t1 | "luc" Moreau | T | M-REF | PDF shows "Luc" | ☐ | 0 → 4 | references.bib:147 |
@@ -385,12 +385,12 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R4-3a | Why 50 | T | Power analysis | Paragraph in §4.3 | ☐ | 0 → 4 | n ≈ 144–225 computed (§4 E6) |
 | R4-3b | A different 50? | An | Subsample analysis (E6 data) | Subsample distribution figure | ☐ | 0 → 4 | |
 | R4-3c | Composition / difficulty | An | LORO + difficulty strata | Moderator table | ☐ | 0 → 4 | |
-| R4-3d | Larger sample, more models, seeds | Ex | E6-A/B, E1, E2 | E6 results | ☐ | 0 → 3 | 4 → 3 if Tier B is cut |
+| R4-3d | Larger sample, more models, seeds | Ex | E6-A/B, E1, E2 | E6 results | ◐ | 0 → 3 | confirm250 frozen; 32B model available on nibi |
 | R4-4 | Framework explanation + running example | T+code | M-EXAMPLE, trace script | Script-generated trace matches the figure | ☐ | 1 → 4 | Table 4 trace exists; extend it |
 | R4-5 | ExtractBehavior, Eq. 1 weights, symbols | T+An | M-MATH, E0g | Symbol checklist; E0g table | ☐ | 0 → 4 | |
 | R4-6 | Related work taxonomy | T | M-REL | Grouped §8 + Table 12 | ☐ | 0 → 4 | |
 | R4-m1 | Organization | T | M-ORG | Merged §2; overlap removed | ☐ | 0 → 4 | |
-| R4-m2 | Visualizations | T+code | W6 figures | 5 generated figures | ☐ | 0 → 4 | |
+| R4-m2 | Visualizations | T+code | W6 figures | 5 generated figures | ☐ | 0 → 4 |  |
 | R4-m3 | Input/Output in the algorithm | T | M-ALG | PDF check | ☐ | 0 → 4 | |
 | R4-m4 | Captions | T | M-CAP | Caption checklist | ☐ | 0 → 4 | |
 | R4-m5 | Line-number notation | T | M-EXAMPLE | Numbered listing | ☐ | 0 → 4 | |
@@ -401,13 +401,21 @@ Infrastructure and release rows:
 
 | ID | Task | Acceptance test | Status | Notes |
 |---|---|---|---|---|
-| A1 | Recover the v12 frozen tree + raw traces from UFV; verify the protocol SHA; tag `jss-v12-frozen` | The SHA matches `3afba2e4…f076`; all 400 traces present | ☐ | Blocks E0 |
+| A1 | Recover the v12 frozen tree + raw traces from UFV; verify the protocol SHA; tag `jss-v12-frozen` | The SHA matches `3afba2e4…f076`; all 400 traces present | ✖→fallback | UFV host unreachable (no route; VPN?). Fallback: v12-equivalent runtime (jss-r1 with dedup off, verified by git diff) regenerates traces in E1; E0a/b/d/e/g/h run on E1 seed-1. Author may still supply the traces |
 | A2 | Pre-registration (H1–H4, O\*, subject digest), tagged + timestamped | The tag exists before the first E6 job in the ledger | ☐ | Blocks E6 |
 | A3 | Zenodo deposit with DOI (source, configurations, scores, receipts, traces, manifests, scripts) | Clean-container `make reproduce-tables` passes | ☐ | |
 | A4 | Data-availability, CRediT, competing interests and funding sections | Present in the PDF; no `\authoraction` remains | ☐ | main.tex:917-927 |
-| HPC-0 | Four-cluster fleet tooling installed | `fleet.py doctor` passes the config check | ● | Sessions DOWN until the user connects |
-| HPC-1 | Sessions + probe + deploy + setup-env on all 4 clusters | `doctor` shows UP; `probe.json` saved | ☐ | |
-| W0–W8 | Code packages | Tests in §5 | ☐ | |
+| HPC-0 | Four-cluster fleet tooling installed | `fleet.py doctor` passes the config check | ✔ | Sessions UP 2026-12-04 |
+| HPC-1 | Sessions + probe + deploy + setup-env on all 4 clusters | `doctor` shows UP; `probe.json` saved | ◐ | probe ✔ (4/4); code snapshot `20261204-192824-747807b` deployed 4/4; pilot50 data on 4/4; setup-env running; models: nibi ✔, fir/narval/rorqual to download |
+| W0 | Merge main, baseline | pytest green; .mjs audit reproduces 6 tables | ✔ | 23e0cdf, 851476e; audit fixed to ignore commented labels |
+| W1 | jss-r1 runtime | dedup test; legacy corners byte-identical | ✔ | 4044b58 |
+| W2 | Factor flags + 16 cells + padding | corner identity, cell schema, resolution V, exact padding | ✔ | truncation arm dropped (§13.2) |
+| W3 | Instrumentation | fields present per request/row | ✔ | prefill/decode via first-token hook |
+| W4 | E4 arms A1–A5 | per-arm request tests | ✔ | |
+| W5 | Fork/replay (E5) | prefix digests, divergence detection, branch tests | ✔ | record/replay instead of pickle (§13.2) |
+| W6 | analyze.py | known-answer stats tests | ◐ | offline.py (E0c, E0f) done; analyze.py next |
+| W7 | confirm250 selection | `test_revision_subjects.py` (3 tests) | ✔ | |
+| W8 | Fleet specs | smoke on fir+narval | ◐ | e1,e2,e3,e4,e5,e7 written; e3b/e6 wait on E2 / O* |
 
 ---
 
@@ -473,6 +481,7 @@ Create `docs/JSS/RESPONSE_TO_REVIEWERS.md` from this structure once the results 
 | Date | Who | What was done | Next |
 |---|---|---|---|
 | 2026-12-04 | Claude (with author) | Read main.tex in full and the 4 reviews; mapped 46 reviewer items to themes T1–T10; inspected the code to establish facts (§1: defect mechanism, graph-control identity, function ranking, the factors bundled in observation-only); found that the pilot data is on `origin/main` and the raw traces are on UFV; installed the four-cluster fleet tooling (`ssh-session.sh`, `fleet.py`, `po_task.sbatch`, `clusters.json` with fir/narval preference, `FLEET.md`, `STATE.md`); `fleet.py doctor` passes the config check (sessions DOWN); wrote this plan. | Author: run `bash hpc/scripts/ssh-session.sh connect all`; confirm the Tier A/B scope and the model choice for E6-B; start A1 and W0. |
+| 2026-12-04 (2) | Claude | **Code:** W0 merge + baseline (23e0cdf, 851476e); jss-r1 runtime with factor flags, E3 cells, E4 arms A1–A5, E3b padding, instrumentation, record/replay forks (4044b58); revision runner, conditions, subject lists, data prep (201b384, de2cc74); private evidence dir after security review (747807b); 146 unit tests pass. **Subjects:** confirm250 frozen (sha256 `ddec8e8b…`), disjoint from 742 touched IDs and from Lite/Verified. **Offline:** E0c and E0f done (`docs/JSS/revision/e0/`). **HPC:** sessions UP, probe 4/4, code snapshot `20261204-192824-747807b` and pilot50 data deployed 4/4, models symlinked on nibi, setup-env running; specs e1–e5, e7 written. **Blocked:** A1 (UFV unreachable) → fallback in §13.2. | Finish setup-env; download pinned models to fir/narval/rorqual; smoke E2 on fir+narval; then E1+E2 full; write analyze.py; non-result manuscript edits (M-TERM, M-REF, M-ALG, M-MATH, M-RANK, M-DATA, captions). |
 
 ### 13.2 Decision log
 | Date | Decision | Rationale |
@@ -481,16 +490,23 @@ Create `docs/JSS/RESPONSE_TO_REVIEWERS.md` from this structure once the results 
 | 2026-12-04 | E3 uses a 2^(5−1) resolution-V design with R = −DHIP. | It includes both published corners and estimates all main effects and two-way interactions in 16 cells. |
 | 2026-12-04 | Confirmation uses n = 250 untouched issues. | Power for an 8 pp paired difference under Holm correction (n ≈ 225) and ±5 pp equivalence (n ≈ 140). |
 | 2026-12-04 | Cluster weights fir 0.4 / narval 0.35 / rorqual 0.2 / nibi 0.05. | The author reports that fir and narval are faster at present and nibi gives priority too late. |
+| 2026-12-04 | **Amendment (before any result):** confirmation subjects are drawn from the full SWE-bench test split (pinned revision `e48e2bd1…`) minus every ID touched anywhere in `experiments/`, `docs/`, `artifacts/` (742 IDs, incl. all Lite/Verified). | Only 127 Lite/Verified issues are untouched, fewer than the 250 the power analysis needs. Selection uses IDs and repository names only (repository round-robin, salted hash). |
+| 2026-12-04 | "v12-equivalent" = jss-r1 code with `ambiguity_dedup=False`. | `git diff e3de5ac^..HEAD` on the runtime shows only the dedup fix plus formatting/robustness changes that preserve behavior; corner-cell tests confirm byte-identical requests. Raw v12 traces are unreachable (A1), so E1 regenerates them; agreement with v12 is judged on outcomes (artifact paths in prompts differ). |
+| 2026-12-04 | E3b uses padding only; the truncation arm is dropped; request length enters the E3 GLMM as a covariate. | Truncating the continuous view would change content, not only length; padding isolates length. |
+| 2026-12-04 | E5 forks at the first trigger only, three arms (shadow, reset, continue); fork by record/replay with digest-verified prefixes rather than state pickling. | Replay is deterministic and testable; later triggers depend on branch history. Settings: default, misdirection (BM25 rank-2 clue), lowered thresholds for Qwen to obtain enough triggers. |
+| 2026-12-04 | Qwen2.5-Coder-32B (rev `381fc969…`) is the candidate E6-B model; already on nibi. | Larger model from the same family; avoids a new download on nibi. |
 
 ### 13.3 Rebuttals and dropped items
 | ID | Reason | Date |
 |---|---|---|
-| — | — | — |
+| A1 (raw traces) | Not dropped, replaced: UFV cluster unreachable from here; E1 regenerates traces with the v12-equivalent runtime. Reopen if the author retrieves the archive. | 2026-12-04 |
+| W2 truncation arm | Dropped in favour of padding + length covariate (§13.2). | 2026-12-04 |
 
 ### 13.4 Run ledger (summary; the full record is `hpc/ledger/jobs.jsonl`)
 | Run tag | Experiment | Sites | Tasks | Submitted | State | Fetched | Notes |
 |---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — |
+| local-e0 | E0c, E0f | local | — | 2026-12-04 | done | n/a | `python -m experiments.revision.offline all` |
+| prep-confirm250 | data prep | local | 250 issues | 2026-12-04 | running (50/250) | — | `artifacts/revision-data/confirm250`, deploy to `$PO_DATA/confirm250` when done |
 
 ### 13.5 Literature scan log (R1-C3: "has anyone contrasted reset timing with retained content under one implementation?")
 | Date | Source / query | Result |

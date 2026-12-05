@@ -1,0 +1,13 @@
+subset,workflow,n,top1,top5,mrr,fn_top1,fn_n,pools
+All 50 issues,morph,50,21,72.0,0.561,8,48,49
+All 50 issues,no_forgetting,50,21,74.0,0.572,8,48,49
+All 50 issues,fixed_reset,50,21,76.0,0.577,7,48,49
+All 50 issues,stateless_summary,50,25,78.0,0.645,11,48,50
+Fresh issues only,morph,17,7,76.5,0.54,3,16,17
+Fresh issues only,no_forgetting,17,7,76.5,0.549,3,16,17
+Fresh issues only,fixed_reset,17,7,82.4,0.565,3,16,17
+Fresh issues only,stateless_summary,17,9,88.2,0.713,4,16,17
+Reused issues only,morph,33,14,69.7,0.572,5,32,32
+Reused issues only,no_forgetting,33,14,72.7,0.584,5,32,32
+Reused issues only,fixed_reset,33,14,72.7,0.584,4,32,32
+Reused issues only,stateless_summary,33,16,72.7,0.61,7,32,33
