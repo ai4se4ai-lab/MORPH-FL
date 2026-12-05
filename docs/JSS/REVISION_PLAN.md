@@ -364,7 +364,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R1-m1 | BM25 = Graph rows | An+T | E0f, M-RQ1 | Explanation + E0f numbers | ✔ | 0 → 4 | E0f numbers + construction sentence in §4 (variants paragraph), commit 8b5a3e1 |
 | R1-m2 | Policy/workflow/configuration terms | T | M-TERM | One term defined; grep audit | ✔ | 0 → 4 | One term "context policy" defined in §4.1 (policy = arm; configuration = its option values); 55 "workflow(s)" replaced; Table 5 caption rewritten |
 | R1-m3 | Rank one vs Top-1 | T | M-TERM | grep "rank one" ≤ 1 (definition) | ✔ | 0 → 4 | "rank one" → "Top-1" everywhere (0 left); Top-1 defined at first use in §1 |
-| R1-m4 | Mean-resets denominator | T | M-TAB9 | Header states n = 50 | ☐ | 0 → 4 | |
+| R1-m4 | Mean-resets denominator | T | M-TAB9 | Header states n = 50 | ✔ | 0 → 4 | Table 9 header "Mean resets per run"; caption states n = 50 runs per row and the denominator |
 | R2-1 | Controlled ablation of prompt components | Ex | W2, E3, E3b | E3/E3b tables | ◐ | 0 → 4 | W2 + E3/E3b code ✔; runs pending |
 | R2-2 | Defect imbalance | An+Ex | E0a, E2 | = R1-C4 | ◐ | 1 → 4 | = R1-C4 |
 | R2-3 | Few Qwen resets | An+Ex | E0e, E5 | ≥100 Qwen triggers in E5; paired effects | ◐ | 0 → 3 | W5 fork/replay ✔ (prefix digest verification); E5 spec: 3 settings incl. lowered thresholds for Qwen; runs pending |
@@ -393,7 +393,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R4-m2 | Visualizations | T+code | W6 figures | 5 generated figures | ☐ | 0 → 4 |  |
 | R4-m3 | Input/Output in the algorithm | T | M-ALG | PDF check | ✔ | 0 → 4 | Algorithm 1 shows Input:/Output: (PDF checked, 8b5a3e1) |
 | R4-m4 | Captions | T | M-CAP | Caption checklist | ☐ | 0 → 4 | |
-| R4-m5 | Line-number notation | T | M-EXAMPLE | Numbered listing | ☐ | 0 → 4 | |
+| R4-m5 | Line-number notation | T | M-EXAMPLE | Numbered listing | ✔ | 0 → 4 | Listing 1 split per file with line numbers; text says "line 2 of config.py" and defines file:line notation (PDF p.3 checked) |
 | R4-m6 | References | T | M-REF | Zero bib-check warnings | ◐ | 0 → 4 | a/b suffixes replaced by initials (C. Xu / W. Xu, B. Wang / Z. Wang, A. Z. H. Yang / J. Yang) via `labelauthor` field in the bst; 6 refs added (Arcuri & Briand, Vargha & Delaney, Bouthillier, HippoRAG, Schuirmann, Holm). Remaining: 8 `empty pages` warnings — 6 are ICLR/workshop (unpaginated); NeurIPS 2025 (swerebench, amem) and ICML 2026 (acon) pages to be verified by the author |
 | R4-m7 | Concision | T | M-TIGHT | −10% words in §§3–7 | ☐ | 0 → 3 | |
 
@@ -427,7 +427,7 @@ Infrastructure and release rows:
 | M-CONTRIB | 65, 77-83, 730 | Study first; the instrument validated by E4; artifact with DOI | ☐ |
 | M-TERM | throughout | "context policy"; "Top-1"; "withholds" vs "forgets"; "source-valid"; terminology table in §3.1 | ✔ (definitions inline in §1 and §4.1) |
 | M-ORG | 87-130 | Merge §2.1–2.3 into Background and Motivation | ☐ |
-| M-EXAMPLE | 93-127, 484-503 | Numbered listing; step-by-step trace figure; JSON request/response snippet | ☐ |
+| M-EXAMPLE | 93-127, 484-503 | Numbered listing; step-by-step trace figure; JSON request/response snippet | ◐ numbered listing done; trace figure + JSON snippet pending |
 | M-ARCH | 277, 361 | Distinction from structured-memory agents; what the metamodel guarantees | ☐ |
 | M-MATH | 391-395, 439-453, 580-586 | ExtractBehavior defined before Alg. 1; Eq. 1 rationale + E0g; h, h′, S_j and 𝟙 defined | ◐ (all but Eq. 1/E0g) |
 | M-ALG | 403-432 | Input/Output | ✔ 8b5a3e1 |

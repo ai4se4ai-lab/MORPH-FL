@@ -93,19 +93,21 @@ The input to report-based fault localization is a bug report and a snapshot of t
 Evidence about an explanation comes from checks of different strength. A source check establishes that a line contains some text, an abstract syntax tree (AST) query establishes that a file contains a syntactic structure, and an execution procedure establishes what the program does for chosen inputs. Throughout the paper, a check \emph{supports} a hypothesis when the observed value equals the value its prediction expects, for example when a predicted expression is present in the inspected code. Support from a source or AST check is therefore a static fact; it does not show that the reported execution reached that code. The investigator sees the report, the pre-fix source and the procedures it is allowed to run. It never sees the reference patch, which the evaluation uses only to derive the target locations.
 
 \subsection{Motivating Example}\label{sec:example}
-Listing~\ref{lst:example} shows a constructed example that we use throughout the paper. A report states that setting \code{enabled} to false still displays a feature. The handler passes the normalized option to a rendering function, which is omitted. The fault is in \code{normalize}: the expression \code{options.get("enabled") or True} evaluates to true when the option is false. Line numbers are counted within each file, so the defaulting return is \code{config.py:2} and the handler's return is \code{handler.py:4}.
+Listing~\ref{lst:example} shows a constructed example that we use throughout the paper. A report states that setting \code{enabled} to false still displays a feature. The handler passes the normalized option to a rendering function, which is omitted. The fault is in \code{normalize}: the expression \code{options.get("enabled") or True} evaluates to true when the option is false. Line numbers, shown in the listing, are source-code line numbers counted within each file: the defaulting return is line~2 of \code{config.py} and the handler's return is line~4 of \code{handler.py}. Where space is short, we write such a location as \code{file:line}, for example \code{config.py:2}.
 
 \begin{figure}[pos=H]
 \refstepcounter{lstlisting}\label{lst:example}
-{\centering\sffamily\footnotesize Listing~\thelstlisting. Constructed a configuration fault in two Python files.\par}
+{\centering\sffamily\footnotesize Listing~\thelstlisting. The running example: a constructed configuration fault spanning two Python files. Line numbers restart in each file; the fault is the defaulting expression on line~2 of \code{config.py}, and its symptom is returned on line~4 of \code{handler.py}.\par}
 \vspace{3pt}
 \begin{codebox}
-\begin{lstlisting}[style=morph]
-# config.py
+{\sffamily\footnotesize\code{config.py}}
+\begin{lstlisting}[style=morph,numbers=left,numberstyle=\tiny\color{black!60},xleftmargin=1.5em]
 def normalize(options):
     return {"enabled": options.get("enabled") or True}
-
-# handler.py
+\end{lstlisting}
+\vspace{4pt}
+{\sffamily\footnotesize\code{handler.py}}
+\begin{lstlisting}[style=morph,numbers=left,numberstyle=\tiny\color{black!60},xleftmargin=1.5em]
 from config import normalize
 def handle(options):
     config = normalize(options)
@@ -645,10 +647,10 @@ The repository-cluster interval for the full-minus-observation-only difference i
 A reset policy can only change an investigation in which it acts. Table~\ref{tab:eval-mechanisms} shows that the adaptive policy acted rarely with Qwen, in 8 of 50 runs with nine resets in total (0.18 per run), but in most DeepSeek runs, 29 of 50 with thirty resets (0.60 per run). The fixed schedule acted far more often: in all 50 Qwen runs with 52 resets and in 45 of 50 DeepSeek runs with 72 resets. A scheduled reset can be skipped when the third attempt is invalid or the budget ends the run first.
 
 \begin{table}[pos=!htbp]
-\caption{Reset exposure and final-pool availability. An empty pool returns the retrieval file order. A nonempty pool establishes source-valid proposals, not correct causal explanations.}\label{tab:eval-mechanisms}
+\caption{Reset exposure and final-pool availability per LLM and context policy (seed 1, 50 runs per row). Mean resets per run divides the total resets by all 50 runs, including runs without a reset. Final pools counts runs that end with at least one live hypothesis; an empty pool returns the retrieval file order. A nonempty pool establishes source-valid proposals, not correct causal explanations.}\label{tab:eval-mechanisms}
 \centering\small
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
-LLM & Policy & Runs with reset & Total resets & Mean resets & Final pools\\\midrule
+LLM & Policy & Runs with reset & Total resets & Mean resets per run & Final pools\\\midrule
 Qwen & Full adaptive & 8/50 & 9 & 0.18 & 49/50\\
 Qwen & Continuous & 0/50 & 0 & 0.00 & 49/50\\
 Qwen & Fixed reset & 50/50 & 52 & 1.04 & 49/50\\
