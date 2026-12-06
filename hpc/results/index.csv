@@ -351,7 +351,7 @@ e3-move74__e3__20261205-163202,e3-move74,e3,0,70,"{""model"": ""qwen7b"", ""seed
 e3-move74__e3__20261205-163202,e3-move74,e3,0,71,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 21}",missing,,,,,,,
 e3-move74__e3__20261205-163202,e3-move74,e3,0,72,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 22}",missing,,,,,,,
 e3-move74__e3__20261205-163202,e3-move74,e3,0,73,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 23}",missing,,,,,,,
-e3-move74__e3__20261205-163202,e3-move74,e3,0,74,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 24}",missing,,,,,,,
+e3-move74__e3__20261205-163202,e3-move74,e3,0,74,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 24}",done,fir,0,2361,fc10915,1 NVIDIA H100 80GB HBM3,8725878_74,hpc/fetched/fir/runs/e3-move74__e3__20261205-163202/tasks/74/out
 e3-move74__e3__20261205-163202,e3-move74,e3,0,75,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
 e3-move74__e3__20261205-163202,e3-move74,e3,0,76,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
 e3-move74__e3__20261205-163202,e3-move74,e3,0,77,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,
@@ -511,43 +511,43 @@ e3-move__e3__20261205-163015,e3-move,e3,0,80,"{""model"": ""deepseek7b"", ""seed
 e3-move__e3__20261205-163015,e3-move,e3,0,81,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 6}",missing,,,,,,,
 e3-move__e3__20261205-163015,e3-move,e3,0,82,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 7}",missing,,,,,,,
 e3-move__e3__20261205-163015,e3-move,e3,0,83,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 8}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,84,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 9}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,85,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 10}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,86,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 11}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,87,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 12}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,88,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 13}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,89,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 14}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,90,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 15}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,91,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 16}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,92,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 17}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,93,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 18}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,94,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 19}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,95,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 20}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,96,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 21}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,97,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 22}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,98,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 23}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,99,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 24}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,100,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 0}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,101,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 1}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,102,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 2}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,103,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 3}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,104,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 4}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,105,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 5}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,106,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 6}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,107,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 7}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,108,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 8}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,109,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 9}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,110,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 10}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,111,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 11}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,112,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 12}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,113,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 13}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,114,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 14}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,115,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 15}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,116,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 16}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,117,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 17}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,118,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 18}",missing,,,,,,,
+e3-move__e3__20261205-163015,e3-move,e3,0,84,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 9}",done,fir,0,1328,fc11020,1 NVIDIA H100 80GB HBM3,8724617_84,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/84/out
+e3-move__e3__20261205-163015,e3-move,e3,0,85,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 10}",done,fir,0,1768,fc11005,1 NVIDIA H100 80GB HBM3,8724617_85,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/85/out
+e3-move__e3__20261205-163015,e3-move,e3,0,86,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 11}",done,fir,0,1937,fc11002,1 NVIDIA H100 80GB HBM3,8724617_86,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/86/out
+e3-move__e3__20261205-163015,e3-move,e3,0,87,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 12}",done,fir,0,1234,fc11009,1 NVIDIA H100 80GB HBM3,8724617_87,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/87/out
+e3-move__e3__20261205-163015,e3-move,e3,0,88,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 13}",done,fir,0,969,fc11009,1 NVIDIA H100 80GB HBM3,8724617_88,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/88/out
+e3-move__e3__20261205-163015,e3-move,e3,0,89,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 14}",done,fir,0,1143,fc11018,1 NVIDIA H100 80GB HBM3,8724617_89,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/89/out
+e3-move__e3__20261205-163015,e3-move,e3,0,90,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 15}",done,fir,0,1104,fc11007,1 NVIDIA H100 80GB HBM3,8724617_90,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/90/out
+e3-move__e3__20261205-163015,e3-move,e3,0,91,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 16}",done,fir,0,1111,fc11009,1 NVIDIA H100 80GB HBM3,8724617_91,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/91/out
+e3-move__e3__20261205-163015,e3-move,e3,0,92,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 17}",done,fir,0,1114,fc11018,1 NVIDIA H100 80GB HBM3,8724617_92,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/92/out
+e3-move__e3__20261205-163015,e3-move,e3,0,93,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 18}",done,fir,0,1141,fc11003,1 NVIDIA H100 80GB HBM3,8724617_93,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/93/out
+e3-move__e3__20261205-163015,e3-move,e3,0,94,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 19}",done,fir,0,1395,fc11009,1 NVIDIA H100 80GB HBM3,8724617_94,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/94/out
+e3-move__e3__20261205-163015,e3-move,e3,0,95,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 20}",done,fir,0,1087,fc11001,1 NVIDIA H100 80GB HBM3,8724617_95,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/95/out
+e3-move__e3__20261205-163015,e3-move,e3,0,96,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 21}",done,fir,0,2127,fc11011,1 NVIDIA H100 80GB HBM3,8724617_96,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/96/out
+e3-move__e3__20261205-163015,e3-move,e3,0,97,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 22}",done,fir,0,1179,fc11017,1 NVIDIA H100 80GB HBM3,8724617_97,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/97/out
+e3-move__e3__20261205-163015,e3-move,e3,0,98,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 23}",done,fir,0,1925,fc11007,1 NVIDIA H100 80GB HBM3,8724617_98,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/98/out
+e3-move__e3__20261205-163015,e3-move,e3,0,99,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 24}",done,fir,0,1266,fc11007,1 NVIDIA H100 80GB HBM3,8724617_99,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/99/out
+e3-move__e3__20261205-163015,e3-move,e3,0,100,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 0}",done,fir,0,1438,fc11011,1 NVIDIA H100 80GB HBM3,8724617_100,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/100/out
+e3-move__e3__20261205-163015,e3-move,e3,0,101,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 1}",done,fir,0,1567,fc11002,1 NVIDIA H100 80GB HBM3,8724617_101,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/101/out
+e3-move__e3__20261205-163015,e3-move,e3,0,102,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 2}",done,fir,0,1184,fc11019,1 NVIDIA H100 80GB HBM3,8724617_102,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/102/out
+e3-move__e3__20261205-163015,e3-move,e3,0,103,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 3}",done,fir,0,1042,fc11018,1 NVIDIA H100 80GB HBM3,8724617_103,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/103/out
+e3-move__e3__20261205-163015,e3-move,e3,0,104,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 4}",done,fir,0,718,fc11009,1 NVIDIA H100 80GB HBM3,8724617_104,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/104/out
+e3-move__e3__20261205-163015,e3-move,e3,0,105,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 5}",done,fir,0,1708,fc11010,1 NVIDIA H100 80GB HBM3,8724617_105,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/105/out
+e3-move__e3__20261205-163015,e3-move,e3,0,106,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 6}",done,fir,0,1045,fc11002,1 NVIDIA H100 80GB HBM3,8724617_106,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/106/out
+e3-move__e3__20261205-163015,e3-move,e3,0,107,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 7}",done,fir,0,875,fc11007,1 NVIDIA H100 80GB HBM3,8724617_107,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/107/out
+e3-move__e3__20261205-163015,e3-move,e3,0,108,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 8}",done,fir,0,971,fc11018,1 NVIDIA H100 80GB HBM3,8724617_108,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/108/out
+e3-move__e3__20261205-163015,e3-move,e3,0,109,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 9}",done,fir,0,1474,fc11009,1 NVIDIA H100 80GB HBM3,8724617_109,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/109/out
+e3-move__e3__20261205-163015,e3-move,e3,0,110,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 10}",done,fir,0,1534,fc11003,1 NVIDIA H100 80GB HBM3,8724617_110,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/110/out
+e3-move__e3__20261205-163015,e3-move,e3,0,111,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 11}",done,fir,0,2137,fc11017,1 NVIDIA H100 80GB HBM3,8724617_111,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/111/out
+e3-move__e3__20261205-163015,e3-move,e3,0,112,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 12}",done,fir,0,1405,fc11007,1 NVIDIA H100 80GB HBM3,8724617_112,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/112/out
+e3-move__e3__20261205-163015,e3-move,e3,0,113,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 13}",done,fir,0,1374,fc11019,1 NVIDIA H100 80GB HBM3,8724617_113,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/113/out
+e3-move__e3__20261205-163015,e3-move,e3,0,114,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 14}",done,fir,0,1209,fc10915,1 NVIDIA H100 80GB HBM3,8724617_114,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/114/out
+e3-move__e3__20261205-163015,e3-move,e3,0,115,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 15}",done,fir,0,993,fc11006,1 NVIDIA H100 80GB HBM3,8724617_115,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/115/out
+e3-move__e3__20261205-163015,e3-move,e3,0,116,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 16}",done,fir,0,1104,fc11003,1 NVIDIA H100 80GB HBM3,8724617_116,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/116/out
+e3-move__e3__20261205-163015,e3-move,e3,0,117,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 17}",done,fir,0,1088,fc10915,1 NVIDIA H100 80GB HBM3,8724617_117,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/117/out
+e3-move__e3__20261205-163015,e3-move,e3,0,118,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 18}",done,fir,0,1135,fc11003,1 NVIDIA H100 80GB HBM3,8724617_118,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/118/out
 e3-move__e3__20261205-163015,e3-move,e3,0,119,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 19}",missing,,,,,,,
-e3-move__e3__20261205-163015,e3-move,e3,0,120,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 20}",missing,,,,,,,
+e3-move__e3__20261205-163015,e3-move,e3,0,120,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 20}",done,fir,0,1116,fc10705,1 NVIDIA H100 80GB HBM3,8724617_120,hpc/fetched/fir/runs/e3-move__e3__20261205-163015/tasks/120/out
 e3-move__e3__20261205-163015,e3-move,e3,0,121,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 21}",missing,,,,,,,
 e3-move__e3__20261205-163015,e3-move,e3,0,122,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 22}",missing,,,,,,,
 e3-move__e3__20261205-163015,e3-move,e3,0,123,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 23}",missing,,,,,,,
@@ -633,12 +633,12 @@ e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,20,"
 e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,21,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 1}",missing,,,,,,,
 e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,22,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 2}",missing,,,,,,,
 e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,23,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 3}",missing,,,,,,,
-e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,24,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 4}",missing,,,,,,,
-e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,25,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 5}",missing,,,,,,,
-e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,26,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 6}",missing,,,,,,,
-e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,27,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 7}",missing,,,,,,,
-e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,28,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 8}",missing,,,,,,,
-e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,29,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 9}",missing,,,,,,,
+e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,24,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 4}",done,rorqual,0,595,rg12701,1 NVIDIA H100 80GB HBM3,28607526_24,hpc/fetched/rorqual/runs/e3b_deepseek7b-full__e3bdeep__20261205-081602/tasks/24/out
+e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,25,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 5}",done,rorqual,0,393,rg12501,1 NVIDIA H100 80GB HBM3,28607526_25,hpc/fetched/rorqual/runs/e3b_deepseek7b-full__e3bdeep__20261205-081602/tasks/25/out
+e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,26,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 6}",done,rorqual,0,443,rg12501,1 NVIDIA H100 80GB HBM3,28607526_26,hpc/fetched/rorqual/runs/e3b_deepseek7b-full__e3bdeep__20261205-081602/tasks/26/out
+e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,27,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 7}",done,rorqual,0,391,rg12502,1 NVIDIA H100 80GB HBM3,28607526_27,hpc/fetched/rorqual/runs/e3b_deepseek7b-full__e3bdeep__20261205-081602/tasks/27/out
+e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,28,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 8}",done,rorqual,0,324,rg12502,1 NVIDIA H100 80GB HBM3,28607526_28,hpc/fetched/rorqual/runs/e3b_deepseek7b-full__e3bdeep__20261205-081602/tasks/28/out
+e3b_deepseek7b-full__e3bdeep__20261205-081602,e3b_deepseek7b-full,e3bdeep,0,29,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 9}",done,rorqual,0,412,rg12603,1 NVIDIA H100 80GB HBM3,28607526_29,hpc/fetched/rorqual/runs/e3b_deepseek7b-full__e3bdeep__20261205-081602/tasks/29/out
 e3b_qwen7b-full__e3bqwen__20261205-081308,e3b_qwen7b-full,e3bqwen,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
 e3b_qwen7b-full__e3bqwen__20261205-081308,e3b_qwen7b-full,e3bqwen,0,1,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
 e3b_qwen7b-full__e3bqwen__20261205-081308,e3b_qwen7b-full,e3bqwen,0,2,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,
@@ -693,12 +693,12 @@ e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,20,"{""model
 e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,21,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 1}",missing,,,,,,,
 e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,22,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 2}",missing,,,,,,,
 e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,23,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 3}",missing,,,,,,,
-e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,24,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 4}",missing,,,,,,,
-e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,25,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 5}",missing,,,,,,,
-e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,26,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 6}",missing,,,,,,,
-e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,27,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 7}",missing,,,,,,,
-e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,28,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 8}",missing,,,,,,,
-e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,29,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 9}",missing,,,,,,,
+e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,24,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 4}",done,rorqual,0,1142,rg12502,1 NVIDIA H100 80GB HBM3,28607520_24,hpc/fetched/rorqual/runs/e3b_qwen7b-full__e3bqwen__20261205-081541/tasks/24/out
+e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,25,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 5}",done,rorqual,0,913,rg12502,1 NVIDIA H100 80GB HBM3,28607520_25,hpc/fetched/rorqual/runs/e3b_qwen7b-full__e3bqwen__20261205-081541/tasks/25/out
+e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,26,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 6}",done,rorqual,0,1635,rg12703,1 NVIDIA H100 80GB HBM3,28607520_26,hpc/fetched/rorqual/runs/e3b_qwen7b-full__e3bqwen__20261205-081541/tasks/26/out
+e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,27,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 7}",done,rorqual,0,1277,rg12603,1 NVIDIA H100 80GB HBM3,28607520_27,hpc/fetched/rorqual/runs/e3b_qwen7b-full__e3bqwen__20261205-081541/tasks/27/out
+e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,28,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 8}",done,rorqual,0,1193,rg12603,1 NVIDIA H100 80GB HBM3,28607520_28,hpc/fetched/rorqual/runs/e3b_qwen7b-full__e3bqwen__20261205-081541/tasks/28/out
+e3b_qwen7b-full__e3bqwen__20261205-081541,e3b_qwen7b-full,e3bqwen,0,29,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 9}",done,rorqual,0,525,rg12501,1 NVIDIA H100 80GB HBM3,28607520_29,hpc/fetched/rorqual/runs/e3b_qwen7b-full__e3bqwen__20261205-081541/tasks/29/out
 e4-full__e4__20261204-202430,e4-full,e4,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,1697,fc10705,1 NVIDIA H100 80GB HBM3,8586996_0,hpc/fetched/fir/runs/e4-full__e4__20261204-202430/tasks/0/out
 e4-full__e4__20261204-202430,e4-full,e4,0,1,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 1}",done,fir,0,2008,fc10706,1 NVIDIA H100 80GB HBM3,8586996_1,hpc/fetched/fir/runs/e4-full__e4__20261204-202430/tasks/1/out
 e4-full__e4__20261204-202430,e4-full,e4,0,2,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 2}",done,fir,0,1742,fc10708,1 NVIDIA H100 80GB HBM3,8586996_2,hpc/fetched/fir/runs/e4-full__e4__20261204-202430/tasks/2/out
@@ -997,26 +997,26 @@ e7-full__e7__20261205-081356,e7-full,e7,0,76,"{""model"": ""deepseek7b"", ""seed
 e7-full__e7__20261205-081356,e7-full,e7,0,77,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 2}",missing,,,,,,,
 e7-full__e7__20261205-081356,e7-full,e7,0,78,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 3}",missing,,,,,,,
 e7-full__e7__20261205-081356,e7-full,e7,0,79,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 4}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,80,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 5}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,81,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 6}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,82,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 7}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,83,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 8}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,84,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 9}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,85,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 10}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,86,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 11}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,87,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 12}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,88,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 13}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,89,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 14}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,90,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 15}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,91,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 16}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,92,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 17}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,93,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 18}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,94,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 19}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,95,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 20}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,96,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 21}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,97,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 22}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,98,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 23}",missing,,,,,,,
-e7-full__e7__20261205-081356,e7-full,e7,0,99,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 24}",missing,,,,,,,
+e7-full__e7__20261205-081356,e7-full,e7,0,80,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 5}",done,rorqual,0,2837,rg12502,1 NVIDIA H100 80GB HBM3,28607486_80,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/80/out
+e7-full__e7__20261205-081356,e7-full,e7,0,81,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 6}",done,rorqual,0,1299,rg12502,1 NVIDIA H100 80GB HBM3,28607486_81,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/81/out
+e7-full__e7__20261205-081356,e7-full,e7,0,82,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 7}",done,rorqual,0,1267,rg12502,1 NVIDIA H100 80GB HBM3,28607486_82,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/82/out
+e7-full__e7__20261205-081356,e7-full,e7,0,83,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 8}",done,rorqual,0,1405,rg12502,1 NVIDIA H100 80GB HBM3,28607486_83,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/83/out
+e7-full__e7__20261205-081356,e7-full,e7,0,84,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 9}",done,rorqual,0,1736,rg12502,1 NVIDIA H100 80GB HBM3,28607486_84,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/84/out
+e7-full__e7__20261205-081356,e7-full,e7,0,85,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 10}",done,rorqual,0,1255,rg12502,1 NVIDIA H100 80GB HBM3,28607486_85,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/85/out
+e7-full__e7__20261205-081356,e7-full,e7,0,86,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 11}",done,rorqual,0,2254,rg12502,1 NVIDIA H100 80GB HBM3,28607486_86,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/86/out
+e7-full__e7__20261205-081356,e7-full,e7,0,87,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 12}",done,rorqual,0,1212,rg12503,1 NVIDIA H100 80GB HBM3,28607486_87,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/87/out
+e7-full__e7__20261205-081356,e7-full,e7,0,88,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 13}",done,rorqual,0,1061,rg12503,1 NVIDIA H100 80GB HBM3,28607486_88,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/88/out
+e7-full__e7__20261205-081356,e7-full,e7,0,89,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 14}",done,rorqual,0,1173,rg12701,1 NVIDIA H100 80GB HBM3,28607486_89,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/89/out
+e7-full__e7__20261205-081356,e7-full,e7,0,90,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 15}",done,rorqual,0,1282,rg12502,1 NVIDIA H100 80GB HBM3,28607486_90,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/90/out
+e7-full__e7__20261205-081356,e7-full,e7,0,91,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 16}",done,rorqual,0,1167,rg12701,1 NVIDIA H100 80GB HBM3,28607486_91,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/91/out
+e7-full__e7__20261205-081356,e7-full,e7,0,92,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 17}",done,rorqual,0,1573,rg12501,1 NVIDIA H100 80GB HBM3,28607486_92,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/92/out
+e7-full__e7__20261205-081356,e7-full,e7,0,93,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 18}",done,rorqual,0,2239,rg12502,1 NVIDIA H100 80GB HBM3,28607486_93,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/93/out
+e7-full__e7__20261205-081356,e7-full,e7,0,94,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 19}",done,rorqual,0,2500,rg12603,1 NVIDIA H100 80GB HBM3,28607486_94,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/94/out
+e7-full__e7__20261205-081356,e7-full,e7,0,95,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 20}",done,rorqual,0,1056,rg12501,1 NVIDIA H100 80GB HBM3,28607486_95,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/95/out
+e7-full__e7__20261205-081356,e7-full,e7,0,96,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 21}",done,rorqual,0,1909,rg12501,1 NVIDIA H100 80GB HBM3,28607486_96,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/96/out
+e7-full__e7__20261205-081356,e7-full,e7,0,97,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 22}",done,rorqual,0,1431,rg12502,1 NVIDIA H100 80GB HBM3,28607486_97,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/97/out
+e7-full__e7__20261205-081356,e7-full,e7,0,98,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 23}",done,rorqual,0,1851,rg12502,1 NVIDIA H100 80GB HBM3,28607486_98,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/98/out
+e7-full__e7__20261205-081356,e7-full,e7,0,99,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 24}",done,rorqual,0,1505,rg12501,1 NVIDIA H100 80GB HBM3,28607486_99,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/99/out
 e7-smoke__e7__20261204-195442,e7-smoke,e7,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,342,fc10709,1 NVIDIA H100 80GB HBM3,8569302_0,hpc/fetched/fir/runs/e7-smoke__e7__20261204-195442/tasks/0/out
 e7-smoke__e7__20261204-195442,e7-smoke,e7,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,168,fc10902,1 NVIDIA H100 80GB HBM3,8569302_1,hpc/fetched/fir/runs/e7-smoke__e7__20261204-195442/tasks/1/out
 move2__e3__20261206-090153,move2,e3,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
@@ -1138,37 +1138,37 @@ move2__e3__20261206-090153,move2,e3,0,115,"{""model"": ""deepseek7b"", ""seed"":
 move2__e3__20261206-090153,move2,e3,0,116,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 16}",missing,,,,,,,
 move2__e3__20261206-090153,move2,e3,0,117,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 17}",missing,,,,,,,
 move2__e3__20261206-090153,move2,e3,0,118,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 18}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,119,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 19}",missing,,,,,,,
+move2__e3__20261206-090153,move2,e3,0,119,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 19}",done,fir,0,1565,fc11003,1 NVIDIA H100 80GB HBM3,8846663_119,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/119/out
 move2__e3__20261206-090153,move2,e3,0,120,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 20}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,121,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 21}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,122,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 22}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,123,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 23}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,124,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 24}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,125,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 0}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,126,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 1}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,127,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 2}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,128,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 3}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,129,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 4}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,130,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 5}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,131,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 6}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,132,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 7}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,133,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 8}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,134,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 9}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,135,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 10}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,136,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 11}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,137,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 12}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,138,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 13}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,139,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 14}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,140,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 15}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,141,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 16}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,142,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 17}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,143,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 18}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,144,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 19}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,145,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 20}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,146,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 21}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,147,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 22}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,148,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 23}",missing,,,,,,,
-move2__e3__20261206-090153,move2,e3,0,149,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 24}",missing,,,,,,,
+move2__e3__20261206-090153,move2,e3,0,121,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 21}",done,fir,0,2183,fc10705,1 NVIDIA H100 80GB HBM3,8846663_121,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/121/out
+move2__e3__20261206-090153,move2,e3,0,122,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 22}",done,fir,0,1103,fc10714,1 NVIDIA H100 80GB HBM3,8846663_122,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/122/out
+move2__e3__20261206-090153,move2,e3,0,123,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 23}",done,fir,0,1801,fc11017,1 NVIDIA H100 80GB HBM3,8846663_123,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/123/out
+move2__e3__20261206-090153,move2,e3,0,124,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 24}",done,fir,0,1332,fc11018,1 NVIDIA H100 80GB HBM3,8846663_124,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/124/out
+move2__e3__20261206-090153,move2,e3,0,125,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 0}",done,fir,0,1391,fc11010,1 NVIDIA H100 80GB HBM3,8846663_125,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/125/out
+move2__e3__20261206-090153,move2,e3,0,126,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 1}",done,fir,0,1642,fc11009,1 NVIDIA H100 80GB HBM3,8846663_126,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/126/out
+move2__e3__20261206-090153,move2,e3,0,127,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 2}",done,fir,0,1456,fc11010,1 NVIDIA H100 80GB HBM3,8846663_127,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/127/out
+move2__e3__20261206-090153,move2,e3,0,128,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 3}",done,fir,0,1206,fc10718,1 NVIDIA H100 80GB HBM3,8846663_128,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/128/out
+move2__e3__20261206-090153,move2,e3,0,129,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 4}",done,fir,0,707,fc10707,1 NVIDIA H100 80GB HBM3,8846663_129,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/129/out
+move2__e3__20261206-090153,move2,e3,0,130,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 5}",done,fir,0,1589,fc10711,1 NVIDIA H100 80GB HBM3,8846663_130,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/130/out
+move2__e3__20261206-090153,move2,e3,0,131,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 6}",done,fir,0,1023,fc11007,1 NVIDIA H100 80GB HBM3,8846663_131,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/131/out
+move2__e3__20261206-090153,move2,e3,0,132,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 7}",done,fir,0,915,fc11002,1 NVIDIA H100 80GB HBM3,8846663_132,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/132/out
+move2__e3__20261206-090153,move2,e3,0,133,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 8}",done,fir,0,1159,fc10707,1 NVIDIA H100 80GB HBM3,8846663_133,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/133/out
+move2__e3__20261206-090153,move2,e3,0,134,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 9}",done,fir,0,1490,fc11020,1 NVIDIA H100 80GB HBM3,8846663_134,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/134/out
+move2__e3__20261206-090153,move2,e3,0,135,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 10}",done,fir,0,1595,fc11020,1 NVIDIA H100 80GB HBM3,8846663_135,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/135/out
+move2__e3__20261206-090153,move2,e3,0,136,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 11}",done,fir,0,2029,fc11003,1 NVIDIA H100 80GB HBM3,8846663_136,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/136/out
+move2__e3__20261206-090153,move2,e3,0,137,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 12}",done,fir,0,1303,fc11006,1 NVIDIA H100 80GB HBM3,8846663_137,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/137/out
+move2__e3__20261206-090153,move2,e3,0,138,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 13}",done,fir,0,1069,fc11006,1 NVIDIA H100 80GB HBM3,8846663_138,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/138/out
+move2__e3__20261206-090153,move2,e3,0,139,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 14}",done,fir,0,1092,fc11012,1 NVIDIA H100 80GB HBM3,8846663_139,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/139/out
+move2__e3__20261206-090153,move2,e3,0,140,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 15}",done,fir,0,1041,fc11016,1 NVIDIA H100 80GB HBM3,8846663_140,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/140/out
+move2__e3__20261206-090153,move2,e3,0,141,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 16}",done,fir,0,1115,fc11017,1 NVIDIA H100 80GB HBM3,8846663_141,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/141/out
+move2__e3__20261206-090153,move2,e3,0,142,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 17}",done,fir,0,1059,fc11018,1 NVIDIA H100 80GB HBM3,8846663_142,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/142/out
+move2__e3__20261206-090153,move2,e3,0,143,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 18}",done,fir,0,1097,fc10712,1 NVIDIA H100 80GB HBM3,8846663_143,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/143/out
+move2__e3__20261206-090153,move2,e3,0,144,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 19}",done,fir,0,1307,fc10901,1 NVIDIA H100 80GB HBM3,8846663_144,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/144/out
+move2__e3__20261206-090153,move2,e3,0,145,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 20}",done,fir,0,1111,fc10705,1 NVIDIA H100 80GB HBM3,8846663_145,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/145/out
+move2__e3__20261206-090153,move2,e3,0,146,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 21}",done,fir,0,2146,fc11007,1 NVIDIA H100 80GB HBM3,8846663_146,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/146/out
+move2__e3__20261206-090153,move2,e3,0,147,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 22}",done,fir,0,1042,fc11010,1 NVIDIA H100 80GB HBM3,8846663_147,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/147/out
+move2__e3__20261206-090153,move2,e3,0,148,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 23}",done,fir,0,2025,fc11018,1 NVIDIA H100 80GB HBM3,8846663_148,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/148/out
+move2__e3__20261206-090153,move2,e3,0,149,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 24}",done,fir,0,1416,fc10905,1 NVIDIA H100 80GB HBM3,8846663_149,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/149/out
 move__e4__20261206-090227,move,e4,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
 move__e4__20261206-090227,move,e4,0,1,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
 move__e4__20261206-090227,move,e4,0,2,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,

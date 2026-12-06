@@ -1,0 +1,683 @@
+{
+  "run_id": "move__e4__20261206-090227",
+  "tag": "move",
+  "name": "e4",
+  "smoke": false,
+  "spec_path": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/experiments/e4.json",
+  "spec": {
+    "_doc": "E4: retention arms A1-A5 on jss-r1, seeds 1-3.",
+    "name": "e4",
+    "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model {{model}} --seed {{seed}} --shard {{shard}} --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT",
+    "matrix": {
+      "model": [
+        "qwen7b",
+        "deepseek7b"
+      ],
+      "seed": [
+        1,
+        2,
+        3
+      ],
+      "shard": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "resources": {
+      "cpus": 4,
+      "mem": "32G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "08:00:00"
+    },
+    "array_parallel": 20,
+    "smoke": {
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects smoke --model {{model}} --seed {{seed}} --shard {{shard}} --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT --smoke 1",
+      "matrix": {
+        "model": [
+          "qwen7b",
+          "deepseek7b"
+        ],
+        "seed": [
+          1
+        ],
+        "shard": [
+          0
+        ]
+      },
+      "max_tasks": 2,
+      "time": "00:30:00"
+    }
+  },
+  "effective": {
+    "_doc": "E4: retention arms A1-A5 on jss-r1, seeds 1-3.",
+    "name": "e4",
+    "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model {{model}} --seed {{seed}} --shard {{shard}} --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT",
+    "matrix": {
+      "model": [
+        "qwen7b",
+        "deepseek7b"
+      ],
+      "seed": [
+        1,
+        2,
+        3
+      ],
+      "shard": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "resources": {
+      "cpus": 4,
+      "mem": "32G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "08:00:00"
+    },
+    "array_parallel": 20,
+    "smoke": {
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects smoke --model {{model}} --seed {{seed}} --shard {{shard}} --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT --smoke 1",
+      "matrix": {
+        "model": [
+          "qwen7b",
+          "deepseek7b"
+        ],
+        "seed": [
+          1
+        ],
+        "shard": [
+          0
+        ]
+      },
+      "max_tasks": 2,
+      "time": "00:30:00"
+    }
+  },
+  "git": {
+    "sha": "fd2e70f644dbb30be65b246c0d5deef0e64e89cf",
+    "dirty": true,
+    "branch": "jss-revision-r1"
+  },
+  "created_utc": "2026-12-06T16:02:27Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 0 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 1
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 1 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 2,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 2
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 2 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 3,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 3
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 3 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 4,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 4
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 4 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 5,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 5
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 5 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 6,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 6
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 6 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 7,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 7
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 7 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 8,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 8
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 8 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 9,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 1,
+        "shard": 9
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 1 --shard 9 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 10,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 0 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 11,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 1
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 1 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 12,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 2
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 2 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 13,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 3
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 3 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 14,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 4
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 4 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 15,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 5
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 5 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 16,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 6
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 6 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 17,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 7
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 7 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 18,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 8
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 8 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 19,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 2,
+        "shard": 9
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 2 --shard 9 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 20,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 0 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 21,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 1
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 1 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 22,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 2
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 2 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 23,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 3
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 3 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 24,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 4
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 4 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 25,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 5
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 5 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 26,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 6
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 6 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 27,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 7
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 7 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 28,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 8
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 8 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 29,
+      "vars": {
+        "model": "qwen7b",
+        "seed": 3,
+        "shard": 9
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model qwen7b --seed 3 --shard 9 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 30,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 0 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 31,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 1
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 1 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 32,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 2
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 2 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 33,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 3
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 3 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 34,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 4
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 4 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 35,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 5
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 5 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 36,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 6
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 6 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 37,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 7
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 7 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 38,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 8
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 8 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 39,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 1,
+        "shard": 9
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 1 --shard 9 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 40,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 0 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 41,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 1
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 1 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 42,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 2
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 2 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 43,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 3
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 3 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 44,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 4
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 4 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 45,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 5
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 5 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 46,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 6
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 6 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 47,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 7
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 7 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 48,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 8
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 8 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 49,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 2,
+        "shard": 9
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 2 --shard 9 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 50,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 0 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 51,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 1
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 1 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 52,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 2
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 2 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 53,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 3
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 3 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 54,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 4
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 4 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 55,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 5
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 5 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 56,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 6
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 6 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 57,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 7
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 7 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 58,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 8
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 8 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 59,
+      "vars": {
+        "model": "deepseek7b",
+        "seed": 3,
+        "shard": 9
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e4 --subjects pilot50 --model deepseek7b --seed 3 --shard 9 --shards 10 --data $PO_DATA/pilot50 --models $PO_DATA/models --out $PO_OUT"
+    }
+  ]
+}
