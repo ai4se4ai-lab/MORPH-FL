@@ -37,7 +37,17 @@ as the instrument that makes it possible. The architectural claim is tested by E
 revised design decomposes the observation-only view factorially (§4.3), controls request length
 (E3b) and confirms the selected configuration on independent issues under pre-registered
 hypotheses. An ordering appears only if H2 holds and E3 attributes the effect to request content.
-*New evidence:* `[RESULT: E3 effects; E3b; E6 H2]`.
+*New evidence:* E3 (16 cells of a resolution-V 2^(5−1) design; 50 issues × 2 models × 3 seeds,
+4,800 runs; exploratory) estimates each component of the request separately (Figure F4,
+`docs/JSS/revision/e3/`). No single component has a Top-1 effect whose 95% repository-cluster
+interval excludes zero. The largest is showing the LLM's interpretation of the report (Qwen
+−4.7 pp [−10.3, 0.5]; DeepSeek −1.5 pp [−5.7, 2.0]); dialogue, provenance and adaptive reset
+each change Top-1 by less than 1 pp. For DeepSeek the request content does change what the
+investigation produces: showing the interpretation, the hypotheses or detailed provenance lowers
+the share of runs that end with a nonempty hypothesis pool by 38, 21 and 13 pp, so its ranking
+falls back on retrieval more often without a measurable Top-1 change. The configuration
+selected by the pre-registered rule, O\* = `cell_D0H0I0P0R0` (no component shown, no reset),
+was frozen before any confirmatory run. `[RESULT: E3b; E6 H2]`.
 
 **C3 — memory lineage and evict-recallable configuration.**
 *Response:* Agree. §8.4 now continues the lineage to HippoRAG, A-Mem and Generative Agents;
@@ -129,7 +139,7 @@ locations without an enclosing symbol count only for files.
 
 ## Reviewer 4
 
-**1 — systematic interpretation.** `[RESULT: factor × outcome table in §6]`
+**1 — systematic interpretation.** E3 provides it: main effects and two-factor interactions of five request factors on Top-1, MRR and pool availability, per model (`docs/JSS/revision/e3/effects.csv`, Figure F4; see R1-C2). `[RESULT: table in §6 once the results section is rewritten]`
 **2 — confounds and defect.** As R2-1/R2-2.
 **3a — why 50?** The 50 issues were sized for feasibility; §4.6 now gives the power analysis
 (37% power for an 8-point difference at n = 50; n ≈ 145, or 224 with Holm, for the confirmation).

@@ -7,7 +7,9 @@ F1 paired file Top-1 difference to continuous context, per policy and model, wit
 F2 file Top-1 split into hypothesis-backed hits and retrieval-fallback hits, with the share of
    runs that end with a nonempty hypothesis pool.
 F3 median cumulative tokens by attempt, with the budget.
-(F4, the E3 factor effects, and F5, the E5 forked branches, are added when those runs finish.)
+F4 (--experiment e3) main effects of the five E3 factors on file Top-1 and on ending with a
+   nonempty hypothesis pool, per model, with 95% repository-cluster bootstrap intervals.
+(F5, the E5 forked branches, is added when those runs finish.)
 
 Every figure is written as PDF; their SHA-256 digests go to figures.json next to them.
 """
@@ -26,7 +28,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from experiments.revision.analyze import cluster_bootstrap, load  # noqa: E402
+from experiments.revision.analyze import cluster_bootstrap, factorial_table, load  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/JSS/figures"
@@ -171,10 +173,58 @@ def f3(rows, ax_row):
         ax.set_axisbelow(True)
 
 
+FACTORS = [
+    ("D", "D  dialogue shown"),
+    ("H", "H  hypotheses shown"),
+    ("I", "I  interpretation shown"),
+    ("P", "P  detailed provenance"),
+    ("R", "R  adaptive reset"),
+]
+F4_OUTCOMES = [
+    ("top1", "file Top-1", POLICIES[0][2], "o", -0.14),
+    ("has_hypotheses", "nonempty hypothesis pool", POLICIES[1][2], "s", 0.14),
+]
+
+
+def f4(rows, ax_row):
+    effects = {(e["model"], e["outcome"], e["term"]): e for e in factorial_table(rows)}
+    for ax, (model, title) in zip(ax_row, MODELS):
+        for outcome, label, color, marker, dy in F4_OUTCOMES:
+            for y, (term, _) in enumerate(FACTORS):
+                e = effects[(model, outcome, term)]
+                ax.plot(
+                    [100 * e["ci_low"], 100 * e["ci_high"]],
+                    [y + dy, y + dy],
+                    color=color,
+                    lw=2,
+                    solid_capstyle="round",
+                )
+                ax.plot(
+                    100 * e["effect"],
+                    y + dy,
+                    marker=marker,
+                    ls="none",
+                    ms=6,
+                    color=color,
+                    mec="white",
+                    mew=1.2,
+                    label=label if y == 0 else None,
+                )
+        ax.axvline(0, color=MUTED, lw=1)
+        ax.set_yticks(range(len(FACTORS)), [f[1] for f in FACTORS])
+        ax.tick_params(axis="y", labelleft=ax is ax_row[0])
+        ax.set_ylim(-0.6, len(FACTORS) - 0.4)
+        ax.invert_yaxis()
+        ax.set_title(title, color=TEXT, loc="left", fontsize=9)
+        ax.set_xlabel("Effect of showing / enabling (percentage points)")
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+
+
 def draw(name, builder, rows, out: Path, height: float) -> Path:
     fig, axes = plt.subplots(1, 2, figsize=(7.2, height), sharex=True)
     builder(rows, axes)
-    if builder is f3:
+    if builder in (f3, f4):
         handles, labels = axes[0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False)
         fig.tight_layout(rect=(0, 0, 1, 0.9))
@@ -209,11 +259,14 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     rows = [r for r in load(a.rows) if r["experiment"] == a.experiment]
     a.out.mkdir(parents=True, exist_ok=True)
-    made = [
-        draw(f"rev_f1_top1_diff_{a.experiment}", f1, rows, a.out, 2.0),
-        draw(f"rev_f2_fallback_{a.experiment}", f2, rows, a.out, 2.2),
-        draw(f"rev_f3_tokens_{a.experiment}", f3, rows, a.out, 2.6),
-    ]
+    if a.experiment == "e3":
+        made = [draw("rev_f4_factors_e3", f4, rows, a.out, 2.6)]
+    else:
+        made = [
+            draw(f"rev_f1_top1_diff_{a.experiment}", f1, rows, a.out, 2.0),
+            draw(f"rev_f2_fallback_{a.experiment}", f2, rows, a.out, 2.2),
+            draw(f"rev_f3_tokens_{a.experiment}", f3, rows, a.out, 2.6),
+        ]
     digests = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in made}
     index = a.out / "figures.json"
     old = json.loads(index.read_text()) if index.exists() else {}
