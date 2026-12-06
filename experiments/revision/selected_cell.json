@@ -1,0 +1,11 @@
+{
+  "cell": "cell_D0H0I0P0R0",
+  "rule": "PREREGISTRATION.md section 4",
+  "mrr": 0.6051,
+  "tied": [
+    "cell_D0H0I0P0R0",
+    "cell_D1H0I0P0R1",
+    "cell_D1H0I0P1R0"
+  ],
+  "runs": 4800
+}

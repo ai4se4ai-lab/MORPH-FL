@@ -1,6 +1,6 @@
 # Pre-registration: confirmatory phase of the MORPH-FL JSS revision (E6)
 
-**Status: DRAFT — not frozen.** It is frozen by (1) filling in the O\* line below from the E3
+**Status: FROZEN at tag `jss-prereg` (2026-12-06), pending the timestamped deposit (step 4).** It is frozen by (1) filling in the O\* line below from the E3
 results with the rule in §4, (2) committing, (3) tagging the commit `jss-prereg`, and (4)
 depositing the file with a timestamp (Zenodo or OSF), all **before the first E6 job appears in
 `hpc/ledger/jobs.jsonl`**. After freezing, any change is an amendment: dated, justified and
@@ -41,7 +41,17 @@ two 7B models and three seeds on the 50 exploratory issues; ties (difference < 0
 configuration that shows fewer request components (count of D, H, I, P at their + level), then to
 the lexicographically smaller name.
 
-**O\* = `__________` (to be filled from `docs/JSS/revision/e3/outcomes.csv`).**
+**O\* = `cell_D0H0I0P0R0`** (selected on 2026-12-06 by `python -m experiments.revision.select_cell
+… --write` → `experiments/revision/selected_cell.json`; outcomes in
+`docs/JSS/revision/e3/outcomes.csv`, 4,800 runs = 16 cells × 2 models × 3 seeds × 50 issues).
+Model-balanced file MRR 0.6051 (Qwen 0.6307, DeepSeek 0.5795). Within the 0.005 tie margin:
+`cell_D1H0I0P0R1` (0.6007, 1 component shown) and `cell_D1H0I0P1R0` (0.6002, 2 shown); O\* shows
+none, so the tie rule selects it.
+
+O\* shows no dialogue, no hypotheses, no interpretation and compact provenance, and never resets
+(`forgetting = none`, model memory kept). It therefore differs from the observation-only policy
+(`stateless_summary`: stateless lifecycle, no model memory), so H2a and H2b remain distinct
+contrasts: H2b isolates the minimal request view without the stateless lifecycle.
 
 ## 5. Hypotheses and tests (per model; models are never pooled)
 | ID | Hypothesis | Test | Family |
