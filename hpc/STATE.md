@@ -34,3 +34,4 @@ Next. Keep it short and factual; it is how the next session (or another agent) r
 - narval: no job started in ~24 h (queue congestion). e3-move tasks 124–149 cancelled there; E5/E7 holds released.
 - New runs on fir: `move2__e3__20261206-090153` (E3 tasks 119, 121–149), `move__e4__20261206-090227` (E4 tasks 51–59, moved from nibi).
 - fir E5/E7 arrays (8644005, 8644015) stay held until move2 has started.
+- fir E5/E7 holds released once all move2 E3 tasks had started (move2 15/30 done at release).
