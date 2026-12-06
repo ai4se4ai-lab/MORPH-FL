@@ -833,6 +833,9 @@ def cmd_cancel(a) -> int:
     if not (a.tag or a.run):
         raise FleetError("pass --tag or --run (refusing to cancel everything)")
     rows = select_rows(ledger_rows(), a.tag, a.run)
+    if a.sites:
+        keep = set(a.sites.split(","))
+        rows = [r for r in rows if r["site"] in keep]
     by_site: dict[str, list[str]] = {}
     for r in rows:
         by_site.setdefault(r["site"], []).append(r["job_id"])

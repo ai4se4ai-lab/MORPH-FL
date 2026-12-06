@@ -27,3 +27,10 @@ Next. Keep it short and factual; it is how the next session (or another agent) r
 - Submitted: E3b Qwen `…081541` (pad 6985) and DeepSeek `…081602` (pad 2832); E5 full `e5-full__e5__20261205-081339`; E7 full `e7-full__e7__20261205-081356` — all on fir/narval/rorqual (0.45/0.35/0.2).
 - Cancelled: first E3b pair `…081308`/`…081324` (padding doubled by an analysis bug).
 - confirm250 deployed 4/4, digests verified. New code snapshot `20261205-081435-4c3a212` (runtime identical to 747807b).
+
+## 2026-12-06
+
+- fir: e3-move 36/40 done; tasks 119, 121–123 were cancelled by a `fleet.py cancel` bug (it ignored `--sites`; fixed). E3b fir share 28/28 done; E4 fir 30/30 done.
+- narval: no job started in ~24 h (queue congestion). e3-move tasks 124–149 cancelled there; E5/E7 holds released.
+- New runs on fir: `move2__e3__20261206-090153` (E3 tasks 119, 121–149), `move__e4__20261206-090227` (E4 tasks 51–59, moved from nibi).
+- fir E5/E7 arrays (8644005, 8644015) stay held until move2 has started.
