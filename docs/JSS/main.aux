@@ -110,35 +110,39 @@
 \newlabel{sec:rq1}{{5.1}{17}{RQ1: Ranking Outcomes}{subsection*.51}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Ranking outcomes on all 50 study issues per policy and LLM (seed 1). Top-5 and Top-10 are percentages; Top-1 cells show exact hits and denominators. Retrieval controls run once per issue and produce no function ranking.}}{17}{table.53}\protected@file@percent }
 \newlabel{tab:eval-ranking}{{7}{17}{Ranking outcomes on all 50 study issues per policy and LLM (seed 1). Top-5 and Top-10 are percentages; Top-1 cells show exact hits and denominators. Retrieval controls run once per issue and produce no function ranking}{table.53}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Paired file Top-1 contrasts: full adaptive minus comparator. Counts concern whether a target is ranked first, not the identity of the top-ranked path. Intervals are descriptive repository-cluster intervals from the saved 2,000-draw analysis.}}{17}{table.55}\protected@file@percent }
-\newlabel{tab:paired}{{8}{17}{Paired file Top-1 contrasts: full adaptive minus comparator. Counts concern whether a target is ranked first, not the identity of the top-ranked path. Intervals are descriptive repository-cluster intervals from the saved 2,000-draw analysis}{table.55}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}RQ2: Reset Exposure}{18}{subsection*.56}\protected@file@percent }
-\newlabel{sec:rq2}{{5.2}{18}{RQ2: Reset Exposure}{subsection*.56}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Reset exposure and final-pool availability per LLM and context policy (seed 1, 50 runs per row). Mean resets per run divides the total resets by all 50 runs, including runs without a reset. Final pools counts runs that end with at least one live hypothesis; an empty pool returns the retrieval file order. A nonempty pool establishes source-valid proposals, not correct causal explanations.}}{18}{table.58}\protected@file@percent }
-\newlabel{tab:eval-mechanisms}{{9}{18}{Reset exposure and final-pool availability per LLM and context policy (seed 1, 50 runs per row). Mean resets per run divides the total resets by all 50 runs, including runs without a reset. Final pools counts runs that end with at least one live hypothesis; an empty pool returns the retrieval file order. A nonempty pool establishes source-valid proposals, not correct causal explanations}{table.58}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}RQ3: Tokens and Elapsed Time}{18}{subsection*.59}\protected@file@percent }
-\newlabel{sec:rq3}{{5.3}{18}{RQ3: Tokens and Elapsed Time}{subsection*.59}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Mean resources per completed investigation. Tokens include input and output; elapsed seconds exclude interrupted or retried attempts. Different tokenizers limit cross-model token comparisons.}}{19}{table.61}\protected@file@percent }
-\newlabel{tab:eval-cost}{{10}{19}{Mean resources per completed investigation. Tokens include input and output; elapsed seconds exclude interrupted or retried attempts. Different tokenizers limit cross-model token comparisons}{table.61}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}RQ4: Investigation Output Beyond Accuracy}{19}{subsection*.62}\protected@file@percent }
-\newlabel{sec:rq4}{{5.4}{19}{RQ4: Investigation Output Beyond Accuracy}{subsection*.62}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces DeepSeek output diagnostics from archived audit counts. Events may exceed case counts; hypothesis events are not distinct final hypotheses or correct explanations.}}{19}{table.64}\protected@file@percent }
-\newlabel{tab:eval-pilot}{{11}{19}{DeepSeek output diagnostics from archived audit counts. Events may exceed case counts; hypothesis events are not distinct final hypotheses or correct explanations}{table.64}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Ranking outcomes per context policy for (a) Qwen and (b) DeepSeek on the 50 study issues (seed~1). Each marker is the share of issues whose first patch file (file measures, $n=50$) or first patch function (function Top-1, $n=48$) appears within the first $k$ ranks; vertical bars are descriptive 95\% repository-cluster bootstrap intervals (2,000 draws, twelve repositories). Dashed segments mark the BM25 retrieval control, which produces no function ranking. The values are those of Table~\ref {tab:eval-ranking}.}}{17}{figure.55}\protected@file@percent }
+\newlabel{fig:rq1-ranking}{{3}{17}{Ranking outcomes per context policy for (a) Qwen and (b) DeepSeek on the 50 study issues (seed~1). Each marker is the share of issues whose first patch file (file measures, $n=50$) or first patch function (function Top-1, $n=48$) appears within the first $k$ ranks; vertical bars are descriptive 95\% repository-cluster bootstrap intervals (2,000 draws, twelve repositories). Dashed segments mark the BM25 retrieval control, which produces no function ranking. The values are those of Table~\ref {tab:eval-ranking}}{figure.55}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Paired file Top-1 contrasts: full adaptive minus comparator. Counts concern whether a target is ranked first, not the identity of the top-ranked path. Intervals are descriptive repository-cluster intervals from the saved 2,000-draw analysis.}}{18}{table.57}\protected@file@percent }
+\newlabel{tab:paired}{{8}{18}{Paired file Top-1 contrasts: full adaptive minus comparator. Counts concern whether a target is ranked first, not the identity of the top-ranked path. Intervals are descriptive repository-cluster intervals from the saved 2,000-draw analysis}{table.57}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Paired file Top-1 contrasts between the full adaptive policy and each comparator, per LLM, on the same 50 issues. A marker is the difference in Top-1 rate (full adaptive minus comparator, percentage points; negative values favor the comparator) and the bar its descriptive 95\% repository-cluster bootstrap interval (2,000 draws). The columns give the issues localized at Top-1 only by the full policy and only by the comparator, and the difference with its interval. A $[0,0]$ interval means that no issue was discordant; it does not indicate equivalence. The policy rows reproduce Table~\ref {tab:paired}; the BM25 rows apply the same procedure to the retrieval control.}}{18}{figure.59}\protected@file@percent }
+\newlabel{fig:rq1-paired}{{4}{18}{Paired file Top-1 contrasts between the full adaptive policy and each comparator, per LLM, on the same 50 issues. A marker is the difference in Top-1 rate (full adaptive minus comparator, percentage points; negative values favor the comparator) and the bar its descriptive 95\% repository-cluster bootstrap interval (2,000 draws). The columns give the issues localized at Top-1 only by the full policy and only by the comparator, and the difference with its interval. A $[0,0]$ interval means that no issue was discordant; it does not indicate equivalence. The policy rows reproduce Table~\ref {tab:paired}; the BM25 rows apply the same procedure to the retrieval control}{figure.59}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Rank of the first patch file for each of the 50 issues (columns) under the BM25 control and each LLM and context policy (rows), seed~1. Issues are grouped by repository and ordered by their BM25 rank within each repository; darker cells are better ranks, and the darkest cells are the Top-1 hits counted in Table~\ref {tab:eval-ranking}. An orange dot marks a run that ended with an empty hypothesis pool and therefore returned the BM25 file order (Section~\ref {sec:output}). Every run ranked a patch file somewhere.}}{19}{figure.61}\protected@file@percent }
+\newlabel{fig:rq1-issues}{{5}{19}{Rank of the first patch file for each of the 50 issues (columns) under the BM25 control and each LLM and context policy (rows), seed~1. Issues are grouped by repository and ordered by their BM25 rank within each repository; darker cells are better ranks, and the darkest cells are the Top-1 hits counted in Table~\ref {tab:eval-ranking}. An orange dot marks a run that ended with an empty hypothesis pool and therefore returned the BM25 file order (Section~\ref {sec:output}). Every run ranked a patch file somewhere}{figure.61}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}RQ2: Reset Exposure}{19}{subsection*.62}\protected@file@percent }
+\newlabel{sec:rq2}{{5.2}{19}{RQ2: Reset Exposure}{subsection*.62}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Investigation process per LLM and context policy (seed~1, 50 runs per row). (a) Distribution of runs by the number of context resets they contained; numbers inside bars count runs, and the right-hand column gives the total number of resets. (b) Share of runs that ended with at least one live hypothesis, with descriptive 95\% repository-cluster bootstrap intervals; the right-hand column gives the count. A run with an empty pool returns the BM25 file order. A nonempty pool establishes source-valid proposals, not correct explanations. The counts are those of Table~\ref {tab:eval-mechanisms}.}}{20}{figure.64}\protected@file@percent }
+\newlabel{fig:rq2-process}{{6}{20}{Investigation process per LLM and context policy (seed~1, 50 runs per row). (a) Distribution of runs by the number of context resets they contained; numbers inside bars count runs, and the right-hand column gives the total number of resets. (b) Share of runs that ended with at least one live hypothesis, with descriptive 95\% repository-cluster bootstrap intervals; the right-hand column gives the count. A run with an empty pool returns the BM25 file order. A nonempty pool establishes source-valid proposals, not correct explanations. The counts are those of Table~\ref {tab:eval-mechanisms}}{figure.64}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Reset exposure and final-pool availability per LLM and context policy (seed 1, 50 runs per row). Mean resets per run divides the total resets by all 50 runs, including runs without a reset. Final pools counts runs that end with at least one live hypothesis; an empty pool returns the retrieval file order. A nonempty pool establishes source-valid proposals, not correct causal explanations.}}{20}{table.66}\protected@file@percent }
+\newlabel{tab:eval-mechanisms}{{9}{20}{Reset exposure and final-pool availability per LLM and context policy (seed 1, 50 runs per row). Mean resets per run divides the total resets by all 50 runs, including runs without a reset. Final pools counts runs that end with at least one live hypothesis; an empty pool returns the retrieval file order. A nonempty pool establishes source-valid proposals, not correct causal explanations}{table.66}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}RQ3: Tokens and Elapsed Time}{20}{subsection*.67}\protected@file@percent }
+\newlabel{sec:rq3}{{5.3}{20}{RQ3: Tokens and Elapsed Time}{subsection*.67}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Mean resources per completed investigation. Tokens include input and output; elapsed seconds exclude interrupted or retried attempts. Different tokenizers limit cross-model token comparisons.}}{21}{table.69}\protected@file@percent }
+\newlabel{tab:eval-cost}{{10}{21}{Mean resources per completed investigation. Tokens include input and output; elapsed seconds exclude interrupted or retried attempts. Different tokenizers limit cross-model token comparisons}{table.69}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Resources per completed investigation for Qwen (a--c) and DeepSeek (d--f), one point per run (50 per policy). Boxes span the quartiles with the median as a line, and whiskers reach the minimum and maximum. The open marker is the mean reported in Table~\ref {tab:eval-cost}. The dashed line marks the 32,000-token budget; the total-token axis starts at 15,000. Elapsed time excludes interrupted or retried attempts. Token counts are comparable within an LLM but not across LLMs because the tokenizers differ.}}{21}{figure.71}\protected@file@percent }
+\newlabel{fig:rq3-cost}{{7}{21}{Resources per completed investigation for Qwen (a--c) and DeepSeek (d--f), one point per run (50 per policy). Boxes span the quartiles with the median as a line, and whiskers reach the minimum and maximum. The open marker is the mean reported in Table~\ref {tab:eval-cost}. The dashed line marks the 32,000-token budget; the total-token axis starts at 15,000. Elapsed time excludes interrupted or retried attempts. Token counts are comparable within an LLM but not across LLMs because the tokenizers differ}{figure.71}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}RQ4: Investigation Output Beyond Accuracy}{22}{subsection*.72}\protected@file@percent }
+\newlabel{sec:rq4}{{5.4}{22}{RQ4: Investigation Output Beyond Accuracy}{subsection*.72}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces DeepSeek output diagnostics from archived audit counts. Events may exceed case counts; hypothesis events are not distinct final hypotheses or correct explanations.}}{22}{table.74}\protected@file@percent }
+\newlabel{tab:eval-pilot}{{11}{22}{DeepSeek output diagnostics from archived audit counts. Events may exceed case counts; hypothesis events are not distinct final hypotheses or correct explanations}{table.74}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{22}{section*.75}\protected@file@percent }
+\newlabel{sec:discussion}{{6}{22}{Discussion}{section*.75}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Does Forgetting Help?}{22}{subsection*.76}\protected@file@percent }
 \citation{formatrestrict2024}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{20}{section*.65}\protected@file@percent }
-\newlabel{sec:discussion}{{6}{20}{Discussion}{section*.65}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Does Forgetting Help?}{20}{subsection*.66}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Why Might the Observation-Only View Help?}{20}{subsection*.67}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Implications}{20}{subsection*.68}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Why Might the Observation-Only View Help?}{23}{subsection*.77}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Implications}{23}{subsection*.78}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Next Steps}{23}{subsection*.79}\protected@file@percent }
 \citation{swebenchillusion2025,swebenchplus2024}
 \citation{swerebench2025}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Next Steps}{21}{subsection*.69}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Threats to Validity}{21}{section*.70}\protected@file@percent }
-\newlabel{sec:threats}{{7}{21}{Threats to Validity}{section*.70}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Construct Validity}{21}{subsection*.71}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Internal Validity}{21}{subsection*.72}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}External Validity}{21}{subsection*.73}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Conclusion Validity and Reproducibility}{21}{subsection*.74}\protected@file@percent }
 \citation{autofl2024}
 \citation{soapfl2025}
 \citation{agentless2025,rgfl2026}
@@ -162,6 +166,16 @@
 \citation{smartfl2025}
 \citation{llmao2024}
 \citation{swerank2026}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Threats to Validity}{24}{section*.80}\protected@file@percent }
+\newlabel{sec:threats}{{7}{24}{Threats to Validity}{section*.80}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Construct Validity}{24}{subsection*.81}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Internal Validity}{24}{subsection*.82}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}External Validity}{24}{subsection*.83}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Conclusion Validity and Reproducibility}{24}{subsection*.84}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{24}{section*.85}\protected@file@percent }
+\newlabel{sec:related}{{8}{24}{Related Work}{section*.85}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces State and context policies of closely related approaches, as described in the examined versions: the information each approach retains during an investigation, how it manages the context (its context policy), and how it differs from MORPH-FL{}.}}{25}{table.87}\protected@file@percent }
+\newlabel{tab:closest}{{12}{25}{State and context policies of closely related approaches, as described in the examined versions: the information each approach retains during an investigation, how it manages the context (its context policy), and how it differs from \tool {}}{table.87}{}}
 \citation{autofl2024}
 \citation{soapfl2025}
 \citation{flexfl2025}
@@ -175,17 +189,14 @@
 \citation{orcaloca2025}
 \citation{xu2026novice}
 \citation{wu2026sharerag}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{22}{section*.75}\protected@file@percent }
-\newlabel{sec:related}{{8}{22}{Related Work}{section*.75}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Ranking from Reports, Executions and Learned Representations}{22}{subsection*.78}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}LLM-Based Localization Agents}{22}{subsection*.79}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces State and context policies of closely related approaches, as described in the examined versions: the information each approach retains during an investigation, how it manages the context (its context policy), and how it differs from MORPH-FL{}.}}{23}{table.77}\protected@file@percent }
-\newlabel{tab:closest}{{12}{23}{State and context policies of closely related approaches, as described in the examined versions: the information each approach retains during an investigation, how it manages the context (its context policy), and how it differs from \tool {}}{table.77}{}}
 \citation{zeller2009}
 \citation{autosd2023}
 \citation{repairagent2025}
 \citation{reiter1987}
 \citation{gde1987}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Ranking from Reports, Executions and Learned Representations}{26}{subsection*.88}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}LLM-Based Localization Agents}{26}{subsection*.89}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Hypothesis-Driven Debugging and Diagnosis}{26}{subsection*.90}\protected@file@percent }
 \citation{hearsay1980}
 \citation{atms1986}
 \citation{prov2013}
@@ -205,28 +216,27 @@
 \citation{adarepair2026}
 \citation{restarts1998}
 \citation{forgetting2026}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Hypothesis-Driven Debugging and Diagnosis}{24}{subsection*.80}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Memory and Context Management for LLM Agents}{24}{subsection*.81}\protected@file@percent }
 \citation{simfl2016,mtspectrum2018}
 \citation{modelsruntime2009}
 \citation{mapek2003}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Memory and Context Management for LLM Agents}{27}{subsection*.91}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Models in Fault Localization and at Runtime}{27}{subsection*.92}\protected@file@percent }
+\newlabel{sec:related_mde}{{8.5}{27}{Models in Fault Localization and at Runtime}{subsection*.92}{}}
 \citation{complexitytrap2025}
 \citation{forgetting2026}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Models in Fault Localization and at Runtime}{25}{subsection*.82}\protected@file@percent }
-\newlabel{sec:related_mde}{{8.5}{25}{Models in Fault Localization and at Runtime}{subsection*.82}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.6}Positioning}{25}{subsection*.83}\protected@file@percent }
-\newlabel{sec:positioning}{{8.6}{25}{Positioning}{subsection*.83}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{25}{section*.84}\protected@file@percent }
-\newlabel{sec:conclusion}{{9}{25}{Conclusion}{section*.84}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Implementation Details}{25}{section*.87}\protected@file@percent }
-\newlabel{app:implementation}{{A}{25}{Implementation Details}{section*.87}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Where each step of Algorithm~\ref {alg:controller} is realized in the implementation. Paths are relative to \texttt  {src/morph_fl/}; all steps execute inside \texttt  {LocalizationController.run} (\texttt  {search/controller.py}).}}{26}{table.86}\protected@file@percent }
-\newlabel{tab:impl}{{13}{26}{Where each step of Algorithm~\ref {alg:controller} is realized in the implementation. Paths are relative to \code {src/morph_fl/}; all steps execute inside \code {LocalizationController.run} (\code {search/controller.py})}{table.86}{}}
 \bibstyle{cas-model2-names}
 \bibdata{references}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.6}Positioning}{28}{subsection*.93}\protected@file@percent }
+\newlabel{sec:positioning}{{8.6}{28}{Positioning}{subsection*.93}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{28}{section*.94}\protected@file@percent }
+\newlabel{sec:conclusion}{{9}{28}{Conclusion}{section*.94}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Implementation Details}{28}{section*.97}\protected@file@percent }
+\newlabel{app:implementation}{{A}{28}{Implementation Details}{section*.97}{}}
 \bibcite{ochiai2007}{{1}{2007}{{Abreu et~al.}}{{Abreu, Zoeteweij and van Gemund}}}
 \bibcite{swebenchplus2024}{{2}{2024}{{Aleithan et~al.}}{{Aleithan, Xue, Mohajer, Nnorom, Uddin and Wang}}}
 \bibcite{masai2024}{{3}{2024}{{Arora et~al.}}{{Arora, Sonwane, Wadhwa, Mehrotra, Utpala, Bairi, Kanade and Natarajan}}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Where each step of Algorithm~\ref {alg:controller} is realized in the implementation. Paths are relative to \texttt  {src/morph_fl/}; all steps execute inside \texttt  {LocalizationController.run} (\texttt  {search/controller.py}).}}{29}{table.96}\protected@file@percent }
+\newlabel{tab:impl}{{13}{29}{Where each step of Algorithm~\ref {alg:controller} is realized in the implementation. Paths are relative to \code {src/morph_fl/}; all steps execute inside \code {LocalizationController.run} (\code {search/controller.py})}{table.96}{}}
 \bibcite{repo-morphfl}{{4}{2026}{{Babaei}}{{}}}
 \bibcite{swerebench2025}{{5}{2025}{{Badertdinov et~al.}}{{Badertdinov, Golubev, Nekrashevich, Shevtsov, Karasik, Andriushchenko, Trofimova, Litvintseva and Yangel}}}
 \bibcite{modelsruntime2009}{{6}{2009}{{Blair et~al.}}{{Blair, Bencomo and France}}}
@@ -235,7 +245,6 @@
 \bibcite{mmr1998}{{9}{1998}{{Carbonell and Goldstein}}{{}}}
 \bibcite{llmflsurvey2025}{{10}{2025}{{Chang et~al.}}{{Chang, Li and Wong}}}
 \bibcite{locagent2025}{{11}{2025}{{Chen et~al.}}{{Chen, Tang, Deng, Wu, Wu, Jiang, Prasanna, Cohan and Wang}}}
-\newlabel{lst:request}{{2}{27}{Implementation Details}{lstlisting*.88}{}}
 \bibcite{swebenchverified2024}{{12}{2024}{{Chowdhury et~al.}}{{Chowdhury, Aung, Shern, Jaffe, Sherburn, Starace, Mays, Dias, Aljubeh, Glaese, Jimenez, Yang, Ho, Patwardhan, Liu and Madry}}}
 \bibcite{efron1993}{{13}{1993}{{Efron and Tibshirani}}{{}}}
 \bibcite{hearsay1980}{{14}{1980}{{Erman et~al.}}{{Erman, Hayes-Roth, Lesser and Reddy}}}
@@ -244,6 +253,7 @@
 \bibcite{deepseekcoder2024}{{17}{2024}{{Guo et~al.}}{{Guo, Zhu, Yang, Xie, Dong, Zhang, Chen, Bi, Wu, Li, Luo, Xiong and Liang}}}
 \bibcite{contextrot2025}{{18}{2025}{{Hong et~al.}}{{Hong, Troynikov and Huber}}}
 \bibcite{hiagent2025}{{19}{2025}{{Hu et~al.}}{{Hu, Chen, Chen, Mu, Shao and Luo}}}
+\newlabel{lst:request}{{2}{30}{Implementation Details}{lstlisting*.98}{}}
 \bibcite{qwen25coder2024}{{20}{2024}{{Hui et~al.}}{{Hui, Yang, Cui, Yang, Liu, Zhang, Liu, Zhang, Yu, Lu, Dang, Fan, Zhang, Yang, Men, Huang, Zheng, Miao, Quan, Feng, Ren, Ren, Zhou and Lin}}}
 \bibcite{llmlingua2023}{{21}{2023}{{Jiang et~al.}}{{Jiang, Wu, Lin, Yang and Qiu}}}
 \bibcite{cosil2025}{{22}{2025}{{Jiang et~al.}}{{Jiang, Ren, Yan, Jiang, Li and Liu}}}
@@ -298,5 +308,5 @@
 \bibcite{autocoderover2024}{{71}{2024}{{Zhang et~al.}}{{Zhang, Ruan, Fan and Roychoudhury}}}
 \bibcite{memorybank2024}{{72}{2024}{{Zhong et~al.}}{{Zhong, Guo, Gao, Ye and Wang}}}
 \bibcite{buglocator2012}{{73}{2012}{{Zhou et~al.}}{{Zhou, Zhang and Lo}}}
-\csxdef{lastpage}{30}
-\gdef \@abspage@last{30}
+\csxdef{lastpage}{32}
+\gdef \@abspage@last{32}

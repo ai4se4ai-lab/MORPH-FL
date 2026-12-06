@@ -1,6 +1,8 @@
 % Does Forgetting Help? -- JSS manuscript (single-file source; references in references.bib).
 % All measured inference uses the frozen v12 runtime. Result tables are inlined from the
 % outputs of scripts/analyze_completed_study.mjs (generated/*.tex); keep the two in sync.
+% Results figures (figures/eval_f*.pdf) come from scripts/figures_completed_study.py, which reads
+% the same records and aborts unless it reproduces the tables and the saved intervals.
 \documentclass[a4paper,fleqn]{cas-sc}
 \usepackage[T1]{fontenc}
 \usepackage[authoryear,round]{natbib}
@@ -600,7 +602,7 @@ File measures use $M=50$ and function measures $M=48$. Class-only entries do not
 We report the results by research question. Throughout, ``Qwen'' and ``DeepSeek'' denote the two LLMs and all counts refer to the fixed sample of 50 issues.
 
 \subsection{RQ1: Ranking Outcomes}\label{sec:rq1}
-Table~\ref{tab:eval-ranking} summarizes the rankings. With Qwen, the full adaptive, continuous and fixed-reset policies each place a patch file first on 21 of 50 issues (42\%). The observation-only view places one first on 25 issues (50\%), and its advantage is not confined to the first rank: file MRR rises from 0.561 to 0.645, Top-10 from 86\% to 90\%, and function Top-1 from 8 to 11 of 48 issues.
+Table~\ref{tab:eval-ranking} summarizes the rankings, and Figure~\ref{fig:rq1-ranking} shows the same rates with their repository-cluster intervals. With Qwen, the full adaptive, continuous and fixed-reset policies each place a patch file first on 21 of 50 issues (42\%). The observation-only view places one first on 25 issues (50\%), and its advantage is not confined to the first rank: file MRR rises from 0.561 to 0.645, Top-10 from 86\% to 90\%, and function Top-1 from 8 to 11 of 48 issues.
 
 \begin{table}[pos=!htbp]
 \caption{Ranking outcomes on all 50 study issues per policy and LLM (seed 1). Top-5 and Top-10 are percentages; Top-1 cells show exact hits and denominators. Retrieval controls run once per issue and produce no function ranking.}\label{tab:eval-ranking}
@@ -622,9 +624,16 @@ DeepSeek & Observation-only & 20/50 & 72 & 88 & 0.550 & 6/48 & 0.135\\
 \bottomrule\end{tabular*}
 \end{table}
 
-DeepSeek tells a different story. All four policies reach 20 of 50 issues (40\%) at file Top-1, and the full adaptive, continuous and fixed-reset policies match both retrieval controls on every file measure. The observation-only view is marginally better at Top-5 and Top-10 (72\% and 88\% against 70\% and 86\%), and it is the only DeepSeek policy with any function-level hit, ranking the patch function first on six issues where the others rank it first on none. Equal aggregate scores do not by themselves imply identical rankings, but, as RQ4 will show, the agreement with retrieval here has a simple explanation.
+DeepSeek tells a different story. All four policies reach 20 of 50 issues (40\%) at file Top-1, and the full adaptive, continuous and fixed-reset policies match both retrieval controls on every file measure. The observation-only view is marginally better at Top-5 and Top-10 (72\% and 88\% against 70\% and 86\%), and it is the only DeepSeek policy with any function-level hit, ranking the patch function first on six issues where the others rank it first on none. Equal aggregate scores do not by themselves imply identical rankings, but, as RQ4 will show, the agreement with retrieval here has a simple explanation. The intervals in Figure~\ref{fig:rq1-ranking} are wide: with 50 issues in twelve repositories, the file Top-1 intervals span 27 to 37 percentage points, and every policy's interval contains the retrieval value on every file measure.
 
-The paired comparison in Table~\ref{tab:paired} sharpens these observations. Under each LLM, the full adaptive, continuous and fixed-reset policies hit exactly the same issues at Top-1: the per-issue hit indicators agree, not merely their means. Their full rankings still differ, since Qwen's Top-5 and MRR vary across the three policies. Against the observation-only view, the full policy gains one issue and loses five with Qwen, a net difference of four issues, or $-8$\,pp; with DeepSeek it gains four and loses four.
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/eval_f1_ranking.pdf}
+\caption{Ranking outcomes per context policy for (a) Qwen and (b) DeepSeek on the 50 study issues (seed~1). Each marker is the share of issues whose first patch file (file measures, $n=50$) or first patch function (function Top-1, $n=48$) appears within the first $k$ ranks; vertical bars are descriptive 95\% repository-cluster bootstrap intervals (2,000 draws, twelve repositories). Dashed segments mark the BM25 retrieval control, which produces no function ranking. The values are those of Table~\ref{tab:eval-ranking}.}\label{fig:rq1-ranking}
+\end{figure}
+
+
+The paired comparison in Table~\ref{tab:paired} and Figure~\ref{fig:rq1-paired} sharpens these observations. Under each LLM, the full adaptive, continuous and fixed-reset policies hit exactly the same issues at Top-1: the per-issue hit indicators agree, not merely their means. Their full rankings still differ, since Qwen's Top-5 and MRR vary across the three policies. Against the observation-only view, the full policy gains one issue and loses five with Qwen, a net difference of four issues, or $-8$\,pp; with DeepSeek it gains four and loses four.
 
 \begin{table}[pos=!htbp]
 \caption{Paired file Top-1 contrasts: full adaptive minus comparator. Counts concern whether a target is ranked first, not the identity of the top-ranked path. Intervals are descriptive repository-cluster intervals from the saved 2,000-draw analysis.}\label{tab:paired}
@@ -640,12 +649,32 @@ DeepSeek & Observation-only & 4 & 4 & 0 & [-9.8, 12]\\
 \bottomrule\end{tabular*}
 \end{table}
 
-The repository-cluster interval for the full-minus-observation-only difference is $[-16,0]$\,pp with Qwen and $[-9.8,+12.0]$\,pp with DeepSeek. The degenerate $[0,0]$ intervals against continuous and fixed reset reflect the absence of any discordant issue in this sample; they indicate neither population-level precision nor equivalence. Compared with retrieval, which also localizes 20 issues at Top-1, the full policy adds one net issue with Qwen and none with DeepSeek.
+The repository-cluster interval for the full-minus-observation-only difference is $[-16,0]$\,pp with Qwen and $[-9.8,+12.0]$\,pp with DeepSeek. The degenerate $[0,0]$ intervals against continuous and fixed reset reflect the absence of any discordant issue in this sample; they indicate neither population-level precision nor equivalence. Compared with retrieval, which also localizes 20 issues at Top-1, the full policy adds one net issue with Qwen and none with DeepSeek. Figure~\ref{fig:rq1-issues} shows where the discordant issues lie. The three richer policies produce identical Top-1 columns under each LLM, and the observation-only view departs from them on a handful of issues spread over several repositories rather than on one project.
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/eval_f2_paired.pdf}
+\caption{Paired file Top-1 contrasts between the full adaptive policy and each comparator, per LLM, on the same 50 issues. A marker is the difference in Top-1 rate (full adaptive minus comparator, percentage points; negative values favor the comparator) and the bar its descriptive 95\% repository-cluster bootstrap interval (2,000 draws). The columns give the issues localized at Top-1 only by the full policy and only by the comparator, and the difference with its interval. A $[0,0]$ interval means that no issue was discordant; it does not indicate equivalence. The policy rows reproduce Table~\ref{tab:paired}; the BM25 rows apply the same procedure to the retrieval control.}\label{fig:rq1-paired}
+\end{figure}
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/eval_f3_issues.pdf}
+\caption{Rank of the first patch file for each of the 50 issues (columns) under the BM25 control and each LLM and context policy (rows), seed~1. Issues are grouped by repository and ordered by their BM25 rank within each repository; darker cells are better ranks, and the darkest cells are the Top-1 hits counted in Table~\ref{tab:eval-ranking}. An orange dot marks a run that ended with an empty hypothesis pool and therefore returned the BM25 file order (Section~\ref{sec:output}). Every run ranked a patch file somewhere.}\label{fig:rq1-issues}
+\end{figure}
+
 
 \noindent\textbf{Answer to RQ1.} Resetting the context, adaptively or on a schedule, did not change which issues were localized at Top-1 relative to continuous context. The observation-only view achieved the best observed Qwen rankings at both file and function level, and it was the only DeepSeek policy to rank any patch function first. With few discordant issues and a single seed, these differences are descriptive and do not establish superiority.
 
 \subsection{RQ2: Reset Exposure}\label{sec:rq2}
-A reset policy can only change an investigation in which it acts. Table~\ref{tab:eval-mechanisms} shows that the adaptive policy acted rarely with Qwen, in 8 of 50 runs with nine resets in total (0.18 per run), but in most DeepSeek runs, 29 of 50 with thirty resets (0.60 per run). The fixed schedule acted far more often: in all 50 Qwen runs with 52 resets and in 45 of 50 DeepSeek runs with 72 resets. A scheduled reset can be skipped when the third attempt is invalid or the budget ends the run first.
+A reset policy can only change an investigation in which it acts. Table~\ref{tab:eval-mechanisms} and Figure~\ref{fig:rq2-process}a show that the adaptive policy acted rarely with Qwen, in 8 of 50 runs with nine resets in total (0.18 per run), but in most DeepSeek runs, 29 of 50 with thirty resets (0.60 per run). The fixed schedule acted far more often: in all 50 Qwen runs with 52 resets and in 45 of 50 DeepSeek runs with 72 resets. A scheduled reset can be skipped when the third attempt is invalid or the budget ends the run first. Exposure was almost always a single reset per run; only the fixed schedule with DeepSeek reset twice in a majority of runs (27 of 50).
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/eval_f4_process.pdf}
+\caption{Investigation process per LLM and context policy (seed~1, 50 runs per row). (a) Distribution of runs by the number of context resets they contained; numbers inside bars count runs, and the right-hand column gives the total number of resets. (b) Share of runs that ended with at least one live hypothesis, with descriptive 95\% repository-cluster bootstrap intervals; the right-hand column gives the count. A run with an empty pool returns the BM25 file order. A nonempty pool establishes source-valid proposals, not correct explanations. The counts are those of Table~\ref{tab:eval-mechanisms}.}\label{fig:rq2-process}
+\end{figure}
+
 
 \begin{table}[pos=!htbp]
 \caption{Reset exposure and final-pool availability per LLM and context policy (seed 1, 50 runs per row). Mean resets per run divides the total resets by all 50 runs, including runs without a reset. Final pools counts runs that end with at least one live hypothesis; an empty pool returns the retrieval file order. A nonempty pool establishes source-valid proposals, not correct causal explanations.}\label{tab:eval-mechanisms}
@@ -671,7 +700,7 @@ What the monitor reacted to also deserves attention. The diversity of a pool wit
 \noindent\textbf{Answer to RQ2.} Adaptive resets occurred in 16\% of Qwen runs and 58\% of DeepSeek runs, and fixed resets in 100\% and 90\%. Despite this exposure, neither reset policy localized any issue at Top-1 that continuous context missed. For the tested policies this is a negative result, although it does not show that resetting is unnecessary in general.
 
 \subsection{RQ3: Tokens and Elapsed Time}\label{sec:rq3}
-Table~\ref{tab:eval-cost} reports the mean resources per investigation. Every policy consumes most of the 32,000-token ceiling, which suggests that the budget, rather than the attempt limit, usually ends an investigation. Compared with continuous context, the adaptive policy uses slightly more tokens (28,257 against 27,573 with Qwen and 29,197 against 27,912 with DeepSeek) and slightly more time (93.6 against 89.5 seconds and 55.0 against 48.3 seconds). Since it gains no Top-1 hit, nothing offsets this small additional cost.
+Table~\ref{tab:eval-cost} reports the mean resources per investigation, and Figure~\ref{fig:rq3-cost} shows their distribution over runs. Every policy consumes most of the 32,000-token ceiling, which suggests that the budget, rather than the attempt limit, usually ends an investigation. Compared with continuous context, the adaptive policy uses slightly more tokens (28,257 against 27,573 with Qwen and 29,197 against 27,912 with DeepSeek) and slightly more time (93.6 against 89.5 seconds and 55.0 against 48.3 seconds). Since it gains no Top-1 hit, nothing offsets this small additional cost.
 
 \begin{table}[pos=!htbp]
 \caption{Mean resources per completed investigation. Tokens include input and output; elapsed seconds exclude interrupted or retried attempts. Different tokenizers limit cross-model token comparisons.}\label{tab:eval-cost}
@@ -692,10 +721,17 @@ DeepSeek & Observation-only & 29,920 & 2,506 & 111.5\\
 
 The observation-only view is the most expensive policy in time. It uses 29,325 tokens and 140.3 seconds with Qwen and 29,920 tokens and 111.5 seconds with DeepSeek, roughly 1.5 and 2.0 times the time of the adaptive policy. The total token counts differ little because all policies run close to the ceiling, but their composition differs: mean output tokens rise from 3,138 to 5,150 with Qwen and from 920 to 2,506 with DeepSeek. Since generating a token costs far more time than reading one, a larger share of output plausibly accounts for much of the additional time, and it is consistent with the larger number of proposals that RQ4 reports. We did not, however, time individual phases, so this attribution remains an interpretation. Retrieval uses no LLM tokens at all.
 
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/eval_f5_cost.pdf}
+\caption{Resources per completed investigation for Qwen (a--c) and DeepSeek (d--f), one point per run (50 per policy). Boxes span the quartiles with the median as a line, and whiskers reach the minimum and maximum. The open marker is the mean reported in Table~\ref{tab:eval-cost}. The dashed line marks the 32,000-token budget; the total-token axis starts at 15,000. Elapsed time excludes interrupted or retried attempts. Token counts are comparable within an LLM but not across LLMs because the tokenizers differ.}\label{fig:rq3-cost}
+\end{figure}
+
+
 \noindent\textbf{Answer to RQ3.} Under a common, binding token ceiling, the adaptive policy showed no token or time benefit over continuous context. The observation-only view's better outcomes came with 1.5 to 2 times the elapsed time, driven by much larger output volumes.
 
 \subsection{RQ4: Investigation Output Beyond Accuracy}\label{sec:rq4}
-The final pools in Table~\ref{tab:eval-mechanisms} explain the DeepSeek rankings of RQ1. Under the full adaptive and continuous policies, DeepSeek ends with a nonempty hypothesis pool on only 6 of 50 issues, and under fixed reset on 7. On every other issue the investigation leaves nothing behind, so \tool{} returns the BM25 order, which is why these policies match retrieval on every file measure and rank no function at all. Under the observation-only view, DeepSeek ends with a nonempty pool on 47 of 50 issues, a difference of 41 issues (82\,pp) from the adaptive policy. Paired by issue, 43 issues have a pool only under observation-only, two only under adaptive, four under both and one under neither. Qwen, in contrast, ends with a pool on 49 of 50 issues under every richer view and on all 50 under observation-only, so for Qwen the difference between policies lies in the content of the pools rather than in their existence.
+The final pools in Table~\ref{tab:eval-mechanisms} and Figure~\ref{fig:rq2-process}b explain the DeepSeek rankings of RQ1. Under the full adaptive and continuous policies, DeepSeek ends with a nonempty hypothesis pool on only 6 of 50 issues, and under fixed reset on 7. On every other issue the investigation leaves nothing behind, so \tool{} returns the BM25 order, which is why these policies match retrieval on every file measure and rank no function at all. The dots in Figure~\ref{fig:rq1-issues} make this visible issue by issue: the three richer DeepSeek rows reproduce the BM25 row wherever the pool is empty. Under the observation-only view, DeepSeek ends with a nonempty pool on 47 of 50 issues, a difference of 41 issues (82\,pp) from the adaptive policy. Paired by issue, 43 issues have a pool only under observation-only, two only under adaptive, four under both and one under neither. Qwen, in contrast, ends with a pool on 49 of 50 issues under every richer view and on all 50 under observation-only, so for Qwen the difference between policies lies in the content of the pools rather than in their existence.
 
 Table~\ref{tab:eval-pilot} traces where the DeepSeek investigations lose their output. The adaptive policy produced 218 accepted responses but only 22 hypothesis events, whereas the observation-only view produced 293 accepted responses and 259 hypothesis events. Invalid responses were 68 and 50, respectively. Malformed output therefore explains little: most adaptive responses were well-formed, accepted and still contained no proposal that could be grounded. Hypothesis events can repeat earlier proposals and are not correct explanations, and the number of requests need not equal accepted plus invalid responses, because a request can end at a context or token limit. We therefore do not derive a per-response conversion rate from these totals.
 
