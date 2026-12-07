@@ -547,7 +547,8 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | **e3-move__e3__20261205-163015** | **E3 (moved tasks 84–149)** | fir 40, narval 26 | 66 | 2026-12-05 | done (36) / 4 cancelled by bug, 26 moved | — | rorqual/nibi still queued on priority after ~20 h while fir finished 74/75; same spec, same task ids (`--only`), so the matrix entries are unchanged |
 | e3-move74__e3__20261205-163202 | E3 task 74 | fir | 1 | 2026-12-05 | done | — | fir task 74 ended CANCELLED while pending on the array task limit; rerun |
 | move2__e3__20261206-090153 | E3 tasks 119, 121–149 | fir | 30 | 2026-12-06 | done (30/30) | — | 119/121–123 cancelled by the `cmd_cancel` site bug; 124–149 moved from narval (nothing started there in ~24 h) |
-| move__e4__20261206-090227 | E4 tasks 51–59 | fir | 9 | 2026-12-06 | submitted | — | moved from nibi (queued ~36 h) |
+| move__e4__20261206-090227 | E4 tasks 51–59 | fir | 9 | 2026-12-06 | done (9/9) | — | moved from nibi (queued ~36 h) |
+| move2__e7__20261207-014522 | E7 tasks 0–44 | rorqual | 45 | 2026-12-07 | submitted | — | moved from fir (never started; rorqual finished its 55 E7 tasks within a day) |
 
 ### 13.5 Literature scan log (R1-C3: "has anyone contrasted reset timing with retained content under one implementation?")
 | Date | Source / query | Result |

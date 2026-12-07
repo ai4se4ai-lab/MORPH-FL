@@ -1169,6 +1169,66 @@ move2__e3__20261206-090153,move2,e3,0,146,"{""model"": ""deepseek7b"", ""seed"":
 move2__e3__20261206-090153,move2,e3,0,147,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 22}",done,fir,0,1042,fc11010,1 NVIDIA H100 80GB HBM3,8846663_147,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/147/out
 move2__e3__20261206-090153,move2,e3,0,148,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 23}",done,fir,0,2025,fc11018,1 NVIDIA H100 80GB HBM3,8846663_148,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/148/out
 move2__e3__20261206-090153,move2,e3,0,149,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 24}",done,fir,0,1416,fc10905,1 NVIDIA H100 80GB HBM3,8846663_149,hpc/fetched/fir/runs/move2__e3__20261206-090153/tasks/149/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,0,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,2,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,3,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 3}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,4,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 4}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,5,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 5}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,6,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 6}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,7,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 7}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,8,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 8}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,9,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 9}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,10,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 0}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,11,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 1}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,12,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 2}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,13,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 3}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,14,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 4}",done,rorqual,0,355,rg12501,1 NVIDIA H100 80GB HBM3,28694443_14,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/14/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,15,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 5}",done,rorqual,0,475,rg12501,1 NVIDIA H100 80GB HBM3,28694443_15,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/15/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,16,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 6}",done,rorqual,0,407,rg12503,1 NVIDIA H100 80GB HBM3,28694443_16,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/16/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,17,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 7}",done,rorqual,0,705,rg12502,1 NVIDIA H100 80GB HBM3,28694443_17,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/17/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,18,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 8}",done,rorqual,0,318,rg12501,1 NVIDIA H100 80GB HBM3,28694443_18,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/18/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,19,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 9}",done,rorqual,0,332,rg12501,1 NVIDIA H100 80GB HBM3,28694443_19,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/19/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,20,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 0}",done,rorqual,0,588,rg12502,1 NVIDIA H100 80GB HBM3,28694443_20,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/20/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,21,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 1}",done,rorqual,0,399,rg12501,1 NVIDIA H100 80GB HBM3,28694443_21,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/21/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,22,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 2}",done,rorqual,0,378,rg12501,1 NVIDIA H100 80GB HBM3,28694443_22,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/22/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,23,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 3}",done,rorqual,0,410,rg12501,1 NVIDIA H100 80GB HBM3,28694443_23,hpc/fetched/rorqual/runs/move__e3bdeep__20261206-164042/tasks/23/out
+move__e3bdeep__20261206-164042,move,e3bdeep,0,24,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 4}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,25,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 5}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,26,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 6}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,27,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 7}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,28,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 8}",missing,,,,,,,
+move__e3bdeep__20261206-164042,move,e3bdeep,0,29,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 9}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,1,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,2,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,3,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 3}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,4,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 4}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,5,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 5}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,6,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 6}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,7,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 7}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,8,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 8}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,9,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 9}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,10,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 0}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,11,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 1}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,12,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 2}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,13,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 3}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,14,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 4}",done,rorqual,0,552,rg12503,1 NVIDIA H100 80GB HBM3,28694442_14,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/14/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,15,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 5}",done,rorqual,0,1707,rg12702,1 NVIDIA H100 80GB HBM3,28694442_15,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/15/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,16,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 6}",done,rorqual,0,625,rg12501,1 NVIDIA H100 80GB HBM3,28694442_16,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/16/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,17,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 7}",done,rorqual,0,615,rg12501,1 NVIDIA H100 80GB HBM3,28694442_17,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/17/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,18,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 8}",done,rorqual,0,492,rg12501,1 NVIDIA H100 80GB HBM3,28694442_18,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/18/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,19,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 9}",done,rorqual,0,721,rg12602,1 NVIDIA H100 80GB HBM3,28694442_19,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/19/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,20,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 0}",done,rorqual,0,478,rg12503,1 NVIDIA H100 80GB HBM3,28694442_20,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/20/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,21,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 1}",done,rorqual,0,537,rg12501,1 NVIDIA H100 80GB HBM3,28694442_21,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/21/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,22,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 2}",done,rorqual,0,503,rg12602,1 NVIDIA H100 80GB HBM3,28694442_22,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/22/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,23,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 3}",done,rorqual,0,541,rg12501,1 NVIDIA H100 80GB HBM3,28694442_23,hpc/fetched/rorqual/runs/move__e3bqwen__20261206-164035/tasks/23/out
+move__e3bqwen__20261206-164035,move,e3bqwen,0,24,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 4}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,25,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 5}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,26,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 6}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,27,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 7}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,28,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 8}",missing,,,,,,,
+move__e3bqwen__20261206-164035,move,e3bqwen,0,29,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 9}",missing,,,,,,,
 move__e4__20261206-090227,move,e4,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
 move__e4__20261206-090227,move,e4,0,1,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
 move__e4__20261206-090227,move,e4,0,2,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,
@@ -1220,12 +1280,262 @@ move__e4__20261206-090227,move,e4,0,47,"{""model"": ""deepseek7b"", ""seed"": 2,
 move__e4__20261206-090227,move,e4,0,48,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 8}",missing,,,,,,,
 move__e4__20261206-090227,move,e4,0,49,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 9}",missing,,,,,,,
 move__e4__20261206-090227,move,e4,0,50,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 0}",missing,,,,,,,
-move__e4__20261206-090227,move,e4,0,51,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 1}",missing,,,,,,,
-move__e4__20261206-090227,move,e4,0,52,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 2}",missing,,,,,,,
-move__e4__20261206-090227,move,e4,0,53,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 3}",missing,,,,,,,
-move__e4__20261206-090227,move,e4,0,54,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 4}",missing,,,,,,,
-move__e4__20261206-090227,move,e4,0,55,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 5}",missing,,,,,,,
-move__e4__20261206-090227,move,e4,0,56,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 6}",missing,,,,,,,
-move__e4__20261206-090227,move,e4,0,57,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 7}",missing,,,,,,,
-move__e4__20261206-090227,move,e4,0,58,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 8}",missing,,,,,,,
-move__e4__20261206-090227,move,e4,0,59,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 9}",missing,,,,,,,
+move__e4__20261206-090227,move,e4,0,51,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 1}",done,fir,0,1294,fc10901,1 NVIDIA H100 80GB HBM3,8846680_51,hpc/fetched/fir/runs/move__e4__20261206-090227/tasks/51/out
+move__e4__20261206-090227,move,e4,0,52,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 2}",done,fir,0,881,fc10717,1 NVIDIA H100 80GB HBM3,8846680_52,hpc/fetched/fir/runs/move__e4__20261206-090227/tasks/52/out
+move__e4__20261206-090227,move,e4,0,53,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 3}",done,fir,0,1294,fc10718,1 NVIDIA H100 80GB HBM3,8846680_53,hpc/fetched/fir/runs/move__e4__20261206-090227/tasks/53/out
+move__e4__20261206-090227,move,e4,0,54,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 4}",done,fir,0,1279,fc10706,1 NVIDIA H100 80GB HBM3,8846680_54,hpc/fetched/fir/runs/move__e4__20261206-090227/tasks/54/out
+move__e4__20261206-090227,move,e4,0,55,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 5}",done,fir,0,1287,fc10906,1 NVIDIA H100 80GB HBM3,8846680_55,hpc/fetched/fir/runs/move__e4__20261206-090227/tasks/55/out
+move__e4__20261206-090227,move,e4,0,56,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 6}",done,fir,0,1183,fc10908,1 NVIDIA H100 80GB HBM3,8846680_56,hpc/fetched/fir/runs/move__e4__20261206-090227/tasks/56/out
+move__e4__20261206-090227,move,e4,0,57,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 7}",done,fir,0,1002,fc10902,1 NVIDIA H100 80GB HBM3,8846680_57,hpc/fetched/fir/runs/move__e4__20261206-090227/tasks/57/out
+move__e4__20261206-090227,move,e4,0,58,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 8}",done,fir,0,953,fc10710,1 NVIDIA H100 80GB HBM3,8846680_58,hpc/fetched/fir/runs/move__e4__20261206-090227/tasks/58/out
+move__e4__20261206-090227,move,e4,0,59,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 9}",done,fir,0,953,fc10902,1 NVIDIA H100 80GB HBM3,8846680_59,hpc/fetched/fir/runs/move__e4__20261206-090227/tasks/59/out
+move__e5__20261206-164058,move,e5,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,1,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,2,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,3,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 3}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,4,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 4}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,5,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 5}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,6,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 6}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,7,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 7}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,8,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 8}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,9,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 9}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,10,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 10}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,11,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 11}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,12,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 12}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,13,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 13}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,14,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 14}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,15,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 15}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,16,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 16}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,17,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 17}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,18,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 18}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,19,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 19}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,20,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 20}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,21,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 21}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,22,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 22}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,23,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 23}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,24,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 24}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,25,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 0}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,26,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 1}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,27,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 2}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,28,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 3}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,29,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 4}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,30,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 5}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,31,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 6}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,32,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 7}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,33,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 8}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,34,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 9}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,35,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 10}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,36,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 11}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,37,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 12}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,38,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 13}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,39,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 14}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,40,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 15}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,41,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 16}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,42,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 17}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,43,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 18}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,44,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 19}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,45,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 20}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,46,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 21}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,47,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 22}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,48,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 23}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,49,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 24}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,50,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 0}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,51,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 1}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,52,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 2}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,53,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 3}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,54,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 4}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,55,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 5}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,56,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 6}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,57,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 7}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,58,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 8}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,59,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 9}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,60,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 10}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,61,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 11}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,62,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 12}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,63,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 13}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,64,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 14}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,65,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 15}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,66,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 16}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,67,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 17}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,68,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 18}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,69,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 19}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,70,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 20}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,71,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 21}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,72,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 22}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,73,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 23}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,74,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 24}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,75,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,76,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,77,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,78,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 3}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,79,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 4}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,80,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 5}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,81,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 6}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,82,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 7}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,83,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 8}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,84,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 9}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,85,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 10}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,86,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 11}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,87,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 12}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,88,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 13}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,89,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 14}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,90,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 15}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,91,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 16}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,92,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 17}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,93,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 18}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,94,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 19}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,95,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 20}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,96,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 21}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,97,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 22}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,98,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 23}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,99,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 24}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,100,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 0}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,101,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 1}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,102,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 2}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,103,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 3}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,104,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 4}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,105,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 5}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,106,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 6}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,107,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 7}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,108,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 8}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,109,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 9}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,110,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 10}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,111,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 11}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,112,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 12}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,113,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 13}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,114,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 14}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,115,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 15}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,116,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 16}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,117,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 17}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,118,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 18}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,119,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 19}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,120,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 20}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,121,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 21}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,122,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 22}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,123,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 23}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,124,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 24}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,125,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 0}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,126,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 1}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,127,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 2}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,128,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 3}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,129,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 4}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,130,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 5}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,131,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 6}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,132,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 7}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,133,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 8}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,134,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 9}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,135,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 10}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,136,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 11}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,137,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 12}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,138,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 13}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,139,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 14}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,140,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 15}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,141,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 16}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,142,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 17}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,143,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 18}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,144,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 19}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,145,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 20}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,146,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 21}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,147,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 22}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,148,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 23}",missing,,,,,,,
+move__e5__20261206-164058,move,e5,0,149,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 24}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,1,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,2,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,3,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 3}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,4,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 4}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,5,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 5}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,6,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 6}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,7,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 7}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,8,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 8}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,9,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 9}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,10,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 10}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,11,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 11}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,12,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 12}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,13,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 13}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,14,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 14}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,15,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 15}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,16,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 16}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,17,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 17}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,18,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 18}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,19,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 19}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,20,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 20}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,21,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 21}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,22,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 22}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,23,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 23}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,24,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 24}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,25,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 0}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,26,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 1}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,27,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 2}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,28,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 3}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,29,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 4}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,30,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 5}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,31,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 6}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,32,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 7}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,33,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 8}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,34,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 9}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,35,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 10}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,36,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 11}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,37,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 12}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,38,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 13}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,39,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 14}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,40,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 15}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,41,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 16}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,42,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 17}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,43,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 18}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,44,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 19}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,45,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 20}",done,rorqual,0,1943,rg12502,1 NVIDIA H100 80GB HBM3,28694444_45,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/45/out
+move__e7__20261206-164050,move,e7,0,46,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 21}",done,rorqual,0,3058,rg12503,1 NVIDIA H100 80GB HBM3,28694444_46,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/46/out
+move__e7__20261206-164050,move,e7,0,47,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 22}",done,rorqual,0,2029,rg12502,1 NVIDIA H100 80GB HBM3,28694444_47,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/47/out
+move__e7__20261206-164050,move,e7,0,48,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 23}",done,rorqual,0,2698,rg12501,1 NVIDIA H100 80GB HBM3,28694444_48,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/48/out
+move__e7__20261206-164050,move,e7,0,49,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 24}",done,rorqual,0,2252,rg12502,1 NVIDIA H100 80GB HBM3,28694444_49,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/49/out
+move__e7__20261206-164050,move,e7,0,50,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",done,rorqual,0,1599,rg12502,1 NVIDIA H100 80GB HBM3,28694444_50,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/50/out
+move__e7__20261206-164050,move,e7,0,51,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 1}",done,rorqual,0,1434,rg12702,1 NVIDIA H100 80GB HBM3,28694444_51,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/51/out
+move__e7__20261206-164050,move,e7,0,52,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 2}",done,rorqual,0,1054,rg12501,1 NVIDIA H100 80GB HBM3,28694444_52,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/52/out
+move__e7__20261206-164050,move,e7,0,53,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 3}",done,rorqual,0,932,rg12501,1 NVIDIA H100 80GB HBM3,28694444_53,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/53/out
+move__e7__20261206-164050,move,e7,0,54,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 4}",done,rorqual,0,834,rg12501,1 NVIDIA H100 80GB HBM3,28694444_54,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/54/out
+move__e7__20261206-164050,move,e7,0,55,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 5}",done,rorqual,0,1092,rg12602,1 NVIDIA H100 80GB HBM3,28694444_55,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/55/out
+move__e7__20261206-164050,move,e7,0,56,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 6}",done,rorqual,0,1145,rg12501,1 NVIDIA H100 80GB HBM3,28694444_56,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/56/out
+move__e7__20261206-164050,move,e7,0,57,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 7}",done,rorqual,0,830,rg12501,1 NVIDIA H100 80GB HBM3,28694444_57,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/57/out
+move__e7__20261206-164050,move,e7,0,58,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 8}",done,rorqual,0,1115,rg12501,1 NVIDIA H100 80GB HBM3,28694444_58,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/58/out
+move__e7__20261206-164050,move,e7,0,59,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 9}",done,rorqual,0,1539,rg12502,1 NVIDIA H100 80GB HBM3,28694444_59,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/59/out
+move__e7__20261206-164050,move,e7,0,60,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 10}",done,rorqual,0,1296,rg12502,1 NVIDIA H100 80GB HBM3,28694444_60,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/60/out
+move__e7__20261206-164050,move,e7,0,61,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 11}",done,rorqual,0,2637,rg12701,1 NVIDIA H100 80GB HBM3,28694444_61,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/61/out
+move__e7__20261206-164050,move,e7,0,62,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 12}",done,rorqual,0,1146,rg12702,1 NVIDIA H100 80GB HBM3,28694444_62,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/62/out
+move__e7__20261206-164050,move,e7,0,63,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 13}",done,rorqual,0,899,rg12602,1 NVIDIA H100 80GB HBM3,28694444_63,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/63/out
+move__e7__20261206-164050,move,e7,0,64,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 14}",done,rorqual,0,1082,rg12502,1 NVIDIA H100 80GB HBM3,28694444_64,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/64/out
+move__e7__20261206-164050,move,e7,0,65,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 15}",done,rorqual,0,1316,rg12501,1 NVIDIA H100 80GB HBM3,28694444_65,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/65/out
+move__e7__20261206-164050,move,e7,0,66,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 16}",done,rorqual,0,1482,rg12501,1 NVIDIA H100 80GB HBM3,28694444_66,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/66/out
+move__e7__20261206-164050,move,e7,0,67,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 17}",done,rorqual,0,1096,rg12501,1 NVIDIA H100 80GB HBM3,28694444_67,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/67/out
+move__e7__20261206-164050,move,e7,0,68,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 18}",done,rorqual,0,1065,rg12502,1 NVIDIA H100 80GB HBM3,28694444_68,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/68/out
+move__e7__20261206-164050,move,e7,0,69,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 19}",done,rorqual,0,1577,rg12602,1 NVIDIA H100 80GB HBM3,28694444_69,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/69/out
+move__e7__20261206-164050,move,e7,0,70,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 20}",done,rorqual,0,1128,rg12501,1 NVIDIA H100 80GB HBM3,28694444_70,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/70/out
+move__e7__20261206-164050,move,e7,0,71,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 21}",done,rorqual,0,1898,rg12602,1 NVIDIA H100 80GB HBM3,28694444_71,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/71/out
+move__e7__20261206-164050,move,e7,0,72,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 22}",done,rorqual,0,983,rg12503,1 NVIDIA H100 80GB HBM3,28694444_72,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/72/out
+move__e7__20261206-164050,move,e7,0,73,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 23}",done,rorqual,0,1821,rg12702,1 NVIDIA H100 80GB HBM3,28694444_73,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/73/out
+move__e7__20261206-164050,move,e7,0,74,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 24}",done,rorqual,0,1174,rg12502,1 NVIDIA H100 80GB HBM3,28694444_74,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/74/out
+move__e7__20261206-164050,move,e7,0,75,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 0}",done,rorqual,0,1269,rg12502,1 NVIDIA H100 80GB HBM3,28694444_75,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/75/out
+move__e7__20261206-164050,move,e7,0,76,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 1}",done,rorqual,0,3486,rg12501,1 NVIDIA H100 80GB HBM3,28694444_76,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/76/out
+move__e7__20261206-164050,move,e7,0,77,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 2}",done,rorqual,0,1089,rg12502,1 NVIDIA H100 80GB HBM3,28694444_77,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/77/out
+move__e7__20261206-164050,move,e7,0,78,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 3}",done,rorqual,0,3220,rg12501,1 NVIDIA H100 80GB HBM3,28694444_78,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/78/out
+move__e7__20261206-164050,move,e7,0,79,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 4}",done,rorqual,0,2811,rg12501,1 NVIDIA H100 80GB HBM3,28694444_79,hpc/fetched/rorqual/runs/move__e7__20261206-164050/tasks/79/out
+move__e7__20261206-164050,move,e7,0,80,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 5}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,81,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 6}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,82,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 7}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,83,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 8}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,84,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 9}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,85,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 10}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,86,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 11}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,87,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 12}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,88,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 13}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,89,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 14}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,90,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 15}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,91,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 16}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,92,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 17}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,93,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 18}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,94,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 19}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,95,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 20}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,96,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 21}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,97,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 22}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,98,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 23}",missing,,,,,,,
+move__e7__20261206-164050,move,e7,0,99,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 24}",missing,,,,,,,
