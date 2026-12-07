@@ -252,6 +252,51 @@ def comparisons(rows: list[dict], reference: str, others: list[str]) -> list[dic
     return out
 
 
+def padding_contrast(rows: list[dict]) -> list[dict]:
+    """E3b: the padded observation-only view (E3b) minus the unpadded one (E2), paired by
+    (issue, seed) per model. If padding to the continuous request length removes the gain of the
+    observation-only view, its effect was a matter of length, not of content (R1-C2, R2-1)."""
+    out = []
+    for model in sorted({r["model"] for r in rows if r["experiment"] == "e3b"}):
+        pick = lambda exp: {  # noqa: E731
+            block(r): r
+            for r in rows
+            if r["experiment"] == exp and r["model"] == model and r["variant"] == "stateless_summary"
+        }
+        padded, plain = pick("e3b"), pick("e2")
+        pairs = [(padded[b], plain[b]) for b in padded if b in plain]
+        if not pairs:
+            continue
+        gain = sum(x["top1"] and not y["top1"] for x, y in pairs)
+        loss = sum(y["top1"] and not x["top1"] for x, y in pairs)
+        units = defaultdict(list)
+        for x, y in pairs:
+            units[x["repo"]].append(x["top1"] - y["top1"])
+        diff, low, high = cluster_bootstrap(units)
+        def chars(rs):
+            xs = [request_chars(q) for r in rs for q in r.get("requests") or [] if q.get("chars")]
+            return statistics.median(xs) if xs else None
+
+        out.append(
+            dict(
+                model=model,
+                pairs=len(pairs),
+                top1_padded=statistics.mean(x["top1"] for x, _ in pairs),
+                top1_plain=statistics.mean(y["top1"] for _, y in pairs),
+                padded_only=gain,
+                plain_only=loss,
+                diff=diff,
+                ci_low=low,
+                ci_high=high,
+                p=mcnemar_exact(gain, loss),
+                a12_mrr=a12_paired([x["mrr"] for x, _ in pairs], [y["mrr"] for _, y in pairs]),
+                request_chars_padded=chars([x for x, _ in pairs]),
+                request_chars_plain=chars([y for _, y in pairs]),
+            )
+        )
+    return out
+
+
 def seed_agreement(rows: list[dict]) -> list[dict]:
     """R1-C8: does the order of workflows hold across seeds? Variance decomposition per cell."""
     out = []
@@ -563,6 +608,28 @@ def report(rows: list[dict], experiment: str, out: Path) -> str:
             ],
         )
         write(out, "arms", comp)
+    if experiment == "e3b":
+        pad = padding_contrast(rows)
+        lines += ["", "## Padded minus unpadded observation-only view (E2 reference)", ""]
+        lines += table(
+            pad,
+            [
+                "model",
+                "pairs",
+                "top1_padded",
+                "top1_plain",
+                "padded_only",
+                "plain_only",
+                "diff",
+                "ci_low",
+                "ci_high",
+                "p",
+                "a12_mrr",
+                "request_chars_padded",
+                "request_chars_plain",
+            ],
+        )
+        write(out, "padding", pad)
     if experiment == "e3":
         eff = factorial_table(sub)
         lines += [

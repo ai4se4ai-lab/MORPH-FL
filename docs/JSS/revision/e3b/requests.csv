@@ -1,0 +1,3 @@
+model,variant,requests_per_run,input_per_request,output_per_request,largest_components,prefill_share,llm_share,median_request_chars
+deepseek7b,stateless_summary,6.76,4081.6597633136093,317.08579881656806,"source 58%, report 16%, padding 16%, _system 5%",0.01775656798401739,0.9999757423745463,14491.5
+qwen7b,stateless_summary,5.473333333333334,4526.734470158343,744.6565164433617,"source 42%, padding 29%, summary 13%, report 11%",0.007486932850365233,0.9993652164557694,19708

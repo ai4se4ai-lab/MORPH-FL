@@ -115,3 +115,29 @@ def test_request_chars_counts_payload_once():
     q = {"chars": {"source": 900, "report": 100, "_system": 50, "_dialogue": 30, "_user": 1010}}
     assert request_chars(q) == 50 + 30 + 1010
     assert request_chars({"chars": {"a": 1, "b": 2}}) == 3
+
+
+def test_padding_contrast_pairs_e3b_with_e2_observation_only():
+    from experiments.revision.analyze import padding_contrast
+
+    rows = []
+    for i, repo in enumerate(["a", "a", "b", "b"]):
+        for exp, top1 in (("e3b", 0), ("e2", 1)):
+            rows.append(
+                dict(
+                    experiment=exp,
+                    model="m",
+                    variant="stateless_summary",
+                    instance_id=f"x{i}",
+                    seed=1,
+                    budget=32000,
+                    repo=repo,
+                    top1=top1 if i < 2 else 1,
+                    mrr=float(top1),
+                    requests=[],
+                )
+            )
+    rows.append(dict(rows[1], variant="no_forgetting", top1=0))  # not paired: other policy
+    [c] = padding_contrast(rows)
+    assert c["pairs"] == 4 and c["padded_only"] == 0 and c["plain_only"] == 2
+    assert c["diff"] == -0.5 and c["top1_plain"] == 1.0

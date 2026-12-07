@@ -30,7 +30,7 @@ Status per item is tracked in `docs/JSS/REVISION_PLAN.md` §9. Page numbers are 
 **C1 — contributions inconsistent; architecture unsupported.**
 *Response:* Agree. The contribution statements now present the study first and the framework
 as the instrument that makes it possible. The architectural claim is tested by E4 arms A1
-(coupled lifecycle) and A2 (transcript only). *New evidence:* `[RESULT: E4 A1/A2 vs full adaptive]`.
+(coupled lifecycle) and A2 (transcript only). *New evidence:* (E4: 50 issues × 2 models × 3 seeds, 1,500 runs per model across the five arms; exploratory; paired by issue and seed against full adaptive from E2; arm minus full adaptive, file Top-1, 95% repository-cluster interval; no difference survives Holm correction, smallest adjusted p = 0.19; `docs/JSS/revision/e4/`). A1 (coupled lifecycle): Qwen +3.3 pp [0.0, 6.7], DeepSeek −2.7 pp [−6.2, 0.6]. A2 (transcript only, no projected models): Qwen +4.7 pp [−0.7, 10.1], DeepSeek 0.0 pp [−12.0, 10.5]. Neither arm is worse than the full architecture by a margin the data can detect, so we do not claim that the projected models improve localization; we present them as the instrument that makes the policies comparable. One difference is large: DeepSeek ends with a nonempty hypothesis pool in 88% of transcript-only runs against 19% under full adaptive, so the richer projected request suppresses DeepSeek's proposals without changing Top-1.
 
 **C2 — the causal claim is not identifiable.**
 *Response:* Agree. We removed the claim that what is shown matters more than when to reset. The
@@ -47,7 +47,7 @@ investigation produces: showing the interpretation, the hypotheses or detailed p
 the share of runs that end with a nonempty hypothesis pool by 38, 21 and 13 pp, so its ranking
 falls back on retrieval more often without a measurable Top-1 change. The configuration
 selected by the pre-registered rule, O\* = `cell_D0H0I0P0R0` (no component shown, no reset),
-was frozen before any confirmatory run. `[RESULT: E3b; E6 H2]`.
+was frozen before any confirmatory run. E3b pads the observation-only request to the median length of the continuous-context request (+6,985 characters for Qwen, +2,832 for DeepSeek) with a repeated line labeled as carrying no information, and keeps everything else fixed. Padding lowers observation-only Top-1 from 50.0% to 46.0% for Qwen (−4.0 pp [−12.7, 5.2]) and from 42.7% to 34.7% for DeepSeek (−8.0 pp [−17.6, 1.3]; exact McNemar 7 vs 19, p = 0.029). This is about as large as the observation-only advantage over continuous context in E2 (+6.7 and +5.3 pp), so request length alone can account for much of that advantage; the paper therefore attributes the effect to shorter requests at least as much as to the withheld content. Repetitive filler is not equivalent to informative content, so E3b bounds rather than isolates the length effect (stated in Threats). `[RESULT: E6 H2]`.
 
 **C3 — memory lineage and evict-recallable configuration.**
 *Response:* Agree. §8.4 now continues the lineage to HippoRAG, A-Mem and Generative Agents;
@@ -55,7 +55,7 @@ Table 12 is grouped by line of work and includes six memory/context-management r
 that none of the cited works varies reset timing and retained content in one implementation. We
 evaluate the interior point the reviewer describes as arm A4 (last two turns visible, evicted
 turns recalled by BM25 into a bounded field), plus a summarizing reset (A5).
-*New evidence:* `[RESULT: E4 A4/A5]`.
+*New evidence:* E4 (as C1). A4 (evict + recall): Qwen +0.7 pp [−4.9, 3.5], DeepSeek −5.3 pp [−10.0, −0.7], unadjusted McNemar 2 vs 10 discordant runs, Holm-adjusted p = 0.19. A5 (summarizing reset): Qwen +1.3 pp [−3.2, 5.6], DeepSeek −3.3 pp [−9.6, 2.2]. The interior point does not improve on full adaptive for either model; for DeepSeek it is the weakest arm.
 
 **C4 — ambiguity defect is asymmetric.**
 *Response:* Agree. The corrected runtime removes duplicates; all policies were rerun on both
@@ -107,19 +107,19 @@ that the denominator is all 50 runs per row.
 
 ## Reviewer 2
 
-**1 — controlled ablation of prompt components.** As R1-C2 (E3, E3b). `[RESULT]`
+**1 — controlled ablation of prompt components.** As R1-C2: E3 finds no request component with a detectable Top-1 effect, and E3b shows that padding the observation-only request to continuous length removes most of its advantage (−4.0 and −8.0 pp).
 **2 — defect imbalance.** As R1-C4. `[RESULT]`
 **3 — few Qwen resets.** E5 forks at the first trigger, with a misleading-clue setting and
 lowered thresholds for Qwen. `[RESULT: triggers per setting; paired reset effect]`
 **4 — observation preservation untested.** Arm A3 removes earlier observations from requests
-after a reset. `[RESULT: A3 vs full adaptive]`
+after a reset. A3 minus full adaptive: Qwen 0.0 pp [−7.1, 6.1], DeepSeek −2.7 pp [−5.4, 0.0] (E4, as R1-C1). Deleting the observations does not detectably change Top-1, so the preservation obligation is a correctness property of the design, not a demonstrated source of accuracy; §6 says so.
 **5 — effectiveness of the framework.** `[RESULT: placement against BM25 / adapted baselines; scope statement]`
 **6 — sample, models, seed.** 250 confirmation issues (power analysis in §4.6), three seeds, a 32B
 model. `[RESULT]`
 **7 — architecture vs structured memory.** New paragraph in §3.2: element status fixed at
 creation (I1), operations typed by the models they may write, per-model reset semantics with a
 checked preservation obligation (I4); we state explicitly that the representation itself is not
-claimed to improve localization. E4 A1/A2 provide the evidence. `[RESULT]`
+claimed to improve localization. E4 A1/A2 provide the evidence: neither the coupled lifecycle nor the transcript-only arm differs detectably from full adaptive (R1-C1).
 **8 — "forgetting" for the observation-only view.** We now distinguish *forgetting* (deleting
 state, as a reset does) from *withholding* (keeping state but omitting it from requests), and
 describe the observation-only view as withholding. Re-ranking the saved runs shows that the withheld hypotheses still shape the result: ignoring them (BM25 only) lowers Qwen's observation-only Top-1 from 50.0% to 40.0% and changes the outcome of 33 of 150 runs. The view therefore withholds rather than forgets.
