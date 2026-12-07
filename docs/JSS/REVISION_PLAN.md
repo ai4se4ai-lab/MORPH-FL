@@ -495,6 +495,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-06 (5) | Claude | narval still idle (2 days): its E3b (20), E7 (35) and E5 (52) tasks moved to rorqual (`move__e3bqwen__20261206-164035`, `move__e3bdeep__…164042`, `move__e7__…164050`, `move__e5__…164058`). F4 (E3 factor effects) generated + test (168 tests pass). Response letter R1-C2 / R4-1 filled with E3 results. E6 still waiting on the deposit. |
 | 2026-12-07 | Claude | **E4 complete** (fir move 9/9) and **E3b complete** (rorqual moves 20/20); E7 rorqual share 55/55 done; E5 rorqual 43+30 done, fir E5 running. `padding_contrast` added to analyze.py (+ test; 169 pass); reports `docs/JSS/revision/e4/`, `e3b/`. Letter filled for R1-C1, C2 (E3b), C3, R2-1, R2-4, R2-7. E6 still waiting on the deposit. |
 | 2026-12-07 (2) | Claude | **E5 complete** (fir 68 + rorqual 82); fetched, analyzed; F5 + test (170 pass); letter R2-3, R3-M1, R3-M2, R2-2 filled. E7: 30/45 moved tasks done on rorqual. E6 still waiting on the deposit. |
+| 2026-12-07 (3) | Claude | main.tex Internal Validity: new paragraph on what E3 (no single factor), E3b (length bounds the effect) and E5 (reset not causal at trigger) establish; PDF builds, 0 errors. E7: 34/45 moved tasks done on rorqual. E6 still waiting on the deposit. |
 ### 13.2 Decision log
 | Date | Decision | Rationale |
 |---|---|---|
