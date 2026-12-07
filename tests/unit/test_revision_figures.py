@@ -35,3 +35,27 @@ def test_f4_draws_every_factor_and_outcome(tmp_path):
                 )
     path = draw("f4", f4, rows, tmp_path, 2.6)
     assert path.exists() and path.stat().st_size > 0
+
+
+def test_f5_pairs_reset_with_continue_on_the_same_shadow(tmp_path):
+    from experiments.revision.figures import draw, f5, fork_pairs
+
+    rows = []
+    for i in range(4):
+        for arm, top1 in (("reset", 1), ("continue", 0), ("shadow", 0)):
+            rows.append(
+                dict(
+                    model="qwen7b",
+                    e5_setting="default",
+                    e5_arm=arm,
+                    instance_id=f"x{i}",
+                    seed=1,
+                    budget=64000,
+                    repo="ab"[i % 2],
+                    top1=top1,
+                    has_hypotheses=1,
+                )
+            )
+    pairs = fork_pairs(rows)
+    assert len(pairs[("qwen7b", "default")]) == 4
+    assert draw("f5", f5, rows, tmp_path, 2.4).exists()

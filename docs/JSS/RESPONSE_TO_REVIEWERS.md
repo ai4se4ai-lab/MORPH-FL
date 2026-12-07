@@ -108,9 +108,9 @@ that the denominator is all 50 runs per row.
 ## Reviewer 2
 
 **1 — controlled ablation of prompt components.** As R1-C2: E3 finds no request component with a detectable Top-1 effect, and E3b shows that padding the observation-only request to continuous length removes most of its advantage (−4.0 and −8.0 pp).
-**2 — defect imbalance.** As R1-C4. `[RESULT]`
+**2 — defect imbalance.** As R1-C4 (difference-in-differences of the defect fix, E1 vs E2).
 **3 — few Qwen resets.** E5 forks at the first trigger, with a misleading-clue setting and
-lowered thresholds for Qwen. `[RESULT: triggers per setting; paired reset effect]`
+lowered thresholds for Qwen. E5 (50 issues × 3 seeds per model and setting; 64k budget and 32 attempts so that both branches have room after the fork; a shadow run records where the monitor would first reset, and the run is then forked at that point into a reset branch and a continue branch with digest-verified identical prefixes; `docs/JSS/revision/e5/`, Figure F5). The monitor triggers in 61% of Qwen shadow runs by default, 65% with a misleading clue and 81% with lowered thresholds, and in 90–91% of DeepSeek runs. Resetting instead of continuing changes the Top-1 outcome of at most 5 of 92–137 paired runs in either direction in every setting (reset-only vs continue-only: Qwen 1/2, 3/4, 0/0; DeepSeek 2/2, 5/5; all exact p = 1.0); file MRR differs by at most 0.012. A reset does not help an investigation escape a misleading clue. Its one consistent effect is on the pool: for DeepSeek, 27–29% of reset branches end with a nonempty hypothesis pool against 19–20% of continue branches. For Qwen the near-deterministic decoding at temperature 0.2 makes the continue branch reproduce the shadow run, which is the intended control.
 **4 — observation preservation untested.** Arm A3 removes earlier observations from requests
 after a reset. A3 minus full adaptive: Qwen 0.0 pp [−7.1, 6.1], DeepSeek −2.7 pp [−5.4, 0.0] (E4, as R1-C1). Deleting the observations does not detectably change Top-1, so the preservation obligation is a correctness property of the design, not a demonstrated source of accuracy; §6 says so.
 **5 — effectiveness of the framework.** `[RESULT: placement against BM25 / adapted baselines; scope statement]`
@@ -126,8 +126,8 @@ describe the observation-only view as withholding. Re-ranking the saved runs sho
 
 ## Reviewer 3
 
-**M1 — controlled comparison and defect fix.** As R1-C2/C4. `[RESULT]`
-**M2 — targeted reset validation.** E5. `[RESULT]`
+**M1 — controlled comparison and defect fix.** As R1-C2 (E3 factorial, E3b length control) and R1-C4 (E1 vs E2 defect difference-in-differences).
+**M2 — targeted reset validation.** E5 (50 issues × 3 seeds per model and setting; 64k budget and 32 attempts so that both branches have room after the fork; a shadow run records where the monitor would first reset, and the run is then forked at that point into a reset branch and a continue branch with digest-verified identical prefixes; `docs/JSS/revision/e5/`, Figure F5). The monitor triggers in 61% of Qwen shadow runs by default, 65% with a misleading clue and 81% with lowered thresholds, and in 90–91% of DeepSeek runs. Resetting instead of continuing changes the Top-1 outcome of at most 5 of 92–137 paired runs in either direction in every setting (reset-only vs continue-only: Qwen 1/2, 3/4, 0/0; DeepSeek 2/2, 5/5; all exact p = 1.0); file MRR differs by at most 0.012. A reset does not help an investigation escape a misleading clue. Its one consistent effect is on the pool: for DeepSeek, 27–29% of reset branches end with a nonempty hypothesis pool against 19–20% of continue branches. For Qwen the near-deterministic decoding at temperature 0.2 makes the continue branch reproduce the shadow run, which is the intended control. We therefore describe the reset as having no detectable effect on localization at the point where it fires, rather than as a mechanism that recovers stalled investigations.
 **M3 — robustness and independent confirmation.** Pre-registered confirmation (E6). `[RESULT]`
 **m1 — graph control ordering.** As R1-m1.
 **m2 — function merge and tie rules.** §3.6 now states them: hypotheses are sorted by score with a

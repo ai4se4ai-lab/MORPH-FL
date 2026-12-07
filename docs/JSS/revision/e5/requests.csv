@@ -1,0 +1,3 @@
+model,variant,requests_per_run,input_per_request,output_per_request,largest_components,prefill_share,llm_share,median_request_chars
+deepseek7b,morph,9.968009478672986,5690.208962320219,146.88493997384998,"source 39%, _dialogue 31%, behavior 11%, relations 10%",0.05912856027279712,0.9999945721712371,15317
+qwen7b,morph,7.575559701492537,6793.187415342938,659.9247629602265,"source 27%, _dialogue 25%, observations 20%, hypotheses 9%",0.011335290600307971,0.9995799346154532,21902

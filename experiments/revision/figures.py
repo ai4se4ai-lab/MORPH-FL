@@ -9,7 +9,8 @@ F2 file Top-1 split into hypothesis-backed hits and retrieval-fallback hits, wit
 F3 median cumulative tokens by attempt, with the budget.
 F4 (--experiment e3) main effects of the five E3 factors on file Top-1 and on ending with a
    nonempty hypothesis pool, per model, with 95% repository-cluster bootstrap intervals.
-(F5, the E5 forked branches, is added when those runs finish.)
+F5 (--experiment e5) forked branches at the first trigger: paired file Top-1 of reset minus
+   continue, and the share of runs ending with a nonempty hypothesis pool in each branch.
 
 Every figure is written as PDF; their SHA-256 digests go to figures.json next to them.
 """
@@ -28,7 +29,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from experiments.revision.analyze import cluster_bootstrap, factorial_table, load  # noqa: E402
+from experiments.revision.analyze import block, cluster_bootstrap, factorial_table, load  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/JSS/figures"
@@ -221,11 +222,91 @@ def f4(rows, ax_row):
         ax.set_axisbelow(True)
 
 
+SETTINGS = {
+    "default": "default",
+    "lowered": "lowered thresholds",
+    "misdirection": "misleading clue",
+}
+
+
+def fork_pairs(rows):
+    """(model, setting) -> [(reset, continue)] paired on the same shadow run."""
+    by = defaultdict(lambda: defaultdict(dict))
+    for r in rows:
+        if r.get("e5_arm") in ("reset", "continue"):
+            by[(r["model"], r["e5_setting"])][block(r)][r["e5_arm"]] = r
+    return {
+        k: [(b["reset"], b["continue"]) for b in v.values() if len(b) == 2] for k, v in by.items()
+    }
+
+
+def f5(rows, ax_row):
+    pairs = fork_pairs(rows)
+    keys = [(m, s) for m, _ in MODELS for s in SETTINGS if (m, s) in pairs]
+    names = dict(MODELS)
+    labels = [f"{names[m].split('-')[0]}, {SETTINGS[s]}" for m, s in keys]
+    left, right = ax_row
+    reset_c, cont_c = POLICIES[1][2], POLICIES[0][2]
+    for y, k in enumerate(keys):
+        units = defaultdict(list)
+        for x, c in pairs[k]:
+            units[x["repo"]].append(x["top1"] - c["top1"])
+        mean, lo, hi = cluster_bootstrap(dict(units))
+        left.plot([100 * lo, 100 * hi], [y, y], color=reset_c, lw=2, solid_capstyle="round")
+        left.plot(100 * mean, y, marker="s", ms=6, color=reset_c, mec="white", mew=1.2)
+        left.annotate(
+            f"n = {len(pairs[k])}",
+            (100 * hi, y),
+            xytext=(4, 0),
+            textcoords="offset points",
+            va="center",
+            color=MUTED,
+        )
+        pr = 100 * statistics.mean(x["has_hypotheses"] for x, _ in pairs[k])
+        pc = 100 * statistics.mean(c["has_hypotheses"] for _, c in pairs[k])
+        right.plot([pc, pr], [y, y], color=GRID, lw=3, zorder=1)
+        right.plot(
+            pc,
+            y,
+            marker="o",
+            ls="none",
+            ms=6,
+            color=cont_c,
+            mec="white",
+            mew=1.2,
+            label="continue" if y == 0 else None,
+            zorder=2,
+        )
+        right.plot(
+            pr,
+            y,
+            marker="s",
+            ls="none",
+            ms=6,
+            color=reset_c,
+            mec="white",
+            mew=1.2,
+            label="reset" if y == 0 else None,
+            zorder=2,
+        )
+    left.axvline(0, color=MUTED, lw=1)
+    left.set_xlabel("File Top-1, reset minus continue (pp)")
+    right.set_xlabel("Runs ending with a nonempty pool (%)")
+    right.set_xlim(0, 105)
+    for ax in ax_row:
+        ax.set_yticks(range(len(keys)), labels)
+        ax.set_ylim(-0.6, len(keys) - 0.4)
+        ax.invert_yaxis()
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+    right.tick_params(axis="y", labelleft=False)
+
+
 def draw(name, builder, rows, out: Path, height: float) -> Path:
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, height), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, height), sharex=builder is not f5)
     builder(rows, axes)
-    if builder in (f3, f4):
-        handles, labels = axes[0].get_legend_handles_labels()
+    if builder in (f3, f4, f5):
+        handles, labels = axes[1 if builder is f5 else 0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False)
         fig.tight_layout(rect=(0, 0, 1, 0.9))
     elif builder is f2:
@@ -261,6 +342,8 @@ def main(argv=None) -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     if a.experiment == "e3":
         made = [draw("rev_f4_factors_e3", f4, rows, a.out, 2.6)]
+    elif a.experiment == "e5":
+        made = [draw("rev_f5_forks_e5", f5, rows, a.out, 2.4)]
     else:
         made = [
             draw(f"rev_f1_top1_diff_{a.experiment}", f1, rows, a.out, 2.0),
