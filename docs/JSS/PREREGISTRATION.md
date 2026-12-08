@@ -1,6 +1,6 @@
 # Pre-registration: confirmatory phase of the MORPH-FL JSS revision (E6)
 
-**Status: FROZEN at tag `jss-prereg` (2026-12-06), pending the timestamped deposit (step 4).** It is frozen by (1) filling in the O\* line below from the E3
+**Status: FROZEN at tag `jss-prereg` (2026-12-06); deposited on Zenodo, doi:10.5281/zenodo.24979167 (published 2026-12-08 15:31 UTC, before any confirmatory job; the deposited files are byte-identical to the tag).** It is frozen by (1) filling in the O\* line below from the E3
 results with the rule in §4, (2) committing, (3) tagging the commit `jss-prereg`, and (4)
 depositing the file with a timestamp (Zenodo or OSF), all **before the first E6 job appears in
 `hpc/ledger/jobs.jsonl`**. After freezing, any change is an amendment: dated, justified and
