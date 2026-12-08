@@ -375,7 +375,7 @@ Columns: **ID** · **Reviewer comment** · **Type** (T = text, An = offline anal
 | R2-8 | "Forgetting" term for observation-only | T+An | M-TERM, E0h | Terminology table; E0h | ● | 0 → 4 | forget (delete) vs withhold (omit from requests) defined in §1; observation-only described as withholding; E0h pending E1 data; **12-05: E0h done on E2**: ignoring the withheld pool (BM25 only) lowers Qwen observation-only Top-1 from 50.0% to 40.0% (33/150 runs change); only-assessed hypotheses give 44.0% → the withheld pool shapes the ranking, so 'withholding' (not 'forgetting') is the accurate term. Note: unassessed proposals score 0 and rank above all retrieval-only files (−1). Remaining: §5 text |
 | R3-M1 | Controlled comparison + fix defect | Ex | W1, W2, E2, E3 | = R1-C2/C4 | ◐ | 1 → 4 | = R1-C2/C4 |
 | R3-M2 | Targeted reset validation | Ex | W5, E5 | E5 table incl. retained-observation use | ● | 0 → 3 | = R2-3; **12-05:** = R2-3; **12-05 E1 done:** = R2-3 (E0e) **12-07: E5 complete** (150/150; `docs/JSS/revision/e5/`, F5): triggers 61–81% Qwen, 90–91% DeepSeek; reset vs continue flips Top-1 in ≤5 runs each way per setting (all p = 1.0); DeepSeek pool 27–29% vs 19–20%. Letter filled. |
-| R3-M3 | Robustness + independent confirmation | Ex | A2, E6 (+ decontaminated) | Pre-registered H1–H3 results | ◐ | 1 → 4 | confirm250 frozen (W7 ✔, sha256 ddec8e8b…); data prep running; A2 pending; **12-05:** confirm250 prepared 250/250; sympy__sympy-18667 excluded by the pre-registered rule (no file target) → 249; data deploy to 4 clusters running |
+| R3-M3 | Robustness + independent confirmation | Ex | A2, E6 (+ decontaminated) | Pre-registered H1–H3 results | ◐ | 1 → 4 | confirm250 frozen (W7 ✔, sha256 ddec8e8b…); data prep running; A2 pending; **12-05:** confirm250 prepared 250/250; sympy__sympy-18667 excluded by the pre-registered rule (no file target) → 249; data deploy to 4 clusters running; **12-08:** pre-registration deposited (doi:10.5281/zenodo.24979167); E6 smoke ✔; E6 full submitted (300 + 50 controls) |
 | R3-m1 | Graph control ordering | T+An | E0f | Sentence + numbers | ✔ | 0 → 4 | = R1-m1 (8b5a3e1) |
 | R3-m2 | Function merge/tie rules | T+code | M-RANK, W1 tie-break test | Sentence + unit test | ✔ | 0 → 4 | Tie/merge rules in §3.6 (stable sort, first occurrence of path::symbol kept, insertion order on ties); verified against controller.py function_ranking (8b5a3e1) |
 | R3-m3 | RQ3 "driven by output" | T+Ex | W3 | The answer cites measured phase times | ● | 0 → 4 | **12-05:** measured: median prefill share 0.6–6% of LLM time per request; run time is decode-dominated (Qwen ≈600 output tok/request) → supports 'driven by output' with numbers; text pending |
@@ -501,6 +501,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-08 (2) | Claude | E6 specs completed (not submitted): `hpc/experiments/e6_controls.json` (BM25/graph on confirm250, CPU, 50 tasks) and `e6b_qwen32b.json` (Tier B, 375 tasks of 2 issues, full 80 GB H100 on fir/rorqual/nibi, 128 GB RAM). Both build locally. Qwen2.5-Coder-32B weights staged at the pinned revision `381fc969` on fir (62 GB, receipt) and rorqual. confirm250 verified on all four clusters (250 cases/labels). E6 still waits on the deposit. |
 | 2026-12-08 (3) | Author + Claude | **Pre-registration deposited**: doi:10.5281/zenodo.24979167 (open, 2026-12-08 15:31 UTC); Zenodo file checksums verified against tag `jss-prereg`. A2 → ✔. E6 unblocked: smoke e6 + e6_controls on fir and rorqual next. |
 | 2026-12-08 (4) | Author + Claude | E6 smoke jobs submitted on fir and rorqual (e6 + e6_controls; first E6 job 15:32:39 UTC, after the deposit). **Tier B (32B) skipped** (§13.2); External Validity now states the 7B-only scope and the pre-registration deviation. |
+| 2026-12-08 (5) | Claude | E6 smoke ✔ on fir and rorqual (fetched; every condition present and scored). **E6 full submitted**: 300 tasks (fir 150, rorqual 150) + controls 50 (fir). Expected completion 11–13 Dec. |
 ### 13.2 Decision log
 | Date | Decision | Rationale |
 |---|---|---|
@@ -558,6 +559,9 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | move__e4__20261206-090227 | E4 tasks 51–59 | fir | 9 | 2026-12-06 | done (9/9) | — | moved from nibi (queued ~36 h) |
 | move2__e7__20261207-014522 | E7 tasks 0–44 | rorqual | 45 | 2026-12-07 | ✔ 45/45 | — | moved from fir (never started; rorqual finished its 55 E7 tasks within a day) |
 | move__e7__20261206-164050 | E7 narval share | rorqual | 35 | 2026-12-06 | ✔ 35/35 | — | moved from narval (idle 2+ days) |
+| e6-smoke__e6 (fir 083236, rorqual 083248) + e6-smoke__e6_controls | E6 smoke | fir, rorqual | 2 + 2 + 1 + 1 | 2026-12-08 | ✔ all conditions incl. O* and BM25/graph present and scored | — | first E6 job 15:32:39 UTC, after the deposit (15:31:32 UTC) |
+| **e6-full__e6__20261208-085147** | **E6 Tier A** | fir 0–149 (9223742), rorqual 150–299 (28829673) | 300 (250 issues × 2 models × 3 seeds × 5 conditions = 7,500 runs) | 2026-12-08 | submitted | — | code d3a45b9 |
+| e6-full__e6_controls__20261208-085158 | E6 controls | fir (9223794) | 50 (BM25, graph; 500 runs) | 2026-12-08 | submitted | — | CPU only |
 
 ### 13.5 Literature scan log (R1-C3: "has anyone contrasted reset timing with retained content under one implementation?")
 | Date | Source / query | Result |
