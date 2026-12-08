@@ -105,6 +105,51 @@ class ReportTests(unittest.TestCase):
             self.assertTrue((Path(tmp) / "out/e1e2_defect.md").exists())
 
 
+def test_e7_report_pairs_policies_within_each_budget():
+    rows = []
+    for budget in (16000, 64000):
+        for n, repo in enumerate(["r1", "r2", "r3"]):
+            for variant in ("morph", "no_forgetting", "fixed_reset", "stateless_summary"):
+                # observation-only wins only at the larger budget
+                hit = int(n == 0 or (variant == "stateless_summary" and budget == 64000))
+                rows.append(
+                    dict(
+                        key=json.dumps([budget, n, variant]),
+                        experiment="e7",
+                        instance_id=f"{repo}__x-{n}",
+                        repo=repo,
+                        variant=variant,
+                        budget=budget,
+                        seed=1,
+                        model="qwen7b",
+                        top1=hit,
+                        top5=hit,
+                        mrr=float(hit),
+                        function_top1=0,
+                        function_mrr=0.0,
+                        has_hypotheses=True,
+                        top1_hypothesis_backed=False,
+                        resets=0,
+                        tokens=100,
+                        seconds=1.0,
+                        stop_reason="rounds",
+                        requests=[],
+                        phase_seconds=dict(llm=1.0),
+                    )
+                )
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "run" / "rows.jsonl"
+        path.parent.mkdir()
+        path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+        an.main([str(Path(tmp)), "--out", str(Path(tmp) / "out")])
+        paired = list(an.csv.DictReader((Path(tmp) / "out/e7/paired_budget.csv").open()))
+    obs = {int(p["budget"]): p for p in paired if p["comparator"] == "stateless_summary"}
+    assert set(obs) == {16000, 64000}
+    assert all(int(p["pairs"]) == 3 for p in obs.values())
+    assert int(obs[16000]["comparator_only"]) == 0
+    assert int(obs[64000]["comparator_only"]) == 2
+
+
 if __name__ == "__main__":
     unittest.main()
 

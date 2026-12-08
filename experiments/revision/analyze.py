@@ -581,6 +581,32 @@ def report(rows: list[dict], experiment: str, out: Path) -> str:
             ],
         )
         write(out, "seeds", seeds)
+    if experiment == "e7":
+        per_budget = []
+        for budget in sorted({r["budget"] for r in sub}):
+            comp = comparisons(
+                [r for r in sub if r["budget"] == budget],
+                "morph",
+                ["no_forgetting", "fixed_reset", "stateless_summary"],
+            )
+            per_budget += [dict(budget=budget, **c) for c in comp]
+        lines += ["", "## Paired file Top-1 per budget (Holm per model and budget)", ""]
+        lines += table(
+            per_budget,
+            [
+                "budget",
+                "model",
+                "comparator",
+                "pairs",
+                "reference_only",
+                "comparator_only",
+                "diff",
+                "ci_low",
+                "ci_high",
+                "p_holm",
+            ],
+        )
+        write(out, "paired_budget", per_budget)
     if experiment == "e4":
         comp = comparisons(
             sub + [r for r in rows if r["experiment"] == "e2"],

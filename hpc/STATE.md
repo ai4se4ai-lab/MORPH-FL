@@ -38,3 +38,4 @@ Next. Keep it short and factual; it is how the next session (or another agent) r
 - **E3 complete** (fir + rorqual; 4,800 runs). O* = cell_D0H0I0P0R0; tag `jss-prereg`. E6 waits for the author's deposit.
 - 2026-12-07: E4 and E3b complete. E7 fir share (0–44) moved to rorqual (move2__e7__20261207-014522). Remaining: E5 (fir 63 queued, rorqual 7 running), E7 (45 on rorqual), then E6 after the deposit.
 - 2026-12-07: E5 complete (fetched; docs/JSS/revision/e5). E7: rorqual move2 30/45 done.
+- 2026-12-07: E7 complete (rorqual e7-full 20 + move 35 + move2 45; 2,400 runs; docs/JSS/revision/e7). Only E6 remains; it waits for the deposit.
