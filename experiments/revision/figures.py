@@ -11,6 +11,7 @@ F4 (--experiment e3) main effects of the five E3 factors on file Top-1 and on en
    nonempty hypothesis pool, per model, with 95% repository-cluster bootstrap intervals.
 F5 (--experiment e5) forked branches at the first trigger: paired file Top-1 of reset minus
    continue, and the share of runs ending with a nonempty hypothesis pool in each branch.
+F6 (--experiment e7) file Top-1 by token budget, per policy and model.
 
 Every figure is written as PDF; their SHA-256 digests go to figures.json next to them.
 """
@@ -302,10 +303,38 @@ def f5(rows, ax_row):
     right.tick_params(axis="y", labelleft=False)
 
 
+def f6(rows, ax_row):
+    cells = defaultdict(list)
+    for r in rows:
+        cells[(r["model"], r["variant"], r["budget"])].append(r["top1"])
+    budgets = sorted({r["budget"] for r in rows})
+    for ax, (model, title) in zip(ax_row, MODELS):
+        for variant, label, color, marker in POLICIES:
+            pts = [(b, cells[(model, variant, b)]) for b in budgets if cells[(model, variant, b)]]
+            ax.plot(
+                [b / 1000 for b, _ in pts],
+                [100 * statistics.mean(g) for _, g in pts],
+                color=color,
+                lw=2,
+                marker=marker,
+                ms=5,
+                mec="white",
+                mew=1,
+                label=label,
+            )
+        ax.set_title(title, color=TEXT, loc="left", fontsize=9)
+        ax.set_xlabel("Token budget (thousands)")
+        ax.set_ylabel("File Top-1 (% of runs)")
+        ax.set_xticks([b / 1000 for b in budgets])
+        ax.set_ylim(30, 60)
+        ax.grid(axis="y", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+
+
 def draw(name, builder, rows, out: Path, height: float) -> Path:
     fig, axes = plt.subplots(1, 2, figsize=(7.2, height), sharex=builder is not f5)
     builder(rows, axes)
-    if builder in (f3, f4, f5):
+    if builder in (f3, f4, f5, f6):
         handles, labels = axes[1 if builder is f5 else 0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False)
         fig.tight_layout(rect=(0, 0, 1, 0.9))
@@ -344,6 +373,8 @@ def main(argv=None) -> int:
         made = [draw("rev_f4_factors_e3", f4, rows, a.out, 2.6)]
     elif a.experiment == "e5":
         made = [draw("rev_f5_forks_e5", f5, rows, a.out, 2.4)]
+    elif a.experiment == "e7":
+        made = [draw("rev_f6_budget_e7", f6, rows, a.out, 2.6)]
     else:
         made = [
             draw(f"rev_f1_top1_diff_{a.experiment}", f1, rows, a.out, 2.0),

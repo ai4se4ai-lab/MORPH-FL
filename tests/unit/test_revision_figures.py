@@ -59,3 +59,26 @@ def test_f5_pairs_reset_with_continue_on_the_same_shadow(tmp_path):
     pairs = fork_pairs(rows)
     assert len(pairs[("qwen7b", "default")]) == 4
     assert draw("f5", f5, rows, tmp_path, 2.4).exists()
+
+
+def test_f6_plots_one_point_per_budget_and_policy(tmp_path):
+    import matplotlib.pyplot as plt
+
+    from experiments.revision.figures import MODELS, POLICIES, draw, f6
+
+    rows = [
+        dict(model=model, variant=variant, budget=budget, top1=int(budget == 64000))
+        for model, _ in MODELS
+        for variant, *_ in POLICIES
+        for budget in (16000, 48000, 64000)
+        for _ in range(2)
+    ]
+    fig, axes = plt.subplots(1, 2)
+    f6(rows, axes)
+    for ax in axes:
+        assert len(ax.lines) == len(POLICIES)
+        for line in ax.lines:
+            assert list(line.get_xdata()) == [16, 48, 64]
+            assert list(line.get_ydata()) == [0, 0, 100]
+    plt.close(fig)
+    assert draw("f6", f6, rows, tmp_path, 2.6).exists()
