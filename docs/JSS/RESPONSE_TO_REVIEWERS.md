@@ -17,7 +17,7 @@ Status per item is tracked in `docs/JSS/REVISION_PLAN.md` §9. Page numbers are 
    MemGPT-style evict-and-recall and summarizing reset.
 5. **Forked counterfactuals** at the first reset trigger, which give a paired effect of resetting
    conditional on stagnation.
-6. **More models and seeds.** Seeds 1–3 throughout; Qwen2.5-Coder-32B in the confirmation.
+6. **More issues and seeds.** Seeds 1–3 throughout and 250 new confirmation issues; larger models are stated as a limitation.
 7. **Writing.** One terminology (context policy, Top-1, source-valid proposals, forget vs
    withhold); ExtractBehavior and all symbols defined before use; numbered running example;
    self-contained captions; related work organized into five lines with a positioning section;
@@ -114,8 +114,8 @@ lowered thresholds for Qwen. E5 (50 issues × 3 seeds per model and setting; 64k
 **4 — observation preservation untested.** Arm A3 removes earlier observations from requests
 after a reset. A3 minus full adaptive: Qwen 0.0 pp [−7.1, 6.1], DeepSeek −2.7 pp [−5.4, 0.0] (E4, as R1-C1). Deleting the observations does not detectably change Top-1, so the preservation obligation is a correctness property of the design, not a demonstrated source of accuracy; §6 says so.
 **5 — effectiveness of the framework.** `[RESULT: placement against BM25 / adapted baselines; scope statement]`
-**6 — sample, models, seed.** 250 confirmation issues (power analysis in §4.6), three seeds, a 32B
-model. `[RESULT]`
+**6 — sample, models, seed.** 250 confirmation issues (power analysis in §4.6) and three seeds. `[RESULT]`
+We did not add a larger model. The pre-registration listed Qwen2.5-Coder-32B as an additional tier, but running it would have roughly doubled the confirmation's compute. No pre-registered hypothesis depends on it, because every test is made per model. The revised Threats section reports the omission as a deviation from the pre-registration and limits our claims to LLMs of about 7B parameters.
 **7 — architecture vs structured memory.** New paragraph in §3.2: element status fixed at
 creation (I1), operations typed by the models they may write, per-model reset semantics with a
 checked preservation obligation (I4); we state explicitly that the representation itself is not

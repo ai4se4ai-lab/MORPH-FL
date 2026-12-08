@@ -1,5 +1,5 @@
 {
-  "_doc": "E6 Tier B: Qwen2.5-Coder-32B-Instruct on confirm250, same five conditions and seeds as e6.json. bf16 weights (~65 GB) plus KV cache need a full 80 GB H100 (no MIG slice, no narval A100 40 GB); 125 shards of 2 issues (10 runs per task). Submit only after the pre-registration deposit, and only where the weights are staged.",
+  "_doc": "NOT RUN: Tier B skipped by author decision (2026-12-08); reported as a deviation from the pre-registration and as an external-validity limitation. Kept for reproducibility. E6 Tier B: Qwen2.5-Coder-32B-Instruct on confirm250, same five conditions and seeds as e6.json. bf16 weights (~65 GB) plus KV cache need a full 80 GB H100 (no MIG slice, no narval A100 40 GB); 125 shards of 2 issues (10 runs per task). Submit only after the pre-registration deposit, and only where the weights are staged.",
   "name": "e6b_qwen32b",
   "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment e6 --subjects confirm250 --model qwen32b --seed {{seed}} --shard {{shard}} --shards 125 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT",
   "matrix": {

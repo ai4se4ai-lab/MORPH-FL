@@ -500,6 +500,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-08 | Claude | F6 (file Top-1 by budget, per policy and model, from E7) + test; 172 tests pass. Letter R1-C6 cites F6. No jobs running; E6 waits on the deposit. |
 | 2026-12-08 (2) | Claude | E6 specs completed (not submitted): `hpc/experiments/e6_controls.json` (BM25/graph on confirm250, CPU, 50 tasks) and `e6b_qwen32b.json` (Tier B, 375 tasks of 2 issues, full 80 GB H100 on fir/rorqual/nibi, 128 GB RAM). Both build locally. Qwen2.5-Coder-32B weights staged at the pinned revision `381fc969` on fir (62 GB, receipt) and rorqual. confirm250 verified on all four clusters (250 cases/labels). E6 still waits on the deposit. |
 | 2026-12-08 (3) | Author + Claude | **Pre-registration deposited**: doi:10.5281/zenodo.24979167 (open, 2026-12-08 15:31 UTC); Zenodo file checksums verified against tag `jss-prereg`. A2 → ✔. E6 unblocked: smoke e6 + e6_controls on fir and rorqual next. |
+| 2026-12-08 (4) | Author + Claude | E6 smoke jobs submitted on fir and rorqual (e6 + e6_controls; first E6 job 15:32:39 UTC, after the deposit). **Tier B (32B) skipped** (§13.2); External Validity now states the 7B-only scope and the pre-registration deviation. |
 ### 13.2 Decision log
 | Date | Decision | Rationale |
 |---|---|---|
@@ -514,6 +515,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-04 | Qwen2.5-Coder-32B (rev `381fc969…`) is the candidate E6-B model; already on nibi. | Larger model from the same family; avoids a new download on nibi. |
 | 2026-12-06 | O\* is used exactly as selected, although it coincides with the observation-only *view* corner of E3. | The rule was fixed in advance; it differs from `stateless_summary` in lifecycle and memory, so H2b is a distinct contrast. |
 | 2026-12-07 | E3b is read as bounding, not isolating, the length effect. | The padding is a repeated inert line, not informative content of equal length. |
+| 2026-12-08 | **E6 Tier B (Qwen2.5-Coder-32B) is not run** (author decision). | It would roughly double E6 compute (1–2 more weeks). The pre-registration lists the 32B model but no hypothesis depends on it (tests are per model), so H1–H4 on the two 7B models are unaffected. Reported as a deviation from the pre-registration and as an external-validity limitation (main.tex, External Validity). |
 
 | 2026-12-05 | E3b padding = median continuous minus median observation-only request characters (system + earlier dialogue + user message) in E2, per model: **Qwen 6,985, DeepSeek 2,832**. | Medians from E2 (Qwen 19,848.5 vs 12,863.5; DeepSeek 14,452 vs 11,620). A first submission used doubled values (13,448 / 5,569) because the payload components were summed together with the whole user message; cancelled (runs `…081308`, `…081324`) and resubmitted (`…081541`, `…081602`). Rows carry `pad_chars` in their key, so the cancelled runs cannot mix in. |
 | 2026-12-05 | Prefill share is reported as the median of per-request shares. | 4 of ~2,000 DeepSeek requests on rorqual took 190–410 s of prefill (shared-GPU stalls), which made the pooled ratio 0.23 instead of ≈0.05. |

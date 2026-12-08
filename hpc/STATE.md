@@ -41,3 +41,4 @@ Next. Keep it short and factual; it is how the next session (or another agent) r
 - 2026-12-07: E7 complete (rorqual e7-full 20 + move 35 + move2 45; 2,400 runs; docs/JSS/revision/e7). Only E6 remains; it waits for the deposit.
 - 2026-12-08: E6 specs e6.json, e6_controls.json, e6b_qwen32b.json ready (none submitted; deposit first). qwen32b weights staged on fir and rorqual (data/models/qwen32b, revision 381fc969). Submission order after the deposit: smoke e6 + e6_controls on fir and rorqual, then full e6 (fir,rorqual), e6_controls, then e6b_qwen32b smoke + full.
 - 2026-12-08: pre-registration deposited, doi:10.5281/zenodo.24979167 (15:31 UTC). E6 unblocked.
+- 2026-12-08: Tier B (32B) skipped by author decision; e6b_qwen32b.json kept but marked NOT RUN. qwen32b weights remain on fir/rorqual scratch (62 GB each) and can be deleted.
