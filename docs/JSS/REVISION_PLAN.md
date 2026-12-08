@@ -498,6 +498,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-07 (3) | Claude | main.tex Internal Validity: new paragraph on what E3 (no single factor), E3b (length bounds the effect) and E5 (reset not causal at trigger) establish; PDF builds, 0 errors. E7: 34/45 moved tasks done on rorqual. E6 still waiting on the deposit. |
 | 2026-12-07 (4) | Claude | **E7 complete** (rorqual 20 + 35 + 45 tasks; 2,400 runs); fetched, analyzed (`docs/JSS/revision/e7/`, new per-budget paired table + test; 171 tests pass). Letter R1-C6 filled; R1-C6 → ●. All experiments except E6 are done; E6 waits on the deposit. |
 | 2026-12-08 | Claude | F6 (file Top-1 by budget, per policy and model, from E7) + test; 172 tests pass. Letter R1-C6 cites F6. No jobs running; E6 waits on the deposit. |
+| 2026-12-08 (2) | Claude | E6 specs completed (not submitted): `hpc/experiments/e6_controls.json` (BM25/graph on confirm250, CPU, 50 tasks) and `e6b_qwen32b.json` (Tier B, 375 tasks of 2 issues, full 80 GB H100 on fir/rorqual/nibi, 128 GB RAM). Both build locally. Qwen2.5-Coder-32B weights staged at the pinned revision `381fc969` on fir (62 GB, receipt) and rorqual. confirm250 verified on all four clusters (250 cases/labels). E6 still waits on the deposit. |
 ### 13.2 Decision log
 | Date | Decision | Rationale |
 |---|---|---|
