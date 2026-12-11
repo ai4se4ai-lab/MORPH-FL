@@ -157,7 +157,13 @@ def factorial_effects(rows: list[dict], outcome: str = "top1") -> dict[str, floa
 # ---------------------------------------------------------------- loading
 
 
+# Pre-registered exclusions (PREREGISTRATION.md section 2), decided before any confirmatory run.
+EXCLUDED = {"sympy__sympy-18667": "the patch yields no file target in the pre-fix source"}
+
+
 def load(paths: list[Path]) -> list[dict]:
+    """Records of all rows.jsonl below `paths`, deduplicated by key; smoke runs and the
+    pre-registered exclusions are dropped."""
     rows: dict[str, dict] = {}
     for base in paths:
         files = [base] if base.is_file() else sorted(base.rglob("rows.jsonl"))
@@ -165,7 +171,7 @@ def load(paths: list[Path]) -> list[dict]:
             for line in f.read_text().splitlines():
                 if line.strip():
                     r = json.loads(line)
-                    if not r.get("smoke"):
+                    if not r.get("smoke") and r["instance_id"] not in EXCLUDED:
                         rows.setdefault(r["key"], r)
     return list(rows.values())
 

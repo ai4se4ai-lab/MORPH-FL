@@ -1,0 +1,11 @@
+model,variant,seeds,top1_by_seed,seed_share,unstable_issues,issues
+deepseek7b,cell_D0H0I0P0R0,3,43.0 / 43.8 / 47.0,0.23118770944857905,64,249
+deepseek7b,fixed_reset,3,37.3 / 37.3 / 35.7,0.08824345146379045,23,249
+deepseek7b,morph,3,36.9 / 38.6 / 37.8,0.07975291695264244,21,249
+deepseek7b,no_forgetting,3,39.4 / 37.3 / 37.3,0.06817144769263532,18,249
+deepseek7b,stateless_summary,3,47.0 / 45.0 / 45.4,0.22651072124756338,63,249
+qwen7b,cell_D0H0I0P0R0,3,51.8 / 50.2 / 54.2,0.1358877511453232,38,249
+qwen7b,fixed_reset,3,45.8 / 42.6 / 44.6,0.16998315128979782,47,249
+qwen7b,morph,3,45.8 / 42.6 / 46.2,0.2056658455296334,57,249
+qwen7b,no_forgetting,3,45.0 / 40.2 / 45.0,0.17078189300411525,47,249
+qwen7b,stateless_summary,3,52.6 / 52.2 / 54.2,0.128982128982129,36,249

@@ -82,3 +82,12 @@ def test_f6_plots_one_point_per_budget_and_policy(tmp_path):
             assert list(line.get_ydata()) == [0, 0, 100]
     plt.close(fig)
     assert draw("f6", f6, rows, tmp_path, 2.6).exists()
+
+
+def test_f1_adds_o_star_only_when_present():
+    from experiments.revision.figures import POLICIES, f1_conditions
+
+    base = [dict(variant=v) for v, *_ in POLICIES]
+    assert [c[0] for c in f1_conditions(base)] == [v for v, *_ in POLICIES[1:]]
+    names = [c[0] for c in f1_conditions(base + [dict(variant="cell_D0H0I0P0R0")])]
+    assert names[-1] == "cell_D0H0I0P0R0" and len(names) == len(POLICIES)

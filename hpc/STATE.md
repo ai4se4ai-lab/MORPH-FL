@@ -43,3 +43,4 @@ Next. Keep it short and factual; it is how the next session (or another agent) r
 - 2026-12-08: pre-registration deposited, doi:10.5281/zenodo.24979167 (15:31 UTC). E6 unblocked.
 - 2026-12-08: Tier B (32B) skipped by author decision; e6b_qwen32b.json kept but marked NOT RUN. qwen32b weights remain on fir/rorqual scratch (62 GB each) and can be deleted.
 - 2026-12-08: E6 smoke passed (fir+rorqual). E6 full submitted: e6-full__e6__20261208-085147 (fir 0-149 job 9223742, rorqual 150-299 job 28829673); controls e6-full__e6_controls__20261208-085158 (fir 9223794).
+- 2026-12-11: E6 complete (fetched; docs/JSS/revision/e6, confirmatory.md). All experiments done; no jobs running.

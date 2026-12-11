@@ -2,8 +2,8 @@
 
     python -m experiments.revision.figures ROWS_DIR... [--experiment e2] [--out docs/JSS/figures]
 
-F1 paired file Top-1 difference to continuous context, per policy and model, with 95%
-   repository-cluster bootstrap intervals.
+F1 paired file Top-1 difference to continuous context, per policy and model (and O* when the
+   records contain it), with 95% repository-cluster bootstrap intervals.
 F2 file Top-1 split into hypothesis-backed hits and retrieval-fallback hits, with the share of
    runs that end with a nonempty hypothesis pool.
 F3 median cumulative tokens by attempt, with the budget.
@@ -82,10 +82,17 @@ def paired_diff(rows, model, variant, reference="no_forgetting"):
     return cluster_bootstrap(dict(units))
 
 
+def f1_conditions(rows):
+    """The three published policies, plus O* (E6) when the records contain it. O* is drawn in
+    the neutral ink with its own marker; it is identified by its axis label, not by color."""
+    extra = sorted({r["variant"] for r in rows if r["variant"].startswith("cell_")})
+    return POLICIES[1:] + [(c, "O* (minimal view)", MUTED, "v") for c in extra]
+
+
 def f1(rows, ax_row):
     for ax, (model, title) in zip(ax_row, MODELS):
         ys = []
-        for y, (variant, label, color, marker) in enumerate(POLICIES[1:]):
+        for y, (variant, label, color, marker) in enumerate(f1_conditions(rows)):
             mean, lo, hi = paired_diff(rows, model, variant)
             ax.plot([100 * lo, 100 * hi], [y, y], color=color, lw=2, solid_capstyle="round")
             ax.plot(100 * mean, y, marker=marker, ms=7, color=color, mec="white", mew=1.5)
@@ -103,7 +110,7 @@ def f1(rows, ax_row):
         ax.set_ylim(-0.6, len(ys) - 0.4)
         ax.invert_yaxis()
         ax.set_title(title, color=TEXT, loc="left", fontsize=9)
-        ax.set_xlabel("Top-1 minus continuous context (percentage points)")
+        ax.set_xlabel("Top-1 minus continuous (pp)")
         ax.grid(axis="x", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
 
@@ -377,7 +384,8 @@ def main(argv=None) -> int:
         made = [draw("rev_f6_budget_e7", f6, rows, a.out, 2.6)]
     else:
         made = [
-            draw(f"rev_f1_top1_diff_{a.experiment}", f1, rows, a.out, 2.0),
+            draw(f"rev_f1_top1_diff_{a.experiment}", f1, rows, a.out, 2.0 + 0.25 * any(
+                r["variant"].startswith("cell_") for r in rows)),
             draw(f"rev_f2_fallback_{a.experiment}", f2, rows, a.out, 2.2),
             draw(f"rev_f3_tokens_{a.experiment}", f3, rows, a.out, 2.6),
         ]
