@@ -1,0 +1,29 @@
+\begin{table*}[width=\FullWidth,pos=!htbp]
+\caption{Gap matrix from the systematic search (Section~\ref{sec:gap-analysis}). R1: epistemic separation of investigation state; R2: per-part reset semantics with preserved observations; R3: comparison of policies that differ in when the context is reset and in what survives, within one implementation. $\bullet$: the abstract reports the property; $\circ$: it reports part of it (rubric in the text); --: not reported in the title or abstract. Ratings rest on abstracts, not full texts. The \tool{} row is rated by design for R1 and R2, which runtime checks guard but no proof establishes, and by evidence for R3, which this study supplies.}\label{tab:gap-matrix}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\textwidth}ccc>{\raggedright\arraybackslash}p{.52\textwidth}@{}}\toprule
+Record & R1 & R2 & R3 & What the abstract reports\\\midrule
+\multicolumn{5}{@{}l}{\emph{Hypothesis-centred localization, diagnosis and repair agents}}\\
+CogniGent~\citep{cognigent2026} & -- & -- & -- & Bug localization from reports with hypothesis testing and context engineering; no state status or reset semantics reported\\
+HypoDeduce~\citep{hypodeduce2026} & $\circ$ & -- & -- & Competing hypotheses evaluated against evidence for method-level localization\\
+Hero~\citep{hero2026} & $\circ$ & -- & -- & Root-cause analysis as discrimination among competing hypotheses with explicit belief-state tracking\\
+VerifyRCA~\citep{verifyrca2026} & $\circ$ & -- & -- & Hypothesis generation decoupled from a non-LLM evidence verifier\\
+CoPR~\citep{copr2026} & $\circ$ & -- & $\circ$ & Four memory stores for hypothesis-driven repair; ablation of the memory architecture\\
+\multicolumn{5}{@{}l}{\emph{Agents with verified or governed state}}\\
+VISTA~\citep{vista2026} & $\circ$ & -- & -- & Typed belief graph, explicit hypothesis trace and verifier proof objects outside the token stream\\
+NMIC~\citep{nmic2026} & $\circ$ & -- & -- & Persistent-memory calculus with truth, indeterminacy and falsity degrees and provenance\\
+VAIL~\citep{vail2026} & $\circ$ & -- & -- & Append-only ledger keeps conflicting observations visible; retrieval authorizes inspection, not use\\
+\multicolumn{5}{@{}l}{\emph{Context management with per-part retention}}\\
+ClawVM~\citep{clawvm2026} & -- & $\circ$ & -- & Typed state pages with minimum-fidelity invariants and validated writeback at compaction and reset\\
+CAT~\citep{cat2026} & -- & $\circ$ & -- & Structured context workspace (task semantics, condensed memory, recent interactions) for SWE agents\\
+Graph-of-Context~\citep{goc2026} & -- & $\circ$ & -- & Folding compresses inactive episodes in view while the original subgraph stays in storage\\
+JIT-Forget~\citep{jitforget2026} & -- & $\circ$ & $\circ$ & Full observations stored outside the context; delaying the same filter performs worse\\
+\multicolumn{5}{@{}l}{\emph{Controlled comparisons of what is shown, shared or retained}}\\
+Fact selection~\citep{factselection2025} & -- & -- & $\circ$ & Repair success is non-monotonic in the number of facts placed in the prompt\\
+When does context help?~\citep{contexthelp2025} & -- & -- & $\circ$ & Five prompt-context settings compared for LLM bug fixing\\
+SE-Blackboard~\citep{seblackboard2026} & -- & -- & $\circ$ & Message passing, shared blackboard and hybrid compared within one SWE pipeline\\
+MemEngine~\citep{memengine2025} & -- & -- & $\circ$ & One library implementing many agent memory models\\
+\midrule
+\tool{} (this paper) & $\bullet$ & $\bullet$ & $\bullet$ & R1 and R2 by design (I1, I4); R3 by the study of Section~\ref{sec:study}\\
+\bottomrule\end{tabular}
+\end{table*}

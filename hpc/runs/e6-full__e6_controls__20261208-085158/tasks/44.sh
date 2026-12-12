@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# run e6-full__e6_controls__20261208-085158 task 44: {"seed": 1, "shard": 44}
+set -euo pipefail
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
+
+PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 44 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT

@@ -1,4 +1,4 @@
-\begin{thebibliography}{89}
+\begin{thebibliography}{98}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -27,6 +27,12 @@
 \bibinfo{author}{Amarasinghe, C.}, \bibinfo{author}{Peiris, S.}, \bibinfo{year}{2026}.
 \newblock \bibinfo{title}{A cognitive architecture for {LLM-Based} automated program repair}, in: \bibinfo{booktitle}{2026 7th World Symposium on Artificial Intelligence (WSAI)}, pp. \bibinfo{pages}{41--45}.
 \newblock \DOIprefix\doi{10.1109/wsai70435.2026.11708641}.
+%Type = Article
+\bibitem[{Arcuri and Briand(2014)}]{arcuri2014hitchhiker}
+\bibinfo{author}{Arcuri, A.}, \bibinfo{author}{Briand, L.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{A hitchhiker's guide to statistical tests for assessing randomized algorithms in software engineering}.
+\newblock \bibinfo{journal}{Software Testing, Verification and Reliability} \bibinfo{volume}{24}, \bibinfo{pages}{219--250}.
+\newblock \DOIprefix\doi{10.1002/stvr.1486}.
 %Type = Misc
 \bibitem[{Arora et~al.(2024)Arora, Sonwane, Wadhwa, Mehrotra, Utpala, Bairi, Kanade and Natarajan}]{masai2024}
 \bibinfo{author}{Arora, D.}, \bibinfo{author}{Sonwane, A.}, \bibinfo{author}{Wadhwa, N.}, \bibinfo{author}{Mehrotra, A.}, \bibinfo{author}{Utpala, S.}, \bibinfo{author}{Bairi, R.}, \bibinfo{author}{Kanade, A.}, \bibinfo{author}{Natarajan, N.}, \bibinfo{year}{2024}.
@@ -34,11 +40,16 @@
 \newblock \bibinfo{howpublished}{arXiv:2406.11638}.
 \newblock \URLprefix \url{https://arxiv.org/abs/2406.11638}, \DOIprefix\doi{10.48550/arXiv.2406.11638}.
 %Type = Misc
-\bibitem[{Babaei(2026)}]{repo-morphfl}
-\bibinfo{author}{Babaei, M.}, \bibinfo{year}{2026}.
+\bibitem[{Babaei(2026a)}]{repo-morphfl}
+\bibinfo{author}{Babaei, M.}, \bibinfo{year}{2026}a.
 \newblock \bibinfo{title}{Morph-fl}.
 \newblock \bibinfo{howpublished}{\url{https://github.com/ai4se4ai-lab/MORPH-FL}}.
 \newblock \bibinfo{note}{Accessed: 2026}.
+%Type = Misc
+\bibitem[{Babaei(2026b)}]{prereg2026}
+\bibinfo{author}{Babaei, M.}, \bibinfo{year}{2026}b.
+\newblock \bibinfo{title}{Pre-registration: Confirmatory evaluation of context policies for {LLM}-based fault localization}.
+\newblock \URLprefix \url{https://doi.org/10.5281/zenodo.24979167}, \DOIprefix\doi{10.5281/zenodo.24979167}. \bibinfo{note}{deposited 8 December 2026}.
 %Type = Inproceedings
 \bibitem[{Badertdinov et~al.(2025)Badertdinov, Golubev, Nekrashevich, Shevtsov, Karasik, Andriushchenko, Trofimova, Litvintseva and Yangel}]{swerebench2025}
 \bibinfo{author}{Badertdinov, I.}, \bibinfo{author}{Golubev, A.}, \bibinfo{author}{Nekrashevich, M.}, \bibinfo{author}{Shevtsov, A.}, \bibinfo{author}{Karasik, S.}, \bibinfo{author}{Andriushchenko, A.}, \bibinfo{author}{Trofimova, M.}, \bibinfo{author}{Litvintseva, D.}, \bibinfo{author}{Yangel, B.}, \bibinfo{year}{2025}.
@@ -50,6 +61,10 @@
 \newblock \bibinfo{title}{Models@run.time}.
 \newblock \bibinfo{journal}{Computer} \bibinfo{volume}{42}, \bibinfo{pages}{22--27}.
 \newblock \DOIprefix\doi{10.1109/MC.2009.326}.
+%Type = Inproceedings
+\bibitem[{Bouthillier et~al.(2021)Bouthillier, Delaunay, Bronzi, Trofimov, Nichyporuk, Szeto, Sepah, Raff, Madan, Voleti, Ebrahimi~Kahou, Michalski, Serdyuk, Arbel, Pal, Varoquaux and Vincent}]{bouthillier2021variance}
+\bibinfo{author}{Bouthillier, X.}, \bibinfo{author}{Delaunay, P.}, \bibinfo{author}{Bronzi, M.}, \bibinfo{author}{Trofimov, A.}, \bibinfo{author}{Nichyporuk, B.}, \bibinfo{author}{Szeto, J.}, \bibinfo{author}{Sepah, N.}, \bibinfo{author}{Raff, E.}, \bibinfo{author}{Madan, K.}, \bibinfo{author}{Voleti, V.}, \bibinfo{author}{Ebrahimi~Kahou, S.}, \bibinfo{author}{Michalski, V.}, \bibinfo{author}{Serdyuk, D.}, \bibinfo{author}{Arbel, T.}, \bibinfo{author}{Pal, C.}, \bibinfo{author}{Varoquaux, G.}, \bibinfo{author}{Vincent, P.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Accounting for variance in machine learning benchmarks}, in: \bibinfo{booktitle}{Proceedings of Machine Learning and Systems 3 (MLSys)}, pp. \bibinfo{pages}{747--769}.
 %Type = Inproceedings
 \bibitem[{Bouzenia et~al.(2025)Bouzenia, Devanbu and Pradel}]{repairagent2025}
 \bibinfo{author}{Bouzenia, I.}, \bibinfo{author}{Devanbu, P.}, \bibinfo{author}{Pradel, M.}, \bibinfo{year}{2025}.
@@ -82,6 +97,12 @@
 \newblock \bibinfo{title}{Introducing {SWE-bench Verified}}.
 \newblock \bibinfo{howpublished}{OpenAI Blog}.
 \newblock \URLprefix \url{https://openai.com/index/introducing-swe-bench-verified/}.
+%Type = Article
+\bibitem[{Connor(1987)}]{connor1987}
+\bibinfo{author}{Connor, R.J.}, \bibinfo{year}{1987}.
+\newblock \bibinfo{title}{Sample size for testing differences in proportions for the paired-sample design}.
+\newblock \bibinfo{journal}{Biometrics} \bibinfo{volume}{43}, \bibinfo{pages}{207--211}.
+\newblock \DOIprefix\doi{10.2307/2531961}.
 %Type = Article
 \bibitem[{Dai et~al.(2026)Dai, Chen, Huang, Dong and Fu}]{vista2026}
 \bibinfo{author}{Dai, Y.}, \bibinfo{author}{Chen, J.}, \bibinfo{author}{Huang, X.}, \bibinfo{author}{Dong, R.}, \bibinfo{author}{Fu, T.}, \bibinfo{year}{2026}.
@@ -122,6 +143,11 @@
 \newblock \bibinfo{title}{{DeepSeek-Coder}: When the large language model meets programming -- the rise of code intelligence}.
 \newblock \bibinfo{howpublished}{arXiv:2401.14196}.
 \newblock \URLprefix \url{https://arxiv.org/abs/2401.14196}, \DOIprefix\doi{10.48550/arXiv.2401.14196}.
+%Type = Article
+\bibitem[{Holm(1979)}]{holm1979}
+\bibinfo{author}{Holm, S.}, \bibinfo{year}{1979}.
+\newblock \bibinfo{title}{A simple sequentially rejective multiple test procedure}.
+\newblock \bibinfo{journal}{Scandinavian Journal of Statistics} \bibinfo{volume}{6}, \bibinfo{pages}{65--70}.
 %Type = Techreport
 \bibitem[{Hong et~al.(2025)Hong, Troynikov and Huber}]{contextrot2025}
 \bibinfo{author}{Hong, K.}, \bibinfo{author}{Troynikov, A.}, \bibinfo{author}{Huber, J.}, \bibinfo{year}{2025}.
@@ -268,12 +294,23 @@
 \bibinfo{author}{Ma, W.}, \bibinfo{author}{Yang, K.}, \bibinfo{author}{Liu, Z.}, \bibinfo{author}{Jiang, R.}, \bibinfo{author}{Jiang, Y.}, \bibinfo{year}{2026}.
 \newblock \bibinfo{title}{{VerifyRCA}: {LLM-Guided} but evidence-verified root cause analysis for microservice backends}, in: \bibinfo{booktitle}{2026 11th International Conference on Electronic Technology and Information Science (ICETIS)}, pp. \bibinfo{pages}{322--327}.
 \newblock \DOIprefix\doi{10.1109/icetis70504.2026.11633469}.
+%Type = Book
+\bibitem[{Montgomery(2017)}]{montgomery2017}
+\bibinfo{author}{Montgomery, D.C.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Design and Analysis of Experiments}.
+\newblock \bibinfo{edition}{9th} ed., \bibinfo{publisher}{Wiley}, \bibinfo{address}{Hoboken, NJ}.
 %Type = Misc
 \bibitem[{Moreau and Missier(2013)}]{prov2013}
 \bibinfo{author}{Moreau, L.}, \bibinfo{author}{Missier, P.}, \bibinfo{year}{2013}.
 \newblock \bibinfo{title}{{PROV-DM}: The {PROV} data model}.
 \newblock \bibinfo{howpublished}{W3C Recommendation}.
 \newblock \URLprefix \url{https://www.w3.org/TR/2013/REC-prov-dm-20130430/}.
+%Type = Article
+\bibitem[{Nosek et~al.(2018)Nosek, Ebersole, DeHaven and Mellor}]{nosek2018}
+\bibinfo{author}{Nosek, B.A.}, \bibinfo{author}{Ebersole, C.R.}, \bibinfo{author}{DeHaven, A.C.}, \bibinfo{author}{Mellor, D.T.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{The preregistration revolution}.
+\newblock \bibinfo{journal}{Proceedings of the National Academy of Sciences} \bibinfo{volume}{115}, \bibinfo{pages}{2600--2606}.
+\newblock \DOIprefix\doi{10.1073/pnas.1708274114}.
 %Type = Misc
 \bibitem[{Packer et~al.(2024)Packer, Wooders, Lin, Fang, Patil, Stoica and Gonzalez}]{memgpt2024}
 \bibinfo{author}{Packer, C.}, \bibinfo{author}{Wooders, S.}, \bibinfo{author}{Lin, K.}, \bibinfo{author}{Fang, V.}, \bibinfo{author}{Patil, S.G.}, \bibinfo{author}{Stoica, I.}, \bibinfo{author}{Gonzalez, J.E.}, \bibinfo{year}{2024}.
@@ -334,6 +371,17 @@
 \newblock \bibinfo{title}{Guest editor's introduction: Model-driven engineering}.
 \newblock \bibinfo{journal}{Computer} \bibinfo{volume}{39}, \bibinfo{pages}{25--31}.
 \newblock \DOIprefix\doi{10.1109/MC.2006.58}.
+%Type = Article
+\bibitem[{Schuirmann(1987)}]{schuirmann1987tost}
+\bibinfo{author}{Schuirmann, D.J.}, \bibinfo{year}{1987}.
+\newblock \bibinfo{title}{A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability}.
+\newblock \bibinfo{journal}{Journal of Pharmacokinetics and Biopharmaceutics} \bibinfo{volume}{15}, \bibinfo{pages}{657--680}.
+\newblock \DOIprefix\doi{10.1007/BF01068419}.
+%Type = Inproceedings
+\bibitem[{Seabold and Perktold(2010)}]{statsmodels2010}
+\bibinfo{author}{Seabold, S.}, \bibinfo{author}{Perktold, J.}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Statsmodels: Econometric and statistical modeling with {Python}}, in: \bibinfo{booktitle}{Proceedings of the 9th Python in Science Conference}, pp. \bibinfo{pages}{92--96}.
+\newblock \DOIprefix\doi{10.25080/Majora-92bf1922-011}.
 %Type = Misc
 \bibitem[{Seddik et~al.(2026)Seddik, Seddik, Esmaeili, Sadatbenis and Fard}]{arise2026}
 \bibinfo{author}{Seddik, S.}, \bibinfo{author}{Seddik, F.}, \bibinfo{author}{Esmaeili, A.}, \bibinfo{author}{Sadatbenis, M.}, \bibinfo{author}{Fard, F.}, \bibinfo{year}{2026}.
@@ -356,11 +404,6 @@
 \bibinfo{author}{Shinn, N.}, \bibinfo{author}{Cassano, F.}, \bibinfo{author}{Gopinath, A.}, \bibinfo{author}{Narasimhan, K.}, \bibinfo{author}{Yao, S.}, \bibinfo{year}{2023}.
 \newblock \bibinfo{title}{Reflexion: Language agents with verbal reinforcement learning}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 36 (NeurIPS)}, pp. \bibinfo{pages}{8634--8652}.
 \newblock \DOIprefix\doi{10.52202/075280-0377}.
-%Type = Inproceedings
-\bibitem[{Tam et~al.(2024)Tam, Wu, Tsai, Lin, Lee and Chen}]{formatrestrict2024}
-\bibinfo{author}{Tam, Z.R.}, \bibinfo{author}{Wu, C.K.}, \bibinfo{author}{Tsai, Y.L.}, \bibinfo{author}{Lin, C.Y.}, \bibinfo{author}{Lee, H.y.}, \bibinfo{author}{Chen, Y.N.}, \bibinfo{year}{2024}.
-\newblock \bibinfo{title}{Let me speak freely? {A} study on the impact of format restrictions on large language model performance}, in: \bibinfo{booktitle}{Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track}, \bibinfo{publisher}{Association for Computational Linguistics}, \bibinfo{address}{Miami, FL, USA}. pp. \bibinfo{pages}{1218--1236}.
-\newblock \DOIprefix\doi{10.18653/v1/2024.emnlp-industry.91}.
 %Type = Misc
 \bibitem[{Tan et~al.(2026)Tan, Zhou, Agrawal, Zhang, Chen, Mang, Lee, Jacob, Sen, Dimakis and Zaharia}]{forgetting2026}
 \bibinfo{author}{Tan, S.}, \bibinfo{author}{Zhou, B.}, \bibinfo{author}{Agrawal, L.A.}, \bibinfo{author}{Zhang, J.}, \bibinfo{author}{Chen, Y.}, \bibinfo{author}{Mang, Q.}, \bibinfo{author}{Lee, D.}, \bibinfo{author}{Jacob, D.}, \bibinfo{author}{Sen, K.}, \bibinfo{author}{Dimakis, A.}, \bibinfo{author}{Zaharia, M.}, \bibinfo{year}{2026}.
@@ -373,6 +416,12 @@
 \newblock \bibinfo{title}{Spectrum-based fault localization in model transformations}.
 \newblock \bibinfo{journal}{ACM Transactions on Software Engineering and Methodology} \bibinfo{volume}{27}, \bibinfo{pages}{13:1--13:50}.
 \newblock \DOIprefix\doi{10.1145/3241744}.
+%Type = Article
+\bibitem[{Vargha and Delaney(2000)}]{vargha2000critique}
+\bibinfo{author}{Vargha, A.}, \bibinfo{author}{Delaney, H.D.}, \bibinfo{year}{2000}.
+\newblock \bibinfo{title}{A critique and improvement of the {CL} common language effect size statistics of {McGraw} and {Wong}}.
+\newblock \bibinfo{journal}{Journal of Educational and Behavioral Statistics} \bibinfo{volume}{25}, \bibinfo{pages}{101--132}.
+\newblock \DOIprefix\doi{10.3102/10769986025002101}.
 %Type = Inproceedings
 \bibitem[{B.~Wang et~al.(2026)Wang, Xu, Li, Gao, Xie, Sun and Chen}]{repomem2026}
 \bibinfo{author}{Wang, B.}, \bibinfo{author}{Xu, W.}, \bibinfo{author}{Li, Y.}, \bibinfo{author}{Gao, M.}, \bibinfo{author}{Xie, Y.}, \bibinfo{author}{Sun, H.}, \bibinfo{author}{Chen, D.}, \bibinfo{year}{2026}.

@@ -1,0 +1,334 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "516",
+  "opensearch:startIndex": "325",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(agent OR agents OR agentic) AND TITLE-ABS-KEY(\"context reset\" OR \"memory reset\" OR \"context clearing\" OR \"clear the context\" OR \"context pruning\" OR \"observation masking\" OR \"selective forgetting\" OR \"context management\" OR \"history truncation\" OR \"context compression\" OR \"memory management\" OR \"working memory\" OR forgetting OR \"context summarization\" OR \"memory compression\" OR \"long-term memory\" OR \"memory mechanism\") AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "325"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=325&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22+OR+%22memory+management%22+OR+%22working+memory%22+OR+forgetting+OR+%22context+summarization%22+OR+%22memory+compression%22+OR+%22long-term+memory%22+OR+%22memory+mechanism%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22+OR+%22memory+management%22+OR+%22working+memory%22+OR+forgetting+OR+%22context+summarization%22+OR+%22memory+compression%22+OR+%22long-term+memory%22+OR+%22memory+mechanism%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=300&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22+OR+%22memory+management%22+OR+%22working+memory%22+OR+forgetting+OR+%22context+summarization%22+OR+%22memory+compression%22+OR+%22long-term+memory%22+OR+%22memory+mechanism%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "next",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=350&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22+OR+%22memory+management%22+OR+%22working+memory%22+OR+forgetting+OR+%22context+summarization%22+OR+%22memory+compression%22+OR+%22long-term+memory%22+OR+%22memory+mechanism%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=491&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22+OR+%22memory+management%22+OR+%22working+memory%22+OR+forgetting+OR+%22context+summarization%22+OR+%22memory+compression%22+OR+%22long-term+memory%22+OR+%22memory+mechanism%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057293545",
+    "eid": "2-s2.0-105057293545",
+    "dc:title": "MemIncept: Steering LLM Agents via Cooperative Stealthy Memory Injections",
+    "dc:creator": "Yan N.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105058718163",
+    "eid": "2-s2.0-105058718163",
+    "dc:title": "Persistent Long-Term Memory in Conversational AI Agents: Retrieval Thresholds as a Dominant Determinant of Memory Quality",
+    "dc:creator": "Nannapaneni S.K.",
+    "prism:publicationName": "2026 IEEE 3rd International Conference on Advanced Computing Technologies Icact 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ICACT70625.2026.11748725",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053542932",
+    "eid": "2-s2.0-105053542932",
+    "dc:title": "MENTOR: Mitigating Identity Drift in Dynamic Role-Playing via Dual-Chain Structured Memory",
+    "dc:creator": "Zhu Z.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055309875",
+    "eid": "2-s2.0-105055309875",
+    "dc:title": "Learning what to Remember: Reinforcement Learning for Cost-Aware Memory in LLM Agents",
+    "dc:creator": "Cringasu C.",
+    "prism:publicationName": "IEEE International Workshop on Robot and Human Communication Ro Man",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/RO-MAN72286.2026.11714580",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105048698156",
+    "eid": "2-s2.0-105048698156",
+    "dc:title": "CEMA Memory Fabric: Benchmarking Hierarchical Memory for Long-Context Multi-Agent Systems",
+    "dc:creator": "\u00d6ner A.",
+    "prism:publicationName": "Siu 2026 34th Signal Processing and Communications Applications Conference Conference Proceedings",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/SIU71813.2026.11636617",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053671280",
+    "eid": "2-s2.0-105053671280",
+    "dc:title": "CoEvolve: Training LLM Agents via Agent-Data Mutual Evolution",
+    "dc:creator": "Yang S.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.18653/v1/2026.acl-long.1055",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105056148280",
+    "eid": "2-s2.0-105056148280",
+    "dc:title": "PENTESTLLMAGENT: A Task Dependency Graph Planning-Based Multi-Agent Framework for Automated Penetration Testing",
+    "dc:creator": "Sheng S.",
+    "prism:publicationName": "Ijcai International Joint Conference on Artificial Intelligence",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.24963/ijcai.2026/725",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057165177",
+    "eid": "2-s2.0-105057165177",
+    "dc:title": "Does Reinforcement Fine-Tuning Improve Generalization of LLM Agents? An Empirical Study",
+    "dc:creator": "Xi Z.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057095845",
+    "eid": "2-s2.0-105057095845",
+    "dc:title": "Sparks of Cooperative Reasoning: LLMs as Strategic Hanabi Agents",
+    "dc:creator": "Ramesh M.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053544802",
+    "eid": "2-s2.0-105053544802",
+    "dc:title": "Tree-Notebook: A Context-Aware Agent with Tree Search and Entropy-Aware Data Shadow for Interactive Data Science",
+    "dc:creator": "Qiu J.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105056812790",
+    "eid": "2-s2.0-105056812790",
+    "dc:title": "Investigating Component Contributions in Multi-Agent ML Systems",
+    "dc:creator": "Kim J.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046383589",
+    "eid": "2-s2.0-105046383589",
+    "dc:title": "When Not to Write Memory: Governing False Promotion from Correlated Agent Traces",
+    "dc:creator": "Qi Y.",
+    "prism:publicationName": "2026 6th International Conference on Machine Learning and Intelligent Systems Engineering Mlise 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/MLISE70044.2026.11607557",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057120259",
+    "eid": "2-s2.0-105057120259",
+    "dc:title": "Skill-Pro: Learning Reusable Skills from Experience via Non-Parametric PPO for LLM Agents",
+    "dc:creator": "Mi Q.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105058206345",
+    "eid": "2-s2.0-105058206345",
+    "dc:title": "Beyond the Session Boundary: Three Traces of Provenance in an Agent-Mediated Science Deployment",
+    "dc:creator": "Li Z.",
+    "prism:publicationName": "Proceedings 2026 IEEE International Conference on Escience Escience 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/eScience70237.2026.00145",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053623412",
+    "eid": "2-s2.0-105053623412",
+    "dc:title": "Lightweight LLM Agent Memory with Small Language Models",
+    "dc:creator": "Zhang J.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.18653/v1/2026.acl-long.588",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105040512767",
+    "eid": "2-s2.0-105040512767",
+    "dc:title": "Navigating the Infinite Dynamic Web Space: Effective In-Context Exploration via Cognitive Multi-Agent Collaboration",
+    "dc:creator": "Mo G.",
+    "prism:publicationName": "Eacl 2026 19th Conference of the European Chapter of the Association for Computational Linguistics Proceedings of the Conference Vol 1 Long Papers",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.18653/v1/2026.eacl-long.384",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105051740067",
+    "eid": "2-s2.0-105051740067",
+    "dc:title": "VAIL: Retrieval Authorizes Inspection, Not Use - Governed Memory for Long-Horizon Multi-Agent LLM Systems",
+    "dc:creator": "Wang M.",
+    "prism:publicationName": "International Conference on Big Data and Information Analytics Bigdia",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/BigDIA71496.2026.11684708",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053674078",
+    "eid": "2-s2.0-105053674078",
+    "dc:title": "COMPASS: Enhancing Agent Long-Horizon Reasoning with Evolving Context",
+    "dc:creator": "Wan G.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.18653/v1/2026.acl-long.152",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105048983531",
+    "eid": "2-s2.0-105048983531",
+    "dc:title": "Harness Engineering for AI Coding Agents: Emerging Practices and Principles",
+    "dc:creator": "Zheng H.",
+    "prism:publicationName": "2026 10th International Conference on Electronic Information Technology and Computer Engineering Eitce 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/EITCE70137.2026.11634633",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105048161560",
+    "eid": "2-s2.0-105048161560",
+    "dc:title": "HPC-AutoResearch: Adapting Autonomous Research Systems for HPC through Split-Phase Execution and LLM-Based Code Generation",
+    "dc:creator": "Kotama T.",
+    "prism:publicationName": "Ceur Workshop Proceedings",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057154721",
+    "eid": "2-s2.0-105057154721",
+    "dc:title": "Recursive Models for Long-Horizon Reasoning",
+    "dc:creator": "Yang C.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105056997872",
+    "eid": "2-s2.0-105056997872",
+    "dc:title": "UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios",
+    "dc:creator": "Luo H.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105056993938",
+    "eid": "2-s2.0-105056993938",
+    "dc:title": "SimpleMem: Efficient Lifelong Memory for LLM Agents",
+    "dc:creator": "Liu J.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105052568465",
+    "eid": "2-s2.0-105052568465",
+    "dc:title": "StructMem: Structured Memory for Long-Horizon Behavior in LLMs",
+    "dc:creator": "Xu B.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.18653/v1/2026.acl-short.12",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105056381813",
+    "eid": "2-s2.0-105056381813",
+    "dc:title": "MALICE: Memory-aware Loop Invariants Generation on Symbolic Execution Traces",
+    "dc:creator": "Chen T.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   }
+  ]
+ }
+}

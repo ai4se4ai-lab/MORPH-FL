@@ -1,0 +1,591 @@
+{
+  "run_id": "e6-full__e6_controls__20261208-085158",
+  "tag": "e6-full",
+  "name": "e6_controls",
+  "smoke": false,
+  "spec_path": "/home/majid/Documents/PROJECTS/MORPH-FL/hpc/experiments/e6_controls.json",
+  "spec": {
+    "_doc": "E6 controls: BM25 and graph rankings on confirm250 (LLM-free, deterministic, so one seed; CPU only). Pre-registered as descriptive controls (PREREGISTRATION.md section 3). Submit only after the pre-registration deposit.",
+    "name": "e6_controls",
+    "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed {{seed}} --shard {{shard}} --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT",
+    "matrix": {
+      "seed": [
+        1
+      ],
+      "shard": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "resources": {
+      "cpus": 4,
+      "mem": "16G",
+      "gpus": 0,
+      "time": "02:00:00"
+    },
+    "array_parallel": 25,
+    "smoke": {
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed {{seed}} --shard {{shard}} --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT --smoke 1",
+      "matrix": {
+        "seed": [
+          1
+        ],
+        "shard": [
+          0
+        ]
+      },
+      "max_tasks": 1,
+      "time": "00:20:00"
+    }
+  },
+  "effective": {
+    "_doc": "E6 controls: BM25 and graph rankings on confirm250 (LLM-free, deterministic, so one seed; CPU only). Pre-registered as descriptive controls (PREREGISTRATION.md section 3). Submit only after the pre-registration deposit.",
+    "name": "e6_controls",
+    "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed {{seed}} --shard {{shard}} --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT",
+    "matrix": {
+      "seed": [
+        1
+      ],
+      "shard": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "resources": {
+      "cpus": 4,
+      "mem": "16G",
+      "gpus": 0,
+      "time": "02:00:00"
+    },
+    "array_parallel": 25,
+    "smoke": {
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed {{seed}} --shard {{shard}} --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT --smoke 1",
+      "matrix": {
+        "seed": [
+          1
+        ],
+        "shard": [
+          0
+        ]
+      },
+      "max_tasks": 1,
+      "time": "00:20:00"
+    }
+  },
+  "git": {
+    "sha": "153a96f159d04be3403f1f15fea5ec589ac974a0",
+    "dirty": true,
+    "branch": "jss-revision-r1"
+  },
+  "created_utc": "2026-12-08T15:51:58Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "seed": 1,
+        "shard": 0
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 0 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "seed": 1,
+        "shard": 1
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 1 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 2,
+      "vars": {
+        "seed": 1,
+        "shard": 2
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 2 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 3,
+      "vars": {
+        "seed": 1,
+        "shard": 3
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 3 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 4,
+      "vars": {
+        "seed": 1,
+        "shard": 4
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 4 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 5,
+      "vars": {
+        "seed": 1,
+        "shard": 5
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 5 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 6,
+      "vars": {
+        "seed": 1,
+        "shard": 6
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 6 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 7,
+      "vars": {
+        "seed": 1,
+        "shard": 7
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 7 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 8,
+      "vars": {
+        "seed": 1,
+        "shard": 8
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 8 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 9,
+      "vars": {
+        "seed": 1,
+        "shard": 9
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 9 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 10,
+      "vars": {
+        "seed": 1,
+        "shard": 10
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 10 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 11,
+      "vars": {
+        "seed": 1,
+        "shard": 11
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 11 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 12,
+      "vars": {
+        "seed": 1,
+        "shard": 12
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 12 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 13,
+      "vars": {
+        "seed": 1,
+        "shard": 13
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 13 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 14,
+      "vars": {
+        "seed": 1,
+        "shard": 14
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 14 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 15,
+      "vars": {
+        "seed": 1,
+        "shard": 15
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 15 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 16,
+      "vars": {
+        "seed": 1,
+        "shard": 16
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 16 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 17,
+      "vars": {
+        "seed": 1,
+        "shard": 17
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 17 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 18,
+      "vars": {
+        "seed": 1,
+        "shard": 18
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 18 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 19,
+      "vars": {
+        "seed": 1,
+        "shard": 19
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 19 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 20,
+      "vars": {
+        "seed": 1,
+        "shard": 20
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 20 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 21,
+      "vars": {
+        "seed": 1,
+        "shard": 21
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 21 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 22,
+      "vars": {
+        "seed": 1,
+        "shard": 22
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 22 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 23,
+      "vars": {
+        "seed": 1,
+        "shard": 23
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 23 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 24,
+      "vars": {
+        "seed": 1,
+        "shard": 24
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 24 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 25,
+      "vars": {
+        "seed": 1,
+        "shard": 25
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 25 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 26,
+      "vars": {
+        "seed": 1,
+        "shard": 26
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 26 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 27,
+      "vars": {
+        "seed": 1,
+        "shard": 27
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 27 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 28,
+      "vars": {
+        "seed": 1,
+        "shard": 28
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 28 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 29,
+      "vars": {
+        "seed": 1,
+        "shard": 29
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 29 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 30,
+      "vars": {
+        "seed": 1,
+        "shard": 30
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 30 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 31,
+      "vars": {
+        "seed": 1,
+        "shard": 31
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 31 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 32,
+      "vars": {
+        "seed": 1,
+        "shard": 32
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 32 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 33,
+      "vars": {
+        "seed": 1,
+        "shard": 33
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 33 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 34,
+      "vars": {
+        "seed": 1,
+        "shard": 34
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 34 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 35,
+      "vars": {
+        "seed": 1,
+        "shard": 35
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 35 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 36,
+      "vars": {
+        "seed": 1,
+        "shard": 36
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 36 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 37,
+      "vars": {
+        "seed": 1,
+        "shard": 37
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 37 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 38,
+      "vars": {
+        "seed": 1,
+        "shard": 38
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 38 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 39,
+      "vars": {
+        "seed": 1,
+        "shard": 39
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 39 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 40,
+      "vars": {
+        "seed": 1,
+        "shard": 40
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 40 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 41,
+      "vars": {
+        "seed": 1,
+        "shard": 41
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 41 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 42,
+      "vars": {
+        "seed": 1,
+        "shard": 42
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 42 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 43,
+      "vars": {
+        "seed": 1,
+        "shard": 43
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 43 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 44,
+      "vars": {
+        "seed": 1,
+        "shard": 44
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 44 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 45,
+      "vars": {
+        "seed": 1,
+        "shard": 45
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 45 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 46,
+      "vars": {
+        "seed": 1,
+        "shard": 46
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 46 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 47,
+      "vars": {
+        "seed": 1,
+        "shard": 47
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 47 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 48,
+      "vars": {
+        "seed": 1,
+        "shard": 48
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 48 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    },
+    {
+      "id": 49,
+      "vars": {
+        "seed": 1,
+        "shard": 49
+      },
+      "command": "PYTHONPATH=$PO_CODE/src:$PO_CODE python -m experiments.revision.run --experiment controls --subjects confirm250 --model none --seed 1 --shard 49 --shards 50 --data $PO_DATA/confirm250 --models $PO_DATA/models --out $PO_OUT"
+    }
+  ]
+}

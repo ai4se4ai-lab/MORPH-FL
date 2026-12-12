@@ -1,0 +1,346 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "413",
+  "opensearch:startIndex": "150",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(agent OR agents OR agentic) AND TITLE-ABS-KEY(memory OR \"context\" OR state) AND TITLE-ABS-KEY(hypothes* OR conjecture* OR epistemic OR \"belief state\" OR provenance) AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "150"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=150&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=125&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "next",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=175&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=388&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105024135742",
+    "eid": "2-s2.0-105024135742",
+    "dc:title": "VizGenie: Toward Self-Refining, Domain-Aware Workflows for Next-Generation Scientific Visualization",
+    "dc:creator": "Biswas A.",
+    "prism:publicationName": "IEEE Transactions on Visualization and Computer Graphics",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/TVCG.2025.3634655",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105054576001",
+    "eid": "2-s2.0-105054576001",
+    "dc:title": "VISTA: Verified Belief-Centric LLM Agents for Safe Network Management",
+    "dc:creator": "Dai Y.",
+    "prism:publicationName": "IEEE Transactions on Network and Service Management",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/TNSM.2026.3745152",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105037838711",
+    "eid": "2-s2.0-105037838711",
+    "dc:title": "Industrial Fault Diagnosis via Adversarial Collaboration Among Large Language Models",
+    "dc:creator": "Li Z.",
+    "prism:publicationName": "Proceedings of the 2026 Elcon Conference of Young Researchers in Power Energy and Industry Applications Elcon Peia 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ElCon-PEIA69858.2026.11451835",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105040198151",
+    "eid": "2-s2.0-105040198151",
+    "dc:title": "PhishLumos: From a Single URL to Campaign-Level Phishing Mitigation",
+    "dc:creator": "Chiba D.",
+    "prism:publicationName": "IEEE Access",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ACCESS.2026.3696597",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105034839572",
+    "eid": "2-s2.0-105034839572",
+    "dc:title": "ARTEM: Enhancing Large Language Model Agents with Spatial-Temporal Episodic Memory",
+    "dc:creator": "Tan C.H.M.",
+    "prism:publicationName": "Proceedings of the Aaai Conference on Artificial Intelligence",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1609/aaai.v40i30.39773",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105052609630",
+    "eid": "2-s2.0-105052609630",
+    "dc:title": "PyVRP+: LLM-Driven Metacognitive Heuristic Evolution for Hybrid Genetic Search in Vehicle Routing Problems",
+    "dc:creator": "Malik M.",
+    "prism:publicationName": "Proceedings of the International Joint Conference on Autonomous Agents and Multiagent Systems Aamas",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.65109/ISFV2587",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105037313579",
+    "eid": "2-s2.0-105037313579",
+    "dc:title": "GraphRCA-Chorus: Choreographed Multi-Agent Graph Transformers for Root Cause Analysis in Microservices",
+    "dc:creator": "Fu J.",
+    "prism:publicationName": "Proceedings of 2026 International Conference on Embedded Systems Mobile Communication and Computing Emc2 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/EMC68537.2026.11441735",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105058219344",
+    "eid": "2-s2.0-105058219344",
+    "dc:title": "A Multi-Agent Framework for Automated Vulnerability Detection",
+    "dc:creator": "Alalawi M.",
+    "prism:publicationName": "2026 International Conference on Cybersecurity and AI Based Systems Cyber AI 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/Cyber-AI70573.2026.11755192",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105042111531",
+    "eid": "2-s2.0-105042111531",
+    "dc:title": "Agentic AI as a Cybersecurity Attack Surface: Threats, Exploits, and Defenses in Runtime Supply Chains",
+    "dc:creator": "Jiang X.",
+    "prism:publicationName": "2026 IEEE Conference on Artificial Intelligence Cai 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/CAI68641.2026.11536564",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105040803369",
+    "eid": "2-s2.0-105040803369",
+    "dc:title": "A Model Context Protocol Server for Quantum Execution in Hybrid Quantum-HPC Environments",
+    "dc:creator": "Shiraishi M.",
+    "prism:publicationName": "Proceedings 2026 International Conference on Quantum Communications Networking and Computing Qcnc 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/QCNC69040.2026.00145",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105058205181",
+    "eid": "2-s2.0-105058205181",
+    "dc:title": "Workflow Cards: Structured Summaries of Workflow Executions Using Provenance Data",
+    "dc:creator": "Marchioro N.G.",
+    "prism:publicationName": "Proceedings 2026 IEEE International Conference on Escience Escience 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/eScience70237.2026.00039",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105049050694",
+    "eid": "2-s2.0-105049050694",
+    "dc:title": "Epistemic-Pedagogical Retrieval-Augmented Generation as a Service for Educational Multi-Agent Systems",
+    "dc:creator": "Matilla-Molina A.",
+    "prism:publicationName": "Proceedings of the IEEE International Conference on Big Data Computing Service and Applications Bigdataservice",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/BigDataService70481.2026.00020",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047428409",
+    "eid": "2-s2.0-105047428409",
+    "dc:title": "From Trace to Line: An Empirical Study of What Drives LLM-Based OSS Vulnerability Localization",
+    "dc:creator": "Xi H.",
+    "prism:publicationName": "IEEE Access",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ACCESS.2026.3721377",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105034851510",
+    "eid": "2-s2.0-105034851510",
+    "dc:title": "Knowledge Boundary Discovery for Large Language Models",
+    "dc:creator": "Wang Z.",
+    "prism:publicationName": "Proceedings of the Aaai Conference on Artificial Intelligence",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1609/aaai.v40i40.40670",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055843426",
+    "eid": "2-s2.0-105055843426",
+    "dc:title": "Read-First and Role-Gated Context Federation for Multi-Agent LLM Systems: A Controlled Multi-Model Comparison with Point-to-Point Messaging",
+    "dc:creator": "Valdivia-Segovia R.",
+    "prism:publicationName": "International Journal of Advanced Computer Science and Applications",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.14569/IJACSA.2026.0171094",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105039665209",
+    "eid": "2-s2.0-105039665209",
+    "dc:title": "VGHTCoder: Multi-agent Code Generation with\u00a0Hypothesis Testing and\u00a0Verification Guidance",
+    "dc:creator": "Yin B.",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1007/978-981-95-7078-2_50",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105048778892",
+    "eid": "2-s2.0-105048778892",
+    "dc:title": "HazardReasoner: Evidence-Grounded Large Language Model Reasoning for Natural-Disaster Inference",
+    "dc:creator": "Zhang Y.",
+    "prism:publicationName": "2026 11th International Conference on Electronic Technology and Information Science Icetis 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ICETIS70504.2026.11633385",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105049169128",
+    "eid": "2-s2.0-105049169128",
+    "dc:title": "Context-RCA: A Context-Controlled Multi-Agent Framework for Root Cause Analysis in Microservice Systems",
+    "dc:creator": "Kang J.",
+    "prism:publicationName": "Proceedings 2026 IEEE International Conference on Joint Cloud Computing Jcc 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/JCC72984.2026.00052",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105048082616",
+    "eid": "2-s2.0-105048082616",
+    "dc:title": "THAITI Verifiable Synthesis of Wazuh and Suricata Rules for Proactive Threat Hunting",
+    "dc:creator": "Kotenko I.",
+    "prism:publicationName": "International Conference of Young Specialists on Micro Nanotechnologies and Electron Devices Edm",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/EDM69524.2026.11631947",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047280017",
+    "eid": "2-s2.0-105047280017",
+    "dc:title": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies",
+    "dc:creator": "Tripathi M.M.",
+    "prism:publicationName": "2026 IEEE Acis 24th International Conference on Software Engineering Research Management and Applications SERA 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/SERA69989.2026.11618608",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105040703078",
+    "eid": "2-s2.0-105040703078",
+    "dc:title": "Theory-Informed vs. Example-Driven Prompting for\u00a0LLM-Based Qualitative Data Coding in\u00a0Educational Research",
+    "dc:creator": "Chen G.",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1007/978-981-95-7141-3_21",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046391084",
+    "eid": "2-s2.0-105046391084",
+    "dc:title": "VeriTrail-RCA: Evidence-Verified Root Cause Localization for Microservice Backends",
+    "dc:creator": "Hu R.",
+    "prism:publicationName": "2026 6th International Conference on Machine Learning and Intelligent Systems Engineering Mlise 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/MLISE70044.2026.11607533",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053640965",
+    "eid": "2-s2.0-105053640965",
+    "dc:title": "Unleashing Multimodal Large Language Models for\u00a0Training-Free HOI Detection in\u00a0the\u00a0Wild",
+    "dc:creator": "Lei T.",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1007/978-3-032-37461-5_32",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055058622",
+    "eid": "2-s2.0-105055058622",
+    "dc:title": "A Cognitive Architecture for LLM-Based Automated Program Repair",
+    "dc:creator": "Amarasinghe C.",
+    "prism:publicationName": "2026 the 7th World Symposium on Artificial Intelligence Wsai 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/WSAI70435.2026.11708641",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105043031913",
+    "eid": "2-s2.0-105043031913",
+    "dc:title": "ADRAG: Avionics Diagnostic Retrieval-Augmented Generation by Fusing Hierarchical Semantic Trees and Knowledge Graphs",
+    "dc:creator": "An J.",
+    "prism:publicationName": "IEEE Transactions on Reliability",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/TR.2026.3704165",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   }
+  ]
+ }
+}

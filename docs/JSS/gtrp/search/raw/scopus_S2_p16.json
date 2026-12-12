@@ -1,0 +1,192 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "413",
+  "opensearch:startIndex": "400",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(agent OR agents OR agentic) AND TITLE-ABS-KEY(memory OR \"context\" OR state) AND TITLE-ABS-KEY(hypothes* OR conjecture* OR epistemic OR \"belief state\" OR provenance) AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "400"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=400&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=375&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=388&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85200228524",
+    "eid": "2-s2.0-85200228524",
+    "dc:title": "How to\u00a0Teach Programming in\u00a0the\u00a0AI Era? Using LLMs as\u00a0a\u00a0Teachable Agent for\u00a0Debugging",
+    "dc:creator": "Ma Q.",
+    "prism:publicationName": "Lecture Notes in Computer Science Including Subseries Lecture Notes in Artificial Intelligence and Lecture Notes in Bioinformatics",
+    "prism:coverDate": "2024-01-01",
+    "prism:doi": "10.1007/978-3-031-64302-6_19",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85218800238",
+    "eid": "2-s2.0-85218800238",
+    "dc:title": "Measuring LLM Self-consistency: Unknown Unknowns in Knowing Machines",
+    "dc:creator": "Jacomy M.",
+    "prism:publicationName": "Sociologica",
+    "prism:coverDate": "2024-01-01",
+    "prism:doi": "10.6092/issn.1971-8853/19488",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105000527453",
+    "eid": "2-s2.0-105000527453",
+    "dc:title": "RECURSIVE INTROSPECTION: Teaching Language Model Agents How to Self-Improve",
+    "dc:creator": "Qu Y.",
+    "prism:publicationName": "Advances in Neural Information Processing Systems",
+    "prism:coverDate": "2024-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85214490395",
+    "eid": "2-s2.0-85214490395",
+    "dc:title": "QuBE: Question-based Belief Enhancement for Agentic LLM Reasoning",
+    "dc:creator": "Kim M.",
+    "prism:publicationName": "Emnlp 2024 2024 Conference on Empirical Methods in Natural Language Processing Proceedings of the Conference",
+    "prism:coverDate": "2024-01-01",
+    "prism:doi": "10.18653/v1/2024.emnlp-main.1193",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85186332460",
+    "eid": "2-s2.0-85186332460",
+    "dc:title": "Pragmatic Instruction Following and Goal Assistance via Cooperative Language-Guided Inverse Planning",
+    "dc:creator": "Zhi-Xuan T.",
+    "prism:publicationName": "Proceedings of the International Joint Conference on Autonomous Agents and Multiagent Systems Aamas",
+    "prism:coverDate": "2024-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85186842849",
+    "eid": "2-s2.0-85186842849",
+    "dc:title": "What\u2019s in a Name? Experimental Evidence of Gender Bias in Recommendation Letters Generated by ChatGPT",
+    "dc:creator": "Kaplan D.M.",
+    "prism:publicationName": "Journal of Medical Internet Research",
+    "prism:coverDate": "2024-01-01",
+    "prism:doi": "10.2196/51837",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85217817454",
+    "eid": "2-s2.0-85217817454",
+    "dc:title": "Unsupervised End-to-End Task-Oriented Dialogue with LLMs: The Power of the Noisy Channel",
+    "dc:creator": "King B.",
+    "prism:publicationName": "Emnlp 2024 2024 Conference on Empirical Methods in Natural Language Processing Proceedings of the Conference",
+    "prism:coverDate": "2024-01-01",
+    "prism:doi": "10.18653/v1/2024.emnlp-main.473",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85190067443",
+    "eid": "2-s2.0-85190067443",
+    "dc:title": "Artificial cognition vs. artificial intelligence for next-generation autonomous robotic agents",
+    "dc:creator": "Sandini G.",
+    "prism:publicationName": "Frontiers in Computational Neuroscience",
+    "prism:coverDate": "2024-01-01",
+    "prism:doi": "10.3389/fncom.2024.1349408",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85175830292",
+    "eid": "2-s2.0-85175830292",
+    "dc:title": "Transferring Procedural Knowledge Across Commonsense Tasks",
+    "dc:creator": "Jiang Y.",
+    "prism:publicationName": "Frontiers in Artificial Intelligence and Applications",
+    "prism:coverDate": "2023-09-28",
+    "prism:doi": "10.3233/FAIA230391",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85177851758",
+    "eid": "2-s2.0-85177851758",
+    "dc:title": "Theory of Mind for Multi-Agent Collaboration via Large Language Models",
+    "dc:creator": "Li H.",
+    "prism:publicationName": "Emnlp 2023 2023 Conference on Empirical Methods in Natural Language Processing Proceedings",
+    "prism:coverDate": "2023-01-01",
+    "prism:doi": "10.18653/v1/2023.emnlp-main.13",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85156271959",
+    "eid": "2-s2.0-85156271959",
+    "dc:title": "The Metaverse and Conversational AI as a Threat Vector for Targeted Influence",
+    "dc:creator": "Rosenberg L.",
+    "prism:publicationName": "2023 IEEE 13th Annual Computing and Communication Workshop and Conference Ccwc 2023",
+    "prism:coverDate": "2023-01-01",
+    "prism:doi": "10.1109/CCWC57344.2023.10099167",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85204596703",
+    "eid": "2-s2.0-85204596703",
+    "dc:title": "Drivers of Trust in Generative AI-powered Voice Assistants: The Role of References",
+    "dc:creator": "Widjaya M.A.",
+    "prism:publicationName": "36th Annual British Hci Conference",
+    "prism:coverDate": "2023-01-01",
+    "prism:doi": "10.14236/ewic/BCSHCI2023.13",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85163380174",
+    "eid": "2-s2.0-85163380174",
+    "dc:title": "16th International Conference on Artificial General Intelligence, AGI 2023",
+    "prism:publicationName": "Lecture Notes in Computer Science Including Subseries Lecture Notes in Artificial Intelligence and Lecture Notes in Bioinformatics",
+    "prism:coverDate": "2023-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   }
+  ]
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "autofl2024": [
+  0,
+  "",
+  "",
+  "DOI(\"10.1145/3660771\")"
+ ],
+ "soapfl2025": [
+  1,
+  "2-s2.0-105003141257",
+  "SoapFL: A Standard Operating Procedure for LLM-Based Method-",
+  "DOI(\"10.1109/TSE.2025.3543187\")"
+ ],
+ "agentless2025": [
+  0,
+  "",
+  "",
+  "DOI(\"10.1145/3715754\")"
+ ],
+ "rgfl2026": [
+  0,
+  "",
+  "",
+  "TITLE(\"RGFL  Reasoning Guided Fault Localization f"
+ ],
+ "locagent2025": [
+  0,
+  "",
+  "",
+  "DOI(\"10.18653/v1/2025.acl-long.426\")"
+ ],
+ "arise2026": [
+  0,
+  "",
+  "",
+  "TITLE(\"ARISE  A Repository-Level Graph Representat"
+ ],
+ "orcaloca2025": [
+  1,
+  "2-s2.0-105023585117",
+  "OrcaLoca: An LLM Agent Framework for Software Issue Localiza",
+  "TITLE(\"OrcaLoca  An LLM Agent Framework for Softwa"
+ ],
+ "memfl2025": [
+  0,
+  "",
+  "",
+  "TITLE(\"Improving LLM-Based Fault Localization with"
+ ],
+ "repomem2026": [
+  0,
+  "",
+  "",
+  "TITLE(\"Improving Code Localization with Repository"
+ ],
+ "adarepair2026": [
+  0,
+  "",
+  "",
+  "TITLE(\"AdaRepair-Mem  Adaptive Experience Orchestr"
+ ],
+ "autosd2023": [
+  1,
+  "2-s2.0-85212585738",
+  "Explainable automated debugging via large language model-dri",
+  "DOI(\"10.1007/s10664-024-10594-x\")"
+ ],
+ "repairagent2025": [
+  1,
+  "2-s2.0-105010337757",
+  "RepairAgent: An Autonomous, LLM-Based Agent for Program Repa",
+  "DOI(\"10.1109/ICSE55347.2025.00157\")"
+ ],
+ "memgpt2024": [
+  0,
+  "",
+  "",
+  "TITLE(\"MemGPT  Towards LLMs as Operating Systems\")"
+ ],
+ "generativeagents2023": [
+  1,
+  "2-s2.0-85175682854",
+  "Generative Agents: Interactive Simulacra of Human Behavior",
+  "DOI(\"10.1145/3586183.3606763\")"
+ ],
+ "amem2025": [
+  1,
+  "2-s2.0-105048521581",
+  "A-Mem: Agentic Memory for LLM Agents",
+  "TITLE(\"A-Mem  Agentic Memory for LLM Agents\")"
+ ],
+ "hipporag2024": [
+  1,
+  "2-s2.0-105000520456",
+  "HippoRAG: Neurobiologically Inspired Long-Term Memory for La",
+  "TITLE(\"HippoRAG  Neurobiologically Inspired Long-T"
+ ],
+ "reflexion2023": [
+  0,
+  "",
+  "",
+  "DOI(\"10.52202/075280-0377\")"
+ ],
+ "sweagent2024": [
+  0,
+  "",
+  "",
+  "DOI(\"10.52202/079017-1601\")"
+ ],
+ "complexitytrap2025": [
+  0,
+  "",
+  "",
+  "TITLE(\"The Complexity Trap  Simple Observation Mas"
+ ],
+ "hiagent2025": [
+  1,
+  "2-s2.0-105021063448",
+  "HiAgent: Hierarchical Working Memory Management for Solving ",
+  "DOI(\"10.18653/v1/2025.acl-long.1575\")"
+ ],
+ "llmlingua2023": [
+  1,
+  "2-s2.0-85174781496",
+  "LLMLingua: Compressing Prompts for Accelerated Inference of ",
+  "DOI(\"10.18653/v1/2023.emnlp-main.825\")"
+ ],
+ "acon2026": [
+  1,
+  "2-s2.0-105056882026",
+  "ACON: Optimizing Context Compression for Long-horizon LLM Ag",
+  "TITLE(\"ACON  Optimizing Context Compression for Lo"
+ ],
+ "ledger2026": [
+  0,
+  "",
+  "",
+  "TITLE(\"Turning Interaction History into Execution "
+ ],
+ "forgetting2026": [
+  0,
+  "",
+  "",
+  "TITLE(\"Scaling Discovery Requires Forgetting\")"
+ ],
+ "flexfl2025": [
+  1,
+  "2-s2.0-105000368545",
+  "FlexFL: Flexible and Effective Fault Localization With Open-",
+  "DOI(\"10.1109/TSE.2025.3553363\")"
+ ],
+ "cosil2025": [
+  1,
+  "2-s2.0-105034694722",
+  "Issue Localization via LLM-Driven Iterative Code Graph Searc",
+  "DOI(\"10.1109/ASE63991.2025.00249\")"
+ ],
+ "llm4fl2024": [
+  0,
+  "",
+  "",
+  "TITLE(\"A Multi-Agent Approach to Fault Localizatio"
+ ],
+ "memorybank2024": [
+  1,
+  "2-s2.0-85189642631",
+  "MemoryBank: Enhancing Large Language Models with Long-Term M",
+  "DOI(\"10.1609/aaai.v38i17.29946\")"
+ ],
+ "autocoderover2024": [
+  1,
+  "2-s2.0-85203182652",
+  "AutoCodeRover: Autonomous Program Improvement",
+  "DOI(\"10.1145/3650212.3680384\")"
+ ],
+ "masai2024": [
+  0,
+  "",
+  "",
+  "TITLE(\"MASAI  Modular Architecture for Software-En"
+ ]
+}

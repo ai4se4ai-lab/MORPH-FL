@@ -1,0 +1,346 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "413",
+  "opensearch:startIndex": "100",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(agent OR agents OR agentic) AND TITLE-ABS-KEY(memory OR \"context\" OR state) AND TITLE-ABS-KEY(hypothes* OR conjecture* OR epistemic OR \"belief state\" OR provenance) AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "100"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=100&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=75&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "next",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=125&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=388&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105043396965",
+    "eid": "2-s2.0-105043396965",
+    "dc:title": "GradeAgentOps: A Verification-First Framework for Evidence-Anchored LLM Exam Grading",
+    "dc:creator": "Anghel C.",
+    "prism:publicationName": "AI Switzerland",
+    "prism:coverDate": "2026-06-01",
+    "prism:doi": "10.3390/ai7060198",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041267231",
+    "eid": "2-s2.0-105041267231",
+    "dc:title": "Coauthorship integrity: Reconceptualising assessment validity for the age of generative artificial intelligence",
+    "dc:creator": "Ebrahimzadeh M.",
+    "prism:publicationName": "Computers and Education Artificial Intelligence",
+    "prism:coverDate": "2026-06-01",
+    "prism:doi": "10.1016/j.caeai.2026.100609",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105040962249",
+    "eid": "2-s2.0-105040962249",
+    "dc:title": "AI companions and adolescent social relationships:\u00a0Benefits, risks, and bidirectional influences",
+    "dc:creator": "Sun X.",
+    "prism:publicationName": "Child Development Perspectives",
+    "prism:coverDate": "2026-06-01",
+    "prism:doi": "10.1093/cdpers/aadaf009",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105042281620",
+    "eid": "2-s2.0-105042281620",
+    "dc:title": "Synthesis-GPT: An Intelligent Assistant for Solid-State Electrolyte Synthesis",
+    "dc:creator": "Li B.",
+    "prism:publicationName": "Small Structures",
+    "prism:coverDate": "2026-06-01",
+    "prism:doi": "10.1002/sstr.70448",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105038030318",
+    "eid": "2-s2.0-105038030318",
+    "dc:title": "Human-AI Interaction, Moral Responsibility and Epistemic Credit",
+    "dc:creator": "Largo J.",
+    "prism:publicationName": "Philosophy and Technology",
+    "prism:coverDate": "2026-06-01",
+    "prism:doi": "10.1007/s13347-026-01104-6",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105052451016",
+    "eid": "2-s2.0-105052451016",
+    "dc:title": "Multi-Level Knowledge Graph for Formal Mathematics",
+    "dc:creator": "Ataeva O.M.",
+    "prism:publicationName": "Lobachevskii Journal of Mathematics",
+    "prism:coverDate": "2026-06-01",
+    "prism:doi": "10.1134/S1995080226618990",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105042405210",
+    "eid": "2-s2.0-105042405210",
+    "dc:title": "BIOGEN: evidence-grounded multi-agent reasoning framework for transcriptomic interpretation in antimicrobial resistance",
+    "dc:creator": "Hossain E.",
+    "prism:publicationName": "Frontiers in Bioinformatics",
+    "prism:coverDate": "2026-05-29",
+    "prism:doi": "10.3389/fbinf.2026.1846404",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041951712",
+    "eid": "2-s2.0-105041951712",
+    "dc:title": "A Prompt-Aware Structuring Framework for Reliable Reuse of AI-Generated Content in the Agentic Web",
+    "dc:creator": "Egami S.",
+    "prism:publicationName": "Www Companion 2026 Companion Proceedings of the ACM Web Conference 2026",
+    "prism:coverDate": "2026-05-28",
+    "prism:doi": "10.1145/3774905.3795092",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041932181",
+    "eid": "2-s2.0-105041932181",
+    "dc:title": "AID: Hypothesis-Grounded Probing for Conversational Recommendation",
+    "dc:creator": "Dhar R.",
+    "prism:publicationName": "Www Companion 2026 Companion Proceedings of the ACM Web Conference 2026",
+    "prism:coverDate": "2026-05-28",
+    "prism:doi": "10.1145/3774905.3795726",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046357522",
+    "eid": "2-s2.0-105046357522",
+    "dc:title": "Improving Coherence and Persistence in Agentic AI for System Optimization",
+    "dc:creator": "Karimi P.",
+    "prism:publicationName": "Proceedings of the ACM Conference on AI and Agentic Systems Cais 2026",
+    "prism:coverDate": "2026-05-26",
+    "prism:doi": "10.1145/3786335.3813138",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046367346",
+    "eid": "2-s2.0-105046367346",
+    "dc:title": "ClinicBot: A Guideline-Grounded Clinical Chatbot with Prioritized Evidence RAG and Verifiable Citations",
+    "dc:creator": "Nananukul N.",
+    "prism:publicationName": "Proceedings of the ACM Conference on AI and Agentic Systems Cais 2026",
+    "prism:coverDate": "2026-05-26",
+    "prism:doi": "10.1145/3786335.3813224",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047169931",
+    "eid": "2-s2.0-105047169931",
+    "dc:title": "Gathering wood for a brighter flame: How group altruism promotes conspicuous altruism",
+    "dc:creator": "Wang T.",
+    "prism:publicationName": "Acta Psychologica Sinica",
+    "prism:coverDate": "2026-05-25",
+    "prism:doi": "10.3724/SP.J.1041.2026.0976",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041460847",
+    "eid": "2-s2.0-105041460847",
+    "dc:title": "Socio-Normative Trustworthiness of LLM Agents: Evaluating Autonomy Support and Representational Fairness Across Languages and Identities",
+    "dc:creator": "Haez S.G.",
+    "prism:publicationName": "Aamas 2026 Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems",
+    "prism:coverDate": "2026-05-24",
+    "prism:doi": "10.65109/LCHB2977",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041379527",
+    "eid": "2-s2.0-105041379527",
+    "dc:title": "PyVRP+: LLM-Driven Metacognitive Heuristic Evolution for Hybrid Genetic Search in Vehicle Routing Problems",
+    "dc:creator": "Malik M.",
+    "prism:publicationName": "Aamas 2026 Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems",
+    "prism:coverDate": "2026-05-24",
+    "prism:doi": "10.65109/ISFV2587",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041370739",
+    "eid": "2-s2.0-105041370739",
+    "dc:title": "IntentGuard: Securing MCP-Enabled LLM Agents via Post-Decision Semantic Plan Verification",
+    "dc:creator": "Cheng H.",
+    "prism:publicationName": "Aamas 2026 Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems",
+    "prism:coverDate": "2026-05-24",
+    "prism:doi": "10.65109/PJGH6650",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105042652034",
+    "eid": "2-s2.0-105042652034",
+    "dc:title": "\"It Would Take Too Much to Explain\": Task-Contingent AI Use in Design Education",
+    "dc:creator": "Dines N.",
+    "prism:publicationName": "Educhi 2026 Proceedings of the 8th Educhi Symposium on Hci Education",
+    "prism:coverDate": "2026-05-20",
+    "prism:doi": "10.1145/3803869.3803887",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105043259250",
+    "eid": "2-s2.0-105043259250",
+    "dc:title": "Building MCP-native hierarchical AI scientist ecosystems: a perspective on scaling multi-agent scientific discovery",
+    "dc:creator": "Yue L.",
+    "prism:publicationName": "Frontiers in Artificial Intelligence",
+    "prism:coverDate": "2026-05-13",
+    "prism:doi": "10.3389/frai.2026.1820375",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105037377891",
+    "eid": "2-s2.0-105037377891",
+    "dc:title": "LLMs, RAG systems, and agents in crystalline materials discovery and characterization: A systematic review",
+    "dc:creator": "Agada J.O.",
+    "prism:publicationName": "MRS Bulletin",
+    "prism:coverDate": "2026-05-01",
+    "prism:doi": "10.1557/s43577-026-01057-3",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105040064902",
+    "eid": "2-s2.0-105040064902",
+    "dc:title": "SEMA: Self-Evolving Multi-Agent Auditing for Smart Contracts \u2020",
+    "dc:creator": "Ding Y.",
+    "prism:publicationName": "Electronics Switzerland",
+    "prism:coverDate": "2026-05-01",
+    "prism:doi": "10.3390/electronics15102187",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105036246511",
+    "eid": "2-s2.0-105036246511",
+    "dc:title": "Masgent: an AI-assisted materials simulation agent",
+    "dc:creator": "Liu G.",
+    "prism:publicationName": "Digital Discovery",
+    "prism:coverDate": "2026-05-01",
+    "prism:doi": "10.1039/d6dd00043f",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105031135111",
+    "eid": "2-s2.0-105031135111",
+    "dc:title": "Agentic AI and the rise of in silico team science in biomedical research",
+    "dc:creator": "Li B.",
+    "prism:publicationName": "Nature Biotechnology",
+    "prism:coverDate": "2026-05-01",
+    "prism:doi": "10.1038/s41587-026-03035-1",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105035119189",
+    "eid": "2-s2.0-105035119189",
+    "dc:title": "Trust behavior in AI emerges from distrust in humans: A machine learning study on decision-making guidance",
+    "dc:creator": "Galindez-Acosta J.S.",
+    "prism:publicationName": "Computers in Human Behavior Reports",
+    "prism:coverDate": "2026-05-01",
+    "prism:doi": "10.1016/j.chbr.2026.101024",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105040193224",
+    "eid": "2-s2.0-105040193224",
+    "dc:title": "The Trustworthy Model Context Protocol (MCP) Registry: An Architectural Blueprint for Cryptographic Provenance and Runtime Integrity",
+    "dc:creator": "Mas L.",
+    "prism:publicationName": "Future Internet",
+    "prism:coverDate": "2026-05-01",
+    "prism:doi": "10.3390/fi18050243",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105040045706",
+    "eid": "2-s2.0-105040045706",
+    "dc:title": "Agentic AI for Price-Only 15 min SDAC Market Diagnostics in Central and Eastern Europe",
+    "dc:creator": "Ali \u0218.",
+    "prism:publicationName": "Applied System Innovation",
+    "prism:coverDate": "2026-05-01",
+    "prism:doi": "10.3390/asi9050093",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105038645742",
+    "eid": "2-s2.0-105038645742",
+    "dc:title": "Systems-Level Attack Surface of Edge Agent Deployments on IoT",
+    "dc:creator": "Zhan Z.",
+    "prism:publicationName": "Euromlsys 2026 Proceedings of the 2026 the 6th European Workshop on Machine Learning and Systems",
+    "prism:coverDate": "2026-04-28",
+    "prism:doi": "10.1145/3805621.3807636",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   }
+  ]
+ }
+}

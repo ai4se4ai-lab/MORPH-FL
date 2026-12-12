@@ -1,0 +1,316 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "819",
+  "opensearch:startIndex": "375",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(\"fault localization\" OR \"fault localisation\" OR \"bug localization\" OR debugging OR \"program repair\" OR \"issue resolution\" OR \"SWE-bench\") AND TITLE-ABS-KEY(\"context management\" OR \"memory management\" OR \"context window\" OR \"context reset\" OR \"context pruning\" OR \"context compression\" OR \"observation masking\" OR \"working memory\" OR \"agent memory\" OR forgetting OR summarization OR memory OR \"context\" OR state OR history) AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "375"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=375&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=350&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "next",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=400&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=794&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105042723696",
+    "eid": "2-s2.0-105042723696",
+    "dc:title": "Agentic Application in Power Grid Static Analysis: Automatic Code Generation and Error Correction",
+    "dc:creator": "Wang Q.",
+    "prism:publicationName": "2026 9th International Conference on Energy Electrical and Power Engineering Ceepe 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/CEEPE69795.2026.11552181",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057255495",
+    "eid": "2-s2.0-105057255495",
+    "dc:title": "Persistent Semantic Entities in Tool-Augmented LLM Systems",
+    "dc:creator": "Wang Z.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010851796",
+    "eid": "2-s2.0-105010851796",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105011082757",
+    "eid": "2-s2.0-105011082757",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010840344",
+    "eid": "2-s2.0-105010840344",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010839974",
+    "eid": "2-s2.0-105010839974",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010852162",
+    "eid": "2-s2.0-105010852162",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010837884",
+    "eid": "2-s2.0-105010837884",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010845762",
+    "eid": "2-s2.0-105010845762",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105011055910",
+    "eid": "2-s2.0-105011055910",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010837158",
+    "eid": "2-s2.0-105010837158",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010852783",
+    "eid": "2-s2.0-105010852783",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105011063466",
+    "eid": "2-s2.0-105011063466",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010844273",
+    "eid": "2-s2.0-105010844273",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010841871",
+    "eid": "2-s2.0-105010841871",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010851163",
+    "eid": "2-s2.0-105010851163",
+    "dc:title": "Workshops of the International Conference on Computational Science and Its Applications, ICCSA 2025",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105058572449",
+    "eid": "2-s2.0-105058572449",
+    "dc:title": "LEGO: An LLM Skill-Based Front-End Design Generation Platform",
+    "dc:creator": "Lou J.",
+    "prism:publicationName": "Iseda 2026 2026 International Symposium of Electronics Design Automation",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ISEDA70083.2026.11751523",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105054702246",
+    "eid": "2-s2.0-105054702246",
+    "dc:title": "Credo: Declarative Control of LLM Pipelines via Beliefs and Policies",
+    "dc:creator": "Lu D.",
+    "prism:publicationName": "Proceedings of the VLDB Endowment",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.14778/3827998.3828054",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057003071",
+    "eid": "2-s2.0-105057003071",
+    "dc:title": "FullStack-Agent: Enhancing Agentic Full-Stack Web Coding via Development-Oriented Testing and Repository Back-Translation",
+    "dc:creator": "Lu Z.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105054780711",
+    "eid": "2-s2.0-105054780711",
+    "dc:title": "DBCooker: A Database Kernel-Specialized Coding Agent Harness",
+    "dc:creator": "Zhou W.",
+    "prism:publicationName": "Proceedings of the VLDB Endowment",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.14778/3827998.3828136",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105058211983",
+    "eid": "2-s2.0-105058211983",
+    "dc:title": "Keeping the Agent Out of the Hot Loop: A Deterministic Control Plane for Self-Healing DFT Workflows Across HPC Centers",
+    "dc:creator": "Speckhard D.T.",
+    "prism:publicationName": "Proceedings 2026 IEEE International Conference on Escience Escience 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/eScience70237.2026.00149",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053654655",
+    "eid": "2-s2.0-105053654655",
+    "dc:title": "Benchmarking and Learning Real-World Customer Service Dialogue",
+    "dc:creator": "Gao T.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.18653/v1/2026.acl-long.439",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105048834907",
+    "eid": "2-s2.0-105048834907",
+    "dc:title": "A Domain-Agnostic Agentic Architecture for Structured Extraction of Engineering Knowledge",
+    "dc:creator": "Ikechukwu O.",
+    "prism:publicationName": "Applied Artificial Intelligence",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1080/08839514.2026.2712892",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105027046288",
+    "eid": "2-s2.0-105027046288",
+    "dc:title": "Analyzing Prominent LLMs: An Empirical Study of Performance and Complexity in Solving LeetCode Problems",
+    "dc:creator": "Guimaraes E.",
+    "prism:publicationName": "Proceedings of the 29th International Conference on Evaluation and Assessment in Software Engineering Ease 2025 Edition Ease 2025",
+    "prism:coverDate": "2025-12-24",
+    "prism:doi": "10.1145/3756681.3756983",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105026962178",
+    "eid": "2-s2.0-105026962178",
+    "dc:title": "Identifying Helpful Context for LLM-based Vulnerability Repair: A Preliminary Study",
+    "dc:creator": "Antal G.",
+    "prism:publicationName": "Proceedings of the 29th International Conference on Evaluation and Assessment in Software Engineering Ease 2025 Edition Ease 2025",
+    "prism:coverDate": "2025-12-24",
+    "prism:doi": "10.1145/3756681.3757078",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   }
+  ]
+ }
+}

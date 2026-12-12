@@ -1,0 +1,4728 @@
+{
+ "total_records": 430,
+ "total_searched": 7538887,
+ "articles": [
+  {
+   "doi": "10.1109/ICESC70182.2026.11687123",
+   "title": "EQ-Net+: A Deep Learning Framework for Emotion-Aware Personalized Empathetic Response Generation",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-6272-4",
+   "issn": "2996-5349",
+   "rank": 401,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088896083",
+      "id": 37088896083,
+      "full_name": "B VeeraSekharReddy",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089917165",
+      "id": 37089917165,
+      "full_name": "B. Priyanka",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/485762550404792",
+      "id": 485762550404792,
+      "full_name": "Mupparam Shailaja",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37090060983",
+      "id": 37090060983,
+      "full_name": "M. Mounika",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086683769",
+      "id": 37086683769,
+      "full_name": "B Lavanya",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of CSE (Artificial Intelligence & Machine Learning), B V Raju Institute of Technology, Narsapur, Telangana, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of ECE, Malla Reddy College Of Engineering for Women, Hyderabad, Telangana, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/669896437618995",
+      "id": 669896437618995,
+      "full_name": "H Bhagya Laxmi",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of ECE, Malla Reddy College Of Engineering for Women, Hyderabad, Telangana, India"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Empathetic response generation studies are focused on the comprehension of user\u2019s emotional state and generation of appropriate and personalized emotional response during human-computer conversation. even though neural dialogue systems have become rather sophisticated, current approaches, e.g. the iterative associative memory model (iamm), are mostly based on static word associations and memory representation, which limits their ability to comprehend dynamic emotional transitions and evolving psychological state. this leads to emotional inconsistency of generated responses. To deal with this problem, this paper presents the novel approach to empathic response generation called EQ-Net+. EQ-Net+ is based on a Dynamic Emotional Intelligence Network (DEIN), which takes into account emotion transitions, contextual dependencies and long-term memory in order to increase the ability of generating empathic responses. The architecture of EQ-Net+ consists of transformer-based language models and several emotion understanding sub-tasks: emotion recognition, emotion cause recognition, emotion intensity estimation, empathy evaluation and personalized response generation. Moreover, Dynamic Context Layer and Adaptive Memory Module preserve not only the conversation history but also the evolving emotional context. Multi-task learning approach enables the joint training of all model components and balancing between semantic understanding and emotional reasoning. The proposed framework was tested on empathic conversation benchmarks using BLEU, ROUGE, BERTScore, emotion classification accuracy and empathy-related metrics. It was demonstrated that the model significantly outperforms other models in terms of contextual coherence, emotional correctness, relevancy and personalization. Therefore, the framework can be used in applications like mental therapy, virtual assistants, distance education and customer service",
+   "article_number": "11687123",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11687123",
+   "html_url": "https://ieeexplore.ieee.org/document/11687123/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11687123/",
+   "publication_title": "2026 7th International Conference on Electronics and Sustainable Communication Systems (ICESC)",
+   "conference_location": "Coimbatore, India",
+   "conference_dates": "26-28 Aug. 2026",
+   "publication_number": 11686869,
+   "is_number": 11686886,
+   "publication_year": 2026,
+   "publication_date": "26-28 Aug. 2026",
+   "start_page": "2073",
+   "end_page": "2079",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 4,
+   "insert_date": "20260917",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Modeling",
+      "Transformers",
+      "Emotion recognition",
+      "Context",
+      "Printing",
+      "Signal detection",
+      "Estimation",
+      "Architecture",
+      "Computer architecture",
+      "Sequences"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Emotion Recognition",
+      "Empathetic Response Generation",
+      "Personalized Dialogue Systems",
+      "Deep Learning",
+      "Natural Language Processing (NLP)",
+      "Conversational Artificial Intelligence",
+      "Emotion-Aware Computing",
+      "Human\u2013Computer Interaction",
+      "Large Language Models (LLMs)"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Deep Learning",
+      "Emotional Responses",
+      "Emotional Reactions",
+      "Emotional States",
+      "Customer Service",
+      "Customer Feedback",
+      "After-sales",
+      "Emotion Recognition",
+      "Language Model",
+      "Emotional Intensity",
+      "Emotion Categories",
+      "Emotion Classification",
+      "Multi-task Learning",
+      "Personal Responses",
+      "Empathic Responses",
+      "Empathic Responding",
+      "Virtual Assistant",
+      "Digital Personal Assistants",
+      "Voice Assistants",
+      "Order Memory",
+      "Emotional Reasons",
+      "Emotional Thoughts",
+      "Emotional Thinking",
+      "Dialogue System",
+      "Dialogue Management",
+      "Contextual Information",
+      "Emotional Expressions",
+      "Incremental Learning",
+      "Continuous Learning",
+      "Transformer Model",
+      "Customer Relationship Management",
+      "Relative Consumption",
+      "Intelligent Tutoring Systems",
+      "Automatic Evaluation",
+      "Healthcare Assistants",
+      "Contextual Embedding",
+      "Transformer Architecture",
+      "Automatic Measurement",
+      "Generation Of Responses",
+      "Conversational Agents",
+      "Affective Empathy",
+      "Emotional Empathy",
+      "Text Preprocessing"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-6272-4",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "DVD ISBN",
+      "value": "979-8-3315-6270-0",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-6271-7",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/MNET.2025.3541078",
+   "title": "Toward Democratized Generative AI in Next-Generation Mobile Edge Networks",
+   "publisher": "IEEE",
+   "issue": "6",
+   "issn": "1558-156X",
+   "rank": 402,
+   "volume": "39",
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "College of Computing and Data Science, Nanyang Technological University, Jurong West, Singapore",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088640885",
+      "id": 37088640885,
+      "full_name": "Ruichen Zhang",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computing and Data Science, Nanyang Technological University, Jurong West, Singapore"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Automation, Guangdong University of Technology, Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088651053",
+      "id": 37088651053,
+      "full_name": "Jiayi He",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation, Guangdong University of Technology, Guangzhou, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Automation, Guangdong University of Technology, Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37090070968",
+      "id": 37090070968,
+      "full_name": "Xiaofeng Luo",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation, Guangdong University of Technology, Guangzhou, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "College of Computing and Data Science, Nanyang Technological University, Jurong West, Singapore",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37296968900",
+      "id": 37296968900,
+      "full_name": "Dusit Niyato",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computing and Data Science, Nanyang Technological University, Jurong West, Singapore"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Automation, Guangdong University of Technology, Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37085632228",
+      "id": 37085632228,
+      "full_name": "Jiawen Kang",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation, Guangdong University of Technology, Guangzhou, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Pillar of Information Systems Technology and Design, Singapore University of Technology and Design, Tampines, Singapore",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086281094",
+      "id": 37086281094,
+      "full_name": "Zehui Xiong",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Pillar of Information Systems Technology and Design, Singapore University of Technology and Design, Tampines, Singapore"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Electrical and Information Engineering, The University of Sydney, Sydney, NSW, Australia",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37279887100",
+      "id": 37279887100,
+      "full_name": "Yonghui Li",
+      "author_order": 7,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Electrical and Information Engineering, The University of Sydney, Sydney, NSW, Australia"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of Electrical and Computer Engineering, College of Design and Engineering, National University of Singapore, Queenstown, Singapore",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37275958400",
+      "id": 37275958400,
+      "full_name": "Biplab Sikdar",
+      "author_order": 8,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of Electrical and Computer Engineering, College of Design and Engineering, National University of Singapore, Queenstown, Singapore"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Magazines",
+   "abstract": "The rapid development of generative artificial intelligence (AI) technologies, including large language models (LLMs), has brought transformative changes to various fields. However, deploying such advanced models on mobile and edge devices remains challenging due to their high computational, memory, communication, and energy requirements. To address these challenges, we propose a model-centric framework for democratizing generative AI deployment on mobile and edge networks. First, we comprehensively review key compact model strategies, such as quantization, model pruning, and knowledge distillation, and present key performance metrics to optimize generative AI for mobile deployment. Next, we provide a focused review of mobile and edge networks, emphasizing the specific challenges and requirements of these environments. We further conduct a case study demonstrating the effectiveness of these strategies by deploying LLMs on real mobile edge devices. Experimental results highlight the practicality of democratized LLMs, with significant improvements in generalization accuracy, hallucination rate, accessibility, and resource consumption. Finally, we discuss potential research directions to further advance the deployment of generative AI in resource-constrained environments.",
+   "article_number": "10879580",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10879580",
+   "html_url": "https://ieeexplore.ieee.org/document/10879580/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/10879580/",
+   "publication_title": "IEEE Network",
+   "publication_number": 65,
+   "is_number": 11251071,
+   "publication_year": 2025,
+   "publication_date": "Nov. 2025",
+   "start_page": "251",
+   "end_page": "260",
+   "citing_paper_count": 58,
+   "citing_patent_count": 0,
+   "download_count": 904,
+   "insert_date": "20250211",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Generative AI",
+      "Artificial intelligence",
+      "Computational modeling",
+      "Adaptation models",
+      "Performance evaluation",
+      "Training",
+      "Quantization (signal)",
+      "Mobile handsets",
+      "Memory management",
+      "Biological system modeling"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Democratized AI",
+      "generative AI",
+      "LLM",
+      "compact model",
+      "mobile edge networks"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Democratization",
+      "Mobile Edge",
+      "Mobile Edge Network",
+      "Mobile Devices",
+      "Portable Devices",
+      "Performance Metrics",
+      "Hallucinations",
+      "Resource Consumption",
+      "Key Strategy",
+      "Mobile Network",
+      "Computational Requirements",
+      "Artificial Intelligence Technology",
+      "Key Metrics",
+      "Edge Devices",
+      "Compact Model",
+      "Real Devices",
+      "General Accuracy",
+      "Accurate Propagation",
+      "Resource-constrained Environments",
+      "Improvements In Consumption",
+      "Key Performance Metrics",
+      "Energy Consumption",
+      "Energy Expenditure",
+      "Edge Server",
+      "Artificial Intelligence Models",
+      "Offloading Strategy",
+      "Offloading Scheme",
+      "Resource-constrained Devices",
+      "Multi-agent Systems",
+      "Graphics Processing Unit",
+      "GPUs",
+      "Fine-tuned Model",
+      "Computational Resources",
+      "Memory Footprint",
+      "Foundation Model"
+     ]
+    }
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/IJCNN64981.2025.11227307",
+   "title": "HAVEN: From Human Guidance to Assistant by Evolution Network in Vision-and-Language Navigation",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-1043-5",
+   "issn": "2161-4393",
+   "rank": 403,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Faculty of School of Information Science and Electronical Engineering & School of Integrated Circuits, Shanghai Jiao Tong University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/739320493127193",
+      "id": 739320493127193,
+      "full_name": "Pingrui Lai",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Faculty of School of Information Science and Electronical Engineering & School of Integrated Circuits, Shanghai Jiao Tong University, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Faculty of School of Information Science and Electronical Engineering & School of Integrated Circuits, Shanghai Jiao Tong University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088528684",
+      "id": 37088528684,
+      "full_name": "Zihao Xie",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Faculty of School of Information Science and Electronical Engineering & School of Integrated Circuits, Shanghai Jiao Tong University, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Faculty of School of Information Science and Electronical Engineering & School of Integrated Circuits, Shanghai Jiao Tong University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37278141200",
+      "id": 37278141200,
+      "full_name": "Hua Yang",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Faculty of School of Information Science and Electronical Engineering & School of Integrated Circuits, Shanghai Jiao Tong University, Shanghai, China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Vision-and-Language Navigation (VLN) is a critical task that enables robots to comprehend human instructions. The premise of current VLN tasks is built on the human\u2019s familiarity with the environment structure, guiding the agent to complete the navigation task with explicit instructions, referred to as Human Guidance VLN (HG-VLN). However, real-world scenarios often involve humans unfamiliar with new environments, relying on agents to assist with navigation. In such tasks, humans can only provide destination-related information, requiring the agent to perform the path planning. We term this scenario Human Assistant VLN (HA-VLN). HA-VLN poses greater demands on the agent, therefore, we have restructured the classic Room to Room (R2R) dataset to introduce the Room to Room Assistant (R2RA) dataset, tailored for HA-VLN tasks. To address the challenges existing methods face when processing HA-VLN task instructions, we propose HAVEN: Human Assistant Vision-and- Language Navigation Evolution Network. This network integrates a Large Language Model (LLM) with an embedded memory system, achieving the paradigm shift from mainstream VLN methods to the HA-VLN task without requiring additional information. Our experiments demonstrate that algorithms incorporating HAVEN can achieve higher success rates in reaching destinations, shorter path selection, and lower navigation error rates in HA-VLN tasks. HAVEN can be integrated as an end-to-end module into any VLN method. The code and dataset is available at: https://github.com/longziyu/R2RA-Dataset",
+   "article_number": "11227307",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11227307",
+   "html_url": "https://ieeexplore.ieee.org/document/11227307/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11227307/",
+   "publication_title": "2025 International Joint Conference on Neural Networks (IJCNN)",
+   "conference_location": "Rome, Italy",
+   "conference_dates": "30 June-5 July 2025",
+   "publication_number": 11227166,
+   "is_number": 11227148,
+   "publication_year": 2025,
+   "publication_date": "30 June-5 July 2025",
+   "start_page": "1",
+   "end_page": "8",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 66,
+   "insert_date": "20251114",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Training",
+      "Navigation",
+      "Error analysis",
+      "Network topology",
+      "Neural networks",
+      "Memory management",
+      "Path planning",
+      "Topology",
+      "Planning",
+      "Robots"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Human Guidance",
+      "Real-world Scenarios",
+      "Path Planning",
+      "Motion Planning",
+      "Memory System",
+      "Navigation Task",
+      "Human Assistance",
+      "Detailed Instructions",
+      "Shortest Path",
+      "Second Category",
+      "First Category",
+      "RGB Images",
+      "World Knowledge",
+      "Performance Of Agents",
+      "Sequence Of Instructions",
+      "Teaching Sequence",
+      "Unseen Environments"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-1043-5",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-1042-8",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/IROS61738.2026.11776819",
+   "title": "Ask-to-Clarify: Resolving Instruction Ambiguity through Multi-turn Dialogue",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-4834-6",
+   "issn": "2153-0858",
+   "rank": 404,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/542729008710268",
+      "id": 542729008710268,
+      "full_name": "Xingyao Lin",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+        "Shanghai Innovation Institute, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Mechanical Systems Control Lab, UC Berkeley, California, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37087322158",
+      "id": 37087322158,
+      "full_name": "Xinghao Zhu",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Mechanical Systems Control Lab, UC Berkeley, California, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086585369",
+      "id": 37086585369,
+      "full_name": "Tianyi Lu",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+        "Shanghai Innovation Institute, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089708967",
+      "id": 37089708967,
+      "full_name": "Guojin Zhong",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088964600",
+      "id": 37088964600,
+      "full_name": "Sicheng Xie",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+        "Shanghai Innovation Institute, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089654161",
+      "id": 37089654161,
+      "full_name": "Hui Zhang",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37555097700",
+      "id": 37555097700,
+      "full_name": "Xipeng Qiu",
+      "author_order": 7,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+        "Shanghai Innovation Institute, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37085395732",
+      "id": 37085395732,
+      "full_name": "Zuxuan Wu",
+      "author_order": 8,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+        "Shanghai Innovation Institute, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/342350195017735",
+      "id": 342350195017735,
+      "full_name": "Yu-Gang Jiang",
+      "author_order": 9,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Embodied agents are intelligent systems designed to perceive, reason, and act within the physical world. While the robotics community has long strived to build such versatile agents, a fundamental limitation persists: most current VLA-based models operate under a rigid \"Listen-and-Act\" paradigm. These systems assume instructions are unambiguous and execute them in a passive fashion, preventing them from resolving uncertainty through dialogue. To address this, we propose Ask-to-Clarify, a unified end-to-end framework that seamlessly integrates multi-turn disambiguation dialogue with low-level visuomotor control, eliminating the reliance on high-level action primitives or external planners. Specifically, Ask-to-Clarify synergizes a VLM-based Cognitive Planner with a Diffusion-based Motor Executor. To bridge the disparity between high-level disambiguation and low-level execution, we introduce a Semantic-Visual Alignment Adapter, which functions as a cross-modal interface to synthesize semantic intent with visual perceptual streams. Furthermore, we observe severe catastrophic forgetting: visuomotor fine-tuning completely erases dialogue capabilities. To overcome this, we propose a two-stage knowledge-insulation training strategy, effectively decoupling dialogue logic from physical manipulation. Extensive evaluations across 11 real-world tasks demonstrate that Ask-to-Clarify significantly outperforms existing methods, offering a promising path toward building truly collaborative embodied agents.",
+   "article_number": "11776819",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11776819",
+   "html_url": "https://ieeexplore.ieee.org/document/11776819/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11776819/",
+   "publication_title": "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "conference_location": "Pittsburgh, PA, USA",
+   "conference_dates": "27 Sept.-1 Oct. 2026",
+   "publication_number": 11776016,
+   "is_number": 11776046,
+   "publication_year": 2026,
+   "publication_date": "27 Sept.-1 Oct. 2026",
+   "start_page": "4337",
+   "end_page": "4344",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20261123",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Modeling",
+      "Amplitude shift keying",
+      "Training",
+      "Visualization",
+      "Printing",
+      "Large language models",
+      "Motors",
+      "Tuning",
+      "Grounding",
+      "Insulation"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Multi-turn Dialogue",
+      "Disambiguation",
+      "Physical World",
+      "Physical Use",
+      "Use Of Bodies",
+      "Physical Manipulation",
+      "Two-stage Strategy",
+      "Two-stage Scheme",
+      "Real-world Tasks",
+      "Low-level Control",
+      "Lower-level Control",
+      "Visual Stream",
+      "Robotics Community",
+      "Two-stage Training",
+      "Catastrophic Forgetting",
+      "Stage 2",
+      "Visual Features",
+      "Visual Characteristics",
+      "Collaborative Activities",
+      "Affine Transformation",
+      "Real-world Experiments",
+      "Real-world Environments",
+      "Low Light Conditions",
+      "Cognitive Capabilities",
+      "Knowledge Capabilities",
+      "Precise Manipulation",
+      "Use Of Precision",
+      "Precise Use",
+      "Execution Mode",
+      "Tokenized",
+      "Task Failure",
+      "Fine-grained Control"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-4834-6",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-4833-9",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/IROS61738.2026.11776365",
+   "title": "EPANav: An Exploration-Progress-Aware Object Navigation Framework",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-4834-6",
+   "issn": "2153-0858",
+   "rank": 405,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "School of Automation, Beijing Institute of Technology, Beijing, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/310799106399130",
+      "id": 310799106399130,
+      "full_name": "Sibo Zuo",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation, Beijing Institute of Technology, Beijing, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Automation, Beijing Institute of Technology, Beijing, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086798918",
+      "id": 37086798918,
+      "full_name": "Jinhao Jiang",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation, Beijing Institute of Technology, Beijing, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Automation, Beijing Institute of Technology, Beijing, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088987071",
+      "id": 37088987071,
+      "full_name": "Yujie Tang",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation, Beijing Institute of Technology, Beijing, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Automation, Beijing Institute of Technology, Beijing, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089694839",
+      "id": 37089694839,
+      "full_name": "Xinyu Zhang",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation, Beijing Institute of Technology, Beijing, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Automation, Beijing Institute of Technology, Beijing, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086172414",
+      "id": 37086172414,
+      "full_name": "Yufeng Yue",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation, Beijing Institute of Technology, Beijing, China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Object Navigation requires an embodied agent to navigate to a target object specified by its category. Existing systems often remain inefficient and brittle due to their inability to accurately estimate the spatial probability distribution of the target object\u2019s presence. In this paper, we propose EPANav, an exploration-progress-aware Object Navigation framework that addresses this challenge by leveraging the complementary strengths of scene graph and grid map. EPANav explicitly couples semantic priors from the scene graph with exploration progress from the grid map to dynamically balance semantic guidance and information gathering. This approach reduces redundant revisits while avoiding the premature dismissal of under-explored areas. Additionally, EPANav learns environment-specific object co-occurrence statistics online from the scene graph and integrates them with large language model (LLM) priors, mitigating domain mismatch and improving robustness. Experimental results on MP3D and HM3D demonstrate consistent improvements over prior baselines, while real-world trials further validate the practical effectiveness of the proposed approach. Project page is available at: https://epanav.github.io/.",
+   "article_number": "11776365",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11776365",
+   "html_url": "https://ieeexplore.ieee.org/document/11776365/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11776365/",
+   "publication_title": "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "conference_location": "Pittsburgh, PA, USA",
+   "conference_dates": "27 Sept.-1 Oct. 2026",
+   "publication_number": 11776016,
+   "is_number": 11776046,
+   "publication_year": 2026,
+   "publication_date": "27 Sept.-1 Oct. 2026",
+   "start_page": "9276",
+   "end_page": "9283",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20261123",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Navigation",
+      "Modeling",
+      "Aluminum",
+      "Probability",
+      "Equations",
+      "Printing",
+      "Cells (biology)",
+      "Large language models",
+      "Conferences",
+      "Distance measurement"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Object Navigation",
+      "Information Gathering",
+      "Target Object",
+      "Language Model",
+      "Grid Map",
+      "Distribution Of Objects",
+      "Scene Graph",
+      "Field Of View",
+      "Posterior Probability",
+      "Posterior Distribution",
+      "Grid Cells",
+      "Point Cloud",
+      "Probability Estimates",
+      "Regional Lymph Nodes",
+      "Regional Nodes",
+      "Travel Costs",
+      "Real-world Experiments",
+      "Graph Topology",
+      "Object Regions",
+      "Scene Representation",
+      "Nodal Coordinates",
+      "2D Grid",
+      "Commonsense Knowledge",
+      "Efficient Navigation",
+      "Co-occurrence Probability",
+      "Posterior Probability Estimates",
+      "Hierarchical Graph",
+      "Semantic Cues",
+      "Navigation Strategies",
+      "Spatial Memory",
+      "Spatial Working Memory",
+      "Spatial Learning"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-4834-6",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-4833-9",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ETIS64005.2025.10960935",
+   "title": "Context-Driven Chatbot Development: Leveraging Zephyr-7b with RAG for Improved Response Accuracy",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-0755-8",
+   "rank": 406,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Centre for AI, TKM College of Engineering, Kollam, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/774254074554081",
+      "id": 774254074554081,
+      "full_name": "Sandra Jervas",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Centre for AI, TKM College of Engineering, Kollam, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "Centre for AI, TKM College of Engineering, Kollam, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088381898",
+      "id": 37088381898,
+      "full_name": "Chinnu Jacob",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Centre for AI, TKM College of Engineering, Kollam, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "Centre for AI, TKM College of Engineering, Kollam, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089245549",
+      "id": 37089245549,
+      "full_name": "Sumod Sundar",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Centre for AI, TKM College of Engineering, Kollam, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "Knowledge Office, ICT Academy of Kerala, Trivandrum, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/351813388261217",
+      "id": 351813388261217,
+      "full_name": "Deepasree Varma P",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Knowledge Office, ICT Academy of Kerala, Trivandrum, India"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "In recent years, the demand for AI-driven conversational agents has increased significantly across various industries. Traditional generative models, while capable of producing human-like responses, often struggle with factual accuracy and context retention. Retrieval Augmented Generation (RAG) presents a novel approach to enhance the performance of AI chatbots by combining the strengths of both retrieval-based and generative models. The paper focuses on the development of an AI-driven chatbot using a RAG framework, integrating the Zephyr-7b model, to serve the needs of the ICT Academy of Kerala (ICTAK). The chatbot is engineered to deliver precise and contextually relevant responses to user queries by integrating advanced language models with structured data extracted from the ICTAK website. The data, which was meticulously scraped and processed, ensures that the chatbot's knowledge base remains current and accurately reflects the ICTAK's services and operations. A critical challenge addressed by this work is the issue of hallucinations in large language models (LLMs), where models may generate seemingly plausible yet incorrect or irrelevant information. To counteract this, the paper employs various chunking methods that enhance the chatbot's capability to retrieve and generate accurate responses. This AI Chatbot incorporates cutting-edge techniques in natural language processing, including document retrieval, context compression, and re-ranking. This multi-faceted approach ensures that the chatbot not only provides accurate responses but also delivers them in a contextually relevant manner.",
+   "article_number": "10960935",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10960935",
+   "html_url": "https://ieeexplore.ieee.org/document/10960935/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/10960935/",
+   "publication_title": "2025 Emerging Technologies for Intelligent Systems (ETIS)",
+   "conference_location": "Trivandrum, India",
+   "conference_dates": "7-9 Feb. 2025",
+   "publication_number": 10960730,
+   "is_number": 10960781,
+   "publication_year": 2025,
+   "publication_date": "7-9 Feb. 2025",
+   "start_page": "1",
+   "end_page": "6",
+   "citing_paper_count": 2,
+   "citing_patent_count": 0,
+   "download_count": 126,
+   "insert_date": "20250421",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Industries",
+      "Accuracy",
+      "Retrieval augmented generation",
+      "Chatbots",
+      "Transformers",
+      "Information retrieval",
+      "Data models",
+      "Vectors",
+      "Context modeling",
+      "Overfitting"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "LLM",
+      "chatbot",
+      "hallucinations",
+      "RAG",
+      "Zephyr-7b"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Response Accuracy",
+      "Knowledge Base",
+      "Language Model",
+      "Relevant Responses",
+      "Accurate Reflection",
+      "Conversational Agents",
+      "Text Retrieval",
+      "Document Retrieval",
+      "Semantic",
+      "System Performance",
+      "Electronic Health Records",
+      "Electronic Medical Records",
+      "Performance Metrics",
+      "Data Pre-processing",
+      "Human-computer Interaction",
+      "User Interaction",
+      "Information Retrieval",
+      "User Profile",
+      "Python Programming",
+      "Embedding Vectors",
+      "Unigram",
+      "5-gram",
+      "Coherent Response",
+      "Complex Queries",
+      "Web Scraping",
+      "Dialogue System",
+      "Dialogue Management"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-0755-8",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-0754-1",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/VR67842.2026.00044",
+   "title": "SpeechLess: Micro-utterance with Personalized Spatial Memory-aware Assistant in Everyday Augmented Reality",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-5946-5",
+   "issn": "2642-5246",
+   "rank": 407,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Stony Brook University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/971233687719295",
+      "id": 971233687719295,
+      "full_name": "Yoonsang Kim",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stony Brook University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stony Brook University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/270009759100937",
+      "id": 270009759100937,
+      "full_name": "Devshree Jadeja",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stony Brook University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stony Brook University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/562980327256008",
+      "id": 562980327256008,
+      "full_name": "Divyansh Pradhan",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stony Brook University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Georgia Institute of Technology",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37085820538",
+      "id": 37085820538,
+      "full_name": "Yalong Yang",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Georgia Institute of Technology"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stony Brook University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37268052800",
+      "id": 37268052800,
+      "full_name": "Arie E. Kaufman",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stony Brook University"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Speaking aloud to a wearable AR assistant in public can be socially awkward, and re-articulating the same requests every day creates unnecessary effort. We present SpeechLess, a wearable AR assistant that introduces a speech-based intent granularity control paradigm grounded in personalized spatial memory. SpeechLess helps users \"speak less,\" while still obtaining the information they need, and supports gradual explicitation of intent when more complex expression is required. SpeechLess binds prior interactions to multimodal personal context\u2013space, time, activity, and referents\u2013to form spatial memories, and leverages them to extrapolate missing intent dimensions from under-specified user queries. This enables users to dynamically adjust how explicitly they express their informational needs, from full-utterance to micro/zero-utterance interaction. We motivate our design through a week-long formative study using a commercial smart glasses platform, revealing discomfort with public voice use, frustration with repetitive speech, and hardware constraints. Building on these insights, we design SpeechLess, and evaluate it through controlled lab and in-the-wild studies. Our results indicate that regulated speech-based interaction, can improve everyday information access, reduce articulation effort, and support socially acceptable use without substantially degrading perceived usability or intent resolution accuracy across diverse everyday environments.",
+   "article_number": "11457511",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11457511",
+   "html_url": "https://ieeexplore.ieee.org/document/11457511/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11457511/",
+   "publication_title": "2026 IEEE Conference on Virtual Reality and 3D User Interfaces (VR)",
+   "conference_location": "Daegu, Korea, Republic of",
+   "conference_dates": "21-25 March 2026",
+   "publication_number": 11457486,
+   "is_number": 11456944,
+   "publication_year": 2026,
+   "publication_date": "21-25 March 2026",
+   "start_page": "217",
+   "end_page": "227",
+   "citing_paper_count": 1,
+   "citing_patent_count": 0,
+   "download_count": 395,
+   "insert_date": "20260402",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Feedback",
+      "Filtering",
+      "Filters",
+      "Circuits",
+      "Recommender systems",
+      "Information filtering",
+      "Circuits and systems",
+      "Amplitude shift keying",
+      "Internet",
+      "Internet of Things"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Wearables",
+      "Speech",
+      "Personal Assistant",
+      "Augmented Reality",
+      "Spatial Computing",
+      "Large Language Models",
+      "User Privacy"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Spatial Memory",
+      "Spatial Working Memory",
+      "Spatial Learning",
+      "Personal Context",
+      "Everyday Environments",
+      "Hardware Constraints",
+      "Socially Awkward",
+      "Socially Inept",
+      "7-point Scale",
+      "Form Factor",
+      "User Experience",
+      "Episodic Memory",
+      "Autobiographical Memory",
+      "Wearable Devices",
+      "Wearable Technology",
+      "Agentic",
+      "Human Agency",
+      "Question Answering",
+      "Public Settings",
+      "Daily Routines",
+      "Spatial Context",
+      "User Preferences",
+      "Physical Effort",
+      "Explicit Aim",
+      "Explicit Purpose",
+      "Explicit Intention",
+      "User Feedback",
+      "Usage Intention",
+      "Personal Memories",
+      "Interaction Paradigm",
+      "Everyday Use",
+      "Scene Description",
+      "Minimal Interaction",
+      "Everyday Activities",
+      "Situational Constraints",
+      "Multimodal Input",
+      "Current View",
+      "Mental Demands"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-5946-5",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-5945-8",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICoIAS69065.2025.00012",
+   "title": "Driving Scenario Generation and Evaluation Using a Structured Layer Representation and Foundational Models",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-9014-7",
+   "issn": "2836-7634",
+   "rank": 408,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Interdisciplinary Centre for Security, Reliability and Trust (SnT), University of Luxembourg, Luxembourg, Luxembourg",
+      "authorUrl": "https://ieeexplore.ieee.org/author/413860353147122",
+      "id": 413860353147122,
+      "full_name": "Arthur Hubert",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Interdisciplinary Centre for Security, Reliability and Trust (SnT), University of Luxembourg, Luxembourg, Luxembourg"
+       ]
+      }
+     },
+     {
+      "affiliation": "Interdisciplinary Centre for Security, Reliability and Trust (SnT), University of Luxembourg, Luxembourg, Luxembourg",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089989754",
+      "id": 37089989754,
+      "full_name": "Gamal Elghazaly",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Interdisciplinary Centre for Security, Reliability and Trust (SnT), University of Luxembourg, Luxembourg, Luxembourg"
+       ]
+      }
+     },
+     {
+      "affiliation": "Interdisciplinary Centre for Security, Reliability and Trust (SnT), University of Luxembourg, Luxembourg, Luxembourg",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37393478400",
+      "id": 37393478400,
+      "full_name": "Rapha\u00ebl Frank",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Interdisciplinary Centre for Security, Reliability and Trust (SnT), University of Luxembourg, Luxembourg, Luxembourg"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Rare and challenging driving scenarios are critical for autonomous vehicle development. Since they are difficult to encounter, simulating or generating them using generative models is a popular approach. Following previous efforts to structure driving scenario representations in a layer model, we propose a structured five-layer model to improve the evaluation and generation of rare scenarios. We use this model alongside large foundational models to generate new driving scenarios using a data augmentation strategy. Unlike previous representations, our structure introduces subclasses and characteristics for every agent of the scenario, allowing us to compare them using an embedding specific to our layer-model. We study and adapt two metrics to evaluate the relevance of a synthetic dataset in the context of a structured representation: the diversity score estimates how different the scenarios of a dataset are from one another, while the originality score calculates how similar a synthetic dataset is from a real reference set. This paper showcases both metrics in different generation setup, as well as a qualitative evaluation of synthetic videos generated from structured scenario descriptions. The code and extended results can be found at https://github.com/Valgiz/5LMSG.",
+   "article_number": "11450116",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11450116",
+   "html_url": "https://ieeexplore.ieee.org/document/11450116/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11450116/",
+   "publication_title": "2025 7th International Conference on Intelligent Autonomous Systems (ICoIAS)",
+   "conference_location": "Osaka, Japan",
+   "conference_dates": "26-28 Dec. 2025",
+   "publication_number": 11450073,
+   "is_number": 11449929,
+   "publication_year": 2025,
+   "publication_date": "26-28 Dec. 2025",
+   "start_page": "31",
+   "end_page": "38",
+   "citing_paper_count": 1,
+   "citing_patent_count": 0,
+   "download_count": 40,
+   "insert_date": "20260327",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Measurement",
+      "Adaptation models",
+      "Visualization",
+      "Roads",
+      "Semantics",
+      "Data models",
+      "Scenario generation",
+      "Autonomous vehicles",
+      "Synthetic data",
+      "Videos"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Autonomous driving",
+      "Scenario engineering",
+      "Synthetic data",
+      "Large language model (LLM)"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Foundation Model",
+      "Scenario Generation",
+      "Data Augmentation",
+      "Layer Model",
+      "Autonomous Vehicles",
+      "Autonomous Driving",
+      "Diversity Score",
+      "Variety Score",
+      "Scenario Description",
+      "Pedestrian",
+      "General Strategy",
+      "Evaluation Of Strategies",
+      "Evaluation Scheme",
+      "Latent Space",
+      "Embedding Space",
+      "Semantic Similarity",
+      "Semantic Relatedness",
+      "Language Model",
+      "Material Objects",
+      "Inanimate Objects",
+      "Textual Descriptions",
+      "Concentric Layers",
+      "Real Scenes",
+      "Soft Structures",
+      "Dynamic Objects",
+      "Maximum Similarity",
+      "Minimum Similarity",
+      "Catastrophic Forgetting",
+      "Fr\u00e9chet Inception Distance",
+      "Frechet Inception Distance",
+      "Edge Cases",
+      "Temporal Coherence",
+      "Reference Scenario",
+      "Scene Details",
+      "Reference Image",
+      "Data Visualization"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-9014-7",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-9013-0",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICSSES64899.2025.11009459",
+   "title": "Enriching Learning Experience Using Gemma-the Intelligent Chat Companion",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-0768-8",
+   "rank": 409,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Department of MCA, Siddaganga Institute of Technology, Tumkur, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/38190715200",
+      "id": 38190715200,
+      "full_name": "Asha Gowda Karegowda",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of MCA, Siddaganga Institute of Technology, Tumkur, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Computer Science and Applications, REVA University, Bengaluru, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089421669",
+      "id": 37089421669,
+      "full_name": "Shreetha Bhat",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Computer Science and Applications, REVA University, Bengaluru, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Computer Science and Applications, REVA University, Bengaluru, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/638722594559882",
+      "id": 638722594559882,
+      "full_name": "Akshatha C S",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Computer Science and Applications, REVA University, Bengaluru, India"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Computer Science and Applications, REVA University, Bengaluru, India",
+      "authorUrl": "https://ieeexplore.ieee.org/author/304773159473584",
+      "id": 304773159473584,
+      "full_name": "Vineeth S Naidu",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Computer Science and Applications, REVA University, Bengaluru, India"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Chatbots have developed into essential tools for improving user interaction and engagement across various sectors, including customer service and academic support. Traditional rule-based and template-based methods restrict the scope of interaction, but recent advancements in deep learning have enabled the development of more dynamic and intellectually advanced dialogue systems. This investigation utilizes the GEMMA model and transfer learning to classify user intentions and effectively generate appropriate responses. The objective is to attain elevated precision and promptness in real-time user engagement. The enhancement of these experiences has emerged as a critical issue for educational institutions worldwide. An innovative approach to achieving this goal involves integrating an intelligent conversational agent that provides interactive student assistance. This study presents Gemma, immediate assistance and fostering a more profound interaction with academic material. Gemma utilizes Natural Language Processing (NLP) and machine learning to efficiently address student inquiries, provide relevant materials, and foster an engaging learning environment. This study examines the enhancing the capacity to effectively classify, respond to, and assist students according to their requirements.",
+   "article_number": "11009459",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11009459",
+   "html_url": "https://ieeexplore.ieee.org/document/11009459/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11009459/",
+   "publication_title": "2025 3rd International Conference on Smart Systems for applications in Electrical Sciences (ICSSES)",
+   "conference_location": "Tumakuru, India",
+   "conference_dates": "21-22 March 2025",
+   "publication_number": 11009216,
+   "is_number": 11009227,
+   "publication_year": 2025,
+   "publication_date": "21-22 March 2025",
+   "start_page": "1",
+   "end_page": "6",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 99,
+   "insert_date": "20250602",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Deep learning",
+      "Data analysis",
+      "Computational modeling",
+      "Instruments",
+      "Transfer learning",
+      "Memory management",
+      "Chatbots",
+      "Smart systems",
+      "Real-time systems",
+      "Data models"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "NLP",
+      "Chatbot",
+      "LLM",
+      "LoRA finetuning",
+      "Gemma model"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Enriching Learning Experience",
+      "Deep Learning",
+      "Human-computer Interaction",
+      "User Interaction",
+      "Customer Service",
+      "Customer Feedback",
+      "After-sales",
+      "User Engagement",
+      "Customer Engagement",
+      "Advances In Deep Learning",
+      "Promptness",
+      "Swiftness",
+      "Conversational Agents",
+      "Dialogue System",
+      "Dialogue Management",
+      "Model Performance",
+      "Learning Rate",
+      "Weight Decay",
+      "L2 Regularization",
+      "Tikhonov Regularization",
+      "Authors Of This Paper",
+      "Model Interpretation",
+      "Language Model",
+      "Adaptive Learning",
+      "Understanding Of Models",
+      "Course Of Learning",
+      "Fine-tuned Model",
+      "Gradient Norm"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-0768-8",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-0767-1",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/IJCNN64981.2025.11228808",
+   "title": "FLIP: Adaptive Comparison Method Selection for Efficient Preference-Based Reinforcement Learning",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-1043-5",
+   "issn": "2161-4393",
+   "rank": 410,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "School of Computer Science and Technology, East China Normal University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088516141",
+      "id": 37088516141,
+      "full_name": "Ziang Liu",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Computer Science and Technology, East China Normal University"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Pharmacy, East China Normal University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/802537966992644",
+      "id": 802537966992644,
+      "full_name": "Xingjiao Wu",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Pharmacy, East China Normal University"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Computer Science and Technology, East China Normal University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089414763",
+      "id": 37089414763,
+      "full_name": "Hongxin Chen",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Computer Science and Technology, East China Normal University"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Computer Science and Technology, East China Normal University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088968901",
+      "id": 37088968901,
+      "full_name": "Luwei Xiao",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Computer Science and Technology, East China Normal University"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Computer Science and Technology, East China Normal University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086251146",
+      "id": 37086251146,
+      "full_name": "Jing Yang",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Computer Science and Technology, East China Normal University"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Preference-based Reinforcement Learning (PBRL) relies on the efficient collection and use of preference data to train accurate reward functions, enabling agents to learn directly from human preferences. This process allows agents to better understand human intentions while effectively reducing biases inherent in AI systems. The pairwise comparison method gathers diverse preference data, and Seqrank expands preference datasets through transitivity, both fail to establish preference relationships across different rounds of labeling. This limitation can result in fragmented signals and slow convergence toward the optimal policy. To address this, we propose the Global Tree (GTree), a method built on the Seqrank framework that integrates trajectory preferences across multiple rounds, providing a unified representation of global preferences. Moreover, we posit that different trajectory comparison methods offer distinct advantages depending on the task and the stage of training. To fully exploit these strengths, we introduce FLIP. This adaptive strategy dynamically selects either the pairwise method or GTree based on historical performance, optimizing method use for each task and training stage. Our evaluations demonstrate that integrating cross-round preferences accelerates the convergence of the reward function, while the FLIP strategy further enhances learning efficiency and overall performance, thereby enabling agents to better understand human intentions.",
+   "article_number": "11228808",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11228808",
+   "html_url": "https://ieeexplore.ieee.org/document/11228808/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11228808/",
+   "publication_title": "2025 International Joint Conference on Neural Networks (IJCNN)",
+   "conference_location": "Rome, Italy",
+   "conference_dates": "30 June-5 July 2025",
+   "publication_number": 11227166,
+   "is_number": 11227148,
+   "publication_year": 2025,
+   "publication_date": "30 June-5 July 2025",
+   "start_page": "1",
+   "end_page": "8",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 73,
+   "insert_date": "20251114",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Training",
+      "Fluctuations",
+      "Trees (botanical)",
+      "Large language models",
+      "Neural networks",
+      "Memory management",
+      "Reinforcement learning",
+      "Trajectory",
+      "Labeling",
+      "Convergence"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Preference-based Reinforcement Learning",
+      "Reinforcement Learning",
+      "Human-AI Interaction"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Comparative Method",
+      "Comparison Of Methods",
+      "Comparison Method",
+      "Adaptive Selection",
+      "Training Stage",
+      "Multiple Rounds",
+      "Operation Period",
+      "Historical Performance",
+      "Performance In Period",
+      "Reward Function",
+      "Human Intention",
+      "Human Purposes",
+      "Human Preferences",
+      "Humane Orientation",
+      "Pairwise Method",
+      "AI Systems",
+      "Pairwise Comparison Method",
+      "Learning Process",
+      "Sequence Of Actions",
+      "Global Optimization",
+      "Global Strategy",
+      "Global Scheme",
+      "Root Node",
+      "Parent Node",
+      "Final Performance",
+      "Baseline Methods",
+      "Training Step",
+      "Manipulation Tasks",
+      "Use Of Tasks",
+      "Locomotion Tasks",
+      "Reward Learning",
+      "Current Round",
+      "Bilevel Optimization",
+      "Bilevel Programming",
+      "Task Characteristics",
+      "Task Features",
+      "Premature Convergence",
+      "Efficient Data Collection",
+      "Absence Of Integration",
+      "Subsequent Rounds"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-1043-5",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-1042-8",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICIMIA69818.2026.11744954",
+   "title": "Cross-Domain Transfer of the Procedural Skill Cache",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-6201-4",
+   "rank": 411,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Department of Computer Science and Engineering, Saveetha School of Engineering, Saveetha Institute of Medical and Technical Sciences, Chennai, Tamil Nadu",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089468249",
+      "id": 37089468249,
+      "full_name": "J. Gokulraj",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of Computer Science and Engineering, Saveetha School of Engineering, Saveetha Institute of Medical and Technical Sciences, Chennai, Tamil Nadu"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of Computer Science and Engineering, Saveetha School of Engineering, Saveetha Institute of Medical and Technical Sciences, Chennai, Tamil Nadu",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37087681371",
+      "id": 37087681371,
+      "full_name": "L. Karthikeyan",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of Computer Science and Engineering, Saveetha School of Engineering, Saveetha Institute of Medical and Technical Sciences, Chennai, Tamil Nadu"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Procedural memory in multi-agent large language model (LLM) systems typically caches reusable multi-step action sequences, or skills, indexed by surface task features within a single task domain. This domain-siloed indexing leaves structurally transferable skills invisible to retrieval whenever a new task falls outside the domain in which the skill was originally cached, forcing redundant skill re-discovery, while naive cross-domain retrieval that ignores this structure risks negative transfer by applying an inappropriate skill without adaptation. This paper proposes Cross-Domain Skill Transfer (CDST), a procedural-memory mechanism that encodes cached skills both by surface features and by a domain-invariant structural schema, predicts transfer utility with a learned Transferability Estimator before attempting reuse, adapts a transferred skill\u2019s domain-specific parameters through a slot-filling module, and promotes repeatedly successful transfers to a re-indexed meta-skill tier. CDST is evaluated on SciSkill-Transfer-90, a 90-instance benchmark spanning six directed domain-transfer pairs across three scientific-reasoning domains, against domain-siloed, naive cross-domain, and structural-similarity-only baselines. CDST achieves a target-domain task success rate of 87.9%, exceeding the strongest structural baseline by 11.1 percentage points, reduces the negative-transfer rate to 3.4% from 14.2%, and raises the skill reuse rate to 76.8%, a 27.9-percentage-point improvement over naive cross-domain transfer. Complexity analysis, an ablation study, a sensitivity analysis over the structural-similarity floor, and a scalability study over skill-cache size are reported, together with a qualitative case study and an explicit discussion of threats to validity.",
+   "article_number": "11744954",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11744954",
+   "html_url": "https://ieeexplore.ieee.org/document/11744954/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11744954/",
+   "publication_title": "2026 5th International Conference on Innovative Mechanisms for Industry Applications (ICIMIA)",
+   "conference_location": "Tirupur, India",
+   "conference_dates": "5-7 Oct. 2026",
+   "publication_number": 11744737,
+   "is_number": 11744739,
+   "publication_year": 2026,
+   "publication_date": "5-7 Oct. 2026",
+   "start_page": "767",
+   "end_page": "775",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20261030",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Learning (artificial intelligence)",
+      "Encoding",
+      "Labeling",
+      "Surfaces",
+      "Printing",
+      "Modeling",
+      "Memory",
+      "Filling",
+      "Design methodology",
+      "Indexes"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "transfer learning",
+      "procedural memory",
+      "skill libraries",
+      "domain adaptation",
+      "negative transfer",
+      "multi-agent systems",
+      "agentic AI"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Cross-domain Transfer",
+      "Sensitivity Analysis",
+      "Percentage Points",
+      "Complexity Analysis",
+      "Surface Characteristics",
+      "Surface Features",
+      "Single Domain",
+      "Language Model",
+      "Learning Procedure",
+      "Procedural Memory",
+      "Transferable Skills",
+      "Qualitative Case Study",
+      "Task Success",
+      "Task Domain",
+      "Experimental Design",
+      "Episodic Memory",
+      "Autobiographical Memory",
+      "Transfer Learning",
+      "Hypothesis Generation",
+      "Main Experiment",
+      "Target Domain",
+      "Memory System",
+      "Source Domain",
+      "Cache Size",
+      "Target Task",
+      "Domain Adaptation",
+      "Synthesis Of Literature",
+      "Workflow"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-6201-4",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "DVD ISBN",
+      "value": "979-8-3315-6199-4",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-6200-7",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICME66108.2026.11791439",
+   "title": "ContextFormer: Object-Centric 3D Spatial Priors for Robust Zero-Shot Navigation",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-4998-5",
+   "issn": "1945-7871",
+   "rank": 412,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "School of Computer Science, Beijing University of Posts and Telecommunications, Beijing, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/708653530169068",
+      "id": 708653530169068,
+      "full_name": "Ling Pan",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Computer Science, Beijing University of Posts and Telecommunications, Beijing, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Computer Science, Beijing University of Posts and Telecommunications, Beijing, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37558612300",
+      "id": 37558612300,
+      "full_name": "Yanlei Shang",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Computer Science, Beijing University of Posts and Telecommunications, Beijing, China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Zero-shot object navigation (ZSON) requires agents to locate novel targets in unfamiliar environments without task-specific training. Existing LLM-based methods offer semantic priors but suffer from a grounding gap in 3D spatial reasoning. Map-based learning methods tend to overfit to absolute coordinates and generalize poorly. We propose ContextFormer, a plug-and-play 3D Scene Context Transformer designed to inject environment- and target-agnostic spatial priors into existing navigation policies. We introduce a two-stage learning framework. First, we employ 3D relative spatial attention with geometric bias to encode semantic co-occurrences and geometric layouts through a self-supervised Masked Object Prediction task, disentangling priors from specific scenes. Second, a target-aware cross-attention module transforms these generic priors into task-specific inference signals, predicting target existence even under occlusion. Experiments demonstrate that ContextFormer boosts state-of-the-art baselines, achieving a 4.0% relative gain in Success Rate on HM3D and 3.2% on MP3D. Specifically, in severe occlusion scenarios, our method improves SR by 16.7% and SPL by 11.6%.",
+   "article_number": "11791439",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11791439",
+   "html_url": "https://ieeexplore.ieee.org/document/11791439/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11791439/",
+   "publication_title": "2026 IEEE International Conference on Multimedia and Expo (ICME)",
+   "conference_location": "Bangkok, Thailand",
+   "conference_dates": "6-10 July 2026",
+   "publication_number": 11790308,
+   "is_number": 11790361,
+   "publication_year": 2026,
+   "publication_date": "6-10 July 2026",
+   "start_page": "1",
+   "end_page": "6",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20261201",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Modeling",
+      "Printing",
+      "Learning (artificial intelligence)",
+      "Navigation",
+      "Cognition",
+      "Cognitive systems",
+      "Large language models",
+      "Visualization",
+      "Aluminum",
+      "Equations"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Zero-Shot Object Navigation",
+      "3D Spatial Reasoning",
+      "Self-Supervised Learning"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Spatial Priors",
+      "Visuospatial",
+      "Visuospatial Attention",
+      "Relative Gain",
+      "3D Scene",
+      "Severe Occlusion",
+      "Scene Context",
+      "Absolute Coordinates",
+      "Self-supervised Task",
+      "Egocentric",
+      "Self-interest",
+      "Egoistic",
+      "Spatial Memory",
+      "Spatial Working Memory",
+      "Spatial Learning",
+      "Visual Features",
+      "Visual Characteristics",
+      "Attention Mechanism",
+      "Multi-head Attention",
+      "Point Cloud",
+      "Diverse Environments",
+      "Geometric Features",
+      "Geometric Characteristics",
+      "Semantic Features",
+      "Co-occurrence Patterns",
+      "Target Category",
+      "Prior Learning",
+      "Relative Geometry",
+      "Scene Graph",
+      "Masked Language Model",
+      "Text Encoder"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-4998-5",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-4997-8",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/IROS61738.2026.11776329",
+   "title": "HaltNav: Reactive Visual Halting over Lightweight Topological Priors for Robust Vision-Language Navigation",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-4834-6",
+   "issn": "2153-0858",
+   "rank": 413,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Key Laboratory of Intelligent Perception and Human-Machine Collaboration, Ministry of Education, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/203369251971338",
+      "id": 203369251971338,
+      "full_name": "Zihui Yu",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Key Laboratory of Intelligent Perception and Human-Machine Collaboration, Ministry of Education, China",
+        "School of Information Science and Technology, ShanghaiTech University, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Key Laboratory of Intelligent Perception and Human-Machine Collaboration, Ministry of Education, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/694003036005261",
+      "id": 694003036005261,
+      "full_name": "Pingcong Li",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Key Laboratory of Intelligent Perception and Human-Machine Collaboration, Ministry of Education, China",
+        "School of Information Science and Technology, ShanghaiTech University, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Key Laboratory of Intelligent Perception and Human-Machine Collaboration, Ministry of Education, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/629013021161272",
+      "id": 629013021161272,
+      "full_name": "Bichi Zhang",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Key Laboratory of Intelligent Perception and Human-Machine Collaboration, Ministry of Education, China",
+        "School of Information Science and Technology, ShanghaiTech University, Shanghai, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Key Laboratory of Intelligent Perception and Human-Machine Collaboration, Ministry of Education, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/797348328762976",
+      "id": 797348328762976,
+      "full_name": "S\u00f6ren Schwertfeger",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Key Laboratory of Intelligent Perception and Human-Machine Collaboration, Ministry of Education, China",
+        "School of Information Science and Technology, ShanghaiTech University, Shanghai, China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Vision-and-Language Navigation (VLN) is shifting from rigid, step-by-step instruction following toward open-vocabulary, goal-oriented autonomy. Achieving this transition without exhaustive routing prompts requires agents to leverage structural priors. While prior work often assumes computationally heavy 2D/3D metric maps, we instead exploit a lightweight, text-based osmAG (OpenStreetMap Area Graph), a floorplanlevel topological representation that is easy to obtain and maintain. However, global planning over a prior map alone is brittle in real-world deployments, where local connectivity can change (e.g., closed doors or crowded passages), leading to execution-time failures. To address this gap, we propose a hierarchical navigation framework HaltNav that couples the robust global planning of osmAG with the local exploration and instruction-grounding capability of VLN. Our approach features an MLLM-based brain module, which is capable of high-level task grounding and obstruction awareness. Conditioned on osmAG, the brain converts the global route into a sequence of localized execution snippets, providing the VLN executor with prior-grounded, goal-centric sub-instructions. Meanwhile, it detects local anomalies via a mechanism we term Reactive Visual Halting (RVH), which interrupts the local control loop, updates osmAG by invalidating the corresponding topology, and triggers replanning to orchestrate a viable detour. To train this halting capability efficiently, we introduce a data synthesis pipeline that leverages generative models to inject realistic obstacles into otherwise navigable scenes, substantially enriching hard negative samples. Extensive experiments demonstrate that our hierarchical framework outperforms several baseline methods without tedious language instructions, and significantly improves robustness for long-horizon vision-language navigation under environmental changes.",
+   "article_number": "11776329",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11776329",
+   "html_url": "https://ieeexplore.ieee.org/document/11776329/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11776329/",
+   "publication_title": "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "conference_location": "Pittsburgh, PA, USA",
+   "conference_dates": "27 Sept.-1 Oct. 2026",
+   "publication_number": 11776016,
+   "is_number": 11776046,
+   "publication_year": 2026,
+   "publication_date": "27 Sept.-1 Oct. 2026",
+   "start_page": "9070",
+   "end_page": "9077",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20261123",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Navigation",
+      "Modeling",
+      "Printing",
+      "Visualization",
+      "Planning",
+      "Visual systems",
+      "Conferences",
+      "Robots",
+      "Large language models",
+      "Grounding"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Vision-language Navigation",
+      "Visual Language Navigation",
+      "Environmental Changes",
+      "Language Teaching",
+      "Language Of Instruction",
+      "Language Education",
+      "Control Loop",
+      "Local Connectivity",
+      "Global Plan",
+      "OpenStreetMap",
+      "Hierarchical Framework",
+      "Nonexpansive Mapping",
+      "Metric Maps",
+      "Priority Map",
+      "Simulation Experiments",
+      "Spatial Memory",
+      "Spatial Working Memory",
+      "Spatial Learning",
+      "Dynamic Environment",
+      "Visual Features",
+      "Visual Characteristics",
+      "Simulation Environment",
+      "Complex Topology",
+      "Navigation Task",
+      "Physical Robot",
+      "Scene Graph",
+      "Local Execution"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-4834-6",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-4833-9",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/CASE69030.2026.11704265",
+   "title": "HSR-ZSON: Hierarchical Spatial Representation-Based Dynamic Prediction for Zero-Shot Object Navigation",
+   "publisher": "IEEE",
+   "isbn": "979-8-3195-4159-8",
+   "issn": "2161-8070",
+   "rank": 414,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "School of Automation and Electronic Information, Xiangtan University, Xiangtan, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/492115421888343",
+      "id": 492115421888343,
+      "full_name": "Kun Hu",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation and Electronic Information, Xiangtan University, Xiangtan, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Automation and Electronic Information, Xiangtan University, Xiangtan, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37834313100",
+      "id": 37834313100,
+      "full_name": "Dongbo Zhang",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Automation and Electronic Information, Xiangtan University, Xiangtan, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Mathematical and Computational Sciences, Xiangtan University, Xiangtan, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088522547",
+      "id": 37088522547,
+      "full_name": "Qinrui Liu",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Mathematical and Computational Sciences, Xiangtan University, Xiangtan, China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Current Vision-Language Navigation (VLN) systems, lacking an effective representation of the spatial environment, suffer from inefficient and blind exploration in object navigation tasks. Existing statistical or mapping-based representations of spatial relationships often fail to fully align with human thinking. Therefore, this paper proposes a dynamic prediction zero-shot object navigation framework that represents the spatial environment in a hierarchical manner: \u201croom-functional area-object.\u201d First, by constructing and updating a hierarchical spatial relationship graph, we achieve a spatial distribution model of the indoor environment that aligns with human thinking, enabling the agent to possess persistent spatial perception and memory capabilities. Next, based on the hierarchical spatial description, we parse language commands into a unified structured form for target location prediction. We propose a dynamic prediction mechanism based on Chain-of-Thought (CoT). Furthermore, we introduce an adaptive exploration strategy that supports adaptive search behavior in different scenarios. By leveraging deterministic search, fuzzy search, and a blacklist mechanism, we effectively reduce ineffective search behavior and improve search efficiency. Experimental evaluation results on public datasets such as HM3D and MP3D demonstrate that our approach achieves a 4.7% improvement in success rate (SR) over the best baseline method, while also achieving navigation behavior that better aligns with human behavior, demonstrating strong practicality and robustness.",
+   "article_number": "11704265",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11704265",
+   "html_url": "https://ieeexplore.ieee.org/document/11704265/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11704265/",
+   "publication_title": "2026 IEEE 22nd International Conference on Automation Science and Engineering (CASE)",
+   "conference_location": "Shenyang, China",
+   "conference_dates": "17-21 Aug. 2026",
+   "publication_number": 11703955,
+   "is_number": 11704113,
+   "publication_year": 2026,
+   "publication_date": "17-21 Aug. 2026",
+   "start_page": "1902",
+   "end_page": "1907",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20261006",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Modeling",
+      "Navigation",
+      "Large language models",
+      "Printing",
+      "Poles and zeros",
+      "Current",
+      "Planning",
+      "Visualization",
+      "Equations",
+      "Cognition"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Dynamic Prediction",
+      "Object Navigation",
+      "Human Behavior",
+      "Target Location",
+      "Target Position",
+      "Spatial Memory",
+      "Spatial Working Memory",
+      "Spatial Learning",
+      "Indoor Environments",
+      "Baseline Methods",
+      "Hierarchical Relationships",
+      "Search Efficiency",
+      "Effective Representation",
+      "Blacklist",
+      "Exploration Strategy",
+      "Search Behavior",
+      "Navigation Task",
+      "Spatial Environment",
+      "Human Thinking",
+      "Human Thoughts",
+      "Improve Success Rates",
+      "Navigation Behavior",
+      "Hierarchical Graph",
+      "Path Length",
+      "Planned Behavior",
+      "Unknown Environment",
+      "Semantic Value",
+      "Scene Graph",
+      "Camera Pose",
+      "Target Object",
+      "Language Model",
+      "Dynamic Update",
+      "Semantic Segmentation",
+      "Spatial Representation"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3195-4159-8",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3195-4158-1",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICCV51701.2025.02290",
+   "title": "Online Reasoning Video Segmentation with Just-in-Time Digital Twins",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-8776-5",
+   "issn": "1550-5499",
+   "rank": 415,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Johns Hopkins University, Baltimore, MD, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088649842",
+      "id": 37088649842,
+      "full_name": "Yiqing Shen",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Johns Hopkins University, Baltimore, MD, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "Johns Hopkins University, Baltimore, MD, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089517039",
+      "id": 37089517039,
+      "full_name": "Bohan Liu",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Johns Hopkins University, Baltimore, MD, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "Johns Hopkins University, Baltimore, MD, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086116208",
+      "id": 37086116208,
+      "full_name": "Chenjia Li",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Johns Hopkins University, Baltimore, MD, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "Johns Hopkins University, Baltimore, MD, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088703624",
+      "id": 37088703624,
+      "full_name": "Lalithkumar Seenivasan",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Johns Hopkins University, Baltimore, MD, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "Johns Hopkins University, Baltimore, MD, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37085410714",
+      "id": 37085410714,
+      "full_name": "Mathias Unberath",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Johns Hopkins University, Baltimore, MD, USA"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Reasoning segmentation (RS) aims to identify and segment objects of interest based on implicit text queries. As such, $R S$ is a catalyst for embodied AI agents, enabling them to interpret high-level commands without requiring explicit step-by-step guidance. However, current RS approaches rely heavily on the visual perception capabilities of multi-modal large language models (LLMs), leading to several major limitations. First, they struggle with queries that require multiple steps of reasoning or those that involve complex spatial/temporal relationships. Second, they necessitate LLM fine-tuning, which may require frequent updates to maintain compatibility with contemporary LLMs and may increase risks of catastrophic forgetting during fine-tuning. Finally, being primarily designed for static images or offline video processing, they scale poorly to online video data. To address these limitations, we propose an agent framework that disentangles perception and reasoning for online video RS without LLM fine-tuning. Our innovation is the introduction of a just-in-time digital twin concept, where - given an implicit query - a LLM plans the construction of a low-level scene representation from high-level video using specialist vision models. We refer to this approach to creating a digital twin as \u201cjust-in-time\u201d because the LLM planner will anticipate the need for specific information and only request this limited subset instead of always evaluating every specialist model. The LLM then performs reasoning on this digital twin representation to identify target objects. To evaluate our approach, we introduce a new comprehensive video reasoning segmentation benchmark comprising 200 videos with 895 implicit text queries. The benchmark spans three reasoning categories (semantic, spatial, and temporal) with three different reasoning chain complexity. Experimental results demonstrate that our method performs best across all reasoning categories, suggesting that our just-in-time digital twin can bridge the gap between high-level reasoning and lowlevel perception in embodied AI. Benchmark is available at https://github.com/yiqings/jitbench/.",
+   "article_number": "11444173",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11444173",
+   "html_url": "https://ieeexplore.ieee.org/document/11444173/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11444173/",
+   "publication_title": "2025 IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "conference_location": "Honolulu, HI, USA",
+   "conference_dates": "19-25 Oct. 2025",
+   "publication_number": 11443115,
+   "is_number": 11443287,
+   "publication_year": 2025,
+   "publication_date": "19-25 Oct. 2025",
+   "start_page": "24698",
+   "end_page": "24706",
+   "citing_paper_count": 8,
+   "citing_patent_count": 0,
+   "download_count": 44,
+   "insert_date": "20260429",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Videos",
+      "Protocols",
+      "Pixel",
+      "Video equipment",
+      "HTTP",
+      "Radio access networks",
+      "Regional area networks",
+      "Communication systems",
+      "Digital images",
+      "Artificial intelligence"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Digital Twin",
+      "Benchmark",
+      "Visual Perception",
+      "Static Images",
+      "Visual Model",
+      "Object Segmentation",
+      "Digital Representation",
+      "High-level Reasoning",
+      "Higher-level Reasoning",
+      "Catastrophic Forgetting",
+      "Text Query",
+      "Model Selection",
+      "Spatial Information",
+      "Natural Language",
+      "Visual Features",
+      "Visual Characteristics",
+      "Visuospatial",
+      "Visuospatial Attention",
+      "Difficulty Level",
+      "Semantic Segmentation",
+      "Spatial Task",
+      "Planning Stage",
+      "Spatial Details",
+      "Temporal Requirements",
+      "Complex Queries",
+      "Scene Graph",
+      "Execution Stage",
+      "Temporal Integration",
+      "Video Understanding",
+      "Temporal Details",
+      "Temporal Consistency",
+      "Pre-defined Categories",
+      "Pre-defined Classes",
+      "Foundation Model"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-8776-5",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-8775-8",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/TC.2025.3642827",
+   "title": "GreenDLS: An Energy-Efficient and SLO-Aware Deep Learning Serving System",
+   "publisher": "IEEE",
+   "issue": "8",
+   "issn": "2326-3814",
+   "rank": 416,
+   "volume": "75",
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Harbin Institute of Technology, Harbin, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089442489",
+      "id": 37089442489,
+      "full_name": "Meng Hao",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Harbin Institute of Technology, Harbin, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088447893",
+      "id": 37088447893,
+      "full_name": "Xueyang Tian",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Harbin Institute of Technology, Harbin, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089550768",
+      "id": 37089550768,
+      "full_name": "Siyu Yang",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Harbin Institute of Technology, Harbin, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088906879",
+      "id": 37088906879,
+      "full_name": "Hongwei Yang",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Harbin Institute of Technology, Harbin, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37278860700",
+      "id": 37278860700,
+      "full_name": "Hui He",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Harbin Institute of Technology, Harbin, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/810360296589404",
+      "id": 810360296589404,
+      "full_name": "Xuan Li",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Harbin Institute of Technology, Harbin, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088352120",
+      "id": 37088352120,
+      "full_name": "Yiming Wang",
+      "author_order": 7,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Harbin Institute of Technology, Harbin, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086550876",
+      "id": 37086550876,
+      "full_name": "Zheng Liu",
+      "author_order": 8,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Guangdong Provincial Key Laboratory of Novel Security Intelligence Technologies, Harbin Institute of Technology (Shenzhen), Shenzhen, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088218104",
+      "id": 37088218104,
+      "full_name": "Desheng Wang",
+      "author_order": 9,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Guangdong Provincial Key Laboratory of Novel Security Intelligence Technologies, Harbin Institute of Technology (Shenzhen), Shenzhen, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Harbin Institute of Technology, Harbin, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37278433000",
+      "id": 37278433000,
+      "full_name": "Weizhe Zhang",
+      "author_order": 10,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Journals",
+   "abstract": "The growing demand for deploying deep learning (DL) models, particularly large language models (LLMs), has made it imperative to optimize GPU energy consumption while meeting service-level objectives (SLOs). Significant energy use and carbon dioxide (CO2) emissions from GPU-based inference tasks contribute substantially to the environmental footprint of the DL deployment. Existing approaches primarily rely on batching and dynamic voltage and frequency scaling (DVFS) to optimize service performance or throughput, but often overlook memory frequency adjustments and holistic energy optimization under dynamic workloads. This study presents GreenDLS, a DL serving system that integrates deep reinforcement learning (DRL) with offline prediction models to optimize energy consumption while adhering to inference latency SLOs, achieving significant energy savings. GreenDLS dynamically adjusts batch size, GPU streaming multiprocessor (SM) frequency, and GPU memory frequency based on inference request rates. It also accounts for GPU energy consumption during idle phases, such as batch filling, enabling multi-parameter and fine-grained energy optimization. Compared to the Clipper system, GreenDLS achieves energy savings of up to 45.57% on the RTX 3080Ti and 39.44% on the Tesla V100S. When compared to the EAIS system, which only combines batching with GPU SM frequency adjustment, GreenDLS achieves energy savings of up to 36.44% on the RTX 3080Ti and 15.44% on the Tesla V100S. Against the method proposed by Yu et al., GreenDLS attains energy savings of up to 46.34% on the RTX 3080Ti and 33.74% on the Tesla V100S. In LLM inference tasks using Qwen, GreenDLS reduces average energy consumption by 40.79% compared to Clipper, 10.42% compared to EAIS, and 42.42% compared to Yu et al. These results clearly demonstrate that GreenDLS more effectively optimizes energy consumption compared to traditional methods that rely primarily on batching or a combination of batching and DVFS, while still ensuring SLO compliance.",
+   "article_number": "11298469",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11298469",
+   "html_url": "https://ieeexplore.ieee.org/document/11298469/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11298469/",
+   "publication_title": "IEEE Transactions on Computers",
+   "publication_number": 12,
+   "is_number": 11603879,
+   "publication_year": 2026,
+   "publication_date": "Aug. 2026",
+   "start_page": "2687",
+   "end_page": "2701",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 290,
+   "insert_date": "20251212",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Graphics processing units",
+      "Energy consumption",
+      "Optimization",
+      "Green products",
+      "Air pollution",
+      "Energy conservation",
+      "Predictive models",
+      "Memory management",
+      "Energy efficiency",
+      "Throughput"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Serving system",
+      "energy optimization",
+      "deep reinforcement learning",
+      "service level objective"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Deep Learning",
+      "Prediction Model",
+      "Energy Consumption",
+      "Energy Expenditure",
+      "Throughput",
+      "Greenhouse Gas",
+      "CO2 Emissions",
+      "Greenhouse Gas Emissions",
+      "Carbon Emissions",
+      "Energy Conservation",
+      "Energy-saving",
+      "Batch Size",
+      "Graphics Processing Unit",
+      "GPUs",
+      "Average Energy",
+      "Optimal Energy",
+      "Deep Reinforcement Learning",
+      "Dynamic Adjustment",
+      "Dynamic Voltage",
+      "Inference Task",
+      "Request Rate",
+      "Graphics Processing Unit Memory",
+      "Deep Neural Network",
+      "Service Quality",
+      "Energy Efficiency",
+      "Data Center",
+      "Deep Reinforcement Learning Agent",
+      "Deep Neural Network Model",
+      "Power Consumption",
+      "Greedy Strategy",
+      "Reduce Energy Consumption",
+      "Reward Signal",
+      "Total Energy Consumption",
+      "Time Of Batch",
+      "Time Of Each Batch",
+      "Online Optimization",
+      "Energy Consumption Data"
+     ]
+    }
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ACCESS.2026.3749513",
+   "title": "Reinforcement Learning for Neural Network Compression: A Taxonomy of MDP Design, Action Spaces, Reward Engineering, and Learning Algorithms",
+   "publisher": "IEEE",
+   "issn": "2169-3536",
+   "rank": 417,
+   "volume": "14",
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "School of Electrical and Computer Engineering, Shiraz University, Shiraz, Iran",
+      "authorUrl": "https://ieeexplore.ieee.org/author/936530519773282",
+      "id": 936530519773282,
+      "full_name": "Fereshteh Baradaran",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Electrical and Computer Engineering, Shiraz University, Shiraz, Iran"
+       ]
+      }
+     },
+     {
+      "affiliation": "School of Electrical and Computer Engineering, Shiraz University, Shiraz, Iran",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37545318300",
+      "id": 37545318300,
+      "full_name": "Mohsen Raji",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Electrical and Computer Engineering, Shiraz University, Shiraz, Iran"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "CCBY - IEEE is not the copyright holder of this material. Please follow the instructions via https://creativecommons.org/licenses/by/4.0/ to obtain full-text articles and stipulations in the API documentation.",
+   "content_type": "Journals",
+   "abstract": "Deploying large Deep Neural Networks (DNNs) and Large Language Models (LLMs) on resource-constrained hardware remains challenging due to their high computational, memory, and energy requirements. Conventional compression techniques, including pruning, quantization, and architectural optimization, can reduce these costs effectively; however, they often rely on manually designed heuristics and rule-based strategies. Such approaches face difficulties in efficiently exploring the large search spaces of modern neural architectures, frequently leading to suboptimal trade-offs between model accuracy and efficiency. To address these limitations, Reinforcement Learning (RL) has emerged as an effective framework for automated model compression by formulating the optimization process as a Markov Decision Process (MDP). Although numerous RL-based compression methods have recently been proposed, existing survey studies primarily categorize the literature by compression type, such as pruning or quantization, while providing limited analysis of the underlying RL mechanisms and design strategies. To address this gap, this survey presents, to the best of current knowledge, the first comprehensive RL-centric taxonomy for model compression. The state-of-the-art methods are systematically analyzed across four key dimensions: 1) MDP modeling strategies, including sequential layer-wise, topology-aware, multi-agent, dynamic runtime, and efficient environment modeling formulations; 2) action space design, covering quantization-oriented, pruning-oriented, joint compression, dynamic input-adaptive, and hierarchical action spaces; 3) reward function engineering, including accuracy-oriented, compression-aware, hardware-aware, multi-objective, and task-specific reward formulations; and 4) reinforcement learning algorithms, encompassing value-based methods, actor\u2013critic approaches, policy-gradient techniques, Multi-Agent Reinforcement Learning (MARL), and hybrid/model-based RL frameworks. The survey further examines recent developments ranging from pruning and mixed-precision quantization in Convolutional Neural Networks (CNNs) to token pruning, context compression, and Chain-of-Thought (CoT) pruning in Vision Transformers (ViTs) and LLMs, highlighting the relationships between RL design choices and compression performance. The review also describes the literature-selection scope, summarizes representative quantitative results, and discusses key limitations affecting scalability, transferability, benchmarking, and deployment. Overall, this paper provides a structured RL-centric perspective on automated model compression, identifies current challenges and research gaps, and outlines promising directions for developing scalable, adaptive, and hardware-aware compression systems.",
+   "article_number": "11770449",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11770449",
+   "html_url": "https://ieeexplore.ieee.org/document/11770449/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11770449/",
+   "publication_title": "IEEE Access",
+   "publication_number": 6287639,
+   "is_number": 11323511,
+   "publication_year": 2026,
+   "publication_date": "2026",
+   "start_page": "171086",
+   "end_page": "171114",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20261102",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Modeling",
+      "Quantization (signal)",
+      "Optimization",
+      "Learning (artificial intelligence)",
+      "Reinforcement learning",
+      "Model compression",
+      "Hardware",
+      "Design methodology",
+      "Neural networks",
+      "Computer architecture"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Model compression",
+      "reinforcement learning (RL)",
+      "automated model compression",
+      "network pruning",
+      "quantization."
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Neural Network",
+      "Learning Algorithms",
+      "Machine Learning Algorithms",
+      "Markov Decision Process",
+      "Neural Compression",
+      "Neural Network Compression",
+      "Reward Engineering",
+      "Scalable",
+      "Accuracy Of Model",
+      "Convolutional Neural Network",
+      "Deep Neural Network",
+      "Source Code",
+      "Data Compression",
+      "Search Space",
+      "Neural Architecture",
+      "Design Choices",
+      "Reward Function",
+      "Reinforcement Learning Algorithm",
+      "Modern Architecture",
+      "Modern Design",
+      "Compression Method",
+      "Actor-critic",
+      "Reinforcement Learning Agent",
+      "Model-based Reinforcement Learning",
+      "Model-based RL",
+      "Graph-based Representation",
+      "Proximal Policy Optimization",
+      "Dynamic Compression",
+      "Dynamic Range Compression",
+      "Model-free Reinforcement Learning",
+      "Model-free RL",
+      "Policy Gradient Method",
+      "REINFORCE Algorithm",
+      "Actor-critic Methods",
+      "Static Compression",
+      "Pruning Method",
+      "Policy Learning"
+     ]
+    }
+   },
+   "license": "CCBY"
+  },
+  {
+   "doi": "10.1109/ETECOM71863.2026.11811228",
+   "title": "Vulnerability-Aware AI Learning Assistants in Immersive Environments: A Critical Review of Accessibility, Retrieval Fidelity, Cognitive Load, Mediation and XR Enhancement",
+   "publisher": "IEEE",
+   "isbn": "979-8-3195-3831-4",
+   "rank": 418,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "College of Engineering and Technology, American University of the Middle East, Egaila, Kuwait",
+      "authorUrl": "https://ieeexplore.ieee.org/author/718606565211242",
+      "id": 718606565211242,
+      "full_name": "Anas Alrantisi",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Engineering and Technology, American University of the Middle East, Egaila, Kuwait"
+       ]
+      }
+     },
+     {
+      "affiliation": "College of Engineering and Technology, American University of the Middle East, Egaila, Kuwait",
+      "authorUrl": "https://ieeexplore.ieee.org/author/791687200646121",
+      "id": 791687200646121,
+      "full_name": "Jumana Shehab",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "College of Engineering and Technology, American University of the Middle East, Egaila, Kuwait"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Large language model (LLM) learning assistants are increasingly used in schools and in immersive settings such as virtual reality (VR), mixed reality, and educational metaverse platforms. Yet vulnerable learners are still not adequately represented in system evaluations. This critical review looks at six capability layers accessibility-aware generation, retrieval fidelity, cognitiveload calibration, human mediation, ethical and regulatory safeguards, and immersive delivery across four dimensions of vulnerability: cognitive, social, linguistic, and institutional. We search six indexed databases and restrict the analytical evidence base to peer-reviewed journal articles and full conference papers indexed in Scopus from 2020 onwards. Evidence in each capability-vulnerability cell is classified using a four-level rubric. When compared to earlier reviews, the literature is still fragmented in that the evidence focuses on cognitive vulnerability, pays only limited attention to social and institutional vulnerability, and offers the least evaluation of immersive delivery. We therefore propose a vulnerability-aware architecture, an adaptive immersion ladder, and eight research priorities that integrate accessibility, load calibration, grounding, teacher orchestration, and governance into the assistant design from the outset.",
+   "article_number": "11811228",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11811228",
+   "html_url": "https://ieeexplore.ieee.org/document/11811228/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11811228/",
+   "publication_title": "2026 International Conference on Emerging Trends in Engineering and Computing (ETECOM)",
+   "conference_location": "Paris, France",
+   "conference_dates": "26-27 Oct. 2026",
+   "publication_number": 11811081,
+   "is_number": 11810817,
+   "publication_year": 2026,
+   "publication_date": "26-27 Oct. 2026",
+   "start_page": "493",
+   "end_page": "502",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20261204",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Reviews",
+      "Printing",
+      "Pediatrics",
+      "Artificial intelligence",
+      "Extended reality",
+      "Modeling",
+      "Learning (artificial intelligence)",
+      "Loading",
+      "Cross reality",
+      "Design methodology"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "educational AI",
+      "cognitive vulnerability",
+      "inclusive education",
+      "retrieval-augmented generation",
+      "virtual reality",
+      "metaverse",
+      "easy-to-read",
+      "cognitive load",
+      "teacher-in-the-loop",
+      "XR accessibility",
+      "AI ethics"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Cognitive Load",
+      "Cognitive Demands",
+      "Mental Workload",
+      "Mental Effort",
+      "Immersive Environment",
+      "Assisted Learning",
+      "Social Vulnerability",
+      "Mixed Reality",
+      "Cognitive Vulnerability",
+      "Dimensions Of Vulnerability",
+      "Virtual Reality Platform",
+      "Privacy",
+      "Covert",
+      "Secret",
+      "Secrecy",
+      "Control Condition",
+      "Social Skills",
+      "Social Abilities",
+      "Interpersonal Skills",
+      "Working Memory",
+      "Field Of Education",
+      "Hallucinations",
+      "Sustained Attention",
+      "Attention Span",
+      "Language Difficulties",
+      "Second Language Acquisition",
+      "Foreign Language Education",
+      "Second Language Learning",
+      "Foreign Language Teaching",
+      "Educational Technology",
+      "General Data Protection Regulation",
+      "GDPR",
+      "Specific Need",
+      "Special Educational Needs",
+      "Data Governance",
+      "Massive Open Online Courses",
+      "MOOCs",
+      "Attention Difficulties",
+      "Immersive Learning",
+      "Immersive Virtual Reality",
+      "Conversational Agents",
+      "Availability Constraints",
+      "Access Constraints",
+      "Independent Screening"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3195-3831-4",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3195-3830-7",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/RO-MAN60168.2024.10731292",
+   "title": "AI-Enhanced Social Robots for Older Adults Care: Evaluating the Efficacy of ChatGPT-Powered Storytelling in the EBO Platform",
+   "publisher": "IEEE",
+   "isbn": "979-8-3503-7503-9",
+   "issn": "1944-9445",
+   "rank": 419,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain",
+      "authorUrl": "https://ieeexplore.ieee.org/author/765337612457208",
+      "id": 765337612457208,
+      "full_name": "Antonio Blanco",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain"
+       ]
+      }
+     },
+     {
+      "affiliation": "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089849891",
+      "id": 37089849891,
+      "full_name": "Gerardo P\u00e9rez",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain"
+       ]
+      }
+     },
+     {
+      "affiliation": "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain",
+      "authorUrl": "https://ieeexplore.ieee.org/author/237833587377547",
+      "id": 237833587377547,
+      "full_name": "Alicia Cond\u00f3n",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain"
+       ]
+      }
+     },
+     {
+      "affiliation": "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain",
+      "authorUrl": "https://ieeexplore.ieee.org/author/628893093411646",
+      "id": 628893093411646,
+      "full_name": "Trinidad Rodr\u00edguez",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain"
+       ]
+      }
+     },
+     {
+      "affiliation": "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain",
+      "authorUrl": "https://ieeexplore.ieee.org/author/38362484300",
+      "id": 38362484300,
+      "full_name": "Pedro N\u00fa\u00f1ez",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "RoboLab Research Group, University of Extremadura, C\u00e1ceres, Spain"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "The population of older adults is growing worldwide, and with it, there is a need for appropriate and effective cognitive therapies. Social robots have shown potential as therapeutic tools for older adults, providing companionship, entertainment, and therapeutic support. In particular, storytelling activities promote cognitive stimulation, socio-emotional skills, and simple entertainment. However, conventional storytelling methodologies concerning engagement, personalization, and interactivity exhibit a potential for greater diversity. These traditional approaches often require extensive preparation time, which can limit their feasibility and adaptability in diverse settings. Social robots can help overcome these limitations by providing a more interactive and engaging storytelling experience. In this paper, we present an approach to enhance the storytelling capabilities of the EBO robot, a social robot designed for interaction with older adult people. As a novelty, in addition to integrating the proposed system in the CORTEX cognitive architecture, we offer to include the therapist in the loop and integrate Artificial Intelligence techniques, including a Large Language Model, ChatGPT, to enable the robot to generate natural-sounding and engaging narratives, adjust its interactions based on the cognitive impairments, and align with the interests and preferences of the user. We demonstrate the effectiveness of our approach through a case study involving older adult participants and therapists. Our preliminary results show that the EBO robot, integrating AI techniques, can provide an interactive, customizable, and socially aware storytelling experience that promotes cognitive stimulation, socio-emotional skills, and simple entertainment that is engaging and enjoyable for older adults. Our approach could contribute to developing effective and engaging therapies for older adults using social robots as therapeutic tools.",
+   "article_number": "10731292",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10731292",
+   "html_url": "https://ieeexplore.ieee.org/document/10731292/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/10731292/",
+   "publication_title": "2024 33rd IEEE International Conference on Robot and Human Interactive Communication (ROMAN)",
+   "conference_location": "Pasadena, CA, USA",
+   "conference_dates": "26-30 Aug. 2024",
+   "publication_number": 10731142,
+   "is_number": 10731137,
+   "publication_year": 2024,
+   "publication_date": "26-30 Aug. 2024",
+   "start_page": "2109",
+   "end_page": "2116",
+   "citing_paper_count": 7,
+   "citing_patent_count": 0,
+   "download_count": 575,
+   "insert_date": "20241030",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Software architecture",
+      "Social robots",
+      "Software algorithms",
+      "Medical treatment",
+      "Entertainment industry",
+      "Games",
+      "Object detection",
+      "Chatbots",
+      "Real-time systems",
+      "Older adults"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Care For Older Adults",
+      "Social Robots",
+      "Cognitive Impairment",
+      "Cognitive Deficits",
+      "Artificial Intelligence",
+      "Cognitive Behavioral Therapy",
+      "Cognitive Therapy",
+      "Language Model",
+      "User Preferences",
+      "Artificial Intelligence Techniques",
+      "Intelligence Techniques",
+      "Robot Design",
+      "Cognitive Architecture",
+      "Older Adult Participants",
+      "Therapeutic Support",
+      "Emotional States",
+      "Natural Language",
+      "Working Memory",
+      "Facial Expressions",
+      "Mini-Mental State Examination",
+      "Mini-Mental State",
+      "Emotional Expressions",
+      "Object Recognition",
+      "Narrative Flow",
+      "Software Agents",
+      "Cognitive Rehabilitation",
+      "Emotion Recognition",
+      "Recognition Algorithm",
+      "Current Solution",
+      "Human-robot Interaction",
+      "Occupational Therapists",
+      "Game Elements",
+      "Software Architecture"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3503-7503-9",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3503-7502-2",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICETECC65365.2025.11070298",
+   "title": "Designing and development of an Intelligent Chatbot for Enhanced Online Shopping using Natural Language Processing (NLP) techniques",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-4339-6",
+   "rank": 420,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Department of Computer Science & IT, NED University of Engineering & Technology, Karachi, Pakistan",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088388895",
+      "id": 37088388895,
+      "full_name": "Syed Muhammad Nabeel Mustafa",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of Computer Science & IT, NED University of Engineering & Technology, Karachi, Pakistan"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of Computer Science & IT, NED University of Engineering & Technology, Karachi, Pakistan",
+      "authorUrl": "https://ieeexplore.ieee.org/author/143290202381111",
+      "id": 143290202381111,
+      "full_name": "Shiza Riaz Memon",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of Computer Science & IT, NED University of Engineering & Technology, Karachi, Pakistan"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of Computer Science & IT, NED University of Engineering & Technology, Karachi, Pakistan",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089912745",
+      "id": 37089912745,
+      "full_name": "Maria Andleeb Siddiqui",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of Computer Science & IT, NED University of Engineering & Technology, Karachi, Pakistan"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of Computer Science & IT, NED University of Engineering & Technology, Karachi, Pakistan",
+      "authorUrl": "https://ieeexplore.ieee.org/author/144815532538583",
+      "id": 144815532538583,
+      "full_name": "Aqsa Nisar",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of Computer Science & IT, NED University of Engineering & Technology, Karachi, Pakistan"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Chatbots have revolutionized the landscape of conversational and voice-assisted technologies, becoming essential tools in modern digital interactions. Leveraging cutting-edge Artificial Intelligence (AI) and Natural Language Processing (NLP) techniques, chatbots are designed to understand user inputs and provide relevant, timely responses. The integration of LLMs represents a substantial leap forward in the sophistication of chatbot interactions. These models, trained on vast and diverse datasets, enable chatbots to generate more human-like, contextually appropriate, and accurate responses. This paper highlights the implementation of various deep learning algorithms and NLP techniques to refine chatbot performance in e-commerce. Techniques such as Named Entity Recognition (NER), sentiment analysis, and context management are pivotal in enhancing the chatbot\u2019s ability to accurately understand and process user inputs. Additionally, reinforcement learning ensures continuous improvement in chatbot interactions by learning from user feedback and evolving.",
+   "article_number": "11070298",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11070298",
+   "html_url": "https://ieeexplore.ieee.org/document/11070298/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11070298/",
+   "publication_title": "2025 International Conference on Emerging Technologies in Electronics, Computing, and Communication (ICETECC)",
+   "conference_location": "Jamshoro, Pakistan",
+   "conference_dates": "23-25 April 2025",
+   "publication_number": 11069442,
+   "is_number": 11070223,
+   "publication_year": 2025,
+   "publication_date": "23-25 April 2025",
+   "start_page": "1",
+   "end_page": "5",
+   "citing_paper_count": 3,
+   "citing_patent_count": 0,
+   "download_count": 131,
+   "insert_date": "20250714",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Training",
+      "Deep learning",
+      "Adaptation models",
+      "Sentiment analysis",
+      "Training data",
+      "Chatbots",
+      "Natural language processing",
+      "Stability analysis",
+      "Electronic commerce",
+      "Reliability"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Deep learning",
+      "Natural Language Processing",
+      "Chatbots",
+      "E-commerce"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Natural Language",
+      "Online Shopping",
+      "Online Store",
+      "Online Retailer",
+      "Natural Language Processing Techniques",
+      "Response Accuracy",
+      "Sentiment Analysis",
+      "Sentiment Classification",
+      "Named Entity Recognition",
+      "Entity Extraction",
+      "Artificial Language",
+      "Artificial Intelligence Processing",
+      "Training Data",
+      "Exploratory Analysis",
+      "Exploratory Data Analysis",
+      "Training Dataset",
+      "Training Time",
+      "User Experience",
+      "Text Data",
+      "Text Corpus",
+      "Training Loss",
+      "Unseen Data",
+      "Tokenized",
+      "Consistent Decrease",
+      "Decrease In Loss",
+      "Validation Loss",
+      "Conversational Agents",
+      "Scale Of The Challenge",
+      "Web Scraping",
+      "Customer Support",
+      "Customer Experience",
+      "Customer Journey",
+      "Brand Experience",
+      "Natural Language Understanding",
+      "Learning Rate Schedule",
+      "Training Analysis"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-4339-6",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-4338-9",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICCA69928.2026.11618127",
+   "title": "HiveNav: Hierarchical Semantic Planning for UAV Swarm Exploration",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-4854-4",
+   "issn": "1948-3449",
+   "rank": 421,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Pengcheng Laboratory, Shenzhen, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089892530",
+      "id": 37089892530,
+      "full_name": "Xuchen Liu",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Pengcheng Laboratory, Shenzhen, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Pengcheng Laboratory, Shenzhen, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089955860",
+      "id": 37089955860,
+      "full_name": "Weichen Zhang",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Pengcheng Laboratory, Shenzhen, China",
+        "Tsinghua University, Beijing, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Beijing Institute of Technology, Beijing, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089929578",
+      "id": 37089929578,
+      "full_name": "Ruochen Li",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Beijing Institute of Technology, Beijing, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Pengcheng Laboratory, Shenzhen, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/114872671139730",
+      "id": 114872671139730,
+      "full_name": "Hejun Wei",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Pengcheng Laboratory, Shenzhen, China",
+        "Southern University of Science and Technology, Shenzhen, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Pengcheng Laboratory, Shenzhen, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/346492479546451",
+      "id": 346492479546451,
+      "full_name": "Shunyuan Huang",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Pengcheng Laboratory, Shenzhen, China",
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Pengcheng Laboratory, Shenzhen, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37085743181",
+      "id": 37085743181,
+      "full_name": "Junsong Huang",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Pengcheng Laboratory, Shenzhen, China",
+        "Harbin Institute of Technology, Harbin, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Pengcheng Laboratory, Shenzhen, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37087768949",
+      "id": 37087768949,
+      "full_name": "Jinqiang Cui",
+      "author_order": 7,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Pengcheng Laboratory, Shenzhen, China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "This paper presents HiveNav, a distributed semantic exploration framework for multi-UAV target search in structured environments. Inspired by the hierarchical decomposition and memory-driven reasoning style of CityNavAgent [5], the full stack is redesigned for swarm robotics with three core upgrades. First, simulated RGB-D sensing is replaced with a real RGB-LiDAR reconstruction pipeline based on FAST-LIVO2 [7], and a colorized semantic point cloud map is constructed for planning. Second, centralized planning is replaced with distributed hierarchical semantic planning (HSP) agents that run asynchronously on each UAV, enabling parallel decision making under heterogeneous observations. Third, a swarm-memory mechanism is introduced to share real-time state, future intent, and reservation information, reducing duplicated exploration and inter-agent conflicts. On top of this semantic layer, an SPH-based swarm navigation planner [8] is integrated as the motion-level planner for decentralized collision-free trajectory generation. Simulated experiments in multiple indoor scenes show consistent gains over geometric and centralized baselines, including higher task success, faster firsttarget discovery, and lower exploration overlap, while maintaining practical planner latency in the LLM-driven decision loop. These results demonstrate that colorized semantic mapping, distributed agents, and swarm memory are complementary and jointly critical for robust multi-UAV exploration.",
+   "article_number": "11618127",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11618127",
+   "html_url": "https://ieeexplore.ieee.org/document/11618127/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11618127/",
+   "publication_title": "2026 IEEE 20th International Conference on Control and Automation (ICCA)",
+   "conference_location": "Almaty, Kazakhstan",
+   "conference_dates": "16-19 June 2026",
+   "publication_number": 11617967,
+   "is_number": 11617969,
+   "publication_year": 2026,
+   "publication_date": "16-19 June 2026",
+   "start_page": "908",
+   "end_page": "913",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 57,
+   "insert_date": "20260804",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Equations",
+      "Planning",
+      "Memory",
+      "Autonomous aerial vehicles",
+      "Navigation",
+      "Tagging",
+      "Clouds",
+      "Printing",
+      "Synchronization",
+      "Radio access networks"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Navigation",
+      "Point Cloud",
+      "Low Overlap",
+      "Semantic Map",
+      "Semantic Function",
+      "Central Planning",
+      "Color Points",
+      "Color Of Each Point",
+      "Collision-free Trajectory",
+      "Hierarchical Decomposition",
+      "Synchronization",
+      "3D Reconstruction",
+      "Multiple Agents",
+      "Partial Observation",
+      "Semantic Graph"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-4854-4",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-4853-7",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/CVPR52733.2024.01542",
+   "title": "OVER-NAV: Elevating Iterative Vision-and-Language Navigation with Open-Vocabulary Detection and StructurEd Representation",
+   "publisher": "IEEE",
+   "isbn": "979-8-3503-5301-3",
+   "issn": "1063-6919",
+   "rank": 422,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "The University of Hong Kong",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089992078",
+      "id": 37089992078,
+      "full_name": "Ganlong Zhao",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "The University of Hong Kong",
+        "Sun Yat-sen University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Sun Yat-sen University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37085709750",
+      "id": 37085709750,
+      "full_name": "Guanbin Li",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Sun Yat-sen University",
+        "GuangDong Province Key Laboratory of Information Security Technology"
+       ]
+      }
+     },
+     {
+      "affiliation": "Digital Content Technology Center, Tencent Games",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086571357",
+      "id": 37086571357,
+      "full_name": "Weikai Chen",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Digital Content Technology Center, Tencent Games"
+       ]
+      }
+     },
+     {
+      "affiliation": "The University of Hong Kong",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37578164900",
+      "id": 37578164900,
+      "full_name": "Yizhou Yu",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "The University of Hong Kong"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Recent advances in Iterative Vision-and-Language Navigation (IVLN) introduce a more meaningful and practical paradigm of VLN by maintaining the agent's memory across tours of scenes. Although the long-term memory aligns better with the persistent nature of the VLN task, it poses more challenges on how to utilize the highly unstructured navigation memory with extremely sparse supervision. Towards this end, we propose OVER-NAV, which aims to go over and beyond the current arts of IVLN techniques. In particular, we propose to incorporate LLMs and open-vocabulary detectors to distill key information and establish correspondence between multi-modal signals. Such a mechanism introduces reliable cross-modal supervision and enables on-the-fly generalization to unseen scenes without the need of extra annotation and re-training. To fully exploit the interpreted navigation data, we further introduce a structured representation, coded Omnigraph, to effectively integrate multi-modal information along the tour. Accompanied with a novel omnigraph fusion mechanism, OVER-NAV is able to extract the most relevant knowledge from omnigraph for a more accurate navigating action. In addition, OVER-NAV seamlessly supports both discrete and continuous environments under a unified framework. We demonstrate the superiority of OVER-NAV in extensive experiments.",
+   "article_number": "10658612",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10658612",
+   "html_url": "https://ieeexplore.ieee.org/document/10658612/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/10658612/",
+   "publication_title": "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "conference_location": "Seattle, WA, USA",
+   "conference_dates": "16-22 June 2024",
+   "publication_number": 10654794,
+   "is_number": 10654797,
+   "publication_year": 2024,
+   "publication_date": "16-22 June 2024",
+   "start_page": "16296",
+   "end_page": "16306",
+   "citing_paper_count": 21,
+   "citing_patent_count": 0,
+   "download_count": 249,
+   "insert_date": "20240916",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Computer vision",
+      "Art",
+      "Accuracy",
+      "Navigation",
+      "Annotations",
+      "Detectors",
+      "Pattern recognition"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Vision-and-Language Navigation",
+      "Open-vocabulary",
+      "Multi-Modal Learning"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Semantic",
+      "Ablation",
+      "Current Position",
+      "Current Location",
+      "Detection Results",
+      "Language Teaching",
+      "Language Of Instruction",
+      "Language Education",
+      "Point Cloud",
+      "Previous Episodes",
+      "Machine Vision",
+      "Visual Navigation",
+      "Position Of Agent",
+      "Distance Index",
+      "Distance Indices",
+      "Dinner Table",
+      "History Of Episodes",
+      "Detection Boxes",
+      "Current Orientation",
+      "Occupancy Map",
+      "Keyword Extraction",
+      "Text Modality",
+      "Navigation Path"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3503-5301-3",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3503-5300-6",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICRA57385.2026.11697371",
+   "title": "TopoNav: Topological Graphs as a Key Enabler for Advanced Object Navigation",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-8161-9",
+   "rank": 423,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088238216",
+      "id": 37088238216,
+      "full_name": "Peiran Liu",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+        "Beijing Innovation Center of Humanoid Robotics Co., Ltd, Beijing, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089935887",
+      "id": 37089935887,
+      "full_name": "Qiang Zhang",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+        "Beijing Innovation Center of Humanoid Robotics Co., Ltd, Beijing, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/275947364593975",
+      "id": 275947364593975,
+      "full_name": "Daojie Peng",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Shenzhen International Graduate School, Tsinghua University, Shenzhen, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37087047860",
+      "id": 37087047860,
+      "full_name": "Lingfeng Zhang",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Shenzhen International Graduate School, Tsinghua University, Shenzhen, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088552124",
+      "id": 37088552124,
+      "full_name": "Yihao Qin",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/540165416633536",
+      "id": 540165416633536,
+      "full_name": "Hang Zhou",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/877259997120841",
+      "id": 877259997120841,
+      "full_name": "Jun Ma",
+      "author_order": 7,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089846693",
+      "id": 37089846693,
+      "full_name": "Renjing Xu",
+      "author_order": 8,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086301648",
+      "id": 37086301648,
+      "full_name": "Yiding Ji",
+      "author_order": 9,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Object Navigation (ObjectNav) has made great progress with large language models (LLMs), but still faces challenges in memory management, especially in long-horizon tasks and dynamic scenes. To address this, we propose TopoNav, a new framework that leverages topological structures as spatial memory. By building and updating a topological graph that captures scene connections, adjacency, and semantic meaning, TopoNav helps agents accumulate spatial knowledge over time, retrieve key information, and reason effectively toward distant goals. Our experiments show that TopoNav achieves state-of-the-art performance on benchmark ObjectNav datasets, with higher success rates and more efficient paths. It particularly excels in diverse and complex environments, as it connects temporary visual inputs with lasting spatial understanding.",
+   "article_number": "11697371",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11697371",
+   "html_url": "https://ieeexplore.ieee.org/document/11697371/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11697371/",
+   "publication_title": "2026 IEEE International Conference on Robotics and Automation (ICRA)",
+   "conference_location": "Vienna, Austria",
+   "conference_dates": "1-5 June 2026",
+   "publication_number": 11695711,
+   "is_number": 11695694,
+   "publication_year": 2026,
+   "publication_date": "1-5 June 2026",
+   "start_page": "16544",
+   "end_page": "16551",
+   "citing_paper_count": 1,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20260930",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Navigation",
+      "Equations",
+      "Memory",
+      "Printing",
+      "Modeling",
+      "Conferences",
+      "Clouds",
+      "Cognition",
+      "Poles and zeros",
+      "Cognitive systems"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "object navigation",
+      "vision language model",
+      "topological memory graph",
+      "spatial reasoning",
+      "point cloud"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Graph Topology",
+      "Object Navigation",
+      "Complex Environment",
+      "Spatial Memory",
+      "Spatial Working Memory",
+      "Spatial Learning",
+      "Topological Structure",
+      "Language Model",
+      "Spatial Cognition",
+      "Spatial Knowledge",
+      "Efficient Path",
+      "Visuospatial",
+      "Visuospatial Attention",
+      "Point Cloud",
+      "Detection Model",
+      "Semantic Segmentation",
+      "RGB Images",
+      "Graph Structure",
+      "Target Object",
+      "Incremental Learning",
+      "Continuous Learning",
+      "Real-world Experiments",
+      "Topological Information",
+      "Memory Mechanisms",
+      "Node Information",
+      "Topological Map",
+      "Topological Node",
+      "Dynamic Graph",
+      "Dynamic Memory",
+      "Candidate Points",
+      "Room Type",
+      "Panoramic View",
+      "Object Point Cloud"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-8161-9",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-8160-2",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICASSP55912.2026.11464372",
+   "title": "Towards Robust Visual Continual Learning with Multi-Prototype Supervision",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-6702-6",
+   "issn": "1520-6149",
+   "rank": 424,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Mohamed Bin Zayed University of Artificial Intelligence",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37087277163",
+      "id": 37087277163,
+      "full_name": "Xiwei Liu",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Mohamed Bin Zayed University of Artificial Intelligence"
+       ]
+      }
+     },
+     {
+      "affiliation": "Mohamed Bin Zayed University of Artificial Intelligence",
+      "authorUrl": "https://ieeexplore.ieee.org/author/980853656816773",
+      "id": 980853656816773,
+      "full_name": "Yulong Li",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Mohamed Bin Zayed University of Artificial Intelligence"
+       ]
+      }
+     },
+     {
+      "affiliation": "Mohamed Bin Zayed University of Artificial Intelligence",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088336935",
+      "id": 37088336935,
+      "full_name": "Yichen Li",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Mohamed Bin Zayed University of Artificial Intelligence",
+        "Huazhong University of Science and Technology"
+       ]
+      }
+     },
+     {
+      "affiliation": "Mohamed Bin Zayed University of Artificial Intelligence",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089559986",
+      "id": 37089559986,
+      "full_name": "Xinlin Zhuang",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Mohamed Bin Zayed University of Artificial Intelligence",
+        "East China Normal University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Mohamed Bin Zayed University of Artificial Intelligence",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089365842",
+      "id": 37089365842,
+      "full_name": "Haolin Yang",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Mohamed Bin Zayed University of Artificial Intelligence"
+       ]
+      }
+     },
+     {
+      "affiliation": "Mohamed Bin Zayed University of Artificial Intelligence",
+      "authorUrl": "https://ieeexplore.ieee.org/author/975158728406167",
+      "id": 975158728406167,
+      "full_name": "Huifa Li",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Mohamed Bin Zayed University of Artificial Intelligence"
+       ]
+      }
+     },
+     {
+      "affiliation": "Mohamed Bin Zayed University of Artificial Intelligence",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086853874",
+      "id": 37086853874,
+      "full_name": "Imran Razzak",
+      "author_order": 7,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Mohamed Bin Zayed University of Artificial Intelligence"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Language-guided supervision, which utilizes a frozen semantic target from a Pretrained Language Model (PLM), has emerged as a promising paradigm for visual Continual Learning (CL). However, relying on a single target introduces two critical limitations: 1) semantic ambiguity, where a polysemous category name results in conflicting visual representations, and 2) intra-class visual diversity, where a single prototype fails to capture the rich variety of visual appearances within a class. To this end, we propose MuproCL, a novel framework that replaces the single target with multiple, context-aware prototypes. Specifically, we employ a lightweight LLM agent to perform category disambiguation and visual-modal expansion to generate a robust set of semantic prototypes. A LogSumExp aggregation mechanism allows the vision model to adaptively align with the most relevant prototype for a given image. Extensive experiments across various CL baselines demonstrate that MuproCL consistently enhances performance and robustness, establishing a more effective path for language-guided continual learning.",
+   "article_number": "11464372",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11464372",
+   "html_url": "https://ieeexplore.ieee.org/document/11464372/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11464372/",
+   "publication_title": "ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+   "conference_location": "Barcelona, Spain",
+   "conference_dates": "3-8 May 2026",
+   "publication_number": 11460365,
+   "is_number": 11460314,
+   "publication_year": 2026,
+   "publication_date": "3-8 May 2026",
+   "start_page": "8867",
+   "end_page": "8871",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 97,
+   "insert_date": "20260421",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Feeds",
+      "Filtering",
+      "Filters",
+      "MIMICs",
+      "Millimeter wave integrated circuits",
+      "Monolithic integrated circuits",
+      "Protocols",
+      "HTTP",
+      "Network architecture",
+      "Artificial intelligence"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Continual learning",
+      "language supervision"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Incremental Learning",
+      "Continuous Learning",
+      "Single Target",
+      "Critical Limit",
+      "Category Names",
+      "Design Category",
+      "Pre-trained Language Models",
+      "Semantic Ambiguity",
+      "Learning Rate",
+      "Knowledge Transfer",
+      "Knowledge Flows",
+      "Transmission Of Knowledge",
+      "Single Design",
+      "Single Name",
+      "Class Prototypes",
+      "Catastrophic Forgetting",
+      "Construction Equipment"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-6702-6",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-6701-9",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "title": "ChatGPT for Conversational AI and Chatbots",
+   "publisher": "Packt Publishing",
+   "isbn": "978-1-80742-639-2",
+   "rank": 425,
+   "authors": {
+    "authors": [
+     {
+      "full_name": "Adrian Thompson",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": null
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Courses",
+   "abstract": "<p>This course examines the principles and practical applications of conversational AI using ChatGPT and LangChain. Participants will gain a foundational understanding of ChatGPT's architecture, capabilities, and limitations, and learn to design, build, and deploy chatbots for real-world scenarios. The course covers conversation design, prompt engineering, and advanced LangChain techniques, including memory management, agents, chains, vector stores, and tool integration. Learners will explore methods for connecting chatbots to proprietary data sources and validating responses for accuracy. Best practices for deploying, monitoring, and improving chatbot solutions are addressed, along with an overview of the future landscape of large language models and alternative technologies. Upon completion, participants will be able to create and manage ChatGPT-powered chatbots, apply advanced LangChain features, and integrate conversational AI with internal data to support business and technical objectives.</p>\n<p><strong>For more information on this topic, visit the Packt eBook collection at https://bit.ly/PackteBookCollection.</strong></p>",
+   "article_number": "EDPPACKT223",
+   "html_url": "https://ieeexplore.ieee.org/courses/details/EDPPACKT223",
+   "abstract_url": "https://ieeexplore.ieee.org/courses/details/EDPPACKT223",
+   "publication_title": "ChatGPT for Conversational AI and Chatbots",
+   "publication_year": 2026,
+   "publication_date": "12/19/2025",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 0,
+   "insert_date": "20261005",
+   "index_terms": {
+    "author_terms": {
+     "terms": [
+      "game development",
+      "Unreal Engine 5",
+      "C++",
+      "Blueprint",
+      "design patterns",
+      "game architecture",
+      "code maintainability",
+      "system scalability",
+      "software engineering",
+      "game logic",
+      "component pattern",
+      "behaviour tree",
+      "event observer",
+      "singleton pattern",
+      "command pattern",
+      "state pattern",
+      "template pattern",
+      "optimization",
+      "game systems",
+      "interactive media",
+      "UE5 patterns",
+      "technical design"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Electronic ISBN",
+      "value": "978-1-80742-639-2"
+     }
+    ]
+   }
+  },
+  {
+   "doi": "10.1109/EITCE70137.2026.11634616",
+   "title": "Incorporating Reflection Mechanism into Multi-Modal Reasoning for MLLMs",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-6397-4",
+   "rank": 426,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "School of Mathematics and Applied Mathematics, Xiamen University Malaysia, Sepang, Selangor, Malaysia",
+      "authorUrl": "https://ieeexplore.ieee.org/author/961935748458651",
+      "id": 961935748458651,
+      "full_name": "Xiutong Leng",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "School of Mathematics and Applied Mathematics, Xiamen University Malaysia, Sepang, Selangor, Malaysia"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Recent advancements in Multimodal Large Language Models (MLLMs) have enabled complex visual reasoning through Chain-of-Thought (CoT) prompting. However, existing perception-decision architectures, such as Cantor, often follow a linear, unidirectional reasoning path, which is highly susceptible to determining hallucinations, where early perceptual errors propagate and lead to incorrect final decisions. To address this limitation, we propose ReflectCantor, an innovative framework that incorporates a formal reflection mechanism into the multimodal reasoning process. Inspired by the ReAct (Reason + Act) paradigm, ReflectCantor transforms the static perception-decision pipeline into an iterative, self-verifying loop. By interleaving reasoning traces with expert-module interactions, our framework enables the model to look deeper and verify the consistency of intermediate observations against visual evidence. We evaluate ReflectCantor on two challenging benchmarks: ScienceQA and MathVista. Experimental results demonstrate that ReflectCantor significantly outperforms the baseline Cantor framework. Notably, using a Qwen3-based backbone, our method achieves a state-of-the-art accuracy of 82.20% on MathVista, representing a substantial 11.4% absolute improvement. Qualitative analysis further confirms that our reflection mechanism effectively mitigates error propagation, paving the way for more robust and trustworthy multimodal reasoning agents.",
+   "article_number": "11634616",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11634616",
+   "html_url": "https://ieeexplore.ieee.org/document/11634616/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11634616/",
+   "publication_title": "2026 10th International Conference on Electronic Information Technology and Computer Engineering (EITCE)",
+   "conference_location": "Guangzhou, China",
+   "conference_dates": "12-14 June 2026",
+   "publication_number": 11633499,
+   "is_number": 11634297,
+   "publication_year": 2026,
+   "publication_date": "12-14 June 2026",
+   "start_page": "1522",
+   "end_page": "1530",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 8,
+   "insert_date": "20260810",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Cognition",
+      "Cognitive systems",
+      "Modeling",
+      "Visualization",
+      "Reflection",
+      "Printing",
+      "Accuracy",
+      "Modules (abstract algebra)",
+      "Grounding",
+      "Trajectory"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Multimodal reasoning",
+      "self-reflection",
+      "expert modules",
+      "error propagation",
+      "visual grounding"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Multimodal Reasoning",
+      "Hallucinations",
+      "Error Propagation",
+      "Cumulative Error",
+      "Uncertainty Propagation",
+      "Reasoning Process",
+      "Visual Evidence",
+      "Absolute Improvement",
+      "Challenging Benchmark",
+      "Visual Reasoning",
+      "Transition State",
+      "Natural Language",
+      "Working Memory",
+      "Visual Perception",
+      "Intermediate Step",
+      "Vanilla",
+      "Extensive Evaluation",
+      "Planning Stage",
+      "Inner Speech",
+      "Internal Discussions",
+      "International Discourse",
+      "Logical Reasoning",
+      "Loop Iteration",
+      "Visual Context",
+      "Final Answer",
+      "Cascading Failures",
+      "Mathematical Reasoning",
+      "Absolute Accuracy"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-6397-4",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "USB ISBN",
+      "value": "979-8-3315-6395-0",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-6396-7",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/TKDE.2024.3513320",
+   "title": "From Pixels to Insights: A Survey on Automatic Chart Understanding in the Era of Large Foundation Models",
+   "publisher": "IEEE",
+   "issue": "5",
+   "issn": "2326-3865",
+   "rank": 427,
+   "volume": "37",
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Salesforce AI Research, San Francisco, CA, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/924002459004082",
+      "id": 924002459004082,
+      "full_name": "Kung-Hsiang Huang",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Salesforce AI Research, San Francisco, CA, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of Illinois, Champaign, IL, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089628914",
+      "id": 37089628914,
+      "full_name": "Hou Pong Chan",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of Illinois, Champaign, IL, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of Illinois, Champaign, IL, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/493899890860510",
+      "id": 493899890860510,
+      "full_name": "May Fung",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of Illinois, Champaign, IL, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of California, Los Angeles, CA, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/639348546095633",
+      "id": 639348546095633,
+      "full_name": "Haoyi Qiu",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of California, Los Angeles, CA, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "Capital One, McLean, VA, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089014901",
+      "id": 37089014901,
+      "full_name": "Mingyang Zhou",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Capital One, McLean, VA, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "Salesforce AI Research and NTU, San Francisco, CA, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37869254400",
+      "id": 37869254400,
+      "full_name": "Shafiq Joty",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Salesforce AI Research and NTU, San Francisco, CA, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "Columbia University, New York, NY, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37281064000",
+      "id": 37281064000,
+      "full_name": "Shih-Fu Chang",
+      "author_order": 7,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Columbia University, New York, NY, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of Illinois, Champaign, IL, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37591545900",
+      "id": 37591545900,
+      "full_name": "Heng Ji",
+      "author_order": 8,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of Illinois, Champaign, IL, USA"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Journals",
+   "abstract": "Data visualization in the form of charts plays a pivotal role in data analysis, offering critical insights and aiding in informed decision-making. Automatic chart understanding has witnessed significant advancements with the rise of large foundation models in recent years. Foundation models, such as large language models, have revolutionized various natural language processing tasks and are increasingly being applied to chart understanding tasks. This survey paper provides a comprehensive overview of the recent developments, challenges, and future directions in chart understanding within the context of these foundation models. We review fundamental building blocks crucial for studying chart understanding tasks. Additionally, we explore various tasks and their evaluation metrics and sources of both charts and textual inputs. Various modeling strategies are then examined, encompassing both classification-based and generation-based approaches, along with tool augmentation techniques that enhance chart understanding performance. Furthermore, we discuss the state-of-the-art performance of each task and discuss how we can improve the performance. Challenges and future directions are addressed, highlighting the importance of several topics, such as domain-specific charts, lack of efforts in developing evaluation metrics, and agent-oriented settings. This survey paper aims to provide valuable insights and directions for future research in chart understanding leveraging large foundation models.",
+   "article_number": "10787102",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10787102",
+   "html_url": "https://ieeexplore.ieee.org/document/10787102/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/10787102/",
+   "publication_title": "IEEE Transactions on Knowledge and Data Engineering",
+   "publication_number": 69,
+   "is_number": 10948402,
+   "publication_year": 2025,
+   "publication_date": "May 2025",
+   "start_page": "2550",
+   "end_page": "2568",
+   "citing_paper_count": 25,
+   "citing_patent_count": 0,
+   "download_count": 1190,
+   "insert_date": "20241209",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Visualization",
+      "Cognition",
+      "Surveys",
+      "Data models",
+      "Measurement",
+      "Data mining",
+      "Market research",
+      "Feature extraction",
+      "Data visualization",
+      "Complexity theory"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Chart understanding",
+      "chart question answering",
+      "chart captioning",
+      "multimodality",
+      "large vision-language models",
+      "knowledgeable foundation model reasoning"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Foundation Model",
+      "Data Visualization",
+      "Modeling Strategy",
+      "Language Model",
+      "Paper Surveys",
+      "Information For Decision-making",
+      "Inform Decision Makers",
+      "Input Text",
+      "Fundamental Building Block",
+      "Numerical Data",
+      "Visual Representation",
+      "Real-world Data",
+      "Text Data",
+      "Text Corpus",
+      "Question Answering",
+      "Capability Of Model",
+      "Bar Charts",
+      "Pie Chart",
+      "External System",
+      "Optical Character Recognition",
+      "Text Recognition",
+      "Digit Recognition",
+      "Text Detection",
+      "Optical Recognition",
+      "Chart Data",
+      "Line Chart",
+      "Chart Types",
+      "Classification-based Methods",
+      "Classifier-based Methods",
+      "Text Generation",
+      "Sentence Generation",
+      "Natural Language Generation",
+      "Text Query",
+      "Visual Encoding",
+      "Sequence Of Tokens",
+      "Text Encoder",
+      "Synthetic Generation",
+      "Visual Features",
+      "Visual Characteristics",
+      "Catastrophic Forgetting"
+     ]
+    }
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/IROS60139.2025.11247609",
+   "title": "SkyVLN: Vision-and-Language Navigation and NMPC Control for UAVs in Urban Environments",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-4394-5",
+   "issn": "2153-0858",
+   "rank": 428,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Intelligent Transportation, Hub of Systems, The Hong Kong University of Science and Technology (Guangzhou), China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089978912",
+      "id": 37089978912,
+      "full_name": "Tianshun Li",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Intelligent Transportation, Hub of Systems, The Hong Kong University of Science and Technology (Guangzhou), China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Intelligent Transportation, Hub of Systems, The Hong Kong University of Science and Technology (Guangzhou), China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37087050435",
+      "id": 37087050435,
+      "full_name": "Tianyi Huai",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Intelligent Transportation, Hub of Systems, The Hong Kong University of Science and Technology (Guangzhou), China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Intelligent Transportation, Hub of Systems, The Hong Kong University of Science and Technology (Guangzhou), China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/821218131641088",
+      "id": 821218131641088,
+      "full_name": "Zhen Li",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Intelligent Transportation, Hub of Systems, The Hong Kong University of Science and Technology (Guangzhou), China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Intelligent Transportation, Hub of Systems, The Hong Kong University of Science and Technology (Guangzhou), China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/734126540200229",
+      "id": 734126540200229,
+      "full_name": "Yichun Gao",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Intelligent Transportation, Hub of Systems, The Hong Kong University of Science and Technology (Guangzhou), China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Intelligent Transportation Thrust and Robotics and Autonomous Systems Thrust, Systems Hub, The Hong Kong University of Science and Technology (Guangzhou), China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086937885",
+      "id": 37086937885,
+      "full_name": "Haoang Li",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Intelligent Transportation Thrust and Robotics and Autonomous Systems Thrust, Systems Hub, The Hong Kong University of Science and Technology (Guangzhou), China"
+       ]
+      }
+     },
+     {
+      "affiliation": "Intelligent Transportation Thrust, Systems Hub, Internet of Things Thrust, Information Hub, The Hong Kong University of Science and Technology (Guangzhou), China",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37085722988",
+      "id": 37085722988,
+      "full_name": "Xinhu Zheng",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Intelligent Transportation Thrust, Systems Hub, Internet of Things Thrust, Information Hub, The Hong Kong University of Science and Technology (Guangzhou), China"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Unmanned Aerial Vehicles (UAVs) have emerged as versatile tools across various sectors, driven by their mobility and adaptability. This paper introduces SkyVLN, a novel framework integrating vision-and-language navigation (VLN) with Nonlinear Model Predictive Control (NMPC) to enhance UAV autonomy in complex urban environments. Unlike traditional navigation methods, SkyVLN leverages Large Language Models (LLMs) to interpret natural language instructions and visual observations, enabling UAVs to navigate through dynamic 3D spaces with improved accuracy and robustness. We present a multimodal navigation agent equipped with a fine-grained spatial verbalizer and a history path memory mechanism. These components allow the UAV to disambiguate spatial contexts, handle ambiguous instructions, and backtrack when necessary. The framework also incorporates an NMPC module for dynamic obstacle avoidance, ensuring precise trajectory tracking and collision prevention. To validate our approach, we developed a high-fidelity 3D urban simulation environment using AirSim, featuring realistic imagery and dynamic urban elements. Extensive experiments demonstrate that SkyVLN significantly improves navigation success rates and efficiency, particularly in new and unseen environments.",
+   "article_number": "11247609",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11247609",
+   "html_url": "https://ieeexplore.ieee.org/document/11247609/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11247609/",
+   "publication_title": "2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "conference_location": "Hangzhou, China",
+   "conference_dates": "19-25 Oct. 2025",
+   "publication_number": 11245651,
+   "is_number": 11245652,
+   "publication_year": 2025,
+   "publication_date": "19-25 Oct. 2025",
+   "start_page": "17199",
+   "end_page": "17206",
+   "citing_paper_count": 14,
+   "citing_patent_count": 0,
+   "download_count": 527,
+   "insert_date": "20251127",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Visualization",
+      "Three-dimensional displays",
+      "Navigation",
+      "Trajectory tracking",
+      "Urban areas",
+      "Autonomous aerial vehicles",
+      "Swarm intelligence",
+      "Safety",
+      "Vehicle dynamics",
+      "Predictive control"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Urban Environments",
+      "Unmanned Aerial Vehicles",
+      "Nonlinear Model Predictive Control",
+      "Control Of Unmanned Aerial Vehicles",
+      "Visual Observation",
+      "Language Model",
+      "Spatial Context",
+      "Model Predictive Control",
+      "Nonlinear Control",
+      "Obstacle Avoidance",
+      "Obstacle Detection",
+      "Dynamic Obstacles",
+      "Unseen Environments",
+      "Complex Urban Environments",
+      "Time Step",
+      "Optimization Problem",
+      "Active Control",
+      "Real-time Data",
+      "Control Input",
+      "Visual Perception",
+      "Path Planning",
+      "Motion Planning",
+      "Depth Images",
+      "Unmanned Aerial Vehicles Operations",
+      "Navigation Task",
+      "Proportional-integral-derivative",
+      "Proportional-integral-derivative Controller",
+      "PID Controller",
+      "Navigation Performance",
+      "Efficient Navigation",
+      "Prediction Horizon",
+      "Forecast Horizon",
+      "Restrooms",
+      "Public Restrooms",
+      "Public Toilets",
+      "Potential Matches",
+      "Zero-shot",
+      "Zero-shot Learning"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-4394-5",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-4393-8",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/MSP.2025.3565479",
+   "title": "Conversational Agents in the Era of Large Language Models [Perspectives]",
+   "publisher": "IEEE",
+   "issue": "3",
+   "issn": "1558-0792",
+   "rank": 429,
+   "volume": "42",
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "University of Illinois Urbana-Champaign, Urbana, IL, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/513158983717195",
+      "id": 513158983717195,
+      "full_name": "Emre Can Acikgoz",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of Illinois Urbana-Champaign, Urbana, IL, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of Illinois Urbana-Champaign, Urbana, IL, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/38270094800",
+      "id": 38270094800,
+      "full_name": "Dilek Hakkani-T\u00fcr",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of Illinois Urbana-Champaign, Urbana, IL, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of Illinois Urbana-Champaign, Urbana, IL, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/125054237685903",
+      "id": 125054237685903,
+      "full_name": "Gokhan Tur",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of Illinois Urbana-Champaign, Urbana, IL, USA"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "EPHEMERA",
+   "content_type": "Magazines",
+   "article_number": "11165061",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11165061",
+   "html_url": "https://ieeexplore.ieee.org/document/11165061/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11165061/",
+   "publication_title": "IEEE Signal Processing Magazine",
+   "publication_number": 79,
+   "is_number": 11164540,
+   "publication_year": 2025,
+   "publication_date": "May 2025",
+   "start_page": "35",
+   "end_page": "39",
+   "citing_paper_count": 1,
+   "citing_patent_count": 0,
+   "download_count": 1567,
+   "insert_date": "20250916",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Conversational artificial intelligence",
+      "Large language models",
+      "Decision making",
+      "Performance evaluation",
+      "Task analysis",
+      "Application programming interfaces",
+      "Cognition",
+      "Computational modeling",
+      "Speech processing",
+      "Real-time systems"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Conversational Agents",
+      "Large Language Models",
+      "Use Of Tools",
+      "Long-term Memory",
+      "Long-term Storage",
+      "Short-term Memory",
+      "Immediate Memory",
+      "Multi-agent",
+      "Agent-based Model",
+      "Agent-based",
+      "Robust System",
+      "Real-time Performance",
+      "Real-time Processing",
+      "Real-time Operation",
+      "Human-computer Interaction",
+      "User Interaction",
+      "Application Programming Interface",
+      "Programming Interface",
+      "Intelligence Agencies",
+      "Artificial Agents",
+      "Action Execution",
+      "Evaluation Methodology",
+      "Gorilla",
+      "User Preferences",
+      "User Satisfaction",
+      "Context-aware",
+      "Function Calls",
+      "Dialogue System",
+      "Dialogue Management",
+      "Deterministic Behavior",
+      "Capabilities Of Agents",
+      "Policy Alignment",
+      "Comprehensive Methodology"
+     ]
+    }
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/MC.2025.3527407",
+   "title": "Can AI Fix Buggy Code? Exploring the Use of Large Language Models in Automated Program Repair",
+   "publisher": "IEEE",
+   "issue": "7",
+   "issn": "1558-0814",
+   "rank": 430,
+   "volume": "58",
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Northern Arizona University, Flagstaff, AZ, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089754792",
+      "id": 37089754792,
+      "full_name": "Lan Zhang",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Northern Arizona University, Flagstaff, AZ, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "National Institute of Standards and Technology, Gaithersburg, MD, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37700420300",
+      "id": 37700420300,
+      "full_name": "Anoop Singhal",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "National Institute of Standards and Technology, Gaithersburg, MD, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of Texas, Southwestern Medical Center, Dallas, TX, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088564551",
+      "id": 37088564551,
+      "full_name": "Qingtian Zou",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of Texas, Southwestern Medical Center, Dallas, TX, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "Department of Computer Science, Worcester Polytechnic Institute, Worcester, MA, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086159113",
+      "id": 37086159113,
+      "full_name": "Xiaoyan Sun",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Department of Computer Science, Worcester Polytechnic Institute, Worcester, MA, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "The Pennsylvania State University, State College, PA, USA",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37087189893",
+      "id": 37087189893,
+      "full_name": "Peng Liu",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "The Pennsylvania State University, State College, PA, USA"
+       ]
+      }
+     },
+     {
+      "affiliation": "Huawei France, France",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37405076500",
+      "id": 37405076500,
+      "full_name": "Hsiao-Ying Lin",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Huawei France, France"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "EPHEMERA",
+   "content_type": "Magazines",
+   "abstract": "This article reviews the current human\u2013large language models collaboration approach to bug fixing and points out the research directions toward (the development of) autonomous program repair artificial intelligence agents.",
+   "article_number": "11052844",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11052844",
+   "html_url": "https://ieeexplore.ieee.org/document/11052844/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11052844/",
+   "publication_title": "Computer",
+   "publication_number": 2,
+   "is_number": 11052324,
+   "publication_year": 2025,
+   "publication_date": "July 2025",
+   "start_page": "122",
+   "end_page": "128",
+   "citing_paper_count": 4,
+   "citing_patent_count": 0,
+   "download_count": 1360,
+   "insert_date": "20250626",
+   "index_terms": {
+    "dynamic_index_terms": {
+     "terms": [
+      "Software Development",
+      "Language Model",
+      "Intelligence Agencies",
+      "Artificial Agents",
+      "Software Engineering",
+      "Software Technology",
+      "Human Experts",
+      "Complete Coding",
+      "Artificial Intelligence Systems",
+      "Autonomous Agents",
+      "Agency Autonomy",
+      "Software Defect",
+      "Programming Error",
+      "Software Bugs",
+      "Software Failure",
+      "Software Errors",
+      "Complex Software",
+      "Complex Package",
+      "Complex Software Systems",
+      "Code Review",
+      "Bug Fixes",
+      "Programming Language",
+      "Application Programming Interface",
+      "Programming Interface",
+      "Understanding Of Context",
+      "Debugging",
+      "Artificial Intelligence Models",
+      "Part Of Code",
+      "Memory Management",
+      "Programming Tasks"
+     ]
+    }
+   },
+   "license": "IEEE"
+  }
+ ]
+}

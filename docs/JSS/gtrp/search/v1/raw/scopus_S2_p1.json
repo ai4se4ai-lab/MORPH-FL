@@ -1,0 +1,346 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "217",
+  "opensearch:startIndex": "25",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(agent OR agents OR agentic) AND TITLE-ABS-KEY(memory OR \"context\" OR state) AND TITLE-ABS-KEY(epistemic OR conjecture* OR \"belief state\" OR \"hypothesis tracking\" OR \"competing hypotheses\" OR provenance) AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "25"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=25&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28epistemic+OR+conjecture*+OR+%22belief+state%22+OR+%22hypothesis+tracking%22+OR+%22competing+hypotheses%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28epistemic+OR+conjecture*+OR+%22belief+state%22+OR+%22hypothesis+tracking%22+OR+%22competing+hypotheses%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28epistemic+OR+conjecture*+OR+%22belief+state%22+OR+%22hypothesis+tracking%22+OR+%22competing+hypotheses%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "next",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=50&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28epistemic+OR+conjecture*+OR+%22belief+state%22+OR+%22hypothesis+tracking%22+OR+%22competing+hypotheses%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=192&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28epistemic+OR+conjecture*+OR+%22belief+state%22+OR+%22hypothesis+tracking%22+OR+%22competing+hypotheses%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105058559264",
+    "eid": "2-s2.0-105058559264",
+    "dc:title": "Evidence-Linked Measurement of Indirect Prompt Injection in Web Security Agents: Paired Trials and Application-Specific Evidence Audits",
+    "dc:creator": "Begimbayeva Y.",
+    "prism:publicationName": "Technologies",
+    "prism:coverDate": "2026-11-01",
+    "prism:doi": "10.3390/technologies14110708",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055455526",
+    "eid": "2-s2.0-105055455526",
+    "dc:title": "Smarter Extraction of Scholarly Metadata using Knowledge Graphs, Language Models, and Agents",
+    "dc:creator": "Suryani M.A.",
+    "prism:publicationName": "Proceedings of the ACM IEEE Joint Conference on Digital Libraries",
+    "prism:coverDate": "2026-10-13",
+    "prism:doi": "10.1145/3805696.3846826",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055451028",
+    "eid": "2-s2.0-105055451028",
+    "dc:title": "Towards Automated Analysis of Scientific Limitations and FutureWork",
+    "dc:creator": "Azher I.A.",
+    "prism:publicationName": "Proceedings of the ACM IEEE Joint Conference on Digital Libraries",
+    "prism:coverDate": "2026-10-13",
+    "prism:doi": "10.1145/3805696.3847130",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055184940",
+    "eid": "2-s2.0-105055184940",
+    "dc:title": "HERO: Hypothesis-Centered Root-Cause Analysis for Microservice Incidents",
+    "dc:creator": "Lyu J.",
+    "prism:publicationName": "Proceedings 2026 Proceedings of the 41st IEEE ACM International Conference on Automated Software Engineering Ase 2026",
+    "prism:coverDate": "2026-10-07",
+    "prism:doi": "10.1145/3832783.3837509",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105051336430",
+    "eid": "2-s2.0-105051336430",
+    "dc:title": "ChemGraph-XANES: an agentic framework for XANES simulation and curation",
+    "dc:creator": "Grizzi V.F.",
+    "prism:publicationName": "Rsc Advances",
+    "prism:coverDate": "2026-10-07",
+    "prism:doi": "10.1039/d6ra06166d",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055069459",
+    "eid": "2-s2.0-105055069459",
+    "dc:title": "Safeguarding LLM Agents from Misalignment through Provenance Analysis",
+    "dc:creator": "She Y.",
+    "prism:publicationName": "Proceedings 2026 Proceedings of the 41st IEEE ACM International Conference on Automated Software Engineering Ase 2026",
+    "prism:coverDate": "2026-10-07",
+    "prism:doi": "10.1145/3832783.3837535",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055120398",
+    "eid": "2-s2.0-105055120398",
+    "dc:title": "Why Industry Migrates and When It Trusts LLMs: A Practitioner Survey on LLM-Assisted Software Migration",
+    "dc:creator": "Chand S.",
+    "prism:publicationName": "Leibniz International Proceedings in Informatics Lipics",
+    "prism:coverDate": "2026-10-05",
+    "prism:doi": "10.4230/LIPIcs.ESEM.2026.85",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105052249127",
+    "eid": "2-s2.0-105052249127",
+    "dc:title": "Extracting AI agent-accessible data from biodiversity literature with corpus",
+    "dc:creator": "Church S.H.",
+    "prism:publicationName": "Current Biology",
+    "prism:coverDate": "2026-10-05",
+    "prism:doi": "10.1016/j.cub.2026.08.019",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055195945",
+    "eid": "2-s2.0-105055195945",
+    "dc:title": "A Reproducible Multimodal LLM-as-a-Judge Workflow for Exploring Epistemic Dissonance",
+    "dc:creator": "Yuda R.",
+    "prism:publicationName": "Icmi 2026 Companion Publication of the 28th International Conference on Multimodal Interaction",
+    "prism:coverDate": "2026-10-05",
+    "prism:doi": "10.1145/3776591.3832521",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105054948347",
+    "eid": "2-s2.0-105054948347",
+    "dc:title": "Agentic EEG Pipeline Synthesis Using Large Language Models and the Model Context Protocol",
+    "dc:creator": "Higashionna K.K.",
+    "prism:publicationName": "Sensors",
+    "prism:coverDate": "2026-10-01",
+    "prism:doi": "10.3390/s26206472",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105050737689",
+    "eid": "2-s2.0-105050737689",
+    "dc:title": "Prompt Injection in Clinical Artificial Intelligence Systems: The Emerging Security Challenge of Large Language Models and Agentic AI",
+    "dc:creator": "Waisberg E.",
+    "prism:publicationName": "Annals of Biomedical Engineering",
+    "prism:coverDate": "2026-10-01",
+    "prism:doi": "10.1007/s10439-026-04376-3",
+    "subtype": "le",
+    "subtypeDescription": "Letter"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047154610",
+    "eid": "2-s2.0-105047154610",
+    "dc:title": "What structured tool interfaces do and do not provide for LLM-based SWAT+ calibration",
+    "dc:creator": "Park E.",
+    "prism:publicationName": "Environmental Modelling and Software",
+    "prism:coverDate": "2026-10-01",
+    "prism:doi": "10.1016/j.envsoft.2026.107142",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105051334050",
+    "eid": "2-s2.0-105051334050",
+    "dc:title": "Who asserts when no one asserts? Functionalism, proxy responsibility, and conversational ideals in the age of LLMs",
+    "dc:creator": "Massaguer G\u00f3mez G.",
+    "prism:publicationName": "Synthese",
+    "prism:coverDate": "2026-10-01",
+    "prism:doi": "10.1007/s11229-026-05807-3",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105050186776",
+    "eid": "2-s2.0-105050186776",
+    "dc:title": "Materials discovery is a composition problem: the case for agentic AI over bigger models",
+    "dc:creator": "Tetsassi Feugmo C.G.",
+    "prism:publicationName": "Digital Discovery",
+    "prism:coverDate": "2026-10-01",
+    "prism:doi": "10.1039/d6dd00338a",
+    "subtype": "re",
+    "subtypeDescription": "Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105054800546",
+    "eid": "2-s2.0-105054800546",
+    "dc:title": "A Shared-Task-State-Driven Multi-Agent Framework for Knowledge Graph Construction in Substation Operation and Maintenance",
+    "dc:creator": "Huang L.",
+    "prism:publicationName": "Applied Sciences Switzerland",
+    "prism:coverDate": "2026-10-01",
+    "prism:doi": "10.3390/app162010394",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105054812913",
+    "eid": "2-s2.0-105054812913",
+    "dc:title": "From Retrieval to Evidence: A Task-Adaptive Two-Layer Knowledge Architecture for LLM Agents",
+    "dc:creator": "Volkov A.",
+    "prism:publicationName": "Machine Learning and Knowledge Extraction",
+    "prism:coverDate": "2026-10-01",
+    "prism:doi": "10.3390/make8100322",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105051579979",
+    "eid": "2-s2.0-105051579979",
+    "dc:title": "From traces to heritage: transdisciplinary steering of the AI footprint",
+    "dc:creator": "Perri C.",
+    "prism:publicationName": "Digital Library Perspectives",
+    "prism:coverDate": "2026-09-28",
+    "prism:doi": "10.1108/DLP-01-2026-0029",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105038612241",
+    "eid": "2-s2.0-105038612241",
+    "dc:title": "LLM agents for explainable bridge portfolio maintenance scheduling under uncertainty",
+    "dc:creator": "Mariniello G.",
+    "prism:publicationName": "Expert Systems with Applications",
+    "prism:coverDate": "2026-09-15",
+    "prism:doi": "10.1016/j.eswa.2026.132730",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105051918774",
+    "eid": "2-s2.0-105051918774",
+    "dc:title": "Toward an integrated animal\u2013human nutrition intelligence via agentic retrieval-augmented language models",
+    "dc:creator": "Tedeschi L.O.",
+    "prism:publicationName": "Frontiers in Nutrition",
+    "prism:coverDate": "2026-09-10",
+    "prism:doi": "10.3389/fnut.2026.1815038",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105050406313",
+    "eid": "2-s2.0-105050406313",
+    "dc:title": "SeaScope: A Transparent and Reproducible LLM-Assisted Framework for Maritime Earth Observation Analysis",
+    "dc:creator": "Sekas C.",
+    "prism:publicationName": "Remote Sensing",
+    "prism:coverDate": "2026-09-01",
+    "prism:doi": "10.3390/rs18172849",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105051201130",
+    "eid": "2-s2.0-105051201130",
+    "dc:title": "Toward Governance-Aware Autonomous GIS: A Narrative Review of Ethical and Privacy Risks in LLM-Enabled GeoAI",
+    "dc:creator": "Subramanian M.",
+    "prism:publicationName": "Transactions in GIS",
+    "prism:coverDate": "2026-09-01",
+    "prism:doi": "10.1111/tgis.70397",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046465109",
+    "eid": "2-s2.0-105046465109",
+    "dc:title": "Retrieval-Augmented Generation for Large Language Models: Evolution, Architectures, Applications, and Challenges (2020\u20132025)",
+    "dc:creator": "Faridi A.R.",
+    "prism:publicationName": "Wiley Interdisciplinary Reviews Data Mining and Knowledge Discovery",
+    "prism:coverDate": "2026-09-01",
+    "prism:doi": "10.1002/widm.70122",
+    "subtype": "re",
+    "subtypeDescription": "Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046840014",
+    "eid": "2-s2.0-105046840014",
+    "dc:title": "CatGo: Bridging CLI coding agents with interactive structure and workflow management for computational chemistry",
+    "dc:creator": "Liu G.",
+    "prism:publicationName": "Digital Discovery",
+    "prism:coverDate": "2026-09-01",
+    "prism:doi": "10.1039/d6dd00273k",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105051777626",
+    "eid": "2-s2.0-105051777626",
+    "dc:title": "TerriScan: An Incident-Evaluated, Doctrine-Governed Multi-Agent LLM System for Recalculable Urban Indicator Production in the Global South",
+    "dc:creator": "Attarassi Y.",
+    "prism:publicationName": "Smart Cities",
+    "prism:coverDate": "2026-09-01",
+    "prism:doi": "10.3390/smartcities9090154",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105050215128",
+    "eid": "2-s2.0-105050215128",
+    "dc:title": "ARES: Securing Agents for Computer Use Through Endpoint Resource Mediation and Behavioral Guardrails",
+    "dc:creator": "Kim C.",
+    "prism:publicationName": "Electronics Switzerland",
+    "prism:coverDate": "2026-09-01",
+    "prism:doi": "10.3390/electronics15174007",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   }
+  ]
+ }
+}

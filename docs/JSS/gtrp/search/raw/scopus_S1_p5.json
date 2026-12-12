@@ -1,0 +1,346 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "819",
+  "opensearch:startIndex": "125",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(\"fault localization\" OR \"fault localisation\" OR \"bug localization\" OR debugging OR \"program repair\" OR \"issue resolution\" OR \"SWE-bench\") AND TITLE-ABS-KEY(\"context management\" OR \"memory management\" OR \"context window\" OR \"context reset\" OR \"context pruning\" OR \"context compression\" OR \"observation masking\" OR \"working memory\" OR \"agent memory\" OR forgetting OR summarization OR memory OR \"context\" OR state OR history) AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "125"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=125&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=100&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "next",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=150&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=794&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization+OR+memory+OR+%22context%22+OR+state+OR+history%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046440228",
+    "eid": "2-s2.0-105046440228",
+    "dc:title": "Semantic Routing: Fusing LLMs and Combinatorial Optimization Problems within the Generative Problem Solving (GPS) Domain",
+    "dc:creator": "Schnieder M.",
+    "prism:publicationName": "International Journal of Semantic Computing",
+    "prism:coverDate": "2026-08-01",
+    "prism:doi": "10.1142/S1793351X26430038",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105035247987",
+    "eid": "2-s2.0-105035247987",
+    "dc:title": "SLMFL: Structural and semantic fusion for fault localization based on Small Language Models",
+    "dc:creator": "Fan X.",
+    "prism:publicationName": "Information and Software Technology",
+    "prism:coverDate": "2026-08-01",
+    "prism:doi": "10.1016/j.infsof.2026.108143",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046991151",
+    "eid": "2-s2.0-105046991151",
+    "dc:title": "LLM-Based Detection of Tangled Code Changes for Higher-Quality Method-Level Bug Datasets",
+    "dc:creator": "Opu M.N.I.",
+    "prism:publicationName": "Proceedings 2026 IEEE ACM 23rd International Conference on Mining Software Repositories MSR 2026",
+    "prism:coverDate": "2026-07-31",
+    "prism:doi": "10.1145/3793302.3793351",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046984401",
+    "eid": "2-s2.0-105046984401",
+    "dc:title": "Evaluating the Use of LLMs for Automated DOM-Level Resolution of Web Performance Issues",
+    "dc:creator": "Peters G.",
+    "prism:publicationName": "Proceedings 2026 IEEE ACM 23rd International Conference on Mining Software Repositories MSR 2026",
+    "prism:coverDate": "2026-07-31",
+    "prism:doi": "10.1145/3793302.3793361",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047047344",
+    "eid": "2-s2.0-105047047344",
+    "dc:title": "Reducing Token Usage of State-in-Context Agents using Minification",
+    "dc:creator": "Hrubec N.",
+    "prism:publicationName": "Proceedings 2026 IEEE ACM 34th International Conference on Program Comprehension Icpc 2026",
+    "prism:coverDate": "2026-07-29",
+    "prism:doi": "10.1145/3794763.3798174",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047051229",
+    "eid": "2-s2.0-105047051229",
+    "dc:title": "Improved Bug Localization with AI Agents Leveraging Hypothesis and Dynamic Cognition",
+    "dc:creator": "Samir A.M.",
+    "prism:publicationName": "Proceedings 2026 IEEE ACM 34th International Conference on Program Comprehension Icpc 2026",
+    "prism:coverDate": "2026-07-29",
+    "prism:doi": "10.1145/3794763.3794818",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046980950",
+    "eid": "2-s2.0-105046980950",
+    "dc:title": "CMind: An AI Agent for Localizing C Memory Bugs",
+    "dc:creator": "Su C.Y.",
+    "prism:publicationName": "Proceedings 2026 IEEE ACM 34th International Conference on Program Comprehension Icpc 2026",
+    "prism:coverDate": "2026-07-29",
+    "prism:doi": "10.1145/3794763.3794829",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047000940",
+    "eid": "2-s2.0-105047000940",
+    "dc:title": "On the Impact of Code Comments for Automated Bug-Fixing: An Empirical Study",
+    "dc:creator": "Vitale A.",
+    "prism:publicationName": "Proceedings 2026 IEEE ACM 34th International Conference on Program Comprehension Icpc 2026",
+    "prism:coverDate": "2026-07-29",
+    "prism:doi": "10.1145/3794763.3794794",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047078767",
+    "eid": "2-s2.0-105047078767",
+    "dc:title": "CodeGlance: Understanding Code Reasoning Challenges in LLMs through Multi-Dimensional Feature Analysis",
+    "dc:creator": "Wang Y.",
+    "prism:publicationName": "Proceedings 2026 IEEE ACM 34th International Conference on Program Comprehension Icpc 2026",
+    "prism:coverDate": "2026-07-29",
+    "prism:doi": "10.1145/3794763.3794815",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046593318",
+    "eid": "2-s2.0-105046593318",
+    "dc:title": "Single-shot Vibe-coded Search Tool for Lifelog Data Layer",
+    "dc:creator": "Verner B.V.",
+    "prism:publicationName": "Lsc 2026 Proceedings of the 2026 ACM Workshop on the Lifelog Search Challenge",
+    "prism:coverDate": "2026-07-27",
+    "prism:doi": "10.1145/3810984.3819179",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105048619981",
+    "eid": "2-s2.0-105048619981",
+    "dc:title": "A Comparative Study on LLM-enabled HPC User Support",
+    "dc:creator": "Zheng M.",
+    "prism:publicationName": "Pearc 2026 Practice and Experience in Advanced Research Computing 2026 Resilient Roots Empowered Communities",
+    "prism:coverDate": "2026-07-26",
+    "prism:doi": "10.1145/3785462.3815796",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046182615",
+    "eid": "2-s2.0-105046182615",
+    "dc:title": "Execution-free Agentic Program Repair for Enterprise-Scale Development",
+    "dc:creator": "Bodhe S.",
+    "prism:publicationName": "Proceedings 2026 IEEE ACM 3rd International Conference on AI Foundation Models and Software Engineering Forge 2026",
+    "prism:coverDate": "2026-07-21",
+    "prism:doi": "10.1145/3793655.3793739",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045857640",
+    "eid": "2-s2.0-105045857640",
+    "dc:title": "Leveraging Low-Parameter LLMs for Self-Healing in Kubernetes-Based Container Orchestration",
+    "dc:creator": "Wiesinger Y.",
+    "prism:publicationName": "Proceedings 2026 21st International Conference on Software Engineering for Adaptive and Self Managing Systems Seams 2026",
+    "prism:coverDate": "2026-07-20",
+    "prism:doi": "10.1145/3788550.3794882",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045849173",
+    "eid": "2-s2.0-105045849173",
+    "dc:title": "Context-Aware Feedback Compression in Online Judge Programming with LLMs",
+    "dc:creator": "Gu J.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3805565",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045816093",
+    "eid": "2-s2.0-105045816093",
+    "dc:title": "TwinMem-Agent: Episodic and Semantic Memory for Repository-Level Program Repair",
+    "dc:creator": "Wu B.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3807664",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045850314",
+    "eid": "2-s2.0-105045850314",
+    "dc:title": "From Syntactic to Semantic Spectra for Fault Localization",
+    "dc:creator": "Yang Z.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3805570",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105046009093",
+    "eid": "2-s2.0-105046009093",
+    "dc:title": "Do Advanced Language Models Eliminate the Need for Prompt Engineering in Software Engineering?",
+    "dc:creator": "Wang G.",
+    "prism:publicationName": "ACM Transactions on Software Engineering and Methodology",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3771933",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045966417",
+    "eid": "2-s2.0-105045966417",
+    "dc:title": "Patch Generation in APR: A Survey from the Perspectives of Utilizing LLMs and Using APR-Specific Information",
+    "dc:creator": "Yang Y.",
+    "prism:publicationName": "ACM Transactions on Software Engineering and Methodology",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3764584",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045833979",
+    "eid": "2-s2.0-105045833979",
+    "dc:title": "DependaFix: A GitHub App for Fixing Breaking Dependency Updates in CI Build for Java Projects",
+    "dc:creator": "Mecheo E.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3806404",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045815382",
+    "eid": "2-s2.0-105045815382",
+    "dc:title": "Holmes: Multimodal Agentic Diagnosis for Mixed-Language Mobile Crashes at Industrial Scale",
+    "dc:creator": "Li J.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3805212",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045825826",
+    "eid": "2-s2.0-105045825826",
+    "dc:title": "AutonomyLens: A Self-Evolving Simulation-Based Testing Loop for Autonomous Systems",
+    "dc:creator": "Agrawal A.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3805539",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045813889",
+    "eid": "2-s2.0-105045813889",
+    "dc:title": "Reflex: Event-Driven Automated Fault Localization for Large-Scale LLM Training",
+    "dc:creator": "Ding H.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3805245",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045844918",
+    "eid": "2-s2.0-105045844918",
+    "dc:title": "90% Faster, 100% Code-Free: MLLM-Driven Zero-Code 3D Game Development",
+    "dc:creator": "Yang R.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3805592",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045814729",
+    "eid": "2-s2.0-105045814729",
+    "dc:title": "ADATracer - Towards A Software Traceability Pipeline for ADA Systems",
+    "dc:creator": "Chepuri N.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3806431",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105045856160",
+    "eid": "2-s2.0-105045856160",
+    "dc:title": "AgentReputation: A Decentralized Agentic AI Reputation Framework",
+    "dc:creator": "Chishti M.S.",
+    "prism:publicationName": "Fse Companion 2026 Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering",
+    "prism:coverDate": "2026-07-17",
+    "prism:doi": "10.1145/3803437.3805579",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   }
+  ]
+ }
+}

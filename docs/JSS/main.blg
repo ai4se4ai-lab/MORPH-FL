@@ -14,45 +14,45 @@ Warning--empty pages in repomem2026
 Warning--empty pages in openhands2025
 Warning--empty pages in amem2025
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-You've used 89 entries,
+You've used 98 entries,
             3002 wiz_defined-function locations,
-            1307 strings with 29731 characters,
-and the built_in function-call counts, 77645 in all, are:
-= -- 5878
-> -- 4042
-< -- 53
-+ -- 1569
-- -- 1449
-* -- 9070
-:= -- 11033
-add.period$ -- 308
-call.type$ -- 89
-change.case$ -- 937
-chr.to.int$ -- 88
-cite$ -- 98
-duplicate$ -- 5264
-empty$ -- 4957
-format.name$ -- 1732
-if$ -- 14599
-int.to.chr$ -- 2
+            1368 strings with 31468 characters,
+and the built_in function-call counts, 83662 in all, are:
+= -- 6349
+> -- 4268
+< -- 62
++ -- 1667
+- -- 1527
+* -- 9714
+:= -- 11906
+add.period$ -- 339
+call.type$ -- 98
+change.case$ -- 1009
+chr.to.int$ -- 96
+cite$ -- 107
+duplicate$ -- 5703
+empty$ -- 5404
+format.name$ -- 1833
+if$ -- 15726
+int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 1080
-newline$ -- 501
-num.names$ -- 356
-pop$ -- 1826
+missing$ -- 1166
+newline$ -- 550
+num.names$ -- 392
+pop$ -- 1972
 preamble$ -- 1
-purify$ -- 839
+purify$ -- 901
 quote$ -- 0
-skip$ -- 1896
+skip$ -- 2039
 stack$ -- 0
-substring$ -- 2940
-swap$ -- 4379
-text.length$ -- 35
+substring$ -- 3217
+swap$ -- 4698
+text.length$ -- 36
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 795
+type$ -- 873
 warning$ -- 9
-while$ -- 420
+while$ -- 462
 width$ -- 0
-write$ -- 1399
+write$ -- 1534
 (There were 9 warnings)

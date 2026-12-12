@@ -1,0 +1,343 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "87",
+  "opensearch:startIndex": "50",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(\"fault localization\" OR \"fault localisation\" OR \"bug localization\" OR debugging OR \"program repair\" OR \"issue resolution\" OR \"SWE-bench\") AND TITLE-ABS-KEY(\"context management\" OR \"memory management\" OR \"context window\" OR \"context reset\" OR \"context pruning\" OR \"context compression\" OR \"observation masking\" OR \"working memory\" OR \"agent memory\" OR forgetting OR summarization) AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "50"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=50&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=25&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "next",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=75&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=62&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28%22fault+localization%22+OR+%22fault+localisation%22+OR+%22bug+localization%22+OR+debugging+OR+%22program+repair%22+OR+%22issue+resolution%22+OR+%22SWE-bench%22%29+AND+TITLE-ABS-KEY%28%22context+management%22+OR+%22memory+management%22+OR+%22context+window%22+OR+%22context+reset%22+OR+%22context+pruning%22+OR+%22context+compression%22+OR+%22observation+masking%22+OR+%22working+memory%22+OR+%22agent+memory%22+OR+forgetting+OR+summarization%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105023068259",
+    "eid": "2-s2.0-105023068259",
+    "dc:title": "Structured Agentic Workflows for Financial Time-Series Modelling with LLMs and Reflective Feedback",
+    "dc:creator": "Ang Y.",
+    "prism:publicationName": "Icaif 2025 6th ACM International Conference on AI in Finance",
+    "prism:coverDate": "2025-11-14",
+    "prism:doi": "10.1145/3768292.3771251",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105001675674",
+    "eid": "2-s2.0-105001675674",
+    "dc:title": "An empirical study on the code naturalness modeling capability for LLMs in automated patch correctness assessment",
+    "dc:creator": "Li Y.",
+    "prism:publicationName": "Automated Software Engineering",
+    "prism:coverDate": "2025-11-01",
+    "prism:doi": "10.1007/s10515-025-00502-y",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105013965108",
+    "eid": "2-s2.0-105013965108",
+    "dc:title": "AEGIS: An Agent-based Framework for Bug Reproduction from Issue Descriptions",
+    "dc:creator": "Wang X.",
+    "prism:publicationName": "Proceedings of the ACM SIGSOFT Symposium on the Foundations of Software Engineering",
+    "prism:coverDate": "2025-07-28",
+    "prism:doi": "10.1145/3696630.3728557",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105035317097",
+    "eid": "2-s2.0-105035317097",
+    "dc:title": "CrossDiag: A Cross-Modal Consistent Framework for Hardware Fault Diagnosis",
+    "dc:creator": "Zhang P.",
+    "prism:publicationName": "IEEE Advanced Information Management Communicates Electronic and Automation Control Conference Imcec",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/IMCEC66174.2025.11331821",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105031067323",
+    "eid": "2-s2.0-105031067323",
+    "dc:title": "Future AI Tools: LLM and Frameworks",
+    "dc:creator": "Tural B.",
+    "prism:publicationName": "Ismsit 2025 9th International Symposium on Multidisciplinary Studies and Innovative Technologies Proceedings",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/ISMSIT67332.2025.11267968",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105023661041",
+    "eid": "2-s2.0-105023661041",
+    "dc:title": "Empirical Evaluation of LLMs for Automated Program Fault Localisation",
+    "dc:creator": "Liu Y.",
+    "prism:publicationName": "Proceedings 2025 25th International Conference on Software Quality Reliability and Security Companion Qrs C 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/QRS-C65679.2025.00063",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105009088814",
+    "eid": "2-s2.0-105009088814",
+    "dc:title": "Analysis of Student-LLM Interaction in a Software Engineering Project",
+    "dc:creator": "Naman A.",
+    "prism:publicationName": "Proceedings 2025 IEEE ACM International Workshop on Large Language Models for Code Llm4code 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/LLM4Code66737.2025.00019",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105031783496",
+    "eid": "2-s2.0-105031783496",
+    "dc:title": "AI-Guided Exploration of Large-Scale Codebases",
+    "dc:creator": "Alebachew Y.B.",
+    "prism:publicationName": "Proceedings of IEEE Symposium on Visual Languages and Human Centric Computing Vl Hcc",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/VL-HCC65237.2025.00053",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041760101",
+    "eid": "2-s2.0-105041760101",
+    "dc:title": "Hierarchical Reasoning and LoRa-Enhanced Large Model Framework for Root Cause Analysis in Distributed Systems",
+    "dc:creator": "Gao K.",
+    "prism:publicationName": "Proceedings of 2025 5th International Conference on Computer Science Electronic Information Engineering and Intelligent Control Technology Cei 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/CEI66465.2025.11398420",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010324108",
+    "eid": "2-s2.0-105010324108",
+    "dc:title": "The Fact Selection Problem in LLM-Based Program Repair",
+    "dc:creator": "Parasaram N.",
+    "prism:publicationName": "Proceedings International Conference on Software Engineering",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/ICSE55347.2025.00162",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105017726135",
+    "eid": "2-s2.0-105017726135",
+    "dc:title": "Challenges and Strategies in the Development of Large Models",
+    "dc:creator": "Wang Z.",
+    "prism:publicationName": "Ichms 2025 5th IEEE International Conference on Human Machine Systems AI and Large Language Models Transforming Human Machine Interactions",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/ICHMS65439.2025.11154190",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105023585117",
+    "eid": "2-s2.0-105023585117",
+    "dc:title": "OrcaLoca: An LLM Agent Framework for Software Issue Localization",
+    "dc:creator": "Yu Z.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2025-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105033349344",
+    "eid": "2-s2.0-105033349344",
+    "dc:title": "AI-Based Terminal Assistant: Code Generator, Summarizer and Smart-Debugger using RAG, FAISS Vector Retrieval, and Large Language Models",
+    "dc:creator": "Uyyala R.",
+    "prism:publicationName": "2nd International Conference on Cognitive Green and Ubiquitous Computing IC Cgu 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/IC-CGU67042.2025.11338012",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105034681740",
+    "eid": "2-s2.0-105034681740",
+    "dc:title": "SE-Jury: An LLM-as-Ensemble-Judge Metric for Narrowing the Gap with Human Evaluation in SE",
+    "dc:creator": "Zhou X.",
+    "prism:publicationName": "Proceedings 2025 40th IEEE ACM International Conference on Automated Software Engineering Ase 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/ASE63991.2025.00214",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105007303164",
+    "eid": "2-s2.0-105007303164",
+    "dc:title": "Analyzing Logs of Large-Scale Software Systems Using Time Curves Visualization",
+    "dc:creator": "Borysenkov D.",
+    "prism:publicationName": "Proceedings 2025 IEEE International Conference on Software Analysis Evolution and Reengineering Saner 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/SANER64311.2025.00038",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105034676378",
+    "eid": "2-s2.0-105034676378",
+    "dc:title": "Faultseeker: LLM-Empowered Framework for Blockchain Transaction Fault Localization",
+    "dc:creator": "Sun K.",
+    "prism:publicationName": "Proceedings 2025 40th IEEE ACM International Conference on Automated Software Engineering Ase 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/ASE63991.2025.00017",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105008274681",
+    "eid": "2-s2.0-105008274681",
+    "dc:title": "BLAZE: Cross-Language and Cross-Project Bug Localization via Dynamic Chunking and Hard Example Learning",
+    "dc:creator": "Chakraborty P.",
+    "prism:publicationName": "IEEE Transactions on Software Engineering",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/TSE.2025.3579574",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105009036112",
+    "eid": "2-s2.0-105009036112",
+    "dc:title": "Proceedings - 2025 IEEE/ACM 33rd International Conference on Program Comprehension, ICPC 2025",
+    "prism:publicationName": "IEEE International Conference on Program Comprehension",
+    "prism:coverDate": "2025-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105031770226",
+    "eid": "2-s2.0-105031770226",
+    "dc:title": "DevTales: A Tool for Providing Narrative Code Histories into Developer Workflows",
+    "dc:creator": "Allen J.",
+    "prism:publicationName": "Proceedings of IEEE Symposium on Visual Languages and Human Centric Computing Vl Hcc",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/VL-HCC65237.2025.00013",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85214049921",
+    "eid": "2-s2.0-85214049921",
+    "dc:title": "LoongServe: Efficiently Serving Long-Context Large Language Models with Elastic Sequence Parallelism",
+    "dc:creator": "Wu B.",
+    "prism:publicationName": "Sosp 2024 Proceedings of the 2024 ACM Sigops 30th Symposium on Operating Systems Principles",
+    "prism:coverDate": "2024-11-15",
+    "prism:doi": "10.1145/3694715.3695948",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85211649330",
+    "eid": "2-s2.0-85211649330",
+    "dc:title": "Leveraging Large Language Model to Assist Detecting Rust Code Comment Inconsistency",
+    "dc:creator": "Zhang Y.",
+    "prism:publicationName": "Proceedings 2024 39th ACM IEEE International Conference on Automated Software Engineering Ase 2024",
+    "prism:coverDate": "2024-10-27",
+    "prism:doi": "10.1145/3691620.3695010",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85203182652",
+    "eid": "2-s2.0-85203182652",
+    "dc:title": "AutoCodeRover: Autonomous Program Improvement",
+    "dc:creator": "Zhang Y.",
+    "prism:publicationName": "Issta 2024 Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis",
+    "prism:coverDate": "2024-09-11",
+    "prism:doi": "10.1145/3650212.3680384",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85203837506",
+    "eid": "2-s2.0-85203837506",
+    "dc:title": "What's in a Display Name? An Empirical Study on the Use of Display Names in Open-Source JUnit Tests",
+    "dc:creator": "Qiao Y.",
+    "prism:publicationName": "Proceedings 2024 ACM IEEE International Workshop on Nl Based Software Engineering Nlbse 2024",
+    "prism:coverDate": "2024-08-26",
+    "prism:doi": "10.1145/3643787.3648037",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85197506324",
+    "eid": "2-s2.0-85197506324",
+    "dc:title": "Evaluating Large Language Models for Real-World Vulnerability Repair in C/C++ Code",
+    "dc:creator": "Zhang L.",
+    "prism:publicationName": "Iwspa 2024 Proceedings of the 10th ACM International Workshop on Security and Privacy Analytics",
+    "prism:coverDate": "2024-06-21",
+    "prism:doi": "10.1145/3643651.3659892",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85195123710",
+    "eid": "2-s2.0-85195123710",
+    "dc:title": "Breaking the Silence: the Threats of Using LLMs in Software Engineering",
+    "dc:creator": "Sallou J.",
+    "prism:publicationName": "Proceedings International Conference on Software Engineering",
+    "prism:coverDate": "2024-05-24",
+    "prism:doi": "10.1145/3639476.3639764",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   }
+  ]
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "83",
+  "opensearch:startIndex": "25",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(agent OR agents OR agentic) AND TITLE-ABS-KEY(\"context reset\" OR \"memory reset\" OR \"context clearing\" OR \"clear the context\" OR \"context pruning\" OR \"observation masking\" OR \"selective forgetting\" OR \"context management\" OR \"history truncation\" OR \"context compression\") AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "25"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=25&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "next",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=50&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=58&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28%22context+reset%22+OR+%22memory+reset%22+OR+%22context+clearing%22+OR+%22clear+the+context%22+OR+%22context+pruning%22+OR+%22observation+masking%22+OR+%22selective+forgetting%22+OR+%22context+management%22+OR+%22history+truncation%22+OR+%22context+compression%22%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057967510",
+    "eid": "2-s2.0-105057967510",
+    "dc:title": "FADEMEM: BIOLOGICALLY-INSPIRED FORGETTING FOR EFFICIENT AGENT MEMORY",
+    "dc:creator": "Wei L.",
+    "prism:publicationName": "ICASSP IEEE International Conference on Acoustics Speech and Signal Processing Proceedings",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ICASSP55912.2026.11462095",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105049154942",
+    "eid": "2-s2.0-105049154942",
+    "dc:title": "Design and Experimental Evaluation of A ReAct Agent Framework Integrating Retrieval-Augmented Generation",
+    "dc:creator": "Deng Y.",
+    "prism:publicationName": "2026 3rd World Conference on Computer and Information Security Wccis 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/WCCIS70285.2026.11651016",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105055150316",
+    "eid": "2-s2.0-105055150316",
+    "dc:title": "Effective Context Management for LLM Agents via Hybrid Chat History Optimization",
+    "dc:creator": "Songa S.",
+    "prism:publicationName": "2026 IEEE 5th World Conference on Applied Intelligence and Computing Aic 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/AIC70896.2026.11717333",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041831656",
+    "eid": "2-s2.0-105041831656",
+    "dc:title": "30th Pacific-Asia Conference on Knowledge Discovery and Data Mining, PAKDD 2026",
+    "prism:publicationName": "Lecture Notes in Computer Science",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cr",
+    "subtypeDescription": "Conference Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105038938663",
+    "eid": "2-s2.0-105038938663",
+    "dc:title": "Utilizing Dynamic Context and Static Analysis for Agent-Based Automated Program Repair",
+    "dc:creator": "Abdinabiev A.S.",
+    "prism:publicationName": "IEEE Access",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ACCESS.2026.3691783",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041672604",
+    "eid": "2-s2.0-105041672604",
+    "dc:title": "NAVIGATE: Multi-Agent Graph-Based Vulnerability Detection with Adversarial Severity Assessment",
+    "dc:creator": "Guo Y.",
+    "prism:publicationName": "2026 International Conference on Generative Artificial Intelligence and Information Security Gaiis 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/GAIIS69281.2026.11519278",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105041156874",
+    "eid": "2-s2.0-105041156874",
+    "dc:title": "Token Cost Optimization in an LLM Agent for JSON-Based System Modeling from Dialogue History",
+    "dc:creator": "Lavrentiev S.",
+    "prism:publicationName": "Proceedings 2026 International Russian Smart Industry Conference Smartindustrycon 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/SmartIndustryCon68821.2026.11493004",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105037452180",
+    "eid": "2-s2.0-105037452180",
+    "dc:title": "Role-Aware Context Compression in Agentic AI Pipelines for Question Answering",
+    "dc:creator": "Vasumathi M.T.",
+    "prism:publicationName": "Proceedings of the 2026 International Conference on AI Driven Smart Systems and Ubiquitous Computing Icauc 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ICAUC68182.2026.11441156",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105058270684",
+    "eid": "2-s2.0-105058270684",
+    "dc:title": "Context Optimization Techniques for Production-Scale Multi-Agent Enterprise Applications",
+    "dc:creator": "Abani R.",
+    "prism:publicationName": "Reccap 2026 IEEE International Conference on Recent Advances in Electronics Communication Computing Automation and Power",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/RECCAP69368.2026.11723634",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105034846274",
+    "eid": "2-s2.0-105034846274",
+    "dc:title": "MCP-enabled agentic AI workflow for building energy modelling: framework and use cases",
+    "dc:creator": "Li H.",
+    "prism:publicationName": "Journal of Building Performance Simulation",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1080/19401493.2026.2653969",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047472945",
+    "eid": "2-s2.0-105047472945",
+    "dc:title": "Graph-of-Context: Recoverable Fold/Unfold and Scoped Fork for Instrumented Long-Horizon Multi-Turn LLM Agentic Workflows",
+    "dc:creator": "Lee J.",
+    "prism:publicationName": "IEEE Access",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ACCESS.2026.3721147",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105051156711",
+    "eid": "2-s2.0-105051156711",
+    "dc:title": "SENSE: State-aware Emotion Navigation Storytelling Engine",
+    "dc:creator": "Xia Y.",
+    "prism:publicationName": "IEEE Transactions on Games",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/TG.2026.3733998",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057020492",
+    "eid": "2-s2.0-105057020492",
+    "dc:title": "Scaling Long-Horizon Agent via Context-Folding",
+    "dc:creator": "Sun W.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053669618",
+    "eid": "2-s2.0-105053669618",
+    "dc:title": "PACE: Predictive Adaptive Context Extraction for Long-Horizon LLM Agents",
+    "dc:creator": "Wei L.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.18653/v1/2026.acl-long.1252",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053544529",
+    "eid": "2-s2.0-105053544529",
+    "dc:title": "Memory as Action: Autonomous Context Curation for Long-Horizon Agentic Tasks",
+    "dc:creator": "Zhang Y.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105058145727",
+    "eid": "2-s2.0-105058145727",
+    "dc:title": "TinyCUA: Self-Refining Agent Loops for Complex Task Solution via Structured Task Execution",
+    "dc:creator": "Sebastian C.",
+    "prism:publicationName": "Proceeding 2026 International Conference on Information Technology Research and Innovation Icitri 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/ICITRI71999.2026.11751275",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057235502",
+    "eid": "2-s2.0-105057235502",
+    "dc:title": "LOCA-bench: Benchmarking Language Agents Under Controllable and Extreme Context Growth",
+    "dc:creator": "Zeng W.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105056882026",
+    "eid": "2-s2.0-105056882026",
+    "dc:title": "ACON: Optimizing Context Compression for Long-horizon LLM Agents",
+    "dc:creator": "Kang M.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105047287170",
+    "eid": "2-s2.0-105047287170",
+    "dc:title": "The Context-Aware Data Fabric (CADF): Dynamic Context Pruning for Cost-Optimized Agentic AI Workflows",
+    "dc:creator": "Nadkarni G.",
+    "prism:publicationName": "Proceedings 2026 IEEE Cloud Summit Cloud Summit 2026",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.1109/CloudSummit68932.2026.00043",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053546415",
+    "eid": "2-s2.0-105053546415",
+    "dc:title": "Context-Agent: Dynamic Discourse Trees for Non-Linear Dialogue",
+    "dc:creator": "Hu J.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053542525",
+    "eid": "2-s2.0-105053542525",
+    "dc:title": "ARC: Active and Reflection-driven Context Management for Long-Horizon Information Seeking Agents",
+    "dc:creator": "Yao Y.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053628722",
+    "eid": "2-s2.0-105053628722",
+    "dc:title": "Beyond the Context Window: Scaling Agentic RL via End-to-end Optimized Context Compression",
+    "dc:creator": "Lu M.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "prism:doi": "10.18653/v1/2026.acl-long.966",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105056926109",
+    "eid": "2-s2.0-105056926109",
+    "dc:title": "EGG: An Expert-Guided Agent Framework for Kernel Generation",
+    "dc:creator": "Han Y.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105053545296",
+    "eid": "2-s2.0-105053545296",
+    "dc:title": "Context as a Tool: Context Management for Long-Horizon SWE-Agents",
+    "dc:creator": "Liu S.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105057177179",
+    "eid": "2-s2.0-105057177179",
+    "dc:title": "Mitigating Conversational Inertia in Multi-Turn Agents",
+    "dc:creator": "Wan Y.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2026-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   }
+  ]
+ }
+}

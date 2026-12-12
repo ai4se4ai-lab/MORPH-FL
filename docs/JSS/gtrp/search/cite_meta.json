@@ -1,0 +1,559 @@
+{
+ "cognigent2026": {
+  "rid": "R1709",
+  "doi": "10.1145/3794763.3794818",
+  "scopus_title": "Improved Bug Localization with AI Agents Leveraging Hypothesis and Dynamic Cognition",
+  "venue": "Proceedings 2026 IEEE ACM 34th International Conference on Program Comprehension Icpc 2026",
+  "year": 2026,
+  "title": "Improved Bug Localization with AI Agents Leveraging Hypothesis and Dynamic Cognition",
+  "authors": [
+   [
+    "Samir",
+    "Asif Mohammed"
+   ],
+   [
+    "Rahman",
+    "Mohammad Masudur"
+   ]
+  ],
+  "container": "Proceedings of the 2026 34th IEEE/ACM International Conference on Program Comprehension",
+  "pages": "295-306",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "hypodeduce2026": {
+  "rid": "R1105",
+  "doi": "10.1145/3786582.3786836",
+  "scopus_title": "Abductive Reasoning for Neurosymbolic Fault Localization",
+  "venue": "Proceedings 2026 IEEE ACM 48th International Conference on Software Engineering New Ideas and Emerging Results ICSE Nier 2026",
+  "year": 2026,
+  "title": "Abductive Reasoning for Neurosymbolic Fault Localization",
+  "authors": [
+   [
+    "Le",
+    "Minh Tam"
+   ],
+   [
+    "Zheng",
+    "Xi"
+   ],
+   [
+    "Kang",
+    "Hong Jin"
+   ]
+  ],
+  "container": "Proceedings of the IEEE/ACM 48th International Conference on Software Engineering",
+  "pages": "186-190",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "hero2026": {
+  "rid": "R1654",
+  "doi": "10.1145/3832783.3837509",
+  "scopus_title": "HERO: Hypothesis-Centered Root-Cause Analysis for Microservice Incidents",
+  "venue": "Proceedings 2026 Proceedings of the 41st IEEE ACM International Conference on Automated Software Engineering Ase 2026",
+  "year": 2026,
+  "title": "HERO: Hypothesis-Centered Root-Cause Analysis for Microservice Incidents",
+  "authors": [
+   [
+    "Lyu",
+    "Jiewei"
+   ],
+   [
+    "Yi",
+    "Junquan"
+   ],
+   [
+    "Liang",
+    "Shu"
+   ],
+   [
+    "Chen",
+    "Pengfei"
+   ],
+   [
+    "Pan",
+    "Long"
+   ]
+  ],
+  "container": "Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering",
+  "pages": "2703-2715",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "vista2026": {
+  "rid": "R2365",
+  "doi": "10.1109/tnsm.2026.3745152",
+  "scopus_title": "VISTA: Verified Belief-Centric LLM Agents for Safe Network Management",
+  "venue": "IEEE Transactions on Network and Service Management",
+  "year": 2026,
+  "title": "VISTA: Verified Belief-Centric LLM Agents for Safe Network Management",
+  "authors": [
+   [
+    "Dai",
+    "Yakai"
+   ],
+   [
+    "Chen",
+    "Jia"
+   ],
+   [
+    "Huang",
+    "Xu"
+   ],
+   [
+    "Dong",
+    "Rui"
+   ],
+   [
+    "Fu",
+    "Tao"
+   ]
+  ],
+  "container": "IEEE Transactions on Network and Service Management",
+  "pages": "8704-8719",
+  "type": "journal-article",
+  "volume": "23"
+ },
+ "clawvm2026": {
+  "rid": "R1331",
+  "doi": "10.1145/3805621.3807648",
+  "scopus_title": "ClawVM: Harness-Managed Virtual Memory for Stateful Tool-Using LLM Agents",
+  "venue": "Euromlsys 2026 Proceedings of the 2026 the 6th European Workshop on Machine Learning and Systems",
+  "year": 2026,
+  "title": "C\n                    <scp>law</scp>\n                    VM: Harness-Managed Virtual Memory for Stateful Tool-Using LLM Agents",
+  "authors": [
+   [
+    "Rafique",
+    "Mofasshara"
+   ],
+   [
+    "Bindschaedler",
+    "Laurent"
+   ]
+  ],
+  "container": "Proceedings of the Sixth European Workshop on Machine Learning and Systems",
+  "pages": "1-12",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "cat2026": {
+  "type": "proceedings-article",
+  "title": "Context as a Tool: Context Management for Long-Horizon SWE-Agents",
+  "container": "Findings of the Association for Computational Linguistics: ACL 2026",
+  "pages": "20604-20617",
+  "year": 2026,
+  "volume": "",
+  "authors": [
+   [
+    "Liu",
+    "Shukai"
+   ],
+   [
+    "Jiang",
+    "Bo"
+   ],
+   [
+    "Yang",
+    "Jian"
+   ],
+   [
+    "Li",
+    "Yizhi"
+   ],
+   [
+    "Guo",
+    "Jinyang"
+   ],
+   [
+    "Liu",
+    "Xianglong"
+   ],
+   [
+    "Dai",
+    "Bryan"
+   ]
+  ],
+  "doi": "10.18653/v1/2026.findings-acl.1032"
+ },
+ "jitforget2026": {
+  "rid": "R1745",
+  "doi": "10.23919/nanacps00070.2026.00065",
+  "scopus_title": "JIT-Forget: Just-In-Time Directed Forgetting for Long-Horizon LLM Agents",
+  "venue": "2026 International Conference on Networking and Network Applications (NaNA)",
+  "year": 2026,
+  "title": "JIT-Forget: Just-In-Time Directed Forgetting for Long-Horizon LLM Agents",
+  "authors": [
+   [
+    "Zhang",
+    "Haoxiang"
+   ],
+   [
+    "Geng",
+    "Xueli"
+   ],
+   [
+    "Wang",
+    "Pengyuan"
+   ],
+   [
+    "Li",
+    "Qianxing"
+   ],
+   [
+    "Yan",
+    "Zhaoxiang"
+   ],
+   [
+    "Mu",
+    "Xutong"
+   ]
+  ],
+  "container": "2026 International Conference on Networking and Network Applications (NaNA)",
+  "pages": "371-378",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "vail2026": {
+  "rid": "R2361",
+  "doi": "10.1109/bigdia71496.2026.11684708",
+  "scopus_title": "VAIL: Retrieval Authorizes Inspection, Not Use - Governed Memory for Long-Horizon Multi-Agent LLM Systems",
+  "venue": "International Conference on Big Data and Information Analytics Bigdia",
+  "year": 2026,
+  "title": "VAIL: Retrieval Authorizes Inspection, Not Use — Governed Memory for Long-Horizon Multi-Agent LLM Systems",
+  "authors": [
+   [
+    "Wang",
+    "Ming"
+   ],
+   [
+    "Han",
+    "Keyang"
+   ],
+   [
+    "Wang",
+    "Ruyi"
+   ],
+   [
+    "Zhang",
+    "Shiyou"
+   ],
+   [
+    "Zhao",
+    "Zelong"
+   ],
+   [
+    "Xu",
+    "Xingchen"
+   ]
+  ],
+  "container": "2026 12th International Conference on Big Data and Information Analytics (BigDIA)",
+  "pages": "211-218",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "nmic2026": {
+  "rid": "R1026",
+  "doi": "10.63689/2993-7159.1369",
+  "scopus_title": "A Neutrosophic Memory-Integrity Calculus for Contradiction Preserving Persistent AI Agents",
+  "venue": "Neutrosophic Systems with Applications",
+  "year": 2026,
+  "title": "A Neutrosophic Memory-Integrity Calculus for Contradiction-Preserving Persistent AI Agents",
+  "authors": [
+   [
+    "Zulqarnain",
+    "Rana Muhammad"
+   ],
+   [
+    "Ali",
+    "Saalam"
+   ]
+  ],
+  "container": "Neutrosophic Systems with Applications",
+  "pages": "996-1017",
+  "type": "journal-article",
+  "volume": "26"
+ },
+ "verifyrca2026": {
+  "rid": "R2372",
+  "doi": "10.1109/icetis70504.2026.11633469",
+  "scopus_title": "VerifyRCA: LLM-Guided but Evidence-Verified Root Cause Analysis for Microservice Backends",
+  "venue": "2026 11th International Conference on Electronic Technology and Information Science (ICETIS)",
+  "year": 2026,
+  "title": "VerifyRCA: LLM-Guided but Evidence-Verified Root Cause Analysis for Microservice Backends",
+  "authors": [
+   [
+    "Ma",
+    "Wenrui"
+   ],
+   [
+    "Yang",
+    "Kang"
+   ],
+   [
+    "Liu",
+    "Zirui"
+   ],
+   [
+    "Jiang",
+    "Ruili"
+   ],
+   [
+    "Jiang",
+    "Yu"
+   ]
+  ],
+  "container": "2026 11th International Conference on Electronic Technology and Information Science (ICETIS)",
+  "pages": "322-327",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "factselection2025": {
+  "rid": "R912",
+  "doi": "10.1109/icse55347.2025.00162",
+  "scopus_title": "The Fact Selection Problem in LLM-Based Program Repair",
+  "venue": "Proceedings International Conference on Software Engineering",
+  "year": 2025,
+  "title": "The Fact Selection Problem in LLM-Based Program Repair",
+  "authors": [
+   [
+    "Parasaram",
+    "Nikhil"
+   ],
+   [
+    "Yan",
+    "Huijie"
+   ],
+   [
+    "Yang",
+    "Boyu"
+   ],
+   [
+    "Flahy",
+    "Zineb"
+   ],
+   [
+    "Qudsi",
+    "Abriele"
+   ],
+   [
+    "Ziaber",
+    "Damian"
+   ],
+   [
+    "Barr",
+    "Earl T."
+   ],
+   [
+    "Mechtaev",
+    "Sergey"
+   ]
+  ],
+  "container": "2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)",
+  "pages": "2574-2586",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "contexthelp2025": {
+  "rid": "R969",
+  "doi": "10.4108/eetiot.15050",
+  "scopus_title": "When Does Context Help? A Controlled Study of LLM-Based Bug Fixing",
+  "venue": "Eai Endorsed Transactions on Internet of Things",
+  "year": 2026,
+  "title": "When Does Context Help? A Controlled Study ofLLM-Based Bug Fixing",
+  "authors": [
+   [
+    "Gummadavelli",
+    "Dinesh Kumar"
+   ],
+   [
+    "Qu",
+    "Xianshan"
+   ],
+   [
+    "Li",
+    "Xiaopeng"
+   ],
+   [
+    "Zhang",
+    "Xin"
+   ],
+   [
+    "Song",
+    "Yuqi"
+   ],
+   [
+    "Yang",
+    "Bokai"
+   ]
+  ],
+  "container": "EAI Endorsed Transactions on Internet of Things",
+  "pages": "",
+  "type": "journal-article",
+  "volume": "11"
+ },
+ "memengine2025": {
+  "rid": "R722",
+  "doi": "10.1145/3701716.3715299",
+  "scopus_title": "MemEngine: A Unified and Modular Library for Developing Advanced Memory of LLM-based Agents",
+  "venue": "Www Companion 2025 Companion Proceedings of the ACM Web Conference 2025",
+  "year": 2025,
+  "title": "MemEngine: A Unified and Modular Library for Developing Advanced Memory of LLM-based Agents",
+  "authors": [
+   [
+    "Zhang",
+    "Zeyu"
+   ],
+   [
+    "Dai",
+    "Quanyu"
+   ],
+   [
+    "Chen",
+    "Xu"
+   ],
+   [
+    "Li",
+    "Rui"
+   ],
+   [
+    "Li",
+    "Zhongyang"
+   ],
+   [
+    "Dong",
+    "Zhenhua"
+   ]
+  ],
+  "container": "Companion Proceedings of the ACM on Web Conference 2025",
+  "pages": "821-824",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "seblackboard2026": {
+  "rid": "R2126",
+  "doi": "10.1109/access.2026.3695435",
+  "scopus_title": "SE-Blackboard: A Shared-State Architecture for Multi-Agent Software Engineering Pipelines",
+  "venue": "IEEE Access",
+  "year": 2026,
+  "title": "SE-Blackboard: A Shared-State Architecture for Multi-Agent Software Engineering Pipelines",
+  "authors": [
+   [
+    "Liu",
+    "Erxi"
+   ],
+   [
+    "Zhu",
+    "Qiang"
+   ],
+   [
+    "Dong",
+    "Xinru"
+   ]
+  ],
+  "container": "IEEE Access",
+  "pages": "106477-106491",
+  "type": "journal-article",
+  "volume": "14"
+ },
+ "goc2026": {
+  "rid": "R1641",
+  "doi": "10.1109/access.2026.3721147",
+  "scopus_title": "Graph-of-Context: Recoverable Fold/Unfold and Scoped Fork for Instrumented Long-Horizon Multi-Turn LLM Agentic Workflows",
+  "venue": "IEEE Access",
+  "year": 2026,
+  "title": "Graph-of-Context: Recoverable Fold/Unfold and Scoped Fork for Instrumented Long-Horizon Multi-Turn LLM Agentic Workflows",
+  "authors": [
+   [
+    "Lee",
+    "Joohyun"
+   ],
+   [
+    "Li",
+    "Wen-Syan"
+   ]
+  ],
+  "container": "IEEE Access",
+  "pages": "125889-125903",
+  "type": "journal-article",
+  "volume": "14"
+ },
+ "copr2026": {
+  "rid": "R997",
+  "doi": "10.1109/wsai70435.2026.11708641",
+  "scopus_title": "A Cognitive Architecture for LLM-Based Automated Program Repair",
+  "venue": "2026 the 7th World Symposium on Artificial Intelligence Wsai 2026",
+  "year": 2026,
+  "title": "A Cognitive Architecture for LLM-Based Automated Program Repair",
+  "authors": [
+   [
+    "Amarasinghe",
+    "Chamidu"
+   ],
+   [
+    "Peiris",
+    "Suresh"
+   ]
+  ],
+  "container": "2026 7th World Symposium on Artificial Intelligence (WSAI)",
+  "pages": "41-45",
+  "type": "proceedings-article",
+  "volume": ""
+ },
+ "t2l2026": {
+  "rid": "R1604",
+  "doi": "10.1109/access.2026.3721377",
+  "scopus_title": "From Trace to Line: An Empirical Study of What Drives LLM-Based OSS Vulnerability Localization",
+  "venue": "IEEE Access",
+  "year": 2026,
+  "title": "From Trace to Line: An Empirical Study of What Drives LLM-Based OSS Vulnerability Localization",
+  "authors": [
+   [
+    "Xi",
+    "Haoran"
+   ],
+   [
+    "Shao",
+    "Minghao"
+   ],
+   [
+    "Dolan-Gavitt",
+    "Brendan"
+   ],
+   [
+    "Shafique",
+    "Muhammad"
+   ],
+   [
+    "Karri",
+    "Ramesh"
+   ]
+  ],
+  "container": "IEEE Access",
+  "pages": "124053-124066",
+  "type": "journal-article",
+  "volume": "14"
+ },
+ "stateincontext2026": {
+  "rid": "R2077",
+  "doi": "10.1145/3794763.3798174",
+  "scopus_title": "Reducing Token Usage of State-in-Context Agents using Minification",
+  "venue": "Proceedings 2026 IEEE ACM 34th International Conference on Program Comprehension Icpc 2026",
+  "year": 2026,
+  "title": "Reducing Token Usage of State-in-Context Agents using Minification",
+  "authors": [
+   [
+    "Hrubec",
+    "Nicolas"
+   ],
+   [
+    "Cito",
+    "Jürgen"
+   ]
+  ],
+  "container": "Proceedings of the 2026 34th IEEE/ACM International Conference on Program Comprehension",
+  "pages": "537-546",
+  "type": "proceedings-article",
+  "volume": ""
+ }
+}

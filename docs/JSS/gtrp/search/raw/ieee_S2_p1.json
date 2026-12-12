@@ -1,0 +1,764 @@
+{
+ "total_records": 204,
+ "total_searched": 7524929,
+ "articles": [
+  {
+   "doi": "10.1109/CVPR52734.2025.01821",
+   "title": "MicroVQA: A Multimodal Reasoning Benchmark for Microscopy-Based Scientific Research",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-4365-5",
+   "issn": "1063-6919",
+   "rank": 201,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086742183",
+      "id": 37086742183,
+      "full_name": "James Burgess",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/462220587796586",
+      "id": 462220587796586,
+      "full_name": "Jeffrey J Nirschl",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/38257370100",
+      "id": 38257370100,
+      "full_name": "Laura Bravo-S\u00e1nchez",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/649450010210486",
+      "id": 649450010210486,
+      "full_name": "Alejandro Lozano",
+      "author_order": 4,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086016199",
+      "id": 37086016199,
+      "full_name": "Sanket Rajan Gupte",
+      "author_order": 5,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/109098950448116",
+      "id": 109098950448116,
+      "full_name": "Jesus G. Galaz-Montoya",
+      "author_order": 6,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37086680127",
+      "id": 37086680127,
+      "full_name": "Yuhui Zhang",
+      "author_order": 7,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Tsinghua University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/716234659547718",
+      "id": 716234659547718,
+      "full_name": "Yuchang Su",
+      "author_order": 8,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Tsinghua University"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of North Carolina at Chapel Hill",
+      "authorUrl": "https://ieeexplore.ieee.org/author/976926655303130",
+      "id": 976926655303130,
+      "full_name": "Disha Bhowmik",
+      "author_order": 9,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of North Carolina at Chapel Hill"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of North Carolina at Chapel Hill",
+      "authorUrl": "https://ieeexplore.ieee.org/author/457755277656012",
+      "id": 457755277656012,
+      "full_name": "Zachary Coman",
+      "author_order": 10,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of North Carolina at Chapel Hill"
+       ]
+      }
+     },
+     {
+      "affiliation": "Princeton University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/127055516836075",
+      "id": 127055516836075,
+      "full_name": "Sarina M. Hasan",
+      "author_order": 11,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Princeton University"
+       ]
+      }
+     },
+     {
+      "affiliation": "KTH Royal Institute of Technology",
+      "authorUrl": "https://ieeexplore.ieee.org/author/943140786762860",
+      "id": 943140786762860,
+      "full_name": "Alexandra Johannesson",
+      "author_order": 12,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "KTH Royal Institute of Technology"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/524417946973469",
+      "id": 524417946973469,
+      "full_name": "William D. Leineweber",
+      "author_order": 13,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of North Carolina at Chapel Hill",
+      "authorUrl": "https://ieeexplore.ieee.org/author/969310505749495",
+      "id": 969310505749495,
+      "full_name": "Malvika G Nair",
+      "author_order": 14,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of North Carolina at Chapel Hill"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of North Carolina at Chapel Hill",
+      "authorUrl": "https://ieeexplore.ieee.org/author/353742119180060",
+      "id": 353742119180060,
+      "full_name": "Ridhi Yarlagadda",
+      "author_order": 15,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of North Carolina at Chapel Hill"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/555047807043208",
+      "id": 555047807043208,
+      "full_name": "Connor Zuraski",
+      "author_order": 16,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089015835",
+      "id": 37089015835,
+      "full_name": "Wah Chiu",
+      "author_order": 17,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "University of North Carolina at Chapel Hill",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37670643100",
+      "id": 37670643100,
+      "full_name": "Sarah Cohen",
+      "author_order": 18,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "University of North Carolina at Chapel Hill"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37088074566",
+      "id": 37088074566,
+      "full_name": "Jan N. Hansen",
+      "author_order": 19,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     },
+     {
+      "affiliation": "Chan Zuckerberg Biohub Network",
+      "authorUrl": "https://ieeexplore.ieee.org/author/124433225312232",
+      "id": 124433225312232,
+      "full_name": "Manuel D Leonetti",
+      "author_order": 20,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Chan Zuckerberg Biohub Network"
+       ]
+      }
+     },
+     {
+      "affiliation": "Chan Zuckerberg Biohub Network",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37085401859",
+      "id": 37085401859,
+      "full_name": "Chad Liu",
+      "author_order": 21,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Chan Zuckerberg Biohub Network"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/860343294300097",
+      "id": 860343294300097,
+      "full_name": "Emma Lundberg",
+      "author_order": 22,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University",
+        "KTH Royal Institute of Technology",
+        "Chan Zuckerberg Biohub Network"
+       ]
+      }
+     },
+     {
+      "affiliation": "Stanford University",
+      "authorUrl": "https://ieeexplore.ieee.org/author/248352356181363",
+      "id": 248352356181363,
+      "full_name": "Serena Yeung-Levy",
+      "author_order": 23,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Stanford University"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Scientific research demands sophisticated reasoning over multimodal data, a challenge especially prevalent in biology. Despite recent advances in multimodal large language models (MLLMs) for AI-assisted research, existing multimodal reasoning benchmarks only target up to college-level difficulty, while research-level benchmarks emphasize lower-level perception, falling short of the complex multimodal reasoning needed for scientific discovery. To bridge this gap, we introduce MicroVQA, a visual-question answering (VQA) benchmark designed to assess three reasoning capabilities vital in research workflows: expert image understanding, hypothesis generation, and experiment proposal. MicroVQA consists of 1,042 multiple-choice questions (MCQs) curated by biology experts across diverse microscopy modalities, ensuring VQA samples represent real scientific practice. In constructing the benchmark, we find that standard MCQ generation methods induce language shortcuts, motivating a new two-stage pipeline: an optimized LLM prompt structures question-answer pairs into MCQs; then, an agent-based \u2018RefineBot\u2019 updates them to remove shortcuts. Benchmarking on state-of-the-art MLLMs reveal a peak performance of 53%; models with smaller LLMs only slightly underperform top models, suggesting that language-based reasoning is less challenging than multimodal reasoning; and tuning with scientific articles enhances performance. Expert analysis of chain-of-thought responses shows that perception errors are the most frequent, followed by knowledge errors and then overgeneralization errors. These insights highlight the challenges in multimodal scientific reasoning, showing MicroVQA is a valuable resource advancing AI-driven biomedical research. MicroVQA is available here, project here.",
+   "article_number": "11092690",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11092690",
+   "html_url": "https://ieeexplore.ieee.org/document/11092690/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11092690/",
+   "publication_title": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "conference_location": "Nashville, TN, USA",
+   "conference_dates": "10-17 June 2025",
+   "publication_number": 11091818,
+   "is_number": 11091608,
+   "publication_year": 2025,
+   "publication_date": "10-17 June 2025",
+   "start_page": "19553",
+   "end_page": "19564",
+   "citing_paper_count": 10,
+   "citing_patent_count": 0,
+   "download_count": 192,
+   "insert_date": "20250813",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Training",
+      "Materials science and technology",
+      "Microscopy",
+      "Pipelines",
+      "Benchmark testing",
+      "Cognition",
+      "Pattern recognition",
+      "Proposals",
+      "Tuning",
+      "Standards"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "reasoning",
+      "benchmark",
+      "science",
+      "microscopy",
+      "biomedical",
+      "vqa"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Multimodal Reasoning",
+      "Biomedical Research",
+      "Multiple-choice Questions",
+      "Scientific Findings",
+      "Scientific Discovery",
+      "Scientific Breakthroughs",
+      "Hypothesis Generation",
+      "Language Model",
+      "Scientific Reasoning",
+      "Multimodal Model",
+      "Perceptual Errors",
+      "Visual Question Answering",
+      "Major Challenge",
+      "Stage 2",
+      "Visual Features",
+      "Visual Characteristics",
+      "Tissue Pathology",
+      "Raw Samples",
+      "Human Biology",
+      "Experimental Context",
+      "Rewriting",
+      "Key Task",
+      "Best Explanation",
+      "Inference To The Best Explanation",
+      "Abductive Reasoning",
+      "Visual Reasoning",
+      "Bloom\u2019s Taxonomy",
+      "Scientific Tasks",
+      "Deductive Reasoning",
+      "Logical Deduction",
+      "Reasoning Tasks",
+      "Language Bias"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-4365-5",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-4364-8",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/ICST69053.2026.00097",
+   "title": "Keynote Talk: Adversarial Benchmarking An Urgent Call for a Stronger Signal of Technological Progress",
+   "publisher": "IEEE",
+   "isbn": "979-8-3195-3309-8",
+   "issn": "2159-4848",
+   "rank": 202,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "MPI for Security and Privacy, Germany",
+      "authorUrl": "https://ieeexplore.ieee.org/author/38252650400",
+      "id": 38252650400,
+      "full_name": "Marcel B\u00f6hme",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "MPI for Security and Privacy, Germany"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "Benchmarking has been our yardstick for evaluating technological progress. Today, we publish new coding agents, new testing techniques, and generally new tools for important problems enthusiastically with strong results on the most recent benchmarks. These results are offered as empirical evidence in support of our claims of superiority: \u201cThis is the new state-of-the-art\u201d. These days, the best-performing LLMs and agentic frameworks go viral on a regular basis. However, recently there has been increasing skepticism of benchmarking as our primary methodology for evaluating technological progress: Overfitting. Results over insight. Unreliable measures of effectiveness. Expectation bias in the peer review process. An entire community misled by an invalid problem statement. Do we need better benchmarks? Or do we need a fundamentally different approach? In this keynote, I argue that we must\u2014with the same enthusiasm\u2014explicitly identify and evaluate the unique limitations of the techniques we develop. How else do we learn where to improve? In fact, this is precisely the perspective that the Software Testing research community takes on its own subject: We want to find bugs! We don\u2019t want to confirm that a system is effectively achieving its purpose. That would be the least efficient way to establish where more progress is needed. Benchmarking is like providing a test suite with a Protocol RFC that is supposed to find bugs in every future protocol implementation. To evaluate new technology properly, we must stop seeking to confirm its effectiveness and start failing to find counterexamples. This is our call to develop the scientific standards for evaluating technological progress for all of computer science. We must set new expectations for peer review to allow, invite, and indeed request a fair analysis of the unique limitations of the techniques we propose. I will provide several concrete examples and mechanisms for how we can facilitate this \u201cadversarial benchmarking\u201d and call on the Software Testing research community to develop these ideas so as to ultimately facilitate a sound technological progress.",
+   "article_number": "11600479",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11600479",
+   "html_url": "https://ieeexplore.ieee.org/document/11600479/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11600479/",
+   "publication_title": "2026 IEEE International Conference on Software Testing, Verification and Validation (ICST)",
+   "conference_location": "Daejeon, Korea, Republic of",
+   "conference_dates": "18-22 May 2026",
+   "publication_number": 11600401,
+   "is_number": 11600462,
+   "publication_year": 2026,
+   "publication_date": "18-22 May 2026",
+   "start_page": "755",
+   "end_page": "758",
+   "citing_paper_count": 0,
+   "citing_patent_count": 0,
+   "download_count": 14,
+   "insert_date": "20260716",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Benchmark testing",
+      "Conferences",
+      "Machine learning",
+      "Computer bugs",
+      "Printing",
+      "Software testing",
+      "Testing",
+      "Tools",
+      "Software engineering",
+      "Machining"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "scientific method",
+      "critical rationalism",
+      "benchmarking"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Technological Progress",
+      "Keynote Talk",
+      "Empirical Evidence",
+      "Research Community",
+      "Problem Statement",
+      "Peer Review Process",
+      "Software Testing",
+      "Test Package",
+      "Went Viral",
+      "Goes Viral",
+      "Going Viral",
+      "Empirical Evidence In Support",
+      "Expectation Bias",
+      "Machine Learning",
+      "Performance Measures",
+      "Stage 2",
+      "Limitations Of Approaches",
+      "Fuzzy Set",
+      "Fuzzing",
+      "Membership Degree",
+      "Preregistered",
+      "Evidence In Favour",
+      "Favorable Evidence",
+      "Problem Instances",
+      "Popular Benchmark",
+      "Scientific Hypotheses"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3195-3309-8",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3195-3308-1",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/WI-IAT62293.2024.00130",
+   "title": "Enabling Next-Generation Smart Homes Through Bert Personalized Food Recommendations - RecipeBERT",
+   "publisher": "IEEE",
+   "isbn": "979-8-3315-0495-3",
+   "rank": 203,
+   "authors": {
+    "authors": [
+     {
+      "affiliation": "computer science, Vanderbilt University, Nashville, TN",
+      "authorUrl": "https://ieeexplore.ieee.org/author/37085812828",
+      "id": 37085812828,
+      "full_name": "Divya Mereddy",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "computer science, Vanderbilt University, Nashville, TN"
+       ]
+      }
+     },
+     {
+      "affiliation": "Houzz, Nashville, TN",
+      "authorUrl": "https://ieeexplore.ieee.org/author/824108709087084",
+      "id": 824108709087084,
+      "full_name": "Jeevan Sai Reddy Beedareddy",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": [
+        "Houzz, Nashville, TN"
+       ]
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "This paper introduces RecipeBERT, a BERT-based NLP model for personalized meal recommendations in the context of smart homes research. As a content-based recommendation system, it ranks recipes based on semantic similarity of ingredients and procedures. Recipes have similar ingredients and procedures are considered similar recipes. The proposed model effectively curates a personalized list of top recipes, taking into account the household's eating patterns over an extended period. Unlike previous BERT-based models, which lacked comprehensive fine-tuning to adopt to food recommendation domain, our approach enhances efficiency through fine-tuning BERT to better deliver tailored recommendations. Our evaluation included testing different transformer models: Sentence BERT and it's distilled version along with Sentence-distilled RoBERTa, which we optimized through both full and various partial fine-tuning methods. This comparative analysis helped us determine the most suitable model and fine-tuning process for accurately adapting BERT model to this task. Here we hypothesize that carefully fine-tuned LLM's can demonstrate improved performance in the recipe recommendation domain compared to pretrained models. In this work, we utilized a semi-automated labeling method combining distillation and manual data review process for fine-tuning data needs. The complete code and dataset for our project are available at https://github.com/DivyaMereddy007/RecipeBert/tree/mainlRecipeBert.",
+   "article_number": "10973364",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10973364",
+   "html_url": "https://ieeexplore.ieee.org/document/10973364/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/10973364/",
+   "publication_title": "2024 IEEE/WIC International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT)",
+   "conference_location": "Bangkok, Thailand",
+   "conference_dates": "9-12 Dec. 2024",
+   "publication_number": 10973324,
+   "is_number": 10973328,
+   "publication_year": 2024,
+   "publication_date": "9-12 Dec. 2024",
+   "start_page": "796",
+   "end_page": "803",
+   "citing_paper_count": 1,
+   "citing_patent_count": 0,
+   "download_count": 146,
+   "insert_date": "20250505",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Adaptation models",
+      "Analytical models",
+      "Reviews",
+      "Semantics",
+      "Smart homes",
+      "Manuals",
+      "Transformers",
+      "Recommender systems",
+      "Next generation networking",
+      "Testing"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "Personalized food recommendations",
+      "BERT",
+      "SBERT",
+      "RecipeBERT"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Smart Home",
+      "Nutrient Recommendations",
+      "Food Recommendations",
+      "Semantic Similarity",
+      "Semantic Relatedness",
+      "Transformer Model",
+      "Recommender Systems",
+      "Fine-tuning Process",
+      "Natural Language Processing Models",
+      "BERT Model",
+      "Spearman Correlation",
+      "Spearman\u2019s Rank",
+      "Spearman\u2019s Rank Correlation",
+      "Natural Language",
+      "Performance Metrics",
+      "Similarity Score",
+      "Score Model",
+      "Task Model",
+      "Labeled Data",
+      "Manual Annotation",
+      "Linguistic Features",
+      "Linguistic Characteristics",
+      "Grammatical Features",
+      "Similar Prediction",
+      "Co-occurrence Matrix",
+      "Co-occurrence Matrices",
+      "Natural Language Processing Tasks",
+      "Fine-tuned Model",
+      "Sentence Pairs",
+      "Sentence Embedding",
+      "Kendall's Coefficient",
+      "Recommendation Model",
+      "Natural Language Processing Techniques",
+      "Combination Of Ingredients"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3315-0495-3",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3315-0494-6",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  },
+  {
+   "doi": "10.1109/WOCC69802.2026.11556178",
+   "title": "Trustworthy Autonomous RAN Orchestration: An Architectural Framework for Zero-Trust Intent-Based Control with Explainable AI",
+   "publisher": "IEEE",
+   "isbn": "979-8-3195-3172-8",
+   "issn": "2379-1268",
+   "rank": 204,
+   "authors": {
+    "authors": [
+     {
+      "authorUrl": "https://ieeexplore.ieee.org/author/116483409948631",
+      "id": 116483409948631,
+      "full_name": "Mukesh Dua",
+      "author_order": 1,
+      "authorAffiliations": {
+       "authorAffiliation": null
+      }
+     },
+     {
+      "authorUrl": "https://ieeexplore.ieee.org/author/351957609039525",
+      "id": 351957609039525,
+      "full_name": "Tarun Kundu",
+      "author_order": 2,
+      "authorAffiliations": {
+       "authorAffiliation": null
+      }
+     },
+     {
+      "authorUrl": "https://ieeexplore.ieee.org/author/37089850846",
+      "id": 37089850846,
+      "full_name": "Ankush Gupta",
+      "author_order": 3,
+      "authorAffiliations": {
+       "authorAffiliation": null
+      }
+     }
+    ]
+   },
+   "access_type": "LOCKED",
+   "content_type": "Conferences",
+   "abstract": "As sixth-generation (6G) networks move toward more autonomous orchestration, operators face a key challenge where they need to use AI-driven, intent-based systems across different vendors, but they do not have clear ways to verify how policies are created, review decision logic, or build trust without sharing sensitive network data. We introduce a framework combining zero-trust principles with intent-based RAN orchestration, explainable AI (XAI), and federated threat detection. The framework is built on four layers: (1) Intent Translation, where LLM agents decompose high-level intents into domain rules with full reasoning provenance; (2) Zero-Trust Validation, which checks policies against 3GPP standards [1], [2], [3], history, and network state before deployment; (3) Federated Trust Coordination, which enables edge-trained threat detection while keeping raw data private; and (4) Auditable Orchestration, that links every decision to its source, model version, and fallback options. We also lay out architectural patterns that help multi-vendor RICs work together, explain how to detect model drift before it becomes a problem, and offer safe ways for autonomous networks to explore and learn on their own. Instead of relying on opaque, black-box automation, this framework builds AI-driven RAN control on clear verification, transparent reasoning, and distributed trust, giving operators the confidence they need to deploy next-generation networks.",
+   "article_number": "11556178",
+   "pdf_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11556178",
+   "html_url": "https://ieeexplore.ieee.org/document/11556178/",
+   "abstract_url": "https://ieeexplore.ieee.org/document/11556178/",
+   "publication_title": "2026 35th Wireless and Optical Communications Conference (WOCC)",
+   "conference_location": "Newark, NJ, USA",
+   "conference_dates": "8-9 May 2026",
+   "publication_number": 11556069,
+   "is_number": 11556162,
+   "publication_year": 2026,
+   "publication_date": "8-9 May 2026",
+   "start_page": "1",
+   "end_page": "6",
+   "citing_paper_count": 2,
+   "citing_patent_count": 0,
+   "download_count": 177,
+   "insert_date": "20260612",
+   "index_terms": {
+    "ieee_terms": {
+     "terms": [
+      "Modeling",
+      "Radio access networks",
+      "Regional area networks",
+      "Open RAN",
+      "Federated learning",
+      "Poles and zeros",
+      "Zero Trust",
+      "Printing",
+      "Explainable AI",
+      "Artificial intelligence"
+     ]
+    },
+    "author_terms": {
+     "terms": [
+      "6G",
+      "Intent-Based Networking",
+      "Zero-Trust Architecture",
+      "Explainable AI (XAI)",
+      "Federated Learning",
+      "Radio Access Network (RAN)",
+      "RAN Orchestration",
+      "RAN Intelligent Controller (RIC)",
+      "Network Governance",
+      "Policy Verification"
+     ]
+    },
+    "dynamic_index_terms": {
+     "terms": [
+      "Explainable Artificial Intelligence",
+      "Explainable AI",
+      "Explainable Machine Learning",
+      "Black Box",
+      "Clear Way",
+      "Threat Detection",
+      "Architectural Patterns",
+      "6G Networks",
+      "Semantic",
+      "Combined Score",
+      "Trust Score",
+      "Design Requirements",
+      "Access Control",
+      "Access Policy",
+      "Control Loop",
+      "Audit Trail",
+      "Hard Constraints",
+      "Federated Learning",
+      "Security Architecture"
+     ]
+    }
+   },
+   "isbn_formats": {
+    "isbns": [
+     {
+      "format": "Print on Demand(PoD) ISBN",
+      "value": "979-8-3195-3172-8",
+      "isbnType": "New-2005"
+     },
+     {
+      "format": "Electronic ISBN",
+      "value": "979-8-3195-3171-1",
+      "isbnType": "New-2005"
+     }
+    ]
+   },
+   "license": "IEEE"
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "search-results": {
+  "opensearch:totalResults": "413",
+  "opensearch:startIndex": "350",
+  "opensearch:itemsPerPage": "25",
+  "opensearch:Query": {
+   "@role": "request",
+   "@searchTerms": "TITLE-ABS-KEY(\"large language model*\" OR \"LLM\" OR \"LLMs\" OR \"language model agent*\") AND TITLE-ABS-KEY(agent OR agents OR agentic) AND TITLE-ABS-KEY(memory OR \"context\" OR state) AND TITLE-ABS-KEY(hypothes* OR conjecture* OR epistemic OR \"belief state\" OR provenance) AND PUBYEAR > 2022 AND PUBYEAR < 2027",
+   "@startPage": "350"
+  },
+  "link": [
+   {
+    "@_fa": "true",
+    "@ref": "self",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=350&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "first",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=0&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "prev",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=325&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "next",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=375&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   },
+   {
+    "@_fa": "true",
+    "@ref": "last",
+    "@href": "https://api.elsevier.com/content/search/scopus?start=388&count=25&query=TITLE-ABS-KEY%28%22large+language+model*%22+OR+%22LLM%22+OR+%22LLMs%22+OR+%22language+model+agent*%22%29+AND+TITLE-ABS-KEY%28agent+OR+agents+OR+agentic%29+AND+TITLE-ABS-KEY%28memory+OR+%22context%22+OR+state%29+AND+TITLE-ABS-KEY%28hypothes*+OR+conjecture*+OR+epistemic+OR+%22belief+state%22+OR+provenance%29+AND+PUBYEAR+%3E+2022+AND+PUBYEAR+%3C+2027&field=dc%3Atitle%2Cprism%3Adoi%2Cprism%3ApublicationName%2Cprism%3AcoverDate%2Cdc%3Acreator%2CsubtypeDescription%2Ceid%2Cauthkeywords",
+    "@type": "application/json"
+   }
+  ],
+  "entry": [
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010222426",
+    "eid": "2-s2.0-105010222426",
+    "dc:title": "REvolve: Reward Evolution with Large Language Models using Human Feedback",
+    "dc:creator": "Hazra R.",
+    "prism:publicationName": "13th International Conference on Learning Representations Iclr 2025",
+    "prism:coverDate": "2025-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010210957",
+    "eid": "2-s2.0-105010210957",
+    "dc:title": "HYPOTHETICAL MINDS: SCAFFOLDING THEORY OF MIND FOR MULTI-AGENT TASKS WITH LARGE LANGUAGE MODELS",
+    "dc:creator": "Cross L.",
+    "prism:publicationName": "13th International Conference on Learning Representations Iclr 2025",
+    "prism:coverDate": "2025-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105019510688",
+    "eid": "2-s2.0-105019510688",
+    "dc:title": "PROV-AGENT: Unified Provenance for Tracking AI Agent Interactions in Agentic Workflows",
+    "dc:creator": "Souza R.",
+    "prism:publicationName": "Proceedings 2025 IEEE International Conference on E Science Escience 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/eScience65000.2025.00093",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105012089513",
+    "eid": "2-s2.0-105012089513",
+    "dc:title": "AI Oracle: A Blockchain-Powered Oracle for LLMs and AI Agents",
+    "dc:creator": "Fu S.",
+    "prism:publicationName": "Proceedings 2025 Crypto Valley Conference Cvc 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/CVC65719.2025.00007",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105008214069",
+    "eid": "2-s2.0-105008214069",
+    "dc:title": "Stimulating Brainstorming Activities with Generative AI in Higher Education",
+    "dc:creator": "La Scala J.",
+    "prism:publicationName": "IEEE Global Engineering Education Conference Educon",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/EDUCON62633.2025.11016340",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105001979448",
+    "eid": "2-s2.0-105001979448",
+    "dc:title": "Using LLM-Based Deep Reinforcement Learning Agents to Detect Bugs in Web Applications",
+    "dc:creator": "Sakai Y.",
+    "prism:publicationName": "International Conference on Agents and Artificial Intelligence",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.5220/0013248800003890",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105000903992",
+    "eid": "2-s2.0-105000903992",
+    "dc:title": "Evolving AI-Driven Workflow Management, Part B: Non-unique Engineering Workflows and Scalable Open-weight Agents",
+    "dc:creator": "Forsthofer N.",
+    "prism:publicationName": "AIAA Science and Technology Forum and Exposition AIAA Scitech Forum 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.2514/6.2025-1791",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105038347948",
+    "eid": "2-s2.0-105038347948",
+    "dc:title": "Verifiable Collaboration among Agentic Code Assistants using Blockchain for Software Engineering Workflows",
+    "dc:creator": "Merchant P.S.",
+    "prism:publicationName": "Proceedings 2025 International Conference on AI X Software Engineering Aixse 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/AIxSE64906.2025.00019",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105023639919",
+    "eid": "2-s2.0-105023639919",
+    "dc:title": "Reflection-Bench: Evaluating Epistemic Agency in Large Language Models",
+    "dc:creator": "Li L.",
+    "prism:publicationName": "Proceedings of Machine Learning Research",
+    "prism:coverDate": "2025-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105048593849",
+    "eid": "2-s2.0-105048593849",
+    "dc:title": "Simulating Viva Voce Examinations to Evaluate Clinical Reasoning in Large Language Models",
+    "dc:creator": "Chiu C.",
+    "prism:publicationName": "Advances in Neural Information Processing Systems",
+    "prism:coverDate": "2025-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105037000522",
+    "eid": "2-s2.0-105037000522",
+    "dc:title": "Cross-Agent Multimodal Provenance-Aware Framework for Robust Prompt Injection Defense in Large Language and Vision-Language Models",
+    "dc:creator": "Syed T.A.",
+    "prism:publicationName": "International Conference on Computer and Applications Icca 2025 Proceedings",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/ICCA66035.2025.11430791",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105013266210",
+    "eid": "2-s2.0-105013266210",
+    "dc:title": "Arkangel AI: A conversational agent for real-time, evidence-based medical question-answering",
+    "dc:creator": "Villa M.C.",
+    "prism:publicationName": "Intelligence Based Medicine",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1016/j.ibmed.2025.100274",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105033067959",
+    "eid": "2-s2.0-105033067959",
+    "dc:title": "Integrating a Customized AI Chatbot in Database Design and Programming Course",
+    "dc:creator": "Mithun S.",
+    "prism:publicationName": "Proceedings Frontiers in Education Conference Fie",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/FIE63693.2025.11328169",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105026880960",
+    "eid": "2-s2.0-105026880960",
+    "dc:title": "A MICROPOLITICAL LENS ON MIGRATION: COMPARING POLITICAL CORRECTNESS IN CHATGPT AND DEEPSEEK",
+    "dc:creator": "Sukma I.M.",
+    "prism:publicationName": "Studia Socjologiczne",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.24425/sts.2025.157351",
+    "subtype": "ar",
+    "subtypeDescription": "Article"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105040166641",
+    "eid": "2-s2.0-105040166641",
+    "dc:title": "Dynamic Epistemic Friction in Dialogue",
+    "dc:creator": "Obiso T.",
+    "prism:publicationName": "Conll 2025 29th Conference on Computational Natural Language Learning Proceedings of the Conference",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.18653/v1/2025.conll-1.21",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105029263749",
+    "eid": "2-s2.0-105029263749",
+    "dc:title": "Hello Jo, Help Me Please: The Impact of Synthetic Voice on Human Psychology and Performance",
+    "dc:creator": "Zhu F.",
+    "prism:publicationName": "Pacific Asia Conference on Information Systems",
+    "prism:coverDate": "2025-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105033050951",
+    "eid": "2-s2.0-105033050951",
+    "dc:title": "Using Embodied Conversational Agents for Intelligent Tutoring Systems",
+    "dc:creator": "Yuan X.",
+    "prism:publicationName": "Proceedings Frontiers in Education Conference Fie",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/FIE63693.2025.11328401",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105048555866",
+    "eid": "2-s2.0-105048555866",
+    "dc:title": "AI-Researcher: Autonomous Scientific Innovation",
+    "dc:creator": "Tang J.",
+    "prism:publicationName": "Advances in Neural Information Processing Systems",
+    "prism:coverDate": "2025-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/85219680630",
+    "eid": "2-s2.0-85219680630",
+    "dc:title": "Software Review: Empowering Language Education With D-ID Creative Reality Studio\u2019s Multimodal Capabilities",
+    "dc:creator": "Wang C.",
+    "prism:publicationName": "International Journal of Computer Assisted Language Learning and Teaching",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.4018/IJCALLT.368218",
+    "subtype": "re",
+    "subtypeDescription": "Review"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105028931906",
+    "eid": "2-s2.0-105028931906",
+    "dc:title": "InfAL: Inference Time Adversarial Learning for Improving Research Ideation",
+    "dc:creator": "Guo S.",
+    "prism:publicationName": "Emnlp 2025 2025 Conference on Empirical Methods in Natural Language Processing Findings of Emnlp 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.18653/v1/2025.findings-emnlp.667",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105010273779",
+    "eid": "2-s2.0-105010273779",
+    "dc:title": "NESYC: A NEURO-SYMBOLIC CONTINUAL LEARNER FOR COMPLEX EMBODIED TASKS IN OPEN DOMAINS",
+    "dc:creator": "Choi W.",
+    "prism:publicationName": "13th International Conference on Learning Representations Iclr 2025",
+    "prism:coverDate": "2025-01-01",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105036038594",
+    "eid": "2-s2.0-105036038594",
+    "dc:title": "Trust-Adaptive Agentic Retrieval Framework for LLM-Based Cyber Threat Intelligence",
+    "dc:creator": "Guntupalli J.",
+    "prism:publicationName": "Proceedings 2025 Annual Computer Security Applications Conference Workshops Acsacw 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.1109/ACSACW69556.2025.00056",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105028560953",
+    "eid": "2-s2.0-105028560953",
+    "dc:title": "Mind the (Belief) Gap: Group Identity in the World of LLMs",
+    "dc:creator": "Borah A.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.18653/v1/2025.findings-acl.948",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105028972162",
+    "eid": "2-s2.0-105028972162",
+    "dc:title": "LLMs for Bayesian Optimization in Scientific Domains: Are We There Yet?",
+    "dc:creator": "Gupta R.",
+    "prism:publicationName": "Emnlp 2025 2025 Conference on Empirical Methods in Natural Language Processing Findings of Emnlp 2025",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.18653/v1/2025.findings-emnlp.838",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   },
+   {
+    "@_fa": "true",
+    "prism:url": "https://api.elsevier.com/content/abstract/scopus_id/105021012021",
+    "eid": "2-s2.0-105021012021",
+    "dc:title": "Many Heads Are Better Than One: Improved Scientific Idea Generation by A LLM-Based Multi-Agent System",
+    "dc:creator": "Su H.",
+    "prism:publicationName": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+    "prism:coverDate": "2025-01-01",
+    "prism:doi": "10.18653/v1/2025.acl-long.1368",
+    "subtype": "cp",
+    "subtypeDescription": "Conference Paper"
+   }
+  ]
+ }
+}

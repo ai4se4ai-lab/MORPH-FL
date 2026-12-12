@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-06",
+ "hits_total": 3021,
+ "hits_scopus": 1748,
+ "hits_ieee": 1273,
+ "unique": 2420,
+ "abstract_read": 177,
+ "included": 25,
+ "unresolved": 3,
+ "r1_full": 0,
+ "r1_part": 13,
+ "r2_full": 0,
+ "r2_part": 5,
+ "r3_full": 0,
+ "r3_part": 8,
+ "recall_indexed": 14,
+ "recall_found": 9
+}

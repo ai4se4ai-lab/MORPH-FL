@@ -1,0 +1,19 @@
+key,entry_hash,status,method,found_id,found_title,found_year,found_first_author,similarity,checked_utc,note
+cat2026,9c8c58554a32,verified,doi,doi:10.18653/v1/2026.findings-acl.1032,Context as a Tool: Context Management for Long-Horizon SWE-Agents,2026,Liu,1.00,2026-12-06T20:23:02Z,
+clawvm2026,801263902d35,mismatch,doi,doi:10.1145/3805621.3807648,"C
+                    <scp>law</scp>
+                    VM: Harness-Managed Virtual Memory for Stateful Tool-Using LLM Agents",2026,Rafique,0.67,2026-12-06T20:23:01Z,doi: mismatch title similarity 0.67; dblp: unavailable (HTML instead of JSON (bot check or outage)); openalex: mismatch title similarity 0.71
+cognigent2026,538dd41009f7,verified,doi,doi:10.1145/3794763.3794818,Improved Bug Localization with AI Agents Leveraging Hypothesis and Dynamic Cognition,2026,Samir,1.00,2026-12-06T20:22:53Z,
+contexthelp2025,ad47672dff03,mismatch,doi,doi:10.4108/eetiot.15050,When Does Context Help? A Controlled Study ofLLM-Based Bug Fixing,2026,Gummadavelli,0.77,2026-12-06T20:23:07Z,doi: mismatch title similarity 0.77; dblp: unavailable (HTML instead of JSON (bot check or outage)); openalex: mismatch title similarity 0.77
+copr2026,274397118a71,verified,doi,doi:10.1109/wsai70435.2026.11708641,A Cognitive Architecture for LLM-Based Automated Program Repair,2026,Amarasinghe,1.00,2026-12-06T20:22:56Z,
+factselection2025,7660f8195c4e,verified,doi,doi:10.1109/icse55347.2025.00162,The Fact Selection Problem in LLM-Based Program Repair,2025,Parasaram,1.00,2026-12-06T20:23:04Z,
+goc2026,2f7cac725743,verified,doi,doi:10.1109/access.2026.3721147,Graph-of-Context: Recoverable Fold/Unfold and Scoped Fork for Instrumented Long-Horizon Multi-Turn LLM Agentic Workflows,2026,Lee,1.00,2026-12-06T20:23:02Z,
+hero2026,d10eb3dd7851,verified,doi,doi:10.1145/3832783.3837509,HERO: Hypothesis-Centered Root-Cause Analysis for Microservice Incidents,2026,Lyu,1.00,2026-12-06T20:22:54Z,
+hypodeduce2026,30b8bb6a0fcb,verified,doi,doi:10.1145/3786582.3786836,Abductive Reasoning for Neurosymbolic Fault Localization,2026,Le,1.00,2026-12-06T20:22:54Z,
+jitforget2026,62a25cfe9215,verified,doi,doi:10.23919/nanacps00070.2026.00065,JIT-Forget: Just-In-Time Directed Forgetting for Long-Horizon LLM Agents,2026,Zhang,1.00,2026-12-06T20:23:03Z,
+memengine2025,3b34268f22d0,verified,doi,doi:10.1145/3701716.3715299,MemEngine: A Unified and Modular Library for Developing Advanced Memory of LLM-based Agents,2025,Zhang,1.00,2026-12-06T20:23:08Z,
+nmic2026,78d7899d19a1,verified,doi,doi:10.63689/2993-7159.1369,A Neutrosophic Memory-Integrity Calculus for Contradiction-Preserving Persistent AI Agents,2026,Zulqarnain,1.00,2026-12-06T20:22:57Z,
+seblackboard2026,1f8a33af798e,verified,doi,doi:10.1109/access.2026.3695435,SE-Blackboard: A Shared-State Architecture for Multi-Agent Software Engineering Pipelines,2026,Liu,1.00,2026-12-06T20:23:07Z,
+vail2026,3bb8d823e58f,verified,doi,doi:10.1109/bigdia71496.2026.11684708,"VAIL: Retrieval Authorizes Inspection, Not Use — Governed Memory for Long-Horizon Multi-Agent LLM Systems",2026,Wang,1.00,2026-12-06T20:22:58Z,
+verifyrca2026,e36a3cf4aab6,verified,doi,doi:10.1109/icetis70504.2026.11633469,VerifyRCA: LLM-Guided but Evidence-Verified Root Cause Analysis for Microservice Backends,2026,Ma,1.00,2026-12-06T20:22:55Z,
+vista2026,503f19056315,verified,doi,doi:10.1109/tnsm.2026.3745152,VISTA: Verified Belief-Centric LLM Agents for Safe Network Management,2026,Dai,1.00,2026-12-06T20:22:57Z,
