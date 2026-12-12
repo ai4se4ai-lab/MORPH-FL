@@ -423,8 +423,8 @@ Infrastructure and release rows:
 
 | Code | Location (current lines) | Change | Done |
 |---|---|---|---|
-| M-ABS | 49 | Rewrite to the confirmed findings only; no ordering claim unless H2 holds; "source-valid proposals"; DeepSeek file-level non-comparability | ☐ |
-| M-CONTRIB | 65, 77-83, 730 | Study first; the instrument validated by E4; artifact with DOI | ☐ |
+| M-ABS | 49 | Rewrite to the confirmed findings only; no ordering claim unless H2 holds; "source-valid proposals"; DeepSeek file-level non-comparability | ✔ 12-12 (253 words; no ordering claim) |
+| M-CONTRIB | 65, 77-83, 730 | Study first; the instrument validated by E4; artifact with DOI | ✔ 12-12 (study first; MORPH-FL as instrument; artifact DOI still \authoraction) |
 | M-TERM | throughout | "context policy"; "Top-1"; "withholds" vs "forgets"; "source-valid"; terminology table in §3.1 | ✔ (definitions inline in §1 and §4.1) |
 | M-ORG | 87-130 | Merge §2.1–2.3 into Background and Motivation | ✔ |
 | M-EXAMPLE | 93-127, 484-503 | Numbered listing; step-by-step trace figure; JSON request/response snippet | ✔ numbered listing; Table 4 checked by script (9/9 rows); Listing 2 (round-5 request) in the appendix (12-05) |
@@ -432,15 +432,15 @@ Infrastructure and release rows:
 | M-MATH | 391-395, 439-453, 580-586 | ExtractBehavior defined before Alg. 1; Eq. 1 rationale + E0g; h, h′, S_j and 𝟙 defined | ✔ (Eq. 1 rationale + E0g sentence 12-05) |
 | M-ALG | 403-432 | Input/Output | ✔ 8b5a3e1 |
 | M-RANK | 480 | Function tie rules; graph-control ordering | ✔ 8b5a3e1 |
-| M-DESIGN | 508-590 | Two-phase design; factorial; E4/E5; power analysis; subjects for E6; seeds; r1 runtime; statistical plan | ● drafted in `docs/JSS/revision/design_section.tex` (compiles; \\input with results) |
-| M-RQ1…4 | 592-709 | New results; Table 7 fallback column; Table 9 denominator; RQ3 decomposition and phase times; figures | ☐ |
-| M-DISC | 711-733 | Factor × outcome interpretation table; scoped implications; next steps updated | ☐ |
-| M-THREATS | 735-748 | Remove overlap with §6; update to the new design | ☐ |
+| M-DESIGN | 508-590 | Two-phase design; factorial; E4/E5; power analysis; subjects for E6; seeds; r1 runtime; statistical plan | ✔ 12-12 spliced (§4, Fig. 3 design diagram, Tables 5–7) |
+| M-RQ1…4 | 592-709 | New results; Table 7 fallback column; Table 9 denominator; RQ3 decomposition and phase times; figures | ✔ 12-12 (§5 RQ1–RQ5, Tables 8–13, Figs. 4–10) |
+| M-DISC | 711-733 | Factor × outcome interpretation table; scoped implications; next steps updated | ✔ 12-12 |
+| M-THREATS | 735-748 | Remove overlap with §6; update to the new design | ✔ 12-12 (§7.2 cross-refers to §6.2) |
 | M-REL | 750-793 | 5-category taxonomy; Table 12 regrouped with memory lineage + HippoRAG | ● (E4 numbers to add) |
-| M-CAP | all floats | Self-contained captions | ◐ (method floats done; results floats with new tables) |
+| M-CAP | all floats | Self-contained captions | ✔ 12-12 |
 | M-REF | references.bib | Moreau; suffixes; completeness; add Arcuri & Briand 2014, Bouthillier et al. 2021, HippoRAG 2024 | ◐ (3 page ranges to verify) |
 | M-DATA | 917-927 | Data availability, CRediT, interests, funding | ☐ needs author input (CRediT roles, funding, interests) and A3 DOI |
-| M-TIGHT | all | Concision pass; word counts logged | ☐ |
+| M-TIGHT | all | Concision pass; word counts logged | ◐ 12-12 readability pass (semicolons 60→~10 in prose, colons trimmed, plain words); word count not logged |
 
 Final pre-submission checks: compile with no undefined references; every number in the text is generated from the analysis outputs (script check against `generated/*.tex`); all `\authoraction` removed; the tracker shows every row at its target extent or a recorded justification.
 
@@ -503,6 +503,7 @@ Draft started: [`docs/JSS/RESPONSE_TO_REVIEWERS.md`](RESPONSE_TO_REVIEWERS.md) (
 | 2026-12-08 (4) | Author + Claude | E6 smoke jobs submitted on fir and rorqual (e6 + e6_controls; first E6 job 15:32:39 UTC, after the deposit). **Tier B (32B) skipped** (§13.2); External Validity now states the 7B-only scope and the pre-registration deviation. |
 | 2026-12-08 (5) | Claude | E6 smoke ✔ on fir and rorqual (fetched; every condition present and scored). **E6 full submitted**: 300 tasks (fir 150, rorqual 150) + controls 50 (fir). Expected completion 11–13 Dec. |
 | 2026-12-11 | Claude | **E6 complete** (300/300 + 50/50; 7,470 runs on 249 issues after the pre-registered exclusion). Confirmatory analysis (`confirm.py`, known-answer tests): H1a/H1b equivalent, H2a/H2b/H3 supported for both models. F1–F3 regenerated (F1 + O*); 175 tests pass. Letter filled for R1-C2, R2-5, R2-6, R3-M3, R4-3b/3c, R4-m2. **All experiments done.** Next: manuscript rewrite (abstract, RQs, results, discussion). |
+| 2026-12-12 | Claude | **Manuscript rewrite spliced into main.tex**: new abstract, intro (RQ1–RQ5, four contributions), §4 Study Design with TikZ two-phase overview (Fig. 3), §5 Results (E6 confirmatory first, then exploratory E1–E7), §6 Discussion, §7 Threats (Literature Search kept), §9 Conclusion, end matter (Data Availability, CRediT, interests, funding as \authoraction). Approach defect wording now says original vs corrected runtime. Readability pass. PDF 39 pp, 0 errors, no undefined refs. Letter: interval reverted to [−2.9, +3.3]; section/figure/table numbers updated to the new structure; R4-1, R4-m1, R4-m2, R4-m4 placeholders filled. |
 ### 13.2 Decision log
 | Date | Decision | Rationale |
 |---|---|---|
