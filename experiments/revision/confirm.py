@@ -149,7 +149,9 @@ def secondary(rows: list[dict]) -> list[dict]:
             g = [r for r in rows if r["model"] == m and r["variant"] == v]
             row = dict(model=m, variant=v, runs=len(g))
             for o, _ in SECONDARY:
-                row[o] = sum(value(r, o) for r in g) / len(g)
+                # Function measures count only issues with function targets (value None otherwise).
+                eligible = [r for r in g if not o.startswith("function") or r.get(o) is not None]
+                row[o] = sum(value(r, o) for r in eligible) / len(eligible)
             if v != CONTINUOUS:
                 ps = pairs(rows, m, v)
                 row["mrr_diff"], row["mrr_low"], row["mrr_high"] = cluster_bootstrap(units(ps, "mrr"))

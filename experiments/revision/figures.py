@@ -12,6 +12,9 @@ F4 (--experiment e3) main effects of the five E3 factors on file Top-1 and on en
 F5 (--experiment e5) forked branches at the first trigger: paired file Top-1 of reset minus
    continue, and the share of runs ending with a nonempty hypothesis pool in each branch.
 F6 (--experiment e7) file Top-1 by token budget, per policy and model.
+F7 (--experiment e6) per-repository paired file Top-1 difference to continuous context for the
+   observation-only view and O*, with 95% issue-level bootstrap intervals, and the pooled
+   estimate with its repository-cluster interval.
 
 Every figure is written as PDF; their SHA-256 digests go to figures.json next to them.
 """
@@ -338,10 +341,70 @@ def f6(rows, ax_row):
         ax.set_axisbelow(True)
 
 
+def repo_effects(rows, model, variant, reference="no_forgetting", draws=2000, seed=20261204):
+    """Per repository: mean paired Top-1 difference over (issue, seed) pairs and a 95% interval
+    that resamples issues (all seeds of an issue together) within the repository."""
+    import random
+
+    by = defaultdict(dict)
+    for r in rows:
+        if r["model"] == model and r["variant"] in (variant, reference):
+            by[(r["repo"], r["instance_id"], r["seed"])][r["variant"]] = r["top1"]
+    issues = defaultdict(lambda: defaultdict(list))
+    for (repo, iid, _), v in by.items():
+        if variant in v and reference in v:
+            issues[repo][iid].append(v[variant] - v[reference])
+    out = {}
+    rng = random.Random(seed)
+    for repo, per_issue in sorted(issues.items()):
+        keys = sorted(per_issue)
+        vals = [d for k in keys for d in per_issue[k]]
+        means = []
+        for _ in range(draws):
+            sample = [d for k in (rng.choice(keys) for _ in keys) for d in per_issue[k]]
+            means.append(sum(sample) / len(sample))
+        means.sort()
+        out[repo] = (sum(vals) / len(vals), means[int(0.025 * draws)], means[int(0.975 * draws) - 1], len(keys))
+    return out
+
+
+def f7(rows, ax_row):
+    cell = next(iter(sorted({r["variant"] for r in rows if r["variant"].startswith("cell_")})), None)
+    shown = [("stateless_summary", "Observation-only", POLICIES[3][2], "^", -0.17)]
+    if cell:
+        shown.append((cell, "O* (minimal view)", MUTED, "v", 0.17))
+    repos = sorted({r["repo"] for r in rows})
+    for ax, (model, title) in zip(ax_row, MODELS):
+        for variant, label, color, marker, dy in shown:
+            eff = repo_effects(rows, model, variant)
+            for y, repo in enumerate(repos):
+                mean, lo, hi, _ = eff[repo]
+                ax.plot([100 * lo, 100 * hi], [y + dy] * 2, color=color, lw=1.2, alpha=0.8)
+                ax.plot(100 * mean, y + dy, marker=marker, ms=4.5, color=color, mec="white", mew=0.8,
+                        ls="none", label=label if y == 0 else None)
+            mean, lo, hi = paired_diff(rows, model, variant)
+            y = len(repos) + 0.6 + dy
+            ax.plot([100 * lo, 100 * hi], [y, y], color=color, lw=2.2)
+            ax.plot(100 * mean, y, marker="D", ms=6, color=color, mec="white", mew=1, ls="none")
+        ax.axvline(0, color=MUTED, lw=1)
+        n = {repo: len({r["instance_id"] for r in rows if r["repo"] == repo}) for repo in repos}
+        ax.set_yticks(
+            list(range(len(repos))) + [len(repos) + 0.6],
+            [f"{repo.split('/')[1]} ({n[repo]})" for repo in repos] + ["All 249 issues"],
+        )
+        ax.get_yticklabels()[-1].set_fontweight("bold")
+        ax.invert_yaxis()
+        ax.set_title(title, color=TEXT, loc="left", fontsize=9)
+        ax.set_xlabel("Top-1 minus continuous (pp)")
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+    ax_row[1].tick_params(axis="y", labelleft=False)
+
+
 def draw(name, builder, rows, out: Path, height: float) -> Path:
     fig, axes = plt.subplots(1, 2, figsize=(7.2, height), sharex=builder is not f5)
     builder(rows, axes)
-    if builder in (f3, f4, f5, f6):
+    if builder in (f3, f4, f5, f6, f7):
         handles, labels = axes[1 if builder is f5 else 0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False)
         fig.tight_layout(rect=(0, 0, 1, 0.9))
@@ -389,6 +452,8 @@ def main(argv=None) -> int:
             draw(f"rev_f2_fallback_{a.experiment}", f2, rows, a.out, 2.2),
             draw(f"rev_f3_tokens_{a.experiment}", f3, rows, a.out, 2.6),
         ]
+        if a.experiment == "e6":
+            made.append(draw("rev_f7_repos_e6", f7, rows, a.out, 4.0))
     digests = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in made}
     index = a.out / "figures.json"
     old = json.loads(index.read_text()) if index.exists() else {}
