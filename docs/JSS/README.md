@@ -1,6 +1,6 @@
 # Does Forgetting Help?
 
-Current paper: **Does Forgetting Help? Studying Context Reset Policies in LLM Fault Localization**.
+Current paper: **Keep the Evidence, Drop the Reasoning: Context Policies in LLM-Based Fault Localization**.
 
 [Reading PDF](main.pdf) · [LaTeX entry point](main.tex) · [Typesetting archive](jss-source.zip) · [Completed-study revision and reviewer responses](COMPLETED_STUDY_REVISION.md)
 

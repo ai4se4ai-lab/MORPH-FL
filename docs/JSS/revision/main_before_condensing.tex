@@ -1,0 +1,1270 @@
+% Keep the Evidence, Drop the Reasoning -- JSS manuscript (single-file source; references in references.bib).
+% Revision R1. Experiments E1-E7 (exploratory) and E6 (pre-registered confirmation) are defined in
+% docs/JSS/REVISION_PLAN.md. Result tables are inlined from experiments/revision/analyze.py,
+% confirm.py and glmm.py (docs/JSS/revision/); figures (figures/rev_f*.pdf) come from
+% experiments/revision/figures.py, which reads the same run records.
+\documentclass[a4paper,fleqn]{cas-sc}
+\usepackage[T1]{fontenc}
+\usepackage[numbers,square,sort]{natbib}
+\usepackage{amsmath,amsfonts,amssymb,algorithm,algpseudocode,array,textcomp,url,graphicx}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\usepackage{tikz,pgfplots,listings,booktabs,xcolor,tcolorbox,seqsplit,needspace}
+% Allow floats to share pages with following sections instead of forcing sparse pages.
+\usepackage{placeins}
+\hypersetup{hypertexnames=false,hidelinks}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,shapes.multipart,calc}
+\tcbuselibrary{listings,skins}
+\newcommand{\tool}{MORPH-FL}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\stereo}[1]{{\fontsize{6}{7}\selectfont\guillemotleft#1\guillemotright}}
+\newcommand{\artifactpath}[1]{\nolinkurl{#1}}
+\newcommand{\sourceid}[1]{\texttt{\seqsplit{#1}}}
+\newcommand{\authoraction}[1]{\textbf{[AUTHOR TO PROVIDE: #1]}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,numbers=left,numberstyle=\tiny,xleftmargin=1em}
+\lstdefinestyle{morph}{language=Python,basicstyle=\ttfamily\normalsize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!55!black}\bfseries,commentstyle=\color{black!55}\itshape,stringstyle=\color{orange!65!black},showstringspaces=false,numbers=none,frame=none,xleftmargin=0pt,aboveskip=0pt,belowskip=0pt}
+\newtcolorbox{codebox}{enhanced,colback=black!5,colframe=black!22,boxrule=.4pt,arc=2mm,left=3mm,right=2mm,top=1.2mm,bottom=1.2mm}
+% Compatibility for newer colortbl with pre-2024 array (no-op on current TeX).
+\makeatletter
+\providecommand\insert@pcolumn{\insert@column}
+\providecommand\ext@lstlisting{lol}
+\makeatother
+% Allow large floats to share a text page and keep float-only pages well filled.
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\begin{document}
+\let\WriteBookmarks\relax
+\shorttitle{Keep the evidence, drop the reasoning}
+\shortauthors{Babaei}
+\title[mode=title]{Keep the Evidence, Drop the Reasoning: Context Policies in LLM-Based Fault Localization}
+\author[1]{Majid Babaei}[orcid=0000-0002-1394-4030]
+\cormark[1]
+\ead{majid.babaei@ufv.ca}
+\affiliation[1]{organization={School of Computing, University of the Fraser Valley}}
+\cortext[1]{Corresponding author.}
+
+% \begin{abstract}
+% Large language model (LLM) agents that localize faults from bug reports build up a long dialogue that mixes evidence, such as checked source facts, with the agent's own reasoning: its tentative explanations and its interpretation of the report. When an investigation stalls, a common remedy is to reset the context, but a plain reset discards both. We ask what a localization agent should keep in view. We present MORPH-FL, a fault-localization framework for Python that keeps observations, hypotheses and dialogue in separate runtime models. This lets us change when the context is reset and what each request shows while everything else stays fixed. We use it in a two-phase study with two open 7B-scale code LLMs. An exploratory phase on 50 SWE-bench issues splits the request into five components, compares five alternative retention designs and forks investigations at the moment a reset is triggered. A pre-registered confirmatory phase then compares five context policies on 249 new issues with three seeds (7,470 runs). Resetting the context, adaptively or on a fixed schedule, was equivalent to continuous context within 5 percentage points of file Top-1. Keeping the evidence in each request and dropping the agent's reasoning from it, while still using its hypotheses for the final ranking, raised file Top-1 from 43.4\% to 53.0\% with Qwen2.5-Coder and from 38.0\% to 45.8\% with DeepSeek-Coder. With continuous context, the agent barely outperformed lexical retrieval (39.4\%). No single dropped component explained the improvement, and shorter requests may account for much of it. Designers should therefore attend to what each request shows rather than rely on resets, and evaluators should report investigation output and cost alongside accuracy.
+% \end{abstract}
+
+\begin{abstract}
+Locating the source of a software failure often requires developers to reconsider earlier assumptions as new evidence emerges. Large language model (LLM) agents face a similar challenge when investigating bug reports. As an investigation progresses, their context accumulates both evidence gathered from the source code and speculative explanations of the failure. Retaining this history may reinforce incorrect assumptions, while clearing it may discard valuable evidence. How to manage this information effectively remains an open question in LLM-based fault localization. We introduce MORPH-FL, a model-driven fault localization framework that explicitly separates \textit{observations}, \textit{hypotheses}, and \textit{dialogue}. This separation enables systematic investigation of two fundamental questions: when should an agent reset its context, and what information should remain visible throughout an investigation? We evaluate MORPH-FL through a two-phase empirical study involving approximately 21,000 investigations across 299 SWE-bench issues using two open-source code LLMs. A preregistered evaluation on 249 previously unseen issues shows that resetting the context, either periodically or when an investigation stalls, yields accuracy equivalent to maintaining continuous context within a margin of five percentage points. However, retaining evidence in each prompt while withholding the agent's earlier reasoning improves top-ranked file accuracy from 43.4\% to 53.0\% with Qwen2.5-Coder and from 38.0\% to 45.8\% with DeepSeek-Coder. Shorter prompts may account for much of this improvement, which comes at the cost of longer execution times. Our findings demonstrate the potential of separating what debugging agents retain from what they see and highlight the importance of evaluating context management alongside localization accuracy and computational cost.
+\end{abstract}
+
+\begin{keywords}
+Fault localization \sep Large language models \sep Context management \sep Models at runtime \sep Empirical software engineering \sep Reproducibility
+\end{keywords}
+\maketitle
+\raggedbottom
+
+\section{Introduction}\label{sec:intro}
+Anyone who has debugged a hard problem knows what it is like to be trapped by one's own reasoning. An early hunch decides which code gets read, which checks get run and how an ambiguous result is interpreted, and before long the investigation is circling. Stepping away and coming back with fresh eyes often helps. It helps, however, only because the developer keeps what was learned along the way, e.g., which files were ruled out. Effective forgetting is selective. \textit{It discards outdated assumptions while preserving relevant knowledge}.
+
+LLM agents now carry out the same kind of investigation. Given a bug report and a repository, systems such as AutoFL, SoapFL and Agentless navigate the code, propose explanations and narrow the candidates until they can name the locations a developer should inspect~\citep{autofl2024,soapfl2025,agentless2025}. As the investigation proceeds, its context grows into a single transcript in which source facts, proposed fault mechanisms and the reasoning that connects them are interleaved. LLMs do not use such contexts reliably. Information in the middle of a long input is overlooked, irrelevant material distracts, and a model that takes a wrong turn early in a multi-turn conversation seldom recovers~\citep{lostmiddle2024,distract2023,multiturn2025,contextrot2025}. Agent designers respond by truncating, summarizing, masking or restarting the context~\citep{memgpt2024,sweagent2024,complexitytrap2025,forgetting2026}.
+
+These remedies treat context as text to be shortened, and for fault localization that view misses what matters. A transcript contains information with different useful lifetimes. The observation that a given line of a fixed source revision contains a given expression remains true for the rest of the investigation. A hypothesis about why the failure occurs is a conjecture, and it can anchor the agent long after it has stopped being useful. Truncation and summarization cannot tell the two apart. A reset intended to escape a bad hypothesis may erase the refutation that had ruled it out, and a summary may turn a conjecture into something that reads like a fact. Whether forgetting helps a localization agent therefore depends on \emph{what} is forgotten and \emph{when}. To our knowledge, this question has not been studied.
+
+We study it with \tool{}, a fault-localization framework for Python repositories. Drawing on models at runtime~\citep{modelsruntime2009} and on hypothesis-driven debugging~\citep{zeller2009}, \tool{} keeps the state of an investigation in four linked runtime models that describe the reported behavior, the source structure, the competing hypotheses and the evidence, and it builds every LLM request as a view of these models. Because facts and conjectures are distinct model elements, retention can be specified per kind of knowledge. When a stagnation monitor detects that the investigation has stopped producing new observations, \tool{} clears the investigators' dialogues and prunes the hypotheses to a small portfolio chosen for score and diversity, while every observation and the cumulative budget survive. Keeping state outside the dialogue is not new in itself. What \tool{} contributes is a precise retention specification and an implementation of it. The same machinery also lets us change what a request shows while holding everything else fixed, which makes \tool{} an instrument for comparing context policies as well as a localization approach.
+
+We use this instrument to compare context policies that range from showing the investigator everything it has produced to showing it only the facts. We distinguish two operations. A policy \emph{forgets} state when it deletes it, as a reset does when it clears dialogue and prunes hypotheses. A policy \emph{withholds} state when it keeps it but leaves it out of requests. \emph{Continuous context} keeps all dialogue and hypotheses and never resets. \emph{Adaptive reset}, the full \tool{} design, resets when the monitor detects stagnation. \emph{Fixed reset} applies the same reset on a fixed schedule. The \emph{observation-only view} withholds rather than forgets. It shows the investigator the report, source excerpts and recorded observations, but neither its earlier hypotheses nor its dialogue. Its hypotheses stay in the pool, are checked and scored, and still determine the final ranking.
+
+An earlier, exploratory version of this study, which we call the \emph{original study}, compared these four policies on 50 issues with one seed. It found no benefit from resets and a better result for the observation-only view. That preference, however, was formed after seeing the outcomes, the view changes several parts of the request at once, and a known defect affected only the richer requests. The study reported here resolves these problems in two phases. The \emph{exploratory phase} reuses the 50 issues with three seeds. It measures the effect of the defect, splits the observation-only view into five components, compares five alternative retention designs, forks investigations at the moment a reset is triggered, and varies the token budget. It ends by selecting one minimal view, $O^\ast$, with a rule fixed in advance. The \emph{confirmatory phase} then tests pre-registered hypotheses on 249 SWE-bench issues~\citep{swebench2024} that played no role in any earlier run or in development. In total, the study comprises about 21,000 investigations with two open code LLMs, Qwen2.5-Coder-7B and DeepSeek-Coder-6.7B. Five research questions guide it:
+\begin{description}
+\item[RQ1 (Resets)] Do adaptive or fixed resets change localization compared with continuous context, and does a reset help at the moment it is triggered?
+\item[RQ2 (What is shown)] Does withholding hypotheses and dialogue from requests improve localization on new issues, and which part of the request explains the difference?
+\item[RQ3 (Retention design)] Does the separation of investigation state matter, and how do alternative retention designs from the memory literature compare?
+\item[RQ4 (Cost and budget)] What token and time costs does each policy incur, where does the budget bind, and does the comparison change with the budget?
+\item[RQ5 (Investigation output)] What do final hypothesis pools, retrieval fallbacks and function-level hits reveal that file accuracy does not?
+\end{description}
+
+The anticipated benefit of resets was not observed. We measure accuracy mainly by file Top-1, the share of runs whose first-ranked file is a patch file. On the 249 new issues, adaptive and fixed resets were equivalent to continuous context within $\pm5$ percentage points (pp), and forking investigations at the trigger showed that a reset changes almost no outcome where it fires. Withholding the investigator's hypotheses and dialogue improved file Top-1 by 9.6\,pp with Qwen and 7.8\,pp with DeepSeek, as pre-registered, and $O^\ast$ improved it by a similar amount. In short, the policies that worked kept the evidence, meaning the report, the source and the recorded observations, in each request and dropped the agent's own reasoning, meaning its hypotheses, its dialogue and its interpretation of the report, without deleting that reasoning. The improvement held across seeds, repositories and token budgets. The study also exposed a measurement problem that goes beyond our system. When no hypothesis survives, \tool{} falls back to lexical retrieval order. DeepSeek's richer policies therefore reached about the accuracy of retrieval alone while their investigations almost never kept a hypothesis. Finally, the exploratory phase did not trace the improvement to one request component, and shorter requests may explain much of it. We therefore do not claim that what a request shows matters more than when the context is reset.
+
+This paper makes four contributions:
+\begin{itemize}
+\item A pre-registered, two-phase study of context policies for LLM fault localization, with an equivalence result for resets and a confirmed improvement from requests that keep the evidence and withhold the agent's reasoning (Sections~\ref{sec:study} and~\ref{sec:results}).
+\item An exploratory analysis of that improvement, with a fractional factorial over five request components, a request-length control, five alternative retention designs including an evict-and-recall design after MemGPT, and forked counterfactuals at the reset trigger (Sections~\ref{sec:rq1}--\ref{sec:rq3}).
+\item Evidence that ranking accuracy can hide failed investigations behind a retrieval fallback, together with process measures that expose such failures (Section~\ref{sec:rq5}).
+\item \tool{}, the experimental instrument of the study. Its investigation-state architecture gives observations, hypotheses and dialogue separate lifetimes, so that context policies become configurations of one controller (Section~\ref{sec:approach}). A replication package rebuilds every table and figure from the run records.
+\end{itemize}
+
+The rest of the paper is organized as follows. Section~\ref{sec:background} defines the task and introduces a running example. Section~\ref{sec:approach} presents \tool{}. Section~\ref{sec:study} describes and justifies the study design, and Section~\ref{sec:results} reports its results. Section~\ref{sec:discussion} interprets them, Section~\ref{sec:threats} discusses threats to validity, Section~\ref{sec:related} relates our work to prior research, and Section~\ref{sec:conclusion} concludes.
+
+
+
+
+
+
+
+
+
+\section{Background and Motivation}\label{sec:background}\label{sec:problem}
+This section introduces the localization task, a running example that shows why a context reset must distinguish what it keeps, and the modeling ideas that \tool{} uses to make that distinction explicit.
+
+\emph{The task.} The input to report-based fault localization is a bug report and a snapshot of the repository before the fix. The output is a ranked list of source locations for a developer to inspect. We consider two granularities: files, identified by repository-relative paths, and functions, identified by qualified names within those files. A ranking says where to look. An explanation also says how an operation could cause the reported failure.
+
+Evidence about an explanation comes from checks of different strength. A source check establishes that a line contains some text, an abstract syntax tree (AST) query establishes that a file contains a syntactic structure, and an execution procedure establishes what the program does for chosen inputs. Throughout the paper, a check \emph{supports} a hypothesis when the observed value equals the value its prediction expects, for example when a predicted expression is present in the inspected code. Support from a source or AST check is therefore a static fact. It does not show that the reported execution reached that code. The investigator sees the report, the pre-fix source and the procedures it is allowed to run. It never sees the reference patch, which the evaluation uses only to derive the target locations.
+
+\emph{A running example.}\label{sec:example} Listing~\ref{lst:example} shows a constructed example that we use throughout the paper. A report states that setting \code{enabled} to false still displays a feature. The handler passes the normalized option to a rendering function, which is omitted. The fault is in \code{normalize}. The expression \code{options.get("enabled") or True} evaluates to true when the option is false. Line numbers, shown in the listing, are source-code line numbers counted within each file. The defaulting return is line~2 of \code{config.py} and the handler's return is line~4 of \code{handler.py}. Where space is short, we write such a location as \code{file:line}, for example \code{config.py:2}.
+
+\begin{figure}[pos=H]
+\refstepcounter{lstlisting}\label{lst:example}
+{\centering\sffamily\footnotesize Listing~\thelstlisting. The running example: a constructed configuration fault spanning two Python files. Line numbers restart in each file. The fault is the defaulting expression on line~2 of \code{config.py}, and its symptom is returned on line~4 of \code{handler.py}.\par}
+\vspace{3pt}
+\begin{codebox}
+{\sffamily\footnotesize\code{config.py}}
+\begin{lstlisting}[style=morph,numbers=left,numberstyle=\tiny\color{black!60},xleftmargin=1.5em]
+def normalize(options):
+    return {"enabled": options.get("enabled") or True}
+\end{lstlisting}
+\vspace{4pt}
+{\sffamily\footnotesize\code{handler.py}}
+\begin{lstlisting}[style=morph,numbers=left,numberstyle=\tiny\color{black!60},xleftmargin=1.5em]
+from config import normalize
+def handle(options):
+    config = normalize(options)
+    return render(config["enabled"])
+\end{lstlisting}
+\end{codebox}
+\end{figure}
+
+Because the report describes what is displayed, an investigator may well suspect the handler first. Two explanations then compete. The \emph{bypass} hypothesis claims that the handler renders the raw option instead of the normalized value. It predicts that the handler's return expression mentions \code{options}. The \emph{defaulting} hypothesis claims that \code{normalize} replaces an explicit false with a default. It predicts a return expression containing \code{or True}. Table~\ref{tab:example_checks} shows one AST check for each prediction. The first contradicts the bypass prediction and the second supports the defaulting prediction. Neither check executes the program, so the defaulting explanation remains a hypothesis, now with structural support.
+
+\begin{table}[pos=!htbp]
+\caption{The two competing hypotheses of the running example (Listing~\ref{lst:example}), the AST query that checks each one's prediction, the query result and the resulting assessment. Neither check executes code, so a supported hypothesis remains a conjecture with structural support.}\label{tab:example_checks}
+\centering\small\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\columnwidth}>{\raggedright\arraybackslash}p{.46\columnwidth}>{\raggedright\arraybackslash}p{.10\columnwidth}>{\raggedright\arraybackslash}p{.19\columnwidth}@{}}\toprule
+Hypothesis & AST query (expected result) & Result & Assessment\\\midrule
+Bypass & A \code{return} in \code{handler.py} contains \code{options} (true) & False & Contradicts\\
+Defaulting & A \code{return} in \code{config.py} contains \code{or True} (true) & True & Supports\\
+\bottomrule\end{tabular}
+\end{table}
+
+Now suppose the investigation stalls and later rounds keep re-proposing the same two checks without learning anything new. Restarting with an empty context would force the investigator to rediscover both results. Keeping only the main explanation would also be a problem if observations were not stored separately. Evidence against the bypass idea could be lost in the next context, allowing the idea to return. The example thus shows the dilemma of forgetting on a small scale. The old conversation should be removed, but the two observations must be kept. It is also unclear whether both explanations should remain visible. \tool{} was designed to make this choice explicit and to keep observations and a portfolio of competing explanations while clearing dialogue. This paper examines whether to show these explanations in future requests.
+
+\emph{Models at runtime.}\label{sec:mde_background} To make such retention decisions explicit, \tool{} uses model-driven engineering (MDE) techniques. In MDE, a model represents selected aspects of a system in an explicit structure. A metamodel defines the admissible element types, attributes and relationships, and transformations derive models or views from other models~\citep{mde2006}. Models do not have to be created at design-time. The models@run.time paradigm keeps a model of a running system and uses it to drive the system's adaptation~\citep{modelsruntime2009}, similar to the monitor, analyze, plan, and execute cycle in autonomic computing~\citep{mapek2003}. \tool{} applies this idea to an investigation rather than a deployed system. Its models describe what the investigator has proposed and observed, and its control loop monitors how they evolve and adapts the investigator's context accordingly.
+
+\section{The MORPH-FL Approach}\label{sec:approach}
+The motivating example calls for three capabilities. The first is a record of checked facts that no reset can erase, the second a set of competing explanations that can survive a reset without the dialogue that produced them, and the third a rule for deciding when to reset. This section builds them in that order. After an overview and a shared vocabulary (Section~\ref{sec:overview}), it defines the models and their invariants (Section~\ref{sec:metamodel}) and the operations over them (Section~\ref{sec:operations}). Sections~\ref{sec:procedure}--\ref{sec:output} assemble the operations into the investigation loop, the portfolio, the reset policy and the final ranking, and Section~\ref{sec:trace} replays the running example end to end.
+
+\subsection{Overview}\label{sec:overview}
+Before defining each part in detail, we give an overview of how an investigation proceeds.
+
+% Figure~\ref{fig:flow} gives an overview of \tool{}. From a report and a pre-fix repository, \tool{} builds a behavior model, a structure model and a fixed pool of candidate files. It then runs a sequence of rounds. In each round it projects the current models into a request for one investigator role, asks the LLM for hypotheses and probes, grounds the proposals in the structure model, runs or reuses the probes and assesses the results. The controller resets the context if the progress monitor detects stagnation, and it stops when the budget or the attempt limit is exhausted. At the end, \tool{} ranks files and functions by the scores of the surviving hypotheses.
+
+Figure~\ref{fig:flow} shows how \tool{} works. Given a report and a repository before the fix, \tool{} builds a behavior model, a structure model, and a fixed set of candidate files. It then proceeds through several rounds. In each round, it uses the current models to create a request for an investigator role, asks the LLM to suggest hypotheses and tests, checks these suggestions against the structure model, runs the tests or reuses previous results, and evaluates the findings. If the progress monitor detects that progress has stalled, the controller resets the context. The process stops when the budget or attempt limit is reached. Finally, \tool{} ranks files and functions based on the scores of the remaining hypotheses, with BM25 order as the fallback. The candidate pool combines the BM25 ranking with a two-hop dependency neighborhood, and the investigator roles (behavioral, skeptical, structural and dynamic) take turns. The bottom panel of the figure shows what a reset does to the investigation state. It prunes the hypothesis pool to the portfolio and clears all role dialogues and the progress window. Every other part of the state, including budget use, is kept, and the next round builds its request from what remains.
+
+% \begin{figure}[pos=H]
+% \centering
+% \resizebox{.88\textwidth}{!}{%
+% \begin{tikzpicture}[x=1mm,y=1mm,font=\scriptsize,
+%   stage/.style={draw=black!70,rounded corners=1mm,fill=black!4,align=center,text width=19mm,minimum height=15mm,inner sep=1pt},
+%   arrow/.style={-{Stealth[length=1.6mm]},semithick,draw=black!75},
+%   ctrl/.style={arrow,dashed},
+%   lab/.style={font=\scriptsize,fill=white,inner sep=1pt},
+%   kept/.style={draw=black!80,thick,fill=black!6,rounded corners=.8mm,align=center,text width=23mm,minimum height=14mm,inner sep=1.2pt},
+%   pruned/.style={kept,densely dashed},
+%   cleared/.style={kept,dotted,fill=white}]
+% % One round of the investigation.
+% \node[stage] (prep) at (0,0) {\textbf{Prepare}\\behavior, structure,\\candidate pool};
+% \node[stage] (proj) at (25,0) {\textbf{Project}\\portfolio, observations,\\source excerpts};
+% \node[stage] (ask) at (50,0) {\textbf{Query role}\\LLM proposes\\hypotheses, probes};
+% \node[stage] (ground) at (75,0) {\textbf{Ground, plan}\\validate against\\structure model};
+% \node[stage] (assess) at (100,0) {\textbf{Run, assess}\\execute or reuse;\\update scores};
+% \node[stage] (mon) at (125,0) {\textbf{Monitor}\\gain, repetition,\\diversity, budget};
+% \node[stage] (out) at (150,0) {\textbf{Rank}\\files and functions\\with observations};
+% \node[align=center] (in) at (0,16) {Bug report and\\pre-fix repository};
+% \draw[arrow] (in)--(prep);
+% \foreach \a/\b in {prep/proj,proj/ask,ask/ground,ground/assess,assess/mon} \draw[arrow] (\a)--(\b);
+% \draw[ctrl] (mon)--node[lab,font=\tiny,above=1.5mm]{end}(out);
+% \draw[ctrl] (mon.north)--(125,12)--node[lab,above]{continue}(25,12)--(proj.north);
+% % Investigation state and lifetimes at reset.
+% \draw[draw=black!40,fill=black!1,rounded corners=1mm] (-14,-48) rectangle (114,-24);
+% \node[anchor=north west,font=\scriptsize\bfseries] at (-13,-24.6) {Investigation state};
+% \node[kept] (sbeh) at (0,-38) {\textbf{Behavior model}\\report interpretation\\\emph{kept}};
+% \node[kept] (sstr) at (25,-38) {\textbf{Structure model}\\source snapshot\\\emph{kept}};
+% \node[cleared] (sdia) at (50,-38) {\textbf{Role dialogues}\\request history\\\emph{cleared}};
+% \node[pruned] (shyp) at (75,-38) {\textbf{Hypothesis model}\\hypothesis pool\\\emph{pruned to portfolio}};
+% \node[kept] (sevi) at (100,-38) {\textbf{Evidence model}\\observations,\\assessments, probes\\\emph{kept}};
+% \draw[arrow] (prep.south)--node[lab,right]{build}(0,-24);
+% \draw[arrow] (25,-24)--node[lab,right]{read all}(proj.south);
+% \draw[arrow,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (ask.south)--node[lab,right]{append}(50,-24);
+% \draw[arrow] (ground.south)--node[lab,right]{add}(75,-24);
+% \draw[arrow] (assess.south)--node[lab,right]{record}(100,-24);
+% % Reset.
+% \node[stage,text width=22mm] (reset) at (131,-36) {\textbf{Context reset}\\prune hypotheses,\\clear dialogues};
+% \draw[ctrl] (mon.south)--node[lab,right]{stagnation}(mon.south|-reset.north);
+% \draw[ctrl] (reset.west)--(114,-36);
+% \draw[semithick,draw=black!75,dashed] (reset.east)--(164,-36)--node[lab,left,pos=.32]{next round}(164,12)--(125,12);
+% \node[align=center] at (75,-55) {State borders: solid = kept at reset; dashed = pruned to the portfolio; dotted = cleared.\\Solid arrows carry information; dashed arrows carry control. The budget is cumulative across resets.};
+% \end{tikzpicture}}
+% \caption{Overview of \tool{}. The top row shows one round of the investigation; the bottom panel shows the investigation state and what a context reset does to each part. A reset prunes the hypothesis pool to the portfolio and clears all role dialogues and the progress window; every other part of the state, including budget use, is kept, and the next round projects its request from what remains.}\label{fig:flow}
+% \end{figure}
+
+
+\begin{figure}[pos=H]
+\centering
+\resizebox{.88\textwidth}{!}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\scriptsize,
+  stage/.style={draw=black!70,rounded corners=1mm,fill=black!4,align=center,text width=19mm,minimum height=15mm,inner sep=1pt},
+  arrow/.style={-{Stealth[length=1.6mm]},semithick,draw=black!75},
+  ctrl/.style={arrow,dashed},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1pt},
+  kept/.style={draw=black!80,thick,fill=black!6,rounded corners=.8mm,align=center,text width=23mm,minimum height=14mm,inner sep=1.2pt},
+  pruned/.style={kept,densely dashed},
+  cleared/.style={kept,dotted,fill=white},
+  legendbox/.style={draw=black!80,thick,rounded corners=.5mm,minimum width=7mm,minimum height=4mm,inner sep=0pt}]
+
+% One round of the investigation.
+\node[stage] (prep) at (0,0) {\textbf{Prepare}\\behavior, structure,\\candidate pool};
+\node[stage] (proj) at (25,0) {\textbf{Project}\\portfolio, observations,\\source excerpts};
+\node[stage] (ask) at (50,0) {\textbf{Query role}\\LLM proposes\\hypotheses, probes};
+\node[stage] (ground) at (75,0) {\textbf{Ground, plan}\\validate against\\structure model};
+\node[stage] (assess) at (100,0) {\textbf{Run, assess}\\execute or reuse;\\update scores};
+\node[stage] (mon) at (125,0) {\textbf{Monitor}\\gain, repetition,\\diversity, budget};
+\node[stage] (out) at (150,0) {\textbf{Rank}\\files and functions\\with observations};
+\node[align=center] (in) at (0,16) {Bug report and\\pre-fix repository};
+\draw[arrow] (in)--(prep);
+\foreach \a/\b in {prep/proj,proj/ask,ask/ground,ground/assess,assess/mon}
+  \draw[arrow] (\a)--(\b);
+\draw[ctrl] (mon)--node[lab,font=\tiny,above=1.5mm]{end}(out);
+\draw[ctrl] (mon.north)--(125,12)--node[lab,above]{continue}(25,12)--(proj.north);
+
+% Investigation state and lifetimes at reset.
+\draw[draw=black!40,fill=black!1,rounded corners=1mm]
+  (-14,-48) rectangle (114,-24);
+\node[anchor=north west,font=\scriptsize\bfseries]
+  at (-13,-24.6) {Investigation state};
+\node[kept] (sbeh) at (0,-38)
+  {\textbf{Behavior model}\\report interpretation\\\emph{kept}};
+\node[kept] (sstr) at (25,-38)
+  {\textbf{Structure model}\\source snapshot\\\emph{kept}};
+\node[cleared] (sdia) at (50,-38)
+  {\textbf{Role dialogues}\\request history\\\emph{cleared}};
+\node[pruned] (shyp) at (75,-38)
+  {\textbf{Hypothesis model}\\hypothesis pool\\\emph{pruned to portfolio}};
+\node[kept] (sevi) at (100,-38)
+  {\textbf{Evidence model}\\observations,\\assessments, probes\\\emph{kept}};
+\draw[arrow] (prep.south)--node[lab,right]{build}(0,-24);
+\draw[arrow] (25,-24)--node[lab,right]{read all}(proj.south);
+\draw[arrow,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}]
+  (ask.south)--node[lab,right]{append}(50,-24);
+\draw[arrow] (ground.south)--node[lab,right]{add}(75,-24);
+\draw[arrow] (assess.south)--node[lab,right]{record}(100,-24);
+
+% Reset.
+\node[stage,text width=22mm] (reset) at (131,-36)
+  {\textbf{Context reset}\\prune hypotheses,\\clear dialogues};
+\draw[ctrl] (mon.south)--node[lab,right]{stagnation}(mon.south|-reset.north);
+\draw[ctrl] (reset.west)--(114,-36);
+\draw[semithick,draw=black!75,dashed]
+  (reset.east)--(164,-36)--node[lab,left,pos=.32]{next round}(164,12)--(125,12);
+
+% Legend.
+\begin{scope}[shift={(-14,-52)}]
+  \draw[draw=black!40,fill=white,rounded corners=1mm]
+    (0,0) rectangle (178,-23);
+  \node[anchor=west,font=\scriptsize\bfseries] at (3,-4) {Legend};
+
+  \node[legendbox,fill=black!6] at (7,-10) {};
+  \node[anchor=west] at (13,-10) {Kept at reset};
+
+  \node[legendbox,densely dashed,fill=black!6] at (57,-10) {};
+  \node[anchor=west] at (63,-10) {Pruned to portfolio};
+
+  \node[legendbox,dotted,fill=white] at (122,-10) {};
+  \node[anchor=west] at (128,-10) {Cleared at reset};
+
+  \draw[arrow] (3,-17)--(11,-17);
+  \node[anchor=west] at (13,-17) {Information flow};
+
+  \draw[ctrl] (53,-17)--(61,-17);
+  \node[anchor=west] at (63,-17) {Control flow};
+
+  \node[anchor=west] at (118,-17) {Budget remains cumulative.};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Overview of \tool{}. The top row shows one round of the investigation. The bottom panel shows the investigation state and what a context reset does to each part.}
+\label{fig:flow}
+\end{figure}
+
+Because our argument turns on the difference between a fact and a conjecture, the following terms are used in exactly one sense. A \emph{hypothesis} is a candidate location together with a proposed fault mechanism and at least one \emph{prediction}, a condition that can be checked. A \emph{probe} is a planned check of a prediction, an \emph{observation} is the recorded result of running a probe, and an \emph{assessment} states whether an observation supports, contradicts or is inconclusive for a hypothesis. Probes, observations and assessments together form the \emph{evidence}. An \emph{investigator role} is an LLM instruction persona with its own \emph{dialogue}, the history of its requests and responses. A \emph{context reset} clears all dialogues and prunes the hypotheses to a \emph{portfolio}. Each iteration of the investigation is an \emph{attempt}, and an attempt whose LLM response is accepted is a \emph{round}. The \emph{epistemic status} of a model element records whether it was observed, derived by analysis or conjectured. We write ``LLM'' for the language model and reserve ``model'' for the models of the investigation.
+
+Why use models at all? An LLM dialogue is a single block of text. Every fact in it is mixed with the conjecture that prompted it and the reasoning that interpreted it, so shortening it by truncation or summarization can drop facts or blur their status. \tool{} instead keeps facts and conjectures as separate elements of models that conform to a metamodel. As Section~\ref{sec:metamodel} explains, the controller keeps each operation's status separate, preserves all observations across resets, and builds every request from the models. After a reset, the request is rebuilt from the stored information rather than the previous dialogue. Between resets, each role's earlier messages are added to its new request. A reset clears this dialogue history.
+
+
+
+\subsection{The Investigation Metamodel}\label{sec:metamodel}
+A reset can keep facts and drop conjectures only if the investigation state says which is which. The metamodel therefore divides the state into what the report claims, what the code contains, what the investigator conjectures and what checks have established. Each part becomes a model with its own element types and lifetime, so that the retention decision of Section~\ref{sec:example} can be stated per model rather than per message. Figure~\ref{fig:metamodel} shows the metamodel. A stereotype abbreviates a status attribute that is set at creation and never changed. LLM-derived elements are conjectured, extracted relations are derived, and probe results are observed. The associations from Probe, Assessment and Observation to hypotheses, observations and probes, like the support and contradiction links, are references by identifier, whereas the other associations hold the referenced objects.
+
+\begin{figure}[pos=H]
+\centering
+\resizebox{.98\textwidth}{!}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\scriptsize,
+ cls/.style={draw=black!75,fill=white,rectangle split,rectangle split parts=2,rectangle split part align={center,left},text width=21mm,inner sep=1.2pt},
+ assoc/.style={draw=black!70,semithick,-{Stealth[length=1.4mm]}},
+ comp/.style={draw=black!70,semithick,{Diamond[length=2mm,width=1.4mm]}-{Stealth[length=1.4mm]}},
+ ref/.style={assoc,densely dashed},
+ mult/.style={font=\fontsize{6}{7}\selectfont,inner sep=.6pt,fill=white},
+ pkg/.style={draw=black!35,fill=black!3,rounded corners=1mm,inner sep=2.2mm},
+ pkglab/.style={font=\scriptsize\bfseries,anchor=south west,inner sep=1pt}]
+\node[cls] (beh) at (0,0) {\textbf{Behavior}\\\stereo{conjectured}\nodepart{two}report\\trigger\\expected, observed\\invariants [*]\\ambiguities [*]};
+\node[cls] (sys) at (40,0) {\textbf{Structure}\nodepart{two}revision\\sources (path $\mapsto$ text)\\diagnostics [*]};
+\node[cls] (rel) at (40,-27) {\textbf{Relation}\\\stereo{derived}\nodepart{two}kind\\source, target\\resolution};
+\node[cls] (loc) at (60,-54) {\textbf{SourceLocation}\nodepart{two}path, line range\\revision, digest\\symbol};
+\node[cls] (hyp) at (88,0) {\textbf{Hypothesis}\\\stereo{conjectured}\nodepart{two}mechanism\\assumptions [*]\\causal edges [*]\\score};
+\node[cls] (pred) at (88,-27) {\textbf{Prediction}\nodepart{two}description\\predicate\\expected value\\assumptions [*]};
+\node[cls] (assess) at (116,-27) {\textbf{Assessment}\nodepart{two}verdict\\scope};
+\node[cls] (probe) at (146,0) {\textbf{Probe}\nodepart{two}kind, parameters\\prediction\\cost, reliability};
+\node[cls] (obs) at (146,-27) {\textbf{Observation}\\\stereo{observed}\nodepart{two}result\\procedure\\artifact digest};
+\draw[comp] (sys.south)--node[mult,right]{relations *}(rel.north);
+\draw[comp] (sys.west)--++(-5,0)|-node[mult,above,pos=.75]{symbols *}([yshift=-2mm]loc.west);
+\draw[assoc] (rel.south)|-node[mult,above,pos=.75]{location}([yshift=2mm]loc.west);
+\draw[comp] (hyp.south)--node[mult,right]{predictions 1..*}(pred.north);
+\draw[assoc] (hyp.west)--++(-7,0) coordinate (h1)--(h1|-loc.north) node[mult,pos=.22,left]{locations 1..*};
+\draw[assoc] ([yshift=2mm]probe.west)--node[mult,above]{hypothesis}([yshift=2mm]hyp.east);
+\draw[assoc] (assess.north)|-node[mult,above,pos=.75]{hypothesis}([yshift=-3mm]hyp.east);
+\draw[assoc] (assess.east)--node[mult,above]{obs.}(obs.west);
+\draw[assoc] (obs.north)--node[mult,right]{probe}(probe.south);
+\draw[assoc] (obs.south)--(146,-66)--node[mult,above]{location}(60,-66)--(loc.south);
+\draw[ref] (hyp.north)--(88,19)--node[mult,above]{support, contradictions *}(163,19)--(163,-27)--(obs.east);
+\begin{scope}[on background layer]
+\node[pkg,fit=(beh)] (pB) {};
+\node[pkg,fit=(sys)(rel)(loc)] (pS) {};
+\node[pkg,fit=(hyp)(pred)] (pH) {};
+\node[pkg,fit=(probe)(assess)(obs)] (pE) {};
+\end{scope}
+\node[pkglab] at (pB.north west) {Behavior model};
+\node[pkglab] at (pS.north west) {Structure model};
+\node[pkglab] at (pH.north west) {Hypothesis model};
+\node[pkglab] at (pE.north west) {Evidence model};
+\end{tikzpicture}}
+\caption{The investigation metamodel. Stereotypes give an element's epistemic status, diamonds denote containment, and dashed links are references by identifier. Role dialogues are not part of the metamodel.}\label{fig:metamodel}
+\end{figure}
+
+\emph{Behavior model.} This model holds the report together with the latest LLM interpretation of it, which consists of a trigger, the expected and the observed behavior, candidate invariants and ambiguities. Each accepted LLM response replaces the trigger and the expected and observed behavior. In the original runtime, ambiguities were appended rather than replaced. Section~\ref{sec:runtime} describes this defect and how the study measures its effect. When the expected or observed behavior is missing, the model records the gap as an ambiguity. The fields are conjectures, but they give every role the same statement of the discrepancy to explain.
+
+\emph{Structure model.} This model is a snapshot of the production Python files at the fixed revision. It stores each file's text, class and function symbols with their line ranges, and relations: imports, calls, reads, writes and intraprocedural data flow. Every symbol and relation location carries the file's content digest. A call to a top-level definition or an explicitly imported name is marked as syntactically resolved. Other calls are marked unresolved. The structure model is built once per run, and it serves to expand the candidate pool and to ground the locations that investigators propose.
+
+\emph{Hypothesis model.} This model is the pool of live hypotheses. A hypothesis names one file and one or more locations in it, a mechanism in natural language, one or more predictions, optional causal edges (conjectured links along which the fault propagates between locations), links to supporting and contradicting observations, and a score. A prediction consists of a description, a predicate, an expected value and assumptions. A hypothesis is identified by its file, its case-folded mechanism and the kind of probe that accompanies it. When an investigator proposes the same hypothesis again, new locations and predictions are merged into the existing element.
+
+\emph{Evidence model.} This model holds probes, observations and assessments. A probe names its hypothesis, the prediction it checks, a probe kind and parameters. An observation records the probe's result, the procedure that produced it, the source location with revision and file digest, and the digest of a stored artifact. An assessment links an observation to a hypothesis with a verdict and the scope of what was observed: source presence, static structure or execution. Observations are identified by their content. Controller operations do not modify or delete them, and probes that perform the same check reuse one observation. Probe objects themselves are transient. What persists is each observation with the identifier of its probe, a cache of executed checks and the set of probes already handled.
+
+Table~\ref{tab:models} summarizes the four models and what a reset does to each. The dialogues of the investigator roles appear as a fifth row because they are the part of the state that a reset clears, but they are deliberately kept outside the metamodel.
+
+\begin{table*}[width=\FullWidth,pos=!htbp]
+\caption{The four runtime models of an investigation: what each holds, what it is used for, its epistemic status and what a context reset does to it. Role dialogues, which a reset clears, are shown for comparison but are not a model.}\label{tab:models}
+\centering\small\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.11\textwidth}>{\raggedright\arraybackslash}p{.13\textwidth}@{}}\toprule
+Model & Content & Used for & Status & At a reset\\\midrule
+Behavior & Report; trigger; expected and observed behavior; invariants; ambiguities & Shared statement of the discrepancy in every request & Conjectured (except the report) & Kept (latest interpretation)\\
+Structure & File texts; symbols; import, call and data-flow relations; digests & Candidate expansion; grounding of proposed locations & Derived & Kept (built once)\\
+Hypothesis & Hypotheses with locations, mechanism, predictions, links to observations, score & Portfolio shown in each request; final ranking & Conjectured & Pruned to the portfolio\\
+Evidence & Observations with provenance; assessments; probe cache and handled probes & Assessment, progress monitoring, projection & Observed & Kept, append-only (probes are transient)\\
+\midrule
+Role dialogues & Requests and responses of each role (not a model) & Conversational continuity within a role & -- & Cleared\\
+\bottomrule\end{tabular}
+\end{table*}
+
+Separating the models is not enough on its own. An operation that turned a conjecture into an observation, lost the revision of a checked file or dropped an observation at a reset would silently undo the separation. We therefore state four invariants that every operation of Section~\ref{sec:operations} must maintain. I1 keeps facts and conjectures apart, I2 ties every fact to the inspected source, I3 keeps the links between them consistent, and I4 is the preservation obligation of a reset.
+\begin{description}
+\item[I1] \emph{Epistemic separation.} The status of an element is set by the operation that creates it, and no operation changes it. Only running a probe creates an observation, and only structure extraction creates a relation. Behavior fields come only from the report and LLM proposals, and hypotheses and causal edges come only from LLM proposals. Grounding marks every proposed causal edge as conjectured, whatever certainty the LLM claims, and assessment changes a hypothesis's score and links but not its status.
+\item[I2] \emph{Source traceability.} Every hypothesis location and every observation carries the revision and the content digest of its file. The evidence model rejects an observation from another revision, one without procedure and digest provenance, or one whose artifact fails an integrity check, and the controller rejects an observation whose file digest differs from the structure model's.
+\item[I3] \emph{Referential integrity.} Every support or contradiction link of a live hypothesis resolves to a recorded observation. The links are checked against the evidence model after each assessment, and against the observations the role may access whenever the hypothesis is projected into a request.
+\item[I4] \emph{Observation preservation.} Controller operations neither modify nor delete observations. Insertion checks reject changed records under an existing identifier except for the originating probe identifier. Nested result dictionaries are not deeply immutable. A context reset leaves the set of observation identifiers unchanged, which the controller asserts at runtime, and it neither refunds nor resets the budget.
+\end{description}
+The metamodel is implemented as Python dataclasses rather than in a modeling framework such as EMF. I1 holds by construction, because no operation assigns a status after creation and grounding overwrites the status of every proposed causal edge. I2--I4 are enforced by explicit checks in the evidence model, the operations and the controller. These checks guard the invariants at runtime, but they are not a proof. The I4 assertion, for example, compares the observation identifiers before and after a reset. Because the reset code never touches the evidence model, the assertion guards against future regressions rather than proving a property, and it is removed when Python runs with optimizations (\code{-O}). Status is fixed per element type and keeps facts and conjectures apart in requests and assessments. It does not drive control decisions. Assessments of pruned hypotheses remain in the evidence model as history but are no longer shown.
+
+\emph{What the metamodel adds to structured memory.} Structured agent memories, such as an external store with paging~\citep{memgpt2024}, a knowledge graph that indexes past text~\citep{hipporag2024} or a note network~\citep{amem2025}, decide what to store and how to retrieve it, and they typically treat stored items alike. A summary of the agent's own reasoning and the output of a tool are both memories. The four models differ in three respects that a dataclass store alone does not provide. First, every element carries an epistemic status fixed by the operation that created it (I1), so a conjecture cannot later be presented as a fact, whatever the LLM claims. Second, the operations are typed by the models they may read and write (Table~\ref{tab:operations}). Only running a probe can create an observation, and only projection can put state into a request, so what a request shows is a function of the models rather than of the dialogue. Third, the reset has a per-model semantics (Table~\ref{tab:models}) with a preservation obligation (I4) that is checked at runtime. Together these make a context policy a specification over named parts of the state, which is what lets the study vary what is shown and what is cleared independently (Section~\ref{sec:study}). We do not claim that the representation itself improves localization, because the evaluated configurations do not compare it with an unstructured store.
+
+\subsection{Model Operations}\label{sec:operations}
+The models change only through a fixed set of operations, and this is what makes the invariants checkable. Each operation has a declared input and output model, so it is clear which operation may create an observation, which may only create a conjecture and which may only select. In MDE terms, extraction operations are text-to-model and code-to-model transformations, grounding and planning are model-to-model transformations, and projection is a model-to-view transformation whose result is the LLM request. Table~\ref{tab:operations} lists the operations. In its signatures, $r$ is the report, $R$ and $v$ the repository and revision, $z$ an accepted LLM response with proposals $z_j$, and $\psi_j$ the probe parameters of proposal $j$. The symbols $s$, $b$, $h$, $p$, $e$ and $a$ denote a structure model, behavior model, hypothesis, probe, observation and assessment, and $H$, $S$, $E$, $B$, $A$ and $\Omega$ the hypothesis pool, portfolio, evidence model, budget, role dialogues and progress window.
+
+\begin{table*}[width=\FullWidth,pos=!htbp]
+\caption{The operations that create or change the runtime models, with their transformation kind, their signature in the symbols of Section~\ref{sec:operations} and what each may create or change.}\label{tab:operations}
+\centering\small\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.2\textwidth}>{\raggedright\arraybackslash}p{.47\textwidth}@{}}\toprule
+Operation & Kind & Signature & Responsibility\\\midrule
+Extract behavior & Text to model & $(r,z)\mapsto b$ & Copy the LLM's interpretation of the report; record missing expected or observed behavior as an ambiguity\\
+Extract structure & Code to model & $(R,v)\mapsto s$ & Parse production files; record symbols, relations and digests; keep syntax errors as diagnostics\\
+Expand & Model query & $(s,\textit{seeds})\mapsto\textit{files}$ & Two-hop, bidirectional neighborhood of the seed files over relations not marked unresolved\\
+Ground & Proposal to model & $(z_j,s)\mapsto h$ & Validate file, line, mechanism and prediction; attach revision, digest and enclosing symbol; mark causal edges conjectured\\
+Plan & Model to model & $(h,\psi_j)\mapsto p$ & Build a typed probe from the investigator-specified kind and parameters\\
+Assess & In-place update & $(h,p,e)\mapsto(h',a)$ & Compare the observed value with the prediction; link the observation; change the score\\
+Project & Model to view & $(b,S,E,B)\mapsto x$ & Build the request view of hypotheses, observations, unresolved predictions and budget\\
+Reset & Selection & $(H,A,\Omega)\mapsto(S,\varnothing,\varnothing)$ & Prune the pool to the portfolio; clear dialogues and the progress window; preserve everything else\\
+\bottomrule\end{tabular}
+\end{table*}
+
+\emph{Extraction.} \textsc{ExtractStructure} parses every production Python file with Python's \code{ast} module, skipping test directories and test files. Files that fail to parse remain retrievable but contribute only a diagnostic.
+
+\textsc{ExtractBehavior} maps the report $r$ and the latest accepted response $z$ to a new behavior model $b$. It is called once before the first request with $z=\varnothing$ and again after every accepted response (Algorithm~\ref{alg:controller}, lines~\ref{alg:behavior} and~\ref{alg:accept}). It performs no inference of its own. The report text is copied unchanged. The trigger, the expected behavior and the observed behavior are taken from the corresponding string fields of $z$, and the invariants and ambiguities from its lists of strings. Fields that are missing or of the wrong type are left empty. If either the expected or the observed behavior is then empty, the gap is recorded as the ambiguity ``Expected/observed behavior has not been independently established''. Each call therefore replaces the previous interpretation rather than accumulating it, so the behavior model always reflects the investigator's most recent reading of the report, labeled as conjecture (invariant I1). In the original runtime, ambiguities that the LLM echoed back from the previous request were kept with their duplicates, and the gap note was appended again on every round. This is the prompt-growth defect described in Section~\ref{sec:runtime}. The corrected runtime, used in all experiments except E1, removes duplicate ambiguities and adds the gap note at most once.
+
+\emph{Candidate preparation.} \tool{} first ranks all files against the report with BM25, a term-based retrieval function~\citep{bm25_2009}. The five highest-ranked files seed \textsc{Expand}, which collects the files reachable within two hops in either direction over relations not marked unresolved. Data-flow relations stay within a file, so in practice the neighborhood follows imports and calls. The candidate pool consists of the seeds, then the neighborhood files in BM25 order, then the remaining files in BM25 order, truncated to 20 files, and it is fixed for the run. In a larger version of the running example, the import and call from \code{handle} to \code{normalize} would bring \code{config.py} into the pool even if BM25 ranked it below the seeds. Only pool files are ever shown to the investigator, so the pool bounds which files can receive hypotheses.
+
+\emph{Grounding and planning.} \tool{} considers the first four proposals of a response, each with a file, a mechanism, a prediction and a probe. \textsc{Ground} accepts a proposal only if its file was shown in the request, the proposed line exists in that file, the probe targets the same file, and the mechanism and prediction are nonempty. It then builds a source location with the revision, the file digest and the narrowest enclosing symbol, and it adds the hypothesis to the pool or merges it with an existing one. \textsc{Plan} turns the investigator's probe specification into a typed probe of one of five kinds: a source quote, an AST query, a test, a trace or a counterfactual comparison of two procedures. The investigator, not \tool{}, chooses the check, and \tool{} never synthesizes tests from a mechanism. The probe kind is checked when planning and the kind-specific parameters when the probe runs. A hypothesis whose probe proves malformed stays in the pool with score zero.
+
+\emph{Running probes.} A source-quote probe checks whether a quoted text occurs on a given line. An AST query checks whether the file contains a node of an allowed type, such as a \code{return} statement, whose source text contains a given string. The whole file is searched. Tests, traces and counterfactuals run only as procedures registered by the experimenter in an isolated container, and an unregistered request is recorded as a blocked observation. Two mechanisms avoid repeated work. First, a check, identified by probe kind, file and parameters, executes at most once per run. If another hypothesis already ran it, the recorded observation is reused and assessed for the new hypothesis, but it does not count as new. Second, if the same hypothesis already ran a probe with the same kind and parameters, the probe is skipped and nothing is assessed.
+
+\emph{Assessment.} \textsc{Assess} reads the observed value that the prediction's predicate refers to and compares it with the expected value. For an AST query, the observed value is whether any node matched. Equal values support the prediction, unequal values contradict it, and a missing value, a blocked or timed-out procedure, or a predicate that does not fit the probe kind is inconclusive. A hypothesis's score is the signed sum of the weights of its assessments,
+\begin{equation}\label{eq:score}
+\mathrm{score}(h)=\sum_{e\in\mathrm{Sup}(h)} w(h,e)-\sum_{e\in\mathrm{Con}(h)} w(h,e),
+\end{equation}
+where $\mathrm{Sup}(h)$ and $\mathrm{Con}(h)$ are the supporting and contradicting observations, and $w(h,e)$ is 0.25 when $e$ was assessed for $h$ against a source-presence prediction, 1 for a structural prediction checked by an AST query, and 2 for a prediction checked by execution. The weights encode the relative strength of the three kinds of check. They are chosen ordering priorities, not probabilities. A quoted line can be present without being involved in the failure, so a source-presence check is the weakest evidence. An AST query constrains the structure of the code and counts fully. An executed prediction is the only check that observes behavior and counts double. Only the order of the weights is intended to matter. In this study no execution procedures were registered, so every execution check was inconclusive and the weight 2 never applied. Rescoring the 1,200 saved runs of the corrected runtime (Section~\ref{sec:threats}) with uniform weights, with source presence at 0.5 or 0, or with execution at 4, changes the Top-1 outcome of at most 4\% of the runs of any model and policy (Table~\ref{tab:weights}). An additive score is the simplest aggregate in which contradictions offset support. It treats observations as independent, a simplification we revisit in Section~\ref{sec:threats}. Each hypothesis--observation pair contributes to the score at most once. In the running example, the defaulting hypothesis has one supporting AST check and therefore a score of 1, and the bypass hypothesis has one contradicting AST check and a score of $-1$.
+
+\emph{Projection.} \textsc{Project} builds the request view from the behavior model, the current portfolio, the observations accessible to the role and the remaining token budget. Each hypothesis appears with its locations, its mechanism labeled as unverified, its predictions, its conjectured causal edges, and the identifiers of its supporting observations (split into static and execution-based) and of its contradicting observations. Predictions of hypotheses without execution support are listed as unresolved. The view lists hypotheses in portfolio order and shows no scores. The controller then adds numbered excerpts of up to four pool files, their BM25 ranks and up to twelve structural relations from those files. The first request shows the four leading candidates. Later requests show the BM25 leader and the file of the first portfolio hypothesis and rotate through the rest of the pool. The role's dialogue, if any, precedes the new request. Because projection runs before every request, a reset needs no separate reconstruction step.
+
+\subsection{The Investigation Loop}\label{sec:procedure}
+The operations say how the models change, but not in which order or when to stop. A localization investigation must interleave asking the LLM, checking its proposals and deciding whether to continue, while keeping every LLM call inside a cumulative budget and giving the reset policy a defined point at which to act. Algorithm~\ref{alg:controller} gives the loop that ties the operations together, and we describe it in line order. Lines~\ref{alg:prep-start}--\ref{alg:prep-end} prepare the structure model, the behavior model, the BM25 ranking $L$ and the candidate pool $C$, and they initialize the hypothesis pool $H$, the evidence model $E$ (including the probe cache and the set of handled probes), the role dialogues $A$ and the progress window $\Omega$.
+
+\algtext*{EndIf}\algtext*{EndFor}
+\begin{algorithm}[!htbp]
+\caption{The \tool{} investigation loop}\label{alg:controller}
+\begin{algorithmic}[1]\small
+\Require report $r$; repository $R$ at revision $v$; attempt limit $N$; budget $B$ (tokens, probes, time); portfolio bound $m$
+\Ensure ranked files and functions; evidence model $E$
+\State $s\gets\textsc{ExtractStructure}(R,v)$\label{alg:prep-start}
+\State $b\gets\textsc{ExtractBehavior}(r,\varnothing)$\label{alg:behavior}
+\State $L\gets\textsc{BM25}(r,s)$;\; $C\gets\textsc{Pool}(L,\textsc{Expand}(s,L_{1..5}))$\label{alg:pool}
+\State $H,E,A,\Omega\gets\varnothing$;\; $n\gets0$\label{alg:prep-end}
+\For{$i\gets1$ \textbf{to} $N$}
+  \If{$\textsc{Exhausted}(B)$}\label{alg:admit} \State \textbf{break} \EndIf
+  \State $\rho\gets\textsc{Role}(i)$;\; $S\gets\textsc{Portfolio}(H,m)$\label{alg:select}
+  \State $F\gets\textsc{Files}(C,L,S,i)$
+  \State $x\gets\textsc{Project}(b,S,E,B)\oplus\textsc{Excerpts}(F)$\label{alg:project}
+  \State $z\gets\textsc{Ask}(\rho,A_\rho,x)$ \Comment{charges tokens to $B$}\label{alg:ask}
+  \If{$z=\bot$}\label{alg:reject} \State \textbf{continue} \Comment{rejected response} \EndIf
+  \State $A_\rho\gets A_\rho\cdot(x,z)$;\; $b\gets\textsc{ExtractBehavior}(r,z)$\label{alg:accept}
+  \State $n\gets n+1$ \Comment{accepted rounds}
+  \State $(H,P)\gets\textsc{GroundAndPlan}(z,s,H,F)$\label{alg:ground}
+  \State $(H,E)\gets\textsc{RunAndAssess}(P,H,E,B)$\label{alg:run}
+  \State $\Omega\gets\textsc{Record}(\Omega,H,E,P,B)$\label{alg:record}
+  \State $H^{-}\gets H$ \Comment{pool before any reset}
+  \If{$\textsc{Stagnated}(\Omega,n,B)$}\label{alg:stagnated}
+    \State $H\gets\textsc{Portfolio}(H,m)$;\; $A\gets\varnothing$;\; $\Omega\gets\varnothing$ \Comment{reset}\label{alg:reset}
+  \EndIf
+  \If{$\textsc{ExecutionStop}(H^{-},E)$}\label{alg:stop} \State \textbf{break} \EndIf
+\EndFor
+\State \Return $\textsc{Rank}(L,H)$, $E$\label{alg:rank}
+\end{algorithmic}
+\end{algorithm}
+
+Each iteration of the loop is one attempt. The loop ends early when the token, probe or time budget is exhausted (line~\ref{alg:admit}). The LLM backend can also end the run when a request no longer fits the remaining budget or the context window. Roles follow a fixed schedule (behavioral, skeptical, structural, dynamic) and share the models but not their dialogues. The behavioral role separates report claims from observations, the skeptical role tries to falsify the leading hypothesis and keep a distinct alternative, the structural role traces dependencies, and the dynamic role proposes registered tests or traces and falls back to static queries.
+
+Lines~\ref{alg:select}--\ref{alg:project} select the portfolio $S$ and the files $F$ to show and project the request, and $\oplus$ appends the source excerpts to the projected view. A response that is not a well-formed object with a list of hypotheses is rejected (line~\ref{alg:reject}). It consumes the attempt and its tokens but changes no state. An accepted response is appended to the role's dialogue $A_\rho$, refreshes the behavior model and yields the planned probes $P$ (lines~\ref{alg:accept}--\ref{alg:ground}). Invalid proposals are skipped individually. Line~\ref{alg:run} runs the probes not yet handled, in the order described in Section~\ref{sec:portfolio}, and assesses their results. Line~\ref{alg:record} records the round's progress, and lines~\ref{alg:stagnated}--\ref{alg:reset} reset the context when the investigation stagnates (Section~\ref{sec:reset}). If execution procedures are registered, the run can also stop once the leading hypothesis has support from two distinct procedures, stated assumptions and no contradiction (line~\ref{alg:stop}). This check inspects the pool $H^{-}$ as it was before any reset in the same round, and in a source-only configuration it never holds. Finally, line~\ref{alg:rank} produces the ranking (Section~\ref{sec:output}).
+
+\subsection{The Hypothesis Portfolio}\label{sec:portfolio}
+The portfolio decides which hypotheses the investigator sees. Showing every hypothesis would let near-duplicates crowd out alternatives, and showing only the leader would reproduce the restart-from-best problem of the motivating example. \tool{} therefore selects hypotheses by both score and diversity, much as maximal marginal relevance in retrieval balances relevance against redundancy~\citep{mmr1998}.
+
+Diversity needs a measure of how different two hypotheses $h$ and $h'$ are. We build it from two simple parts. The first is how much the wording of their mechanisms overlaps. Let $\tau(h)$ be the set of lowercase words of at least three letters in the mechanism of $h$. The word overlap is the share of words the two mechanisms have in common,
+\begin{equation}\label{eq:overlap}
+\mathrm{overlap}(h,h')=\frac{|\tau(h)\cap\tau(h')|}{|\tau(h)\cup\tau(h')|},
+\end{equation}
+which is 1 for identical wording and 0 for mechanisms without a common word (and 0 when both sets are empty). The second part, $\mathrm{apart}(h,h')$, is 1 if the two hypotheses concern different files and 0 otherwise. The dissimilarity weights the two parts,
+\begin{equation}\label{eq:distance}
+D(h,h')=0.6\,\bigl(1-\mathrm{overlap}(h,h')\bigr)+0.4\,\mathrm{apart}(h,h').
+\end{equation}
+$D$ lies between 0 and 1. Two identically worded hypotheses about the same file have $D=0$, and two hypotheses about different files without a common word have $D=1$.
+
+The portfolio $S=\textsc{Portfolio}(H,m)$ is built one hypothesis at a time. At each step, the next hypothesis is the one in the pool, not yet chosen, with the highest value of
+\begin{equation}\label{eq:portfolio}
+\mathrm{gain}(h)=\mathrm{score}(h)+\min_{h'\in S}D(h,h'),
+\end{equation}
+where $S$ is the set chosen so far. The second term is the dissimilarity between $h$ and the most similar hypothesis already chosen, and it is taken as 1 while $S$ is empty. The chosen hypothesis is added to $S$, and selection stops when $S$ holds $m$ hypotheses or the pool is exhausted. Ties go to the higher score and then the smaller identifier. The first choice is thus the highest-scored hypothesis, and each later choice trades score against difference from those already chosen. Because $D$ is at most 1, diversity reorders only hypotheses whose scores differ by less than one, the weight of a single AST check, and among those it prefers hypotheses that differ in wording or file from the ones already chosen. The default bound is $m=3$.
+
+Within a round, \tool{} runs every unhandled probe. It orders them by a utility that prefers inexpensive static probes, probes whose prediction contrasts with those of other hypotheses, and probes of hypotheses that differ from the rest of the pool. The order matters only when the probe or time ceiling is reached in the middle of a round.
+
+\subsection{Stagnation Detection and Context Reset}\label{sec:reset}
+The reset policy is meant to act when observable progress stalls, and its timing involves a trade-off. Resetting too early discards each role's line of reasoning while it is still producing new checks. Resetting too late lets the investigation keep re-proposing the same checks and converging on near-identical explanations, as in rounds 2--4 of the running example. The reset rule therefore watches for the observable signs of the second situation, which are rounds that add no new observation while the investigation either repeats executed checks or loses diversity among its hypotheses.
+
+After each accepted round $t$, the monitor records four quantities.
+\begin{itemize}
+\item The \emph{gain} $g_t$ is the number of new observations that are not blocked.
+\item The \emph{repetition} $u_t$ is the fraction of the round's probes whose check (kind, file and parameters) had already been executed. It is zero if the round has no grounded probe.
+\item The \emph{diversity} $d_t$ is the mean of $D$ over all pairs of live hypotheses. It is zero if there are fewer than two.
+\item The \emph{cost} $\kappa_t$ is the number of tokens the round consumed.
+\end{itemize}
+The window $\Omega$ holds these samples for the last $W$ accepted rounds since the start or the most recent reset, and $n$ counts the accepted rounds since the start. We write $\bar g$, $\bar u$ and $\bar d$ for the means over the window and $B_{\mathrm{rem}}$ for the remaining token budget. The investigation has stagnated when three conditions hold at once.
+\begin{itemize}
+\item \emph{Ready.} Enough rounds have passed and the window is full, that is, $n\ge n_0$ and $|\Omega|=W$.
+\item \emph{Stalled.} The window added (almost) no new observations, $\bar g\le\theta_g$, and the investigation either repeats executed checks, $\bar u\ge\theta_u$, or its hypotheses have become similar, $\bar d<\theta_d$.
+\item \emph{Affordable.} Enough budget remains for a fresh request, $B_{\mathrm{rem}}>\kappa_0+\max(\kappa_0,\lfloor\kappa_t/2\rfloor)$.
+\end{itemize}
+In short,
+\begin{equation}\label{eq:reset}
+\textit{stagnated}=\textit{ready}\wedge\textit{stalled}\wedge\textit{affordable}.
+\end{equation}
+The defaults are $W=3$, $n_0=4$, $\theta_g=0$, $\theta_u=\theta_d=0.5$ and a reserve of $\kappa_0=256$ tokens. With $\theta_g=0$, the gain condition requires that the last three rounds produced no new observation at all. %Appendix~\ref{app:reset} lists two further conditions: an optional consumed-fraction gate, which is vacuous under the defaults, and a requirement that the window's rounds consumed at least $\kappa_0$ tokens, which realistic LLM rounds satisfy.
+
+Each condition encodes a judgment. Judging gain over a window rather than a single round avoids resetting after one unproductive response. Requiring repetition or low diversity is intended to distinguish an investigation that circles, re-proposing executed checks or converging on similar hypotheses, from one that explores without immediate success. The budget condition requires the remaining tokens to exceed a reserve plus half the tokens of the latest round, a heuristic estimate of the cost of a fresh request that does not guarantee that a full further round fits. The thresholds are design parameters rather than calibrated values, and Section~\ref{sec:rq1} reports how often the default policy acted in practice.
+
+A reset (line~\ref{alg:reset} of Algorithm~\ref{alg:controller}) prunes the hypothesis pool to the portfolio, clears every role dialogue and the progress window, and changes nothing else. The behavior and structure models, all observations and assessments, the probe cache, the set of handled probes, the accepted-round count $n$ and the cumulative budget remain. Because the window is cleared while $n$ is kept, two resets are at least $W$ accepted rounds apart.
+
+A reset has an immediate effect and a later one. Immediately, the next request no longer carries any dialogue. Because each dialogue turn stores the full request that produced it, a long dialogue holds several stale copies of earlier state, and the reset removes them. The dialogue is, however, also the only place where excerpts of files no longer displayed persist, and it preserves each role's line of reasoning. A reset trades this continuity for a request free of stale state, and the fixed-reset and continuous-context policies of our study sit at the two ends of that trade-off. The visible portfolio does not change at the moment of the reset, since the portfolio of a pruned pool is the pool itself. Pruning acts later. Pruned hypotheses can no longer re-enter the portfolio, count toward diversity or influence the final ranking. A reset therefore forgets interpretations as well as dialogue. We made this choice deliberately. At a stagnation point, the hypotheses outside the portfolio are those that score and diversity already rank below $m$ others, and pruning them keeps the diversity signal and the final ranking focused on the explanations the investigation is still pursuing. If a pruned hypothesis is proposed again, it returns with a zero score and without its former links, and its earlier probe is not rerun because it has already been handled. Observations remain recorded (I4) and available to the next projection, although I4 does not guarantee that every record fits the backend's context window.
+
+\subsection{Producing the Ranking}\label{sec:output}
+An investigation ends with a ranking, and how that ranking is built affects how its accuracy should be read. When the loop ends, \textsc{Rank} orders files by the highest score of a live hypothesis in each file. A file without a live hypothesis receives score $-1$, and BM25 order breaks ties, so lexical retrieval serves as the fallback. This rule has a consequence that is central to interpreting our results. A file whose hypothesis was proposed but not yet checked (score 0), or contradicted only by a source-presence check ($-0.25$), still ranks above every uninvestigated file, so the LLM's proposals can reorder the BM25 list without supporting evidence. Conversely, an investigation that ends with no live hypothesis returns exactly the BM25 order. The function ranking lists the enclosing symbols of live hypotheses' locations in decreasing order of score and has no lexical fallback. Hypotheses are sorted by score with a stable sort, so hypotheses with equal scores keep the order in which they entered the pool. Within a hypothesis, locations keep the order in which the investigator gave them. A function, identified by its file and qualified symbol, is listed once, at the position of the first (and therefore highest-scored) hypothesis that names it. Later mentions are dropped rather than merged, and a proposal that repeats an existing hypothesis is merged into it during grounding. Locations without an enclosing symbol contribute to the file ranking only.
+
+The output also contains the observations and assessments, so hypothesis-backed locations can be traced to the checks that support them. Retrieval-only entries and unchecked hypotheses have no such support. \tool{} reports no confidence value. Its abstention flag is cleared by any supporting execution-based assessment in the run, including one for a non-leading or pruned hypothesis, so the flag does not certify the leading location. It remains set for source-only runs.
+
+\subsection{The Running Example, End to End}\label{sec:trace}
+To show how the parts fit together, we return to the running example. Table~\ref{tab:trace} follows the running example through Algorithm~\ref{alg:controller}. A script in the replication package runs the example through the implementation with a scripted LLM that proposes $h_b$ and $h_d$ in every round, and checks every row of the table against the audit log and the requests. Listing~\ref{lst:request} in the appendix shows the request of round~5 that it records. The last row shows what the portfolio adds. With a leader-only bound, the refuted bypass idea could return without the link that records its refutation.
+
+\begin{table}[pos=!htbp]
+\caption{The running example traced through \tool{}, with hypotheses $h_b$ (bypass) and $h_d$ (defaulting).}\label{tab:trace}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.15\columnwidth}>{\raggedright\arraybackslash}p{.80\columnwidth}@{}}\toprule
+Step & What happens\\\midrule
+Prepare & The structure model records \code{handle} and \code{normalize}, an import of \code{config.py}, and a call from \code{handle} to \code{normalize}; the call to \code{render} is unresolved. Both files are BM25 seeds, and \code{config.py} is also reachable from \code{handler.py} through the import and call.\\
+Round 1 & The behavioral role sees the report and both files. It records the trigger and the expected and observed behavior, and proposes $h_b$ and $h_d$ with AST probes whose predictions use the predicate \code{ast_matches} with expected value true.\\
+Ground & $h_b$ is placed at \code{handler.py:4} in \code{handle}, $h_d$ at \code{config.py:2} in \code{normalize}, each with revision and file digest.\\
+Assess & No \code{return} in \code{handler.py} contains \code{options}: $h_b$ is contradicted, score $-1$. The \code{return} in \code{config.py} contains \code{or True}: $h_d$ is supported, score $+1$.\\
+Rounds 2--4 & The skeptical, structural and dynamic roles re-propose the executed checks. Each round adds no observation ($g_t=0$) and repeats every probe ($u_t=1$).\\
+Reset & After round 4, $n=4$, the window is full, $\bar g=0$, $\bar u=1$, and the budget suffices. The pool is pruned to the portfolio $(h_d,h_b)$; dialogues and window are cleared; observations, scores and budget are unchanged.\\
+Round 5 & The request carries the behavior model, $h_d$ and $h_b$, both observations and the remaining budget, but no earlier dialogue.\\
+Rank & \code{config.py} (score $1$) ranks first; \code{handler.py} ties at $-1$ with uninvestigated files and is placed by BM25. Functions: \code{normalize}, then \code{handle}.\\
+Leader only & With $m=1$, every request shows only $h_d$, and the reset discards $h_b$. If a later round proposes the bypass idea again, $h_b$ returns with score 0 and no links, and its probe is skipped as already handled; the refuting observation stays in the request but is no longer linked to it.\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Scope and Assumptions}\label{sec:scope}
+The design choices above imply limits that should be kept in mind when interpreting the study. \tool{} targets Python, and its structure model is approximate. Calls are resolved syntactically, dynamic dispatch stays unresolved, and the two-hop neighborhood is a heuristic rather than a semantic slice. Because import targets outside the repository are traversed, widely imported standard-library modules act as hubs at the second hop and can make the neighborhood broad. The stagnation monitor counts an observation as new by its identity, which includes the probe parameters, so a slightly reworded quote counts as new evidence. Scores and dissimilarities are heuristics, not probabilities. The fixed candidate pool bounds recall, and retaining every observation does not bound the size of later requests. Finally, a reset preserves observations but not the interpretations attached to pruned hypotheses. %Appendix~\ref{app:implementation} documents the remaining operational details.
+
+\section{Study Design}\label{sec:study}
+The study asks how the retention policy of a localization agent affects its rankings, its use of resources and the investigation it actually carries out. It does not ask whether \tool{} outperforms other localizers. This section first explains the decisions that shaped the design. It then describes the context policies, the two phases of the study and their experiments, the subjects, the runtime and the analysis. Figure~\ref{fig:design} gives an overview. The exploratory phase reuses the 50 issues of the original study to explain its results and to select one candidate view, $O^\ast$. The hypotheses, the analysis and $O^\ast$ were then fixed and deposited~\citep{prereg2026} before the confirmatory phase tested them on 249 issues that played no role in earlier runs or in development.
+
+\begin{figure}[pos=!htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  phase/.style={draw=black!45, rounded corners=2pt, fill=#1, align=left, inner sep=5pt, text width=.365\textwidth},
+  gate/.style={draw=black!60, rounded corners=2pt, fill=black!6, align=center, inner sep=4pt, text width=.13\textwidth},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!60}]
+\node[phase=blue!6] (explore) {\textbf{Exploratory phase}\\[1pt]
+50 issues from SWE-bench Lite/Verified, 12 repositories\\
+2 LLMs $\times$ 3 seeds, 13,316 runs\\[3pt]
+\textbf{E1, E2} original vs.\ corrected runtime (defect)\\
+\textbf{E3} factorial over five request components\\
+\textbf{E3b} request-length control\\
+\textbf{E4} five alternative retention designs\\
+\textbf{E5} reset vs.\ continue, forked at the trigger\\
+\textbf{E7} token budgets of 16k, 48k and 64k};
+\node[gate, right=6mm of explore] (gate) {\textbf{Freeze}\\[1pt]
+select $O^\ast$ by a fixed rule\\[2pt]
+write H1--H3 and the analysis\\[2pt]
+deposit on Zenodo before any confirmatory run};
+\node[phase=orange!7, right=6mm of gate] (confirm) {\textbf{Confirmatory phase}\\[1pt]
+249 new SWE-bench issues, 12 repositories\\
+2 LLMs $\times$ 3 seeds, 7,470 runs + 498 controls\\[3pt]
+\textbf{E6} continuous, full adaptive, fixed reset,\\
+\phantom{\textbf{E6}} observation-only, $O^\ast$; BM25, graph\\[3pt]
+\textbf{H1} resets equivalent to continuous ($\pm5$\,pp)\\
+\textbf{H2} observation-only and $O^\ast$ improve Top-1\\
+\textbf{H3} observation-only keeps more hypotheses};
+\draw[arr] (explore) -- (gate);
+\draw[arr] (gate) -- (confirm);
+\end{tikzpicture}
+\caption{Overview of the two-phase study. The hypotheses, the analysis and $O^\ast$ were fixed and deposited between the two phases. Run counts exclude smoke tests.}\label{fig:design}
+\end{figure}
+
+\subsection{Design Rationale}\label{sec:rationale}
+Four decisions shape the study, and each trades some generality for a cleaner comparison. We explain them before describing the design itself.
+
+\emph{Comparing policies within one implementation.} A comparison of \tool{} with external agents would mix the context policy with differences in tools, prompts, navigation and candidate retrieval, and any of these can affect accuracy as much as the policy itself. In this paper, a \emph{context policy} (or \emph{policy}) is a rule for what each request shows and what a reset clears. Each policy is a \emph{configuration} of the same controller (Table~\ref{tab:variants}). The policies therefore share grounding, probe execution, scoring, source excerpts, role instructions and ranking, and they differ only in what requests show and what resets do. The price is that the study says nothing about how \tool{} compares with complete localization systems.
+
+\emph{Pairing on issues.} Difficulty varies far more between issues than between policies. We therefore run every policy on every issue with each LLM and each seed, and we compare policies on the same issue and seed. Pairing removes issue difficulty from each contrast and shows exactly which runs one policy gains or loses relative to another.
+
+\emph{Measuring the investigation, not only the ranking.} An investigation that ends without a live hypothesis returns the BM25 order (Section~\ref{sec:output}). A policy whose investigations fail can thus score like retrieval, and two policies with equal accuracy can differ completely in the work behind their rankings. We therefore add two retrieval controls, which show what the LLM adds, and process measures, which show whether an investigation produced usable output at all.
+
+\emph{Separating exploration from confirmation.} The original version of this study preferred the observation-only view after seeing the outcomes. Testing that preference on the same issues would overstate the evidence. We therefore use the original issues only to explain the result and to select one candidate view. Hypotheses are tested only on new issues, with the hypotheses, the analysis and the candidate fixed and time-stamped beforehand~\citep{nosek2018,prereg2026}.
+
+\subsection{Context Policies}\label{sec:variants}
+The context policy is the central variable of the study, so we first define the policies we compare. Table~\ref{tab:variants} defines the policies of the confirmatory comparison and the two retrieval controls. They cover the space between showing everything the investigation has produced and showing only the recorded observations. \emph{Continuous context} is the no-forgetting baseline. It keeps every dialogue turn and every live hypothesis and never resets. \emph{Full adaptive}, the \tool{} design of Section~\ref{sec:approach}, shows the projected model state together with each role's dialogue and resets and prunes on stagnation. \emph{Fixed reset} applies the same reset after every third accepted attempt without consulting the monitor, which separates the effect of resetting from the effect of the monitor's timing. The \emph{observation-only view} sits at the opposite end. Each request is rebuilt from scratch and shows the report, the source excerpts and the recorded observations, but none of the investigator's earlier hypotheses or dialogue. Internally, the hypotheses are still kept, checked and scored, and they determine the final ranking. The view therefore withholds hypotheses rather than forgetting them. $O^\ast$ is the minimal view selected in the exploratory phase (Section~\ref{sec:phases}). Like the observation-only view, it shows no dialogue, hypotheses or interpretive fields, but it keeps the normal lifecycle and model memory of the controller.
+
+\begin{table}[pos=!htbp]
+\caption{The context policies of the confirmatory comparison and the two retrieval controls. Each policy is a configuration of the same controller (\code{search/config.py}). The five alternative retention designs of the exploratory phase are described in Section~\ref{sec:phases}.}\label{tab:variants}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{.18\textwidth}p{.23\textwidth}p{.51\textwidth}@{}}\toprule
+Policy & Artifact name & What requests show and what resets do\\\midrule
+Continuous & \code{no_forgetting} & Model state, dialogue and all live hypotheses; no resets\\
+Full adaptive & \code{morph} & Model state and role dialogue; reset and prune on stagnation\\
+Fixed reset & \code{fixed_reset} & As full adaptive, but reset every third accepted attempt\\
+Observation-only & \code{stateless_summary} & Report, source excerpts and compact observations; no dialogue, resets or pruning\\
+$O^\ast$ & \code{cell_D0H0I0P0R0} & As observation-only, with the normal lifecycle and model memory\\
+BM25 / Graph & \code{bm25}, \code{graph} & File retrieval without an LLM; no function ranking\\\bottomrule
+\end{tabular*}
+\end{table}
+
+The two retrieval controls rank files without an LLM. The BM25 control returns the BM25 order of all files. The graph control first lists the files in the two-hop dependency neighborhood of the five BM25 seeds, in BM25 order, and then the remaining files in BM25 order. Because the seeds enter the neighborhood first, the two controls agree on the first five ranks, so their Top-1 and Top-5 are identical by construction. They can differ only from rank~6 on.
+
+The observation-only view differs from continuous context in five ways at once. It omits the dialogue, the hypotheses and the interpretive fields (behavior model, unresolved predictions, relations and displayed budget), it lists observations in a compact form instead of with detailed provenance, and it never resets or prunes. Its requests are also shorter. A single comparison of the two policies cannot tell which of these changes matters, which is why the exploratory phase varies them one at a time.
+
+\subsection{Two Phases and Seven Experiments}\label{sec:phases}
+The policies are compared in two phases, which separate the search for an explanation from the test of a hypothesis. Table~\ref{tab:experiments} lists the experiments. All of them use the same controller, the same two LLMs and seeds 1--3, and every run is new. None of the runs reuses predictions from the original study.
+
+\begin{table}[pos=!htbp]
+\caption{The experiments of the study. The exploratory phase uses the 50 original issues, and the confirmatory phase uses 249 new issues. Runs count investigations (policy $\times$ issue $\times$ model $\times$ seed); E5 counts both branches of every fork.}\label{tab:experiments}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{.07\textwidth}p{.47\textwidth}p{.26\textwidth}r@{}}\toprule
+Exp. & Question & Conditions & Runs\\\midrule
+\multicolumn{4}{@{}l}{\emph{Exploratory phase (50 issues, 3 seeds)}}\\
+E1 & Policies on the original runtime, with its defect & 4 original policies & 1,200\\
+E2 & Policies on the corrected runtime & 4 original policies & 1,200\\
+E3 & Which request component matters? & 16 factorial cells & 4,800\\
+E3b & Does request length matter? & Padded observation-only & 300\\
+E4 & Does the separation of state matter? & 5 retention designs & 1,500\\
+E5 & Does a reset help when it is triggered? & Reset vs.\ continue, 3 settings & 1,916\\
+E7 & Does the budget change the comparison? & 4 policies $\times$ 3 budgets & 2,400\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Confirmatory phase (249 issues, 3 seeds)}}\\
+E6 & Pre-registered hypotheses H1--H3 & 5 policies & 7,470\\
+E6 & LLM-free reference & BM25, graph & 498\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\emph{Runtimes (E1, E2).} The original runtime has a prompt-growth defect. Its \textsc{ExtractBehavior} keeps ambiguities that the LLM echoes back, with their duplicates, and appends the gap note on every round. Only the richer requests show these duplicates. The \emph{corrected runtime} removes duplicate ambiguities and adds the gap note at most once. It also records, for every request, the characters and tokens of each request component and the prefill and decoding time of the LLM call. A regression test checks that both runtimes issue byte-identical requests whenever no duplicate ambiguity is present. E1 runs the four original policies on the original runtime and E2 on the corrected one. The change in the gap between full adaptive and observation-only from E1 to E2 (a difference in differences) estimates how much of that gap the defect explains. All other experiments use the corrected runtime.
+
+\emph{Decomposing the observation-only view (E3, E3b).} We code the five differences between continuous context and the observation-only view as two-level factors. \emph{D} is whether the role's dialogue is shown, \emph{H} whether the hypotheses are shown, \emph{I} whether the interpretive fields are shown, \emph{P} whether observations come with detailed provenance rather than in compact form, and \emph{R} whether adaptive reset and pruning are active. Continuous context is $D{+}H{+}I{+}P{+}R{-}$ and the observation-only view is close to $D{-}H{-}I{-}P{-}R{-}$. A full factorial would need 32 configurations. E3 uses the half fraction with generator $R=-DHIP$ (16 configurations), which estimates every main effect and every two-factor interaction separately from the others~\citep{montgomery2017}. E3b pads the observation-only request with a repeated line marked as carrying no information, up to the median request length of continuous context (about 7,000 more characters for Qwen and 2,800 for DeepSeek). It thus separates what a request shows from how long it is.
+
+\emph{Retention designs (E4).} Five further policies ask whether the separation of investigation state matters and fill the interior of the retention space. \emph{Coupled lifecycle} clears the hypotheses together with the dialogue at every reset, as if hypotheses lived only in the conversation. \emph{Transcript only} removes the projected models, so that requests carry the report, the latest six dialogue turns and the new observations as dialogue text. \emph{Observation deletion} keeps the evidence model for auditing but removes all earlier observations from requests after a reset, which tests whether preserving observations through a reset is useful. \emph{Evict and recall} follows MemGPT~\citep{memgpt2024}. Each role sees only its last two turns, and evicted turns are retrieved by BM25 into a bounded recall field. \emph{Summary reset} replaces the dialogue at a reset with an LLM-written summary of at most 200 words, whose tokens are charged to the budget.
+
+\emph{Reset at the trigger (E5).} Comparing runs with and without resets does not estimate the effect of a reset, because the monitor resets exactly the runs that stagnate. E5 therefore forks each investigation at the moment the monitor first decides to reset. A \emph{shadow} run records every request and response without resetting. From the first trigger, two branches replay the recorded prefix exactly, which we verify with request digests, and then continue under the same new seed. One branch applies the reset and the other does not. The paired difference is the effect of a reset on the investigations that triggered it. To give both branches room after the fork, E5 uses 64,000 tokens and 32 attempts. It has three settings: the original issues, the same issues with a misleading clue (the BM25 rank-2 file presented as an unverified lead), and, for Qwen only, lowered monitor thresholds ($\theta_u=\theta_d=0.3$, $W=2$) to obtain more triggers.
+
+\emph{Budget (E7).} E7 repeats the four original policies with budgets of 16,000, 48,000 and 64,000 tokens and two seeds. It shows whether the comparison depends on the 32,000-token budget used elsewhere.
+
+\emph{Selecting $O^\ast$.} Before the confirmatory phase, we selected the E3 configuration with the highest mean file MRR over both models and all seeds. Ties within 0.005 went to the configuration that shows fewer components. The rule was written down before E3 finished. It selected $D{-}H{-}I{-}P{-}R{-}$ (MRR 0.605), which shows none of the four components and never resets.
+
+\emph{Confirmation (E6).} E6 runs continuous context, full adaptive, fixed reset, the observation-only view and $O^\ast$ on the confirmation issues, together with the two retrieval controls. The hypotheses, the primary outcome, the analysis, the selection rule for $O^\ast$ and the digest of the subject list were committed, tagged and deposited on Zenodo~\citep{prereg2026} before the first confirmatory job was submitted.
+
+\subsection{Subjects}\label{sec:subjects}
+The results depend on the issues the policies are run on, so we describe how the two samples were drawn and how large they needed to be. Both phases use real issues from SWE-bench~\citep{swebench2024}, which provides each issue with the pre-fix repository snapshot and the reference patch. The \emph{exploratory issues} are the 50 issues of the original study. They were drawn round-robin across twelve repositories from SWE-bench Lite and Verified~\citep{swebenchverified2024}, after excluding thirteen issues inspected during development. The \emph{confirmation issues} were drawn from the full SWE-bench test split at a pinned revision, after excluding every issue that appears anywhere in our earlier results, reports or development artifacts (742 issues, including all of Lite and Verified). Selection used only issue identifiers and repository names. Repositories were taken in alphabetical order, and issues within a repository in an order fixed by a hash of their identifiers, one repository at a time in turn. One issue was excluded before any run by the pre-registered rule, because its patch yields no file target in the pre-fix source. Table~\ref{tab:eval-coverage} gives the composition of both samples. Balancing across repositories keeps any one project from dominating, at the price of changing the benchmark's mixture.
+
+\begin{table}[pos=!htbp]
+\caption{Repository composition of the two samples. Function measures use the issues whose patch changes at least one function (48 of 50 exploratory issues).}\label{tab:eval-coverage}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Repository & Exploratory & Confirmation\\\midrule
+astropy/astropy & 5 & 23\\
+django/django & 5 & 23\\
+matplotlib/matplotlib & 5 & 23\\
+mwaskom/seaborn & 4 & 16\\
+pallets/flask & 3 & 7\\
+psf/requests & 4 & 23\\
+pydata/xarray & 4 & 23\\
+pylint-dev/pylint & 4 & 23\\
+pytest-dev/pytest & 4 & 23\\
+scikit-learn/scikit-learn & 4 & 22\\
+sphinx-doc/sphinx & 4 & 22\\
+sympy/sympy & 4 & 21\\
+\midrule Total & 50 & 249\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\emph{Sample size.} The original 50 issues were sized for feasibility, not for statistical power. For a paired binary outcome, the number of issues that a McNemar test needs is approximately~\citep{connor1987}
+\begin{equation}\label{eq:samplesize}
+n=\frac{\bigl(z_{1-\alpha/2}\sqrt{\psi}+z_{1-\beta}\sqrt{\psi-\delta^2}\bigr)^2}{\delta^2}.
+\end{equation}
+Here $\delta$ is the difference to detect, and $\psi$ is the share of \emph{discordant pairs}, that is, pairs of runs on the same issue in which only one of the two policies succeeds. The terms $z_{1-\alpha/2}$ and $z_{1-\beta}$ are standard normal quantiles for the significance level $\alpha$ and the power $1-\beta$. With the discordance observed for Qwen ($\psi=0.12$), $\delta=8$\,pp, a two-sided $\alpha=0.05$ and 80\% power, $n\approx145$, and $n\approx224$ with Holm's correction over six comparisons. Showing that the reset policies are equivalent to continuous context within $\pm5$\,pp ($\psi\approx0.04$) needs $n\approx137$. The original sample had about 37\% power for an 8\,pp difference. We therefore drew 250 confirmation issues, before the extra precision of three seeds.
+
+Investigators receive the public report and the pre-fix source. The reference patches are visible only to the evaluator, which derives the changed files and functions as targets. These targets are proxies for the fault location rather than reviewed root causes (Section~\ref{sec:threats}).
+
+\subsection{LLMs, Budget and Evidence}\label{sec:runtime}
+Three further choices fix the conditions of every run. They concern the LLMs, the token budget and the kind of evidence that probes can collect.
+
+\emph{LLMs.} We use two open code LLMs from different families, Qwen2.5-Coder-7B-Instruct~\citep{qwen25coder2024} and DeepSeek-Coder-6.7B-Instruct~\citep{deepseekcoder2024}, pinned to exact checkpoints. Open checkpoints run locally, which avoids the silent updates of hosted APIs and gives exact token counts. Models of this size are also where context management should matter most, because their usable context is short and they handle long, noisy inputs poorly. All runs reported here are new and ran in BF16 on one slice (40\,GB) of an NVIDIA H100 GPU per investigation, with the four roles taking turns.
+
+\emph{Budget.} Each investigation has a cumulative budget of 32,000 input-plus-output tokens and at most 16 attempts, except in E5 and E7. The per-request limit of 16,384 tokens matches the context window of the DeepSeek checkpoint, and generation is capped at 1,536 tokens per request. Invalid generations consume their actual tokens. Sampling uses temperature 0.2, top-$p$ 0.95 and top-$k$ 50, and each of the three seeds fixes the random state of an investigation.
+
+\emph{Evidence.} All probes are source or AST checks. Executing tests would need a reproduced environment for every issue, and the SWE-bench tests that expose each failure were written together with the fix, so using them would leak the target. Static checks are deterministic, cheap and available for every issue. The consequence is that every assessment establishes a static fact rather than an execution-based validation, and the execution-based stop of Algorithm~\ref{alg:controller} never fires.
+
+\subsection{Measures and Analysis}\label{sec:measures}
+To answer the research questions, we need measures of ranking accuracy, of the investigation itself and of cost, and an analysis that respects how the runs are grouped.
+
+\emph{Ranking measures.} For a run on an eligible issue $i$, let $r_i$ be the rank of the first patch target in the ranking, after duplicate entries are removed, with $r_i=\infty$ if no target appears. Over $M$ runs,
+\begin{equation}\label{eq:metrics}
+\mathrm{Top}\mbox{-}k=\frac{1}{M}\sum_{i=1}^{M}\mathbb{1}[r_i\le k],
+\qquad
+\mathrm{MRR}=\frac{1}{M}\sum_{i=1}^{M}1/r_i,\quad 1/\infty=0,
+\end{equation}
+where $\mathbb{1}[\cdot]$ is 1 when its condition holds and 0 otherwise. File Top-1, the share of runs whose first-ranked file is a patch file, is the primary outcome. Function measures use only issues whose patch changes a function. Class-only entries are not function hits, and empty outputs count as misses.
+
+\emph{Process and resource measures.} We record whether a run ends with a nonempty hypothesis pool, whether its Top-1 hit comes from a hypothesis or from the retrieval fallback, how many resets it contains, its actual input and output tokens, its elapsed time, and why it stopped. The corrected runtime also records the tokens of each request component and the prefill and decoding time of each LLM call. Token counts are comparable within a model but not across models, because the tokenizers differ.
+
+\emph{Statistical analysis.} Every contrast is paired on issue and seed, and the two models are never pooled. Issues from the same repository share code and reporting style, so we compute 95\% intervals with a repository-cluster bootstrap that resamples the twelve repositories with all their issues~\citep{efron1993,clusterbootstrap2007} (2,000 draws, fixed seed). Discordant pairs are tested with the exact McNemar test, families of tests are corrected with Holm's method~\citep{holm1979}, and equivalence within $\pm5$\,pp uses two one-sided tests, equivalent to a 90\% interval inside the margin~\citep{schuirmann1987tost}. Continuous outcomes such as MRR, tokens and time are summarized with the Vargha--Delaney $\hat{A}_{12}$~\citep{vargha2000critique,arcuri2014hitchhiker}. Seed variability is reported as the spread of Top-1 across seeds and as the number of issues whose outcome changes between seeds~\citep{bouthillier2021variance}.
+
+The pre-registered hypotheses, all per model, are:
+\begin{description}
+\item[H1] Full adaptive (H1a) and fixed reset (H1b) are each equivalent to continuous context in file Top-1 within $\pm5$\,pp.
+\item[H2] The observation-only view (H2a) and $O^\ast$ (H2b) have a higher file Top-1 than continuous context.
+\item[H3] The observation-only view ends with a nonempty hypothesis pool more often than continuous context.
+\end{description}
+H2a, H2b and H3 form one Holm family over both models. The pre-registration also fixes how results enter the paper. If H2 holds for both models, the abstract may state the improvement with its scope. An ordering of \emph{what is shown} over \emph{when to reset} may appear only if H2 holds and the exploratory phase attributes the effect to request content rather than to the defect or to request length. As a robustness check, we also fit a Bayesian binomial mixed model of file Top-1 with policy as a fixed effect and random intercepts for repository, issue and seed~\citep{statsmodels2010}. Exploratory results are reported with paired counts and intervals and are not used to test hypotheses. All tables and figures are rebuilt from the run records by the scripts in the replication package~\citep{repo-morphfl}.
+
+\section{Results}\label{sec:results}
+We report the results by research question. For each question we give the confirmatory evidence on the 249 new issues first, where it exists, and then the exploratory evidence on the 50 original issues that helps explain it. ``Qwen'' and ``DeepSeek'' denote the two LLMs. Percentages are shares of runs (issue $\times$ seed), and differences are in percentage points (pp). Table~\ref{tab:e6-outcomes} summarizes the confirmatory outcomes, and Table~\ref{tab:confirm} gives the pre-registered tests. In Table~\ref{tab:e6-outcomes}, a nonempty pool shows source-valid proposals, not necessarily correct ones, function Top-1 uses the issues whose patch changes a function, and the retrieval controls run once per issue. In Table~\ref{tab:confirm}, a difference is the comparator minus continuous context. The equivalence tests of H1 use 90\% repository-cluster intervals, and the other tests use 95\% intervals and the exact McNemar test, Holm-corrected over the six tests.
+
+\begin{table}[pos=!htbp]
+\caption{Confirmatory outcomes on the 249 new issues (747 runs per LLM and policy). Backed: Top-1 hits whose first file comes from a hypothesis rather than the retrieval fallback. Pool: runs that end with a live hypothesis. Tokens and seconds are means per run.}\label{tab:e6-outcomes}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}\toprule
+LLM & Policy & Top-1 & Top-5 & MRR & Fn.\ Top-1 & Backed & Pool & Tokens & Seconds\\\midrule
+Qwen & Continuous & 43.4 & 72.8 & 0.566 & 15.5 & 41.5 & 91.7 & 26,849 & 58.1\\
+Qwen & Full adaptive & 44.8 & 72.8 & 0.576 & 15.5 & 44.0 & 96.0 & 27,610 & 74.8\\
+Qwen & Fixed reset & 44.3 & 73.4 & 0.574 & 15.8 & 43.4 & 96.0 & 28,324 & 60.0\\
+Qwen & Observation-only & \textbf{53.0} & 74.6 & \textbf{0.632} & 22.5 & 52.6 & 98.4 & 29,005 & 96.2\\
+Qwen & $O^\ast$ & 52.1 & 75.6 & 0.627 & \textbf{22.8} & 51.8 & 98.5 & 28,905 & 86.7\\
+\midrule
+DeepSeek & Continuous & 38.0 & 72.4 & 0.529 & 2.1 & 4.6 & 14.2 & 27,708 & 28.3\\
+DeepSeek & Full adaptive & 37.8 & 72.6 & 0.528 & 2.2 & 5.0 & 17.3 & 28,648 & 43.0\\
+DeepSeek & Fixed reset & 36.8 & 72.4 & 0.523 & 2.1 & 5.5 & 18.1 & 29,092 & 29.0\\
+DeepSeek & Observation-only & \textbf{45.8} & 74.0 & \textbf{0.585} & 11.3 & 37.6 & 79.5 & 29,851 & 63.1\\
+DeepSeek & $O^\ast$ & 44.6 & \textbf{74.3} & 0.580 & \textbf{12.2} & 36.7 & 78.7 & 29,868 & 53.4\\
+\midrule
+\multicolumn{2}{@{}l}{BM25 / Graph (no LLM)} & 39.4 & & 0.538/0.539 & -- & -- & -- & -- & --\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\begin{table}[pos=!htbp]
+\caption{Pre-registered tests on the 249 new issues, per LLM (747 pairs of runs on the same issue and seed). Wins: pairs that only the comparator localizes at Top-1 against pairs that only continuous context localizes (for H3, pairs in which only one side keeps a hypothesis).}\label{tab:confirm}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrrll@{}}\toprule
+Hyp. & LLM & Comparator & Wins & Difference (pp) & Interval & Result\\\midrule
+H1a & Qwen & Full adaptive & 34 / 23 & $+1.5$ & 90\%: $[-0.4, 3.3]$ & Equivalent\\
+H1b & Qwen & Fixed reset & 36 / 29 & $+0.9$ & 90\%: $[-1.1, 3.3]$ & Equivalent\\
+H1a & DeepSeek & Full adaptive & 11 / 13 & $-0.3$ & 90\%: $[-1.2, 0.7]$ & Equivalent\\
+H1b & DeepSeek & Fixed reset & 11 / 20 & $-1.2$ & 90\%: $[-2.9, 0.4]$ & Equivalent\\
+\midrule
+H2a & Qwen & Observation-only & 118 / 46 & $+9.6$ & $[5.4, 13.9]$ & Supported, $p<0.001$\\
+H2b & Qwen & $O^\ast$ & 110 / 45 & $+8.7$ & $[5.2, 12.6]$ & Supported, $p<0.001$\\
+H2a & DeepSeek & Observation-only & 108 / 50 & $+7.8$ & $[2.2, 13.5]$ & Supported, $p<0.001$\\
+H2b & DeepSeek & $O^\ast$ & 101 / 52 & $+6.6$ & $[0.1, 11.7]$ & Supported, $p<0.001$\\
+\midrule
+H3 & Qwen & Observation-only (pool) & 56 / 6 & $+6.7$ & $[3.4, 9.5]$ & Supported, $p<0.001$\\
+H3 & DeepSeek & Observation-only (pool) & 503 / 15 & $+65.3$ & $[57.2, 71.7]$ & Supported, $p<0.001$\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\subsection{RQ1: Do Resets Change Localization?}\label{sec:rq1}
+Resets were the remedy that motivated \tool{}, so we first ask whether they change localization at all.
+
+\emph{Confirmation.} On the new issues, neither reset policy changed file Top-1 by a meaningful amount (Table~\ref{tab:confirm}, H1). Against continuous context, full adaptive differed by $+1.5$\,pp with Qwen and $-0.3$\,pp with DeepSeek, and fixed reset by $+0.9$ and $-1.2$\,pp. All four 90\% intervals lie inside the pre-registered margin of $\pm5$\,pp, so each reset policy is equivalent to continuous context. Figure~\ref{fig:f1} shows these differences next to those of the two withholding policies. The reset policies lie close to zero, while both withholding policies improve Top-1 with both LLMs. The null result is not due to resets being rare. Adaptive resets occurred in 25\% of Qwen runs and 49\% of DeepSeek runs, and fixed resets in 96\% and 84\%.
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/rev_f1_top1_diff_e6.pdf}
+\caption{Paired difference in file Top-1 between each policy and continuous context on the 249 new issues (747 pairs per LLM and policy), with 95\% repository-cluster bootstrap intervals. Values right of zero favor the policy.}\label{fig:f1}
+\end{figure}
+
+\emph{A reset at the moment it is triggered.} Because the monitor resets exactly the investigations that stagnate, the confirmatory comparison cannot tell whether a reset helps the runs it acts on. E5 answers this by forking each investigation at its first trigger into a branch that resets and a branch that continues (Table~\ref{tab:forks}). The monitor triggered often, in 61\% of Qwen runs with the default settings and in 81\% with lowered thresholds, and in 90--91\% of DeepSeek runs. Still, resetting instead of continuing changed the Top-1 outcome of at most five runs in either direction in every setting, and the two directions nearly cancel. File MRR differed by at most 0.012. A misleading clue did not change this picture, so a reset did not help investigations escape a wrong lead. Figure~\ref{fig:f5} shows the same result together with the one consistent difference, which concerns the hypothesis pool. For DeepSeek, 27--29\% of reset branches ended with a hypothesis, compared with 19--20\% of continued branches.
+
+\begin{table}[pos=!htbp]
+\caption{Reset versus continue at the first trigger (E5, exploratory, 50 issues $\times$ 3 seeds). Triggered: shadow runs in which the monitor decided to reset. Wins: branch pairs that only the reset or only the continue branch localizes at Top-1. Pool: share of branches that end with a hypothesis.}\label{tab:forks}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+LLM & Setting & Triggered & Wins (reset / continue) & MRR difference & Pool, reset & Pool, continue\\\midrule
+Qwen & Default & 92/150 & 1 / 2 & $-0.012$ & 100.0 & 97.8\\
+Qwen & Misleading clue & 98/150 & 0 / 0 & $-0.004$ & 99.0 & 96.9\\
+Qwen & Lowered thresholds & 121/150 & 3 / 4 & $-0.010$ & 100.0 & 99.2\\
+DeepSeek & Default & 135/150 & 2 / 2 & $-0.001$ & 26.7 & 18.5\\
+DeepSeek & Misleading clue & 137/150 & 5 / 5 & $+0.001$ & 29.2 & 19.7\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/rev_f5_forks_e5.pdf}
+\caption{Reset versus continue at the first trigger (E5). Left: paired difference in file Top-1 (reset minus continue) per LLM and setting, with 95\% repository-cluster intervals and the number of forked pairs. Right: share of branches that end with a nonempty hypothesis pool, for the continue and reset branches of each setting.}\label{fig:f5}
+\end{figure}
+
+\emph{Exploration.} The exploratory runs agree. On the corrected runtime (E2), resets and continuous context differed by at most 5.3\,pp. The largest gap, full adaptive ahead of continuous context for DeepSeek by 5.3\,pp ($[0.7, 11.1]$), did not appear on the new issues, where the difference was $-0.3$\,pp. This illustrates why a confirmation on independent issues was needed.
+
+\noindent\textbf{Answer to RQ1.} Adaptive and fixed resets were equivalent to continuous context within $\pm5$\,pp of file Top-1 for both LLMs on 249 new issues. Forking investigations at the trigger showed that a reset changes almost no outcome where it fires, including after a misleading clue. Its only consistent effect was that more DeepSeek investigations kept a hypothesis.
+
+\subsection{RQ2: Does Withholding Hypotheses and Dialogue Help?}\label{sec:rq2}
+Since resets did not help, we turn to the other way of keeping the agent's reasoning out of its requests, which is to withhold it without deleting it.
+
+\emph{Confirmation.} Both withholding policies improved file Top-1 on the new issues (Table~\ref{tab:confirm}, H2). With Qwen, the observation-only view raised Top-1 from 43.4\% to 53.0\% ($+9.6$\,pp) and $O^\ast$ to 52.1\% ($+8.7$\,pp). With DeepSeek, they raised it from 38.0\% to 45.8\% ($+7.8$\,pp) and 44.6\% ($+6.6$\,pp). The withholding policies won roughly twice as many discordant pairs as continuous context, and all four tests hold after Holm's correction ($p<0.001$). File MRR and function Top-1 improved as well (Table~\ref{tab:e6-outcomes}). For example, DeepSeek ranked a patch function first in 11--12\% of runs with the withholding policies and in 2\% with continuous context.
+
+The improvement is robust in four ways. First, it holds in every seed. Observation-only Top-1 was 52.6/52.2/54.2\% against 45.0/40.2/45.0\% for Qwen, and 47.0/45.0/45.4\% against 39.4/37.3/37.3\% for DeepSeek. Second, it does not depend on one repository. Figure~\ref{fig:f7} shows the effect per repository, with intervals that resample issues within each repository and pooled estimates with repository-cluster intervals, and leaving out any one repository keeps the observation-only advantage between $+8.4$ and $+11.0$\,pp for Qwen and between $+5.6$ and $+9.4$\,pp for DeepSeek. Third, the mixed model with random intercepts for repository, issue and seed gives the same answer. The odds of a Top-1 hit on the same issue are 3.6 times higher with the observation-only view for Qwen (95\% interval 2.8--4.7) and 3.0 times higher for DeepSeek (2.3--4.0), while the intervals of both reset policies include 1. These odds ratios are larger than the differences in percentage points suggest because they compare runs on the same issue, and issue difficulty varies widely. Fourth, the advantage remains at every token budget (RQ4).
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/rev_f7_repos_e6.pdf}
+\caption{Effect of the two withholding policies per repository on the 249 new issues: paired differences in file Top-1 against continuous context, with 95\% intervals. The diamonds at the bottom are the pooled estimates.}\label{fig:f7}
+\end{figure}
+
+\emph{Exploration: what explains the improvement?} The exploratory phase examined three explanations. First, the defect of the original runtime explains little. Correcting it changed the gap between full adaptive and observation-only by $-1.3$\,pp for Qwen ($[-6.7, 4.8]$) and $+4.7$\,pp for DeepSeek ($[-1.3, 10.2]$), and the observation-only advantage persisted on the corrected runtime (Table~\ref{tab:explore}).
+
+\begin{table}[pos=!htbp]
+\caption{File Top-1 and final-pool availability of the four original policies on the 50 exploratory issues (150 runs per cell: 50 issues $\times$ 3 seeds), on the original runtime with its defect (E1) and on the corrected runtime (E2), and of the observation-only view padded to the length of continuous context (E3b).}\label{tab:explore}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+LLM & Policy & Top-1, original & Top-1, corrected & Pool, corrected\\\midrule
+Qwen & Continuous & 40.7 & 43.3 & 98.7\\
+Qwen & Full adaptive & 42.7 & 42.0 & 99.3\\
+Qwen & Fixed reset & 42.7 & 42.0 & 99.3\\
+Qwen & Observation-only & 49.3 & 50.0 & 100.0\\
+Qwen & Observation-only, padded & & 46.0 & \\
+\midrule
+DeepSeek & Continuous & 40.0 & 37.3 & 18.0\\
+DeepSeek & Full adaptive & 39.3 & 42.7 & 19.3\\
+DeepSeek & Fixed reset & 38.0 & 40.0 & 20.7\\
+DeepSeek & Observation-only & 44.0 & 42.7 & 90.7\\
+DeepSeek & Observation-only, padded & & 34.7 & \\
+\bottomrule\end{tabular*}
+\end{table}
+
+Second, no single request component carries the improvement. In the factorial experiment (E3, Table~\ref{tab:factors} and Figure~\ref{fig:f4}), no main effect on file Top-1 has an interval that excludes zero. The largest is the effect of showing the interpretive fields, $-4.7$\,pp for Qwen ($[-10.3, 0.5]$). The components act much more strongly on the hypothesis pool. For DeepSeek, showing the interpretive fields lowered the share of runs that end with a hypothesis by 38\,pp, showing the hypotheses by 21\,pp and detailed provenance by 13\,pp. The small Top-1 effects add up. Removing all four components, as $O^\ast$ does, is predicted from the main effects to gain about 5.0\,pp for Qwen and 3.1\,pp for DeepSeek, close to the observed differences between the two corner configurations (5.3 and 5.3\,pp).
+
+\begin{table}[pos=!htbp]
+\caption{Main effects of the five request components (E3, exploratory, 4,800 runs): the mean outcome with the component shown (for R, active) minus without it, in percentage points, with 95\% repository-cluster intervals.}\label{tab:factors}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+& \multicolumn{2}{c}{File Top-1} & \multicolumn{2}{c}{Nonempty pool}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Component & Qwen & DeepSeek & Qwen & DeepSeek\\\midrule
+D: dialogue & $+0.2$ $[-1.5, 1.7]$ & $-0.3$ $[-1.4, 0.9]$ & $-0.7$ $[-1.1, -0.3]$ & $-2.9$ $[-5.1, -0.8]$\\
+H: hypotheses & $-1.2$ $[-4.3, 1.6]$ & $-1.3$ $[-4.5, 1.7]$ & $+0.5$ $[-0.4, 1.5]$ & $-21.4$ $[-25.9, -16.7]$\\
+I: interpretive fields & $-4.7$ $[-10.3, 0.5]$ & $-1.5$ $[-5.7, 2.0]$ & $-1.3$ $[-4.9, 1.0]$ & $-38.2$ $[-46.7, -28.5]$\\
+P: detailed provenance & $+0.7$ $[-1.8, 2.9]$ & $0.0$ $[-2.5, 2.7]$ & $+0.7$ $[0.2, 1.4]$ & $-13.2$ $[-20.2, -6.1]$\\
+R: adaptive reset & $-0.2$ $[-0.9, 0.5]$ & $+0.7$ $[-1.1, 2.3]$ & $+0.5$ $[0.2, 0.9]$ & $+2.2$ $[-0.2, 5.0]$\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/rev_f4_factors_e3.pdf}
+\caption{Main effects of the five request components on file Top-1 and on ending with a nonempty hypothesis pool (E3, 50 issues $\times$ 3 seeds per configuration). Markers are effects in percentage points (component shown minus not shown), and bars are 95\% repository-cluster intervals. The values are those of Table~\ref{tab:factors}.}\label{fig:f4}
+\end{figure}
+
+Third, request length may explain much of the improvement. Observation-only requests were about a third shorter than continuous-context requests for Qwen (median 12,900 against 19,200 characters on the new issues) and a fifth shorter for DeepSeek (11,300 against 14,200). Padding them back to the length of continuous context with uninformative lines (E3b) lowered observation-only Top-1 from 50.0\% to 46.0\% for Qwen ($-4.0$\,pp, $[-12.7, 5.2]$) and from 42.7\% to 34.7\% for DeepSeek ($-8.0$\,pp, $[-17.6, 1.3]$, 7 against 19 discordant pairs). These losses are about as large as the observation-only advantage on the same issues. Repeated filler is not the same as informative content, so E3b bounds the length effect rather than isolating it.
+
+\noindent\textbf{Answer to RQ2.} Withholding the investigator's hypotheses and dialogue improved file Top-1 on 249 new issues by 9.6\,pp with Qwen and 7.8\,pp with DeepSeek, and the minimal view $O^\ast$ by 8.7 and 6.6\,pp. The improvement held across seeds, repositories and budgets. It is not explained by the defect or by any single request component. Shorter requests may account for much of it. Following the pre-registered rule, we therefore do not conclude that what a request shows matters more than when the context is reset.
+
+\subsection{RQ3: Does the Separation of Investigation State Matter?}\label{sec:rq3}
+\tool{} rests on keeping observations, hypotheses and dialogue apart. RQ3 asks whether this separation itself affects accuracy, by comparing it with alternative designs from the memory literature. Table~\ref{tab:arms} compares the five alternative retention designs of E4 with full adaptive on the exploratory issues. None differs clearly from it. Every difference lies within about $\pm5$\,pp, and the smallest Holm-adjusted $p$ is 0.19. Clearing hypotheses together with the dialogue (coupled lifecycle) did not hurt, and neither did removing the projected models entirely (transcript only). Deleting earlier observations from requests after a reset (observation deletion) changed Top-1 by 0.0\,pp for Qwen and $-2.7$\,pp for DeepSeek. Evicting old dialogue and recalling it on demand (evict and recall) and summarizing the dialogue at a reset (summary reset) performed like full adaptive for Qwen and slightly worse for DeepSeek. The only interval that excludes zero is that of evict and recall for DeepSeek ($-5.3$\,pp). The designs differ much more in how many DeepSeek investigations keep a hypothesis. Transcript only, for example, ended with a hypothesis in 88\% of DeepSeek runs, against 19\% for full adaptive.
+
+\begin{table}[pos=!htbp]
+\caption{Alternative retention designs against full adaptive (E4, exploratory, 50 issues $\times$ 3 seeds, corrected runtime). Top-1 is the share of runs. The difference is design minus full adaptive in percentage points, with a 95\% repository-cluster interval. Full adaptive reached 42.0\% (Qwen) and 42.7\% (DeepSeek).}\label{tab:arms}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+& \multicolumn{2}{c}{Qwen} & \multicolumn{2}{c}{DeepSeek}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Design & Top-1 & Difference & Top-1 & Difference\\\midrule
+Coupled lifecycle & 45.3 & $+3.3$ $[0.0, 6.7]$ & 40.0 & $-2.7$ $[-6.2, 0.6]$\\
+Transcript only & 46.7 & $+4.7$ $[-0.7, 10.1]$ & 42.7 & $0.0$ $[-10.5, 12.0]$\\
+Observation deletion & 42.0 & $0.0$ $[-7.1, 6.1]$ & 40.0 & $-2.7$ $[-5.4, 0.0]$\\
+Evict and recall & 42.7 & $+0.7$ $[-3.5, 4.9]$ & 37.3 & $-5.3$ $[-10.0, -0.7]$\\
+Summary reset & 43.3 & $+1.3$ $[-3.2, 5.6]$ & 39.3 & $-3.3$ $[-9.6, 2.2]$\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\noindent\textbf{Answer to RQ3.} No alternative retention design changed file Top-1 clearly. Keeping hypotheses apart from the dialogue, keeping projected models and preserving observations through a reset were not shown to improve accuracy. The separation of investigation state is therefore what makes the policies comparable, not a demonstrated source of accuracy. We treat \tool{}'s architecture as the instrument of the study rather than as a validated improvement.
+
+\subsection{RQ4: What Do the Policies Cost, and Does the Budget Matter?}\label{sec:rq4}
+A gain in accuracy is useful only at an acceptable cost, and the comparisons so far used a single token budget. RQ4 therefore examines tokens, time and the effect of the budget.
+
+\emph{Where the budget binds.} Every policy used most of the 32,000-token budget (Table~\ref{tab:e6-outcomes}), and 85--99\% of the confirmatory runs stopped because the next request no longer fit. Figure~\ref{fig:f3} shows the median cumulative tokens by attempt. The richer policies reach the budget after about five to six attempts. The withholding policies spend fewer tokens per attempt, so they make more attempts before they stop (6.7 against 5.1 requests per run for Qwen and 7.9 against 6.1 for DeepSeek). Source excerpts are the largest part of every request, 34--47\% with continuous context and 53--69\% with the observation-only view. With continuous context, the dialogue takes 14--18\% and the observations or behavior model most of the rest.
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/rev_f3_tokens_e6.pdf}
+\caption{Median cumulative tokens (input plus output) by attempt on the 249 new issues, per LLM and policy. A run that has stopped keeps its final total, so each curve is the median over all runs. The dashed line marks the 32,000-token budget.}\label{fig:f3}
+\end{figure}
+
+\emph{Time.} The withholding policies are slower. Compared with continuous context, the observation-only view took 1.7 times as long per run with Qwen (96 against 58 seconds) and 2.2 times as long with DeepSeek (63 against 28 seconds). Nearly all of the time is spent generating output. Prefill takes under 6\% of the LLM time of a request, and the observation-only view produces more output tokens per request (731 against 544 for Qwen and 283 against 120 for DeepSeek). Full adaptive was also slower than continuous context with both LLMs, without any gain in accuracy.
+
+\emph{Other budgets.} E7 repeated the four original policies with budgets of 16,000, 48,000 and 64,000 tokens (Figure~\ref{fig:f6}). More budget barely changed accuracy. Full adaptive reached 39, 41 and 42\% with Qwen and 40, 38 and 42\% with DeepSeek. The budget still bound at 64,000 tokens, where 72--100\% of runs stopped on it, because a larger budget mainly buys more attempts. The ordering of the policies stayed the same at every budget. For Qwen, the observation-only view led full adaptive by 9, 8 and 11\,pp, while for DeepSeek no policy differed from full adaptive by more than 5\,pp on the 50 exploratory issues.
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/rev_f6_budget_e7.pdf}
+\caption{File Top-1 by token budget on the 50 exploratory issues (E7, 50 issues $\times$ 2 seeds per point). The 32,000-token budget of the other experiments is not repeated here. Accuracy changes little with the budget, and the ordering of the policies is stable.}\label{fig:f6}
+\end{figure}
+
+\noindent\textbf{Answer to RQ4.} The token budget binds for every policy, at every tested size, so total tokens reflect the budget more than the policy. Within the budget, the withholding policies use fewer tokens per request and make more attempts, and they take 1.7--2.2 times as long because they generate more output. Resets bring no saving in tokens or time. Larger budgets barely change accuracy or the ordering of the policies.
+
+\subsection{RQ5: What Does Accuracy Hide?}\label{sec:rq5}
+File accuracy measures the ranking, not the investigation behind it, and the two can disagree. RQ5 examines where they do. Figure~\ref{fig:f2} splits each policy's Top-1 hits into hits backed by a hypothesis and hits that come from the retrieval fallback. For DeepSeek, the richer policies almost never left a hypothesis behind. With continuous context, only 14\% of DeepSeek runs ended with a hypothesis, and 86\% of runs ranked a retrieval-only file first. Only 4.6\% of runs reached Top-1 through a hypothesis, against 37.6\% with the observation-only view. The richer DeepSeek policies therefore reached about the accuracy of retrieval alone (38\% against 39.4\%) without the investigation contributing much. Qwen behaves differently. It ended with a hypothesis in 92--98\% of runs under every policy, so its policies differ in the content of their hypotheses rather than in whether any exist.
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/rev_f2_fallback_e6.pdf}
+\caption{File Top-1 on the 249 new issues, split into hits whose first file comes from a hypothesis (solid) and hits that come from the retrieval fallback (hatched), with the share of runs that end with a nonempty hypothesis pool in parentheses. A nonempty pool shows source-valid proposals, not correct explanations.}\label{fig:f2}
+\end{figure}
+
+The comparison with retrieval puts the accuracy in context. The LLM-free BM25 and graph rankings reach 39.4\% file Top-1 on the new issues. With continuous context, the investigator improved on retrieval by 4.0\,pp with Qwen and not at all with DeepSeek. With the observation-only view, it improved on retrieval by 13.6 and 6.4\,pp. A nonempty pool shows that the investigation produced source-valid proposals, not that they are correct. The function-level hits of the withholding policies suggest, however, that many of the additional DeepSeek proposals point to the right code.
+
+\noindent\textbf{Answer to RQ5.} File accuracy can hide an investigation that produced nothing. For DeepSeek, the richer policies matched retrieval because their investigations almost never kept a hypothesis, while the withholding policies kept one in about 80\% of runs and produced most of the function-level hits. Hypothesis-backed accuracy, pool availability and function measures separate policies that file Top-1 alone cannot.
+
+\section{Discussion}\label{sec:discussion}
+The results answer the research questions one at a time. This section steps back to ask what they mean together, why the main effect may arise, and what they imply for building and evaluating localization agents.
+
+\subsection{Keep the Evidence, Drop the Reasoning}\label{sec:keep-drop}
+The title of this paper summarizes our main result, so we first make precise what it claims and how far the results support it. The two policies that improved localization had one thing in common. Each request kept the evidence, meaning the report, the source excerpts and the observations recorded so far, and dropped the agent's own reasoning, meaning its earlier hypotheses, its dialogue and the interpretive fields derived from its reading of the report. Three qualifications define what this summary claims.
+
+First, dropping the reasoning means withholding it, not forgetting it. Forgetting the dialogue and pruning the hypotheses when an investigation stagnates, which is what the \tool{} reset does, did not help. On 249 new issues, adaptive and fixed resets were equivalent to continuous context, and forking investigations at the trigger showed that a reset changes almost no outcome where it fires. Withholding the reasoning from requests, while still checking and scoring the hypotheses and ranking with them, did help. It improved file Top-1 by 7.8 to 9.6\,pp, and for DeepSeek it turned investigations that almost never kept a hypothesis into ones that usually did. Deleting reasoning at intervals is therefore not the same as keeping it out of view.
+
+Second, the gain came from dropping the reasoning as a whole, and it may come mainly from the shorter requests that result. In the factorial experiment, no single dropped component had a clear effect on Top-1, and padding the lean request back to full length removed most of its advantage. The withholding policies changed what a request shows and how long it is at the same time, and the exploratory phase could not separate the two. The pre-registered rule therefore stops us from claiming that what an agent is shown matters more than when its context is reset.
+
+Third, the study supports the second half of the title more directly than the first. Every policy, including continuous context, kept the observations, and removing earlier observations from requests after a reset did not clearly lower Top-1 (RQ3). Keeping the evidence describes what the successful requests contained, not a component shown to be necessary. What the study does show is narrower and, we think, more useful. Resetting a stalled context, the remedy that motivated \tool{}, brought no measurable benefit to these localization agents, whereas a request that kept the evidence and left out the reasoning did.
+
+\subsection{Why Might Dropping the Reasoning Help?}\label{sec:why}
+Knowing that dropping the reasoning helps is less useful than knowing why, because the reason decides whether the result carries over to other agents. The exploratory phase rules out two explanations and leaves two open. The defect of the original runtime is not the explanation, because correcting it left the advantage in place. No single request component is the explanation either. In the factorial experiment, each component had a small effect on Top-1, and these effects added up to roughly the difference between the corner configurations. This pattern fits a cumulative cost of everything a richer request carries better than a single harmful field.
+
+Two explanations remain plausible. The first is length. Padding the observation-only request to the length of continuous context lowered its Top-1 by about as much as its advantage, which fits the finding that LLMs use long inputs less reliably~\citep{lostmiddle2024,contextrot2025}. The second is content. The components that most reduced DeepSeek's hypothesis pool were the interpretive fields and the hypotheses themselves. A small model that is shown a detailed interpretation of the report and its own earlier conjectures may elaborate on them or decline to propose anything new, instead of proposing a fresh explanation that can be checked against the source. In LLM-based program repair, likewise, placing more facts in the prompt does not always raise success~\citep{factselection2025}. Our data are compatible with both explanations, and they probably act together. Separating them would need a length control with informative rather than uninformative content.
+
+\subsection{Implications}
+The findings matter to two audiences, the engineers who build localization agents and the researchers who evaluate them. For engineers building localization agents, our results suggest two things. A reset policy alone should not be expected to improve accuracy, and the content and size of each request deserve careful engineering. Showing the investigator the report, the source and the facts it has established, while keeping its own reasoning out of view, gained 7.8 to 9.6\,pp of file Top-1, at the price of longer generation time. Its reasoning need not be lost for this, because the hypotheses can stay in the investigation state, where they are checked and produce the ranking. The output of such an agent remains an unverified shortlist whose entries can be traced to static source checks.
+
+For researchers evaluating such agents, the study yields four recommendations.
+\begin{itemize}
+\item Report the share of rankings that come from a retrieval fallback, and hypothesis-backed accuracy, next to file accuracy. In our study, a policy whose investigations almost always failed matched retrieval and looked as accurate as the others.
+\item Report how many runs a reset policy affects, and estimate the effect of a reset with a design that controls for why it was triggered, such as forking at the trigger. Comparing runs with and without resets compares investigations that differ for other reasons.
+\item Compare actual tokens, output volume and elapsed time, not only the budget. A shared budget does not equalize cost, and the most accurate policies here were also the slowest.
+\item Confirm a result that was found by exploration on independent subjects with fixed hypotheses. In our exploratory runs, full adaptive appeared to help DeepSeek by 5.3\,pp. On new issues, the effect disappeared.
+\end{itemize}
+
+\subsection{Next Steps}
+Our results also leave open questions that limit how far they generalize. Three questions follow directly from our results. First, does the advantage of lean requests hold for larger LLMs, whose usable context is longer? Second, how much of it is due to length, which a length control with informative content could answer? Third, do resets matter when the evidence is stronger, for example when executed tests can refute a hypothesis? Comparing \tool{} with independently built localization agents would also show how the policies behave outside our controlled harness.
+
+\section{Threats to Validity}\label{sec:threats}
+Several factors could limit the validity of our conclusions. We discuss them under the usual headings of construct, internal, external and conclusion validity, and we add the limits of our literature search.
+
+\subsection{Construct Validity}
+Construct validity concerns whether our measures capture what we intend to measure. The localization targets are the files and functions changed by the reference patch. They are unreviewed proxies for the fault, because a fix can touch supporting code or omit an indirectly responsible location. Function measures use only issues whose patch changes a function. Source and AST observations establish static facts rather than reproduced executions or causal diagnoses, and grounding and pool availability measure whether proposals are valid against the source, not whether they are true. Scores and diversity are heuristics, not calibrated probabilities, and the additive score treats observations as independent although several observations of one hypothesis can share a cause. The weights of Eq.~\eqref{eq:score} are a design choice. Table~\ref{tab:weights} rescores the 1,200 runs of E2 (eight model--policy cells of 150 runs) from their saved assessments under alternative weights, and the published weights reproduce all 1,200 saved rankings. Because no execution check was conclusive, only the ratio of the source-presence and structural weights can matter, and the ranking is nearly insensitive to it. Finally, an unsupported proposal can outrank an uninvestigated file (Section~\ref{sec:output}), and \tool{} reports no confidence value.
+
+\begin{table}[t]
+\centering
+\caption{Sensitivity of file Top-1 to the assessment weights of Eq.~\eqref{eq:score} on the 1,200 runs of E2. Flipped: runs whose Top-1 outcome changes, in total and in the most affected model--policy cell. Largest change: the largest absolute Top-1 difference of a cell, in percentage points.}\label{tab:weights}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Weights (source presence, AST, execution) & Flipped (of 1,200) & Max.\ per cell & Largest change\\
+\midrule
+Published (0.25, 1, 2) & 0 & 0 & 0.0\\
+Uniform (1, 1, 1) & 15 & 6 & 2.7\\
+(0.5, 1, 2) & 0 & 0 & 0.0\\
+(0.25, 1, 4) & 0 & 0 & 0.0\\
+No source presence (0, 1, 2) & 3 & 1 & 0.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Internal Validity}
+Internal validity concerns whether the observed differences are caused by the policies rather than by other factors. The withholding policies change several parts of the request at once and also make it shorter. Section~\ref{sec:why} discusses what the factorial experiment (E3) and the length control (E3b) show about this confound. Here we note their limits. The padding in E3b is a repeated uninformative line, so it bounds the length effect rather than isolating it. Both experiments are exploratory and ran on the 50 original issues, so they cannot confirm a cause.
+
+The monitor resets the investigations that stagnate, so its interventions are not randomized. E5 addresses this by forking at the trigger, but its branches share the state that led to the trigger, so it estimates the effect of a reset on stagnating investigations only. $O^\ast$ was selected on the exploratory issues by a rule fixed beforehand, and its confirmatory test used new issues. The shared controller removes engineering differences between the policies, but it also means that the study contains no comparison with an independently built agent.
+
+\subsection{External Validity}
+External validity concerns how far the results carry over to other subjects, models and settings. The confirmation sample contains 249 issues from twelve Python repositories of SWE-bench. Repository balancing changes the benchmark's mixture, so neither the full benchmark nor an industrial population is represented. Public issue reports may leak the fix or may have appeared in the LLMs' training data~\citep{swebenchillusion2025,swebenchplus2024}. Pinning inputs does not remove contamination, and decontaminated subjects such as SWE-rebench would test a different boundary~\citep{swerebench2025}. All results come from two LLMs of about 7B parameters. Larger LLMs have longer usable contexts and may use investigation state differently, so the relative merit of the policies may change with scale. The pre-registration listed Qwen2.5-Coder-32B-Instruct as an additional model. We did not run it, and we report this as a deviation from the pre-registered plan. No pre-registered hypothesis depends on it, because every test is made per model. Other programming languages and execution-based evidence are also outside the scope of our claims.
+
+\subsection{Conclusion Validity and Reproducibility}
+Conclusion validity concerns whether our statistical conclusions are sound, and reproducibility whether others can rebuild them. The confirmatory tests follow the deposited pre-registration~\citep{prereg2026}. The hypotheses, the primary outcome, the analysis code, the bootstrap seed and the exclusion rule were fixed before the first confirmatory run, and the one exclusion was decided during data preparation. Two parts of the analysis were added after the freeze, and we report them as such. The script that runs the pre-registered tests calls the statistical functions of the frozen commit unchanged and was checked on planted data before it was run. The mixed-model robustness check was fitted after the confirmatory analysis, once a suitable package had been installed, and no decision depends on it. The repository-cluster intervals rest on twelve clusters, which makes them approximate. The exploratory results include $p$-values in the replication package, but we use them only descriptively. Resource figures exclude setup, energy and developer effort, and the tokenizers of the two LLMs differ. The study code, configurations, subject lists, run records and analysis scripts are in the replication package (Data Availability), and every table and figure in Sections~\ref{sec:study} and~\ref{sec:results} is rebuilt from the run records by those scripts.
+
+\subsection{Literature Search}\label{sec:threats_search}
+Our claims about what existing work does not provide rest on a literature search, which has limits of its own. The gap analysis of Section~\ref{sec:gap-analysis} can miss work in three ways. The first concerns coverage. We searched Scopus and IEEE Xplore but not the ACM Digital Library, whose search the available interfaces did not let us run automatically, or preprint servers, so recent preprints and ACM-only publications are absent unless they appeared in our citation-based review. The queries for the ACM Digital Library are in the replication package. The second concerns recall. The revised queries retrieve most but not all of the closest works that the two libraries index, and a work described in other vocabulary can be missed. The third concerns rating. One LLM-assisted rater screened titles and abstracts and rated the included records, and no second rater checked the decisions, so inter-rater agreement is unknown. A property that a paper describes only in its full text is rated as not reported. A rating is a statement about what an abstract reports, not about what a system does.
+
+\section{Related Work}\label{sec:related}
+We relate \tool{} to five lines of work, namely (i) techniques that rank locations from fixed evidence, (ii) LLM-based localization agents, (iii) hypothesis-driven debugging and diagnosis, (iv) memory and context management for LLM agents, and (v) models in fault localization and at runtime. For each line we state what it already provides, what it leaves open for our question, and which mechanism of \tool{} responds to that gap. Section~\ref{sec:positioning} summarizes the result. Table~\ref{tab:closest} groups the approaches closest to ours by line and summarizes how each manages state, as described in the versions we examined. Because a narrative review can miss recent work, Section~\ref{sec:gap-analysis} complements it with a systematic search of two digital libraries and a gap matrix that rates the records found against the three properties claimed in Section~\ref{sec:positioning}.
+
+\begin{table*}[width=\FullWidth,pos=!htbp]
+\caption{State and context policies of closely related approaches, as described in the examined versions: the information each approach retains during an investigation, how it manages the context (its context policy), and how it differs from \tool{}.}\label{tab:closest}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}@{}}\toprule
+Approach & Retained information & Context policy & Difference from \tool{}\\\midrule
+\multicolumn{4}{@{}l}{\emph{(ii) LLM-based localization agents}}\\
+AutoFL~\citep{autofl2024} & Current run; repeated predictions & Tool exploration; aggregation across runs & Combines runs; \tool{} manages state within one run\\
+SoapFL~\citep{soapfl2025} & Analysis results and task outputs & State storage feeds task prompts & Carries task state; \tool{} also defines what survives a dialogue reset\\
+Agentless, RGFL~\citep{agentless2025,rgfl2026} & Current issue and candidate code & Hierarchical narrowing; candidate reasoning & Narrows by stage; \tool{} iterates with assessed checks\\
+LocAgent, ARISE~\citep{locagent2025,arise2026} & Repository structure; retrieved context & Graph tools; structural and data-flow context & Decide what can be inspected; \tool{} decides what is retained\\
+OrcaLoca~\citep{orcaloca2025} & Current localization run & Priority-scheduled actions; context pruned by code distance & Prunes by relevance; \tool{} separates by epistemic status and resets on stagnation\\
+MemFL, Repository Memory, AdaRepair-Mem~\citep{memfl2025,repomem2026,adarepair2026} & Project knowledge, history, earlier repairs & Retrieve summaries, history or experiences & Knowledge from other tasks; \tool{} retains current-task observations\\
+\multicolumn{4}{@{}l}{\emph{(iii) Hypothesis-driven debugging and diagnosis}}\\
+AutoSD, RepairAgent~\citep{autosd2023,repairagent2025} & Dialogue history & Hypothesis cycle inside one growing dialogue & No separation of checked facts; \tool{} keeps observations outside the dialogue\\
+GDE~\citep{gde1987} & Candidate diagnoses; observations & Measurement chosen by expected information & Formal system model; \tool{} uses natural-language mechanisms and heuristic probe order\\
+\multicolumn{4}{@{}l}{\emph{(iv) Memory and context management for LLM agents}}\\
+MemGPT~\citep{memgpt2024} & External store of evicted messages & Evict from a bounded context; recall and summarize on demand & Evicted text stays recallable; \tool{} clears dialogue and re-projects state\\
+Generative Agents, A-Mem, HippoRAG~\citep{generativeagents2023,amem2025,hipporag2024} & Long-term memory stream, note network or knowledge graph & Retrieve, link and reflect over stored memories & Stores do not mark items as observed or conjectured; \tool{} does\\
+Reflexion~\citep{reflexion2023} & Verbal reflections across trials & Carry reflections into the next trial & Retains prose about outcomes; \tool{} retains check results\\
+SWE-agent masking, Complexity Trap, HiAgent~\citep{sweagent2024,complexitytrap2025,hiagent2025} & Reasoning; recent or current-subgoal observations & Mask or summarize older observations & Inverse choice: \tool{}'s observation-only view keeps observations and drops reasoning\\
+LLMLingua, ACON~\citep{llmlingua2023,acon2026} & Compressed prompt or history & Token-level or learned compression & Compress text; \tool{} rebuilds the request from models\\
+Ledger~\citep{ledger2026} & Current repair execution & State view rendered alongside history; repeated actions mediated & Closest state precedent; \tool{} clears dialogue and keeps competing hypotheses\\
+Discovery forgetting~\citep{forgetting2026} & Optimization episodes & Restart from the best evaluated candidate & Relies on an objective; \tool{} keeps a diverse portfolio\\
+\midrule
+\tool{} & Current localization investigation & Projection from models; reset on stagnation & All observations and a hypothesis portfolio under a cumulative budget\\
+\bottomrule\end{tabular}
+\end{table*}
+
+\subsection{Ranking from Reports, Executions and Learned Representations}
+The most established line of work ranks locations without an evolving investigation, and it supplies the retrieval that \tool{} builds on. Most classical fault-localization techniques rank program elements from evidence that is fixed before ranking begins~\citep{flsurvey2016,llmflsurvey2025}. Spectrum-based formulas such as Tarantula and Ochiai, for example, score statements by their coverage in passing and failing tests~\citep{tarantula2005,ochiai2007}. BugLocator combines report--source similarity with the fixes of similar past reports~\citep{buglocator2012}, and KBL improves the report used as a query by learning which keywords matter and expanding them with historical ones~\citep{kbl2025}. Execution-based techniques rank elements by their behavior in passing and failing runs: DeepRL4FL learns from coverage, statement dependencies and code~\citep{deeprl4fl2021}, and SmartFL reasons probabilistically about the correctness of values along dynamic dependencies~\citep{smartfl2025}. LLMAO predicts faulty lines from code alone, using adapters on a pretrained code language model~\citep{llmao2024}, and SweRank trains a retrieve-and-rerank model that ranks code for an issue description in one pass~\citep{swerank2026}. \tool{} uses lexical retrieval to seed and order its candidate pool and as the fallback order for files without a live hypothesis, but its ranking is the outcome of an investigation whose state evolves. The question we study, what that state should retain across a reset, does not arise when ranking happens once from fixed evidence. Stronger retrieval or execution evidence would complement \tool{}, whose evaluated configuration does not supply the runtime evidence that execution-based methods use.
+
+\subsection{LLM-Based Localization Agents}
+Closest to \tool{} in task are LLM agents that localize faults by investigating a repository. AutoFL lets an LLM explore a repository with tools, explain its prediction and aggregate predictions over repeated runs~\citep{autofl2024}. SoapFL, first released as AgentFL, organizes localization as a standard operating procedure of comprehension, navigation and confirmation, passing analysis results between steps through a state store~\citep{soapfl2025}, and FlexFL narrows candidates in two stages with open-source LLMs and agent tools, drawing on bug reports and tests~\citep{flexfl2025}. LLM4FL divides a large code base among several agents and refines their rankings by reflection~\citep{llm4fl2024}, and Agentless narrows the search hierarchically from files to code elements to edit locations~\citep{agentless2025}. AutoCodeRover searches code through program-structure-aware interfaces before patching~\citep{autocoderover2024}. SWE-agent, OpenHands and CodeAct give agents interfaces or executable actions for repository navigation and editing~\citep{sweagent2024,openhands2025,codeact2024}. MASAI splits the work among sub-agents with separate contexts, one of which localizes edits~\citep{masai2024}. RGFL generates candidate-specific reasoning to rank files and elements~\citep{rgfl2026}. LocAgent, CoSIL and ARISE navigate repository graphs, and ARISE adds definition--use relations and token-budgeted evidence bundles~\citep{locagent2025,cosil2025,arise2026}. OrcaLoca comes closest to \tool{} in managing what the agent sees. It schedules actions by priority and prunes context by code distance~\citep{orcaloca2025}, whereas \tool{} partitions context by epistemic status and resets it on stagnation. CogniGent addresses the same task as \tool{}, bug localization from reports, with several agents that combine call-graph-based root-cause analysis, hypothesis testing and context engineering~\citep{cognigent2026}. Its abstract does not describe what its context retains or clears, which is the variable we study.
+
+Together these systems show that LLM investigations benefit from tools, program structure and intermediate state, so external state alone does not distinguish \tool{}. Their contributions concern how an agent navigates, reasons and narrows the search. \tool{} addresses a complementary question. It asks which parts of an investigation survive when its dialogue is cleared, and how checked facts stay apart from the conjectures that motivated them. Its structural neighborhood is deliberately simpler than the graphs of LocAgent or ARISE, and a richer navigation backend could feed the same controller. Recent studies of LLM localization in novice programs connect to our results from a different direction. Xu et al.\ examine the potential and limitations of LLMs in that setting~\citep{xu2026novice}, and SHARE-RAG combines structure-aware and hypothesis-guided retrieval~\citep{wu2026sharerag}. Their task differs from report-based localization in a pre-fix repository, and our observation-only result concerns the lifetime of state within one investigation. It does not imply that hypothesis guidance harms localization in general.
+
+\subsection{Hypothesis-Driven Debugging and Diagnosis}
+The investigation of \tool{} follows a cycle of hypothesis, prediction and observation that has a long history in debugging and diagnosis. Scientific debugging frames debugging as a cycle of hypothesis, prediction, experiment and conclusion~\citep{zeller2009}. AutoSD prompts an LLM to follow this cycle, using a debugger to test its predictions and producing explanations for developers~\citep{autosd2023}, and RepairAgent guides hypothesis-driven repair with a finite-state machine over tool use~\citep{repairagent2025}. Both keep the dialogue history as their state. HypoDeduce responds to the observation that committing early to a single hypothesis discards useful alternatives. It generates competing hypotheses and integrates evidence across classes and methods before naming suspicious methods~\citep{hypodeduce2026}. For root-cause analysis of microservice incidents, Hero treats diagnosis as discrimination among competing hypotheses with explicit belief-state tracking~\citep{hero2026}. Both keep competing hypotheses alive, as \tool{}'s portfolio does. Neither abstract describes a context reset or what it would retain. Model-based diagnosis formalizes the underlying distinction between a system description and observations~\citep{reiter1987}, and GDE maintains several candidate diagnoses against a shared set of observations while choosing the next measurement by its expected information~\citep{gde1987}. \tool{} inherits the hypothesis--prediction--observation cycle and, like GDE, keeps several candidates against one observation base. It does not offer the guarantees of model-based diagnosis, since its mechanisms are natural language, its structure model is approximate and its probe ordering is a heuristic rather than an information-theoretic choice. What it adds to the cycle is an explicit retention and reset policy, whose benefit for localization our study did not establish.
+
+Keeping several candidate explanations consistent with a shared, growing set of facts also recalls blackboard architectures such as Hearsay-II, in which independent knowledge sources post and revise hypotheses on a shared store~\citep{hearsay1980}, and assumption-based truth maintenance, which records the assumptions under which each conclusion holds~\citep{atms1986}. \tool{}'s roles play the part of knowledge sources over a shared evidence model, without the formal dependency tracking of an ATMS. Provenance models such as PROV-DM describe how entities derive from activities~\citep{prov2013}, and \tool{} records a comparable trail for each observation (revision, file digest, procedure and artifact digest), so that observations remain usable after the dialogue that requested them is gone.
+
+\subsection{Memory and Context Management for LLM Agents}
+What an agent keeps in view is also the subject of a broad literature on agent memory outside software engineering. Because LLMs do not use long contexts uniformly~\citep{lostmiddle2024,contextrot2025}, agent designers manage what an agent keeps in view. Prompt compression removes tokens that an LLM can do without~\citep{llmlingua2023}. MemGPT moves information between a bounded context and external storage, evicting and summarizing messages~\citep{memgpt2024}, and ACON learns natural-language guidelines for compressing an agent's history and observations~\citep{acon2026}. Generative Agents, MemoryBank and A-Mem keep long-term memory stores that agents retrieve from and reflect on~\citep{generativeagents2023,memorybank2024,amem2025}, and HippoRAG indexes stored text in a knowledge graph and retrieves from it by personalized PageRank, so that associations across passages can be recalled in one step~\citep{hipporag2024}, and Reflexion retains verbal reflections on feedback across trials~\citep{reflexion2023}. Ledger keeps observed source, modifications and commands in an execution ledger, renders a current-state view and mediates redundant actions~\citep{ledger2026}. It is the closest precedent for separating mechanically recorded state from reasoning, although its view supplements rather than replaces the interaction history. These systems establish how to store, compress and recall what an agent has seen. What they leave open for our question is the status of what is stored, since a memory of a tool output and a memory of the agent's own conjecture are retrieved alike, and the consequence of clearing the context at a particular moment. \tool{} contributes the first through its epistemic separation and makes the second a controlled variable. MemGPT's mechanism, evicting messages from a bounded context while keeping them recallable, lies between the continuous and the cleared dialogue of our study. Neither it nor a summarizing reset is among the four policies we evaluate, and both are natural additional retention arms.
+
+SWE-agent makes the opposite choice to our observation-only view. It collapses older observations in the agent's history while keeping its reasoning~\citep{sweagent2024}. Lindenbauer et al.\ find that such observation masking matches LLM summarization on SWE-bench at about half the cost~\citep{complexitytrap2025}, and HiAgent keeps full action--observation pairs only for the current subgoal while summarizing completed ones~\citep{hiagent2025}. The observation-only view inverts that choice, keeping every observation and dropping the reasoning. Its observed advantage is suggestive, but the bundled contrast and the known defect prevent us from attributing it to the inversion itself.
+
+Memory for debugging and repair often draws on knowledge from outside the current task. MemFL supplies project summaries and debugging guidance refined on pseudo-training bugs~\citep{memfl2025}, Repository Memory retrieves historical commits, linked issues and summaries of active files~\citep{repomem2026}, and AdaRepair-Mem selects earlier repair experiences with coverage-, quality- and stage-aware criteria~\citep{adarepair2026}. Restarting is a policy of its own. In combinatorial search, randomized restarts counter heavy-tailed runtimes caused by early bad choices~\citep{restarts1998}, and recent work on automated discovery clears agent sessions while keeping the best evaluated candidate~\citep{forgetting2026}. \tool{} differs from these policies in what it retains. It keeps observations from the current task at the target revision rather than knowledge from earlier tasks, it clears the dialogue instead of summarizing it, and it resumes from a portfolio of competing hypotheses rather than from the best candidate, because a localization score, unlike an evaluated objective, does not establish which explanation is correct. Historical memory could still inform hypothesis generation in \tool{}, provided that observations from earlier revisions remain distinguishable from checks on the target snapshot.
+
+\subsection{Models in Fault Localization and at Runtime}\label{sec:related_mde}
+Finally, \tool{} draws on model-driven engineering, where models have been used both to localize faults and to steer running systems. MDE research has localized faults in Simulink models and model transformations~\citep{simfl2016,mtspectrum2018}. In those settings the model is the artifact being debugged, whereas here the models describe an investigation of ordinary Python code. The closer line of work is models@run.time, which keeps explicit models to monitor and adapt a running system~\citep{modelsruntime2009}, and the monitor--analyze--plan--execute loop of autonomic computing~\citep{mapek2003}. \tool{} applies that pattern to investigation state and context. Its lightweight dataclasses, explicit checks and source links provide traceability in practice without a dedicated transformation language or formal proof, and the available comparisons do not isolate their value as a representation.
+
+\subsection{Systematic Gap Analysis}\label{sec:gap-analysis}
+The lines of work above were assembled by following citations. To check whether we had missed work that already provides what \tool{} claims, we searched two digital libraries systematically. %<<gap_search_text>>
+On 2026-12-06 we ran three pre-specified searches over title, abstract and keywords in Scopus and IEEE Xplore, restricted to 2023--2026. Each search combined LLM terms with two further groups. Search S1 added fault-localization, debugging, repair or issue-resolution terms and context or memory terms. S2 added agent, state or memory terms and hypothesis, conjecture, epistemic, belief-state or provenance terms. S3 added agent terms and terms for context reset, clearing, pruning, masking, compression, forgetting or memory management. The searches returned 3,021 records (1,748 from Scopus, 1,273 from IEEE Xplore) and 2,420 after removing duplicates. No query reached an export limit. A first version of the queries was revised once, before screening, after a recall check. Of the 14 closest works of Table~\ref{tab:closest} that these databases index, the revised queries retrieve 9, and two of the remaining five are not agents. All titles were screened, 177 abstracts were read, and 25 records were rated against the three requirements below. Three records without an available abstract remain unresolved. The queries, raw exports, recall check and per-record decisions are in the replication package.
+%<</gap_search_text>>
+
+We rated each record against three requirements that restate the claims of Section~\ref{sec:positioning} without reference to our design.
+\begin{description}
+\item[R1 (epistemic separation)] Elements of an agent's investigation state carry a status that distinguishes observed facts from conjectures, set by the operation that creates them.
+\item[R2 (per-part reset rules)] Clearing or compacting the context is specified separately for each part of the state, with an obligation to keep recorded observations.
+\item[R3 (joint variation)] One implementation compares context policies that differ both in when the context is reset and in what survives the reset.
+\end{description}
+A record is rated \emph{full} if its abstract reports the property and \emph{partial} if it reports part of it. For R1, a partial rating means hypotheses or beliefs kept apart from verified evidence, or a truth or provenance status on stored items. For R2, it means retention rules per part of the state at compaction or eviction, or full observations kept outside the context. For R3, it means a comparison within one implementation that varies either what is retained or shown, or when the context is cleared, but not both. Table~\ref{tab:gap-matrix} lists the rated records that we cite, and the replication package holds the full ratings with the abstract passages that support them.
+
+%<<tab_gap_matrix>>
+\begin{table*}[width=\FullWidth,pos=!htbp]
+\caption{Gap matrix from the systematic search, rated on titles and abstracts against requirements R1--R3 (Section~\ref{sec:gap-analysis}). $\bullet$: the abstract reports the property; $\circ$: it reports part of it; --: not reported.}\label{tab:gap-matrix}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\textwidth}ccc>{\raggedright\arraybackslash}p{.52\textwidth}@{}}\toprule
+Record & R1 & R2 & R3 & What the abstract reports\\\midrule
+\multicolumn{5}{@{}l}{\emph{Hypothesis-centred localization, diagnosis and repair agents}}\\
+CogniGent~\citep{cognigent2026} & -- & -- & -- & Bug localization from reports with hypothesis testing and context engineering; no state status or reset semantics reported\\
+HypoDeduce~\citep{hypodeduce2026} & $\circ$ & -- & -- & Competing hypotheses evaluated against evidence for method-level localization\\
+Hero~\citep{hero2026} & $\circ$ & -- & -- & Root-cause analysis as discrimination among competing hypotheses with explicit belief-state tracking\\
+VerifyRCA~\citep{verifyrca2026} & $\circ$ & -- & -- & Hypothesis generation decoupled from a non-LLM evidence verifier\\
+CoPR~\citep{copr2026} & $\circ$ & -- & $\circ$ & Four memory stores for hypothesis-driven repair; ablation of the memory architecture\\
+\multicolumn{5}{@{}l}{\emph{Agents with verified or governed state}}\\
+VISTA~\citep{vista2026} & $\circ$ & -- & -- & Typed belief graph, explicit hypothesis trace and verifier proof objects outside the token stream\\
+NMIC~\citep{nmic2026} & $\circ$ & -- & -- & Persistent-memory calculus with truth, indeterminacy and falsity degrees and provenance\\
+VAIL~\citep{vail2026} & $\circ$ & -- & -- & Append-only ledger keeps conflicting observations visible; retrieval authorizes inspection, not use\\
+\multicolumn{5}{@{}l}{\emph{Context management with per-part retention}}\\
+ClawVM~\citep{clawvm2026} & -- & $\circ$ & -- & Typed state pages with minimum-fidelity invariants and validated writeback at compaction and reset\\
+CAT~\citep{cat2026} & -- & $\circ$ & -- & Structured context workspace (task semantics, condensed memory, recent interactions) for SWE agents\\
+Graph-of-Context~\citep{goc2026} & -- & $\circ$ & -- & Folding compresses inactive episodes in view while the original subgraph stays in storage\\
+JIT-Forget~\citep{jitforget2026} & -- & $\circ$ & $\circ$ & Full observations stored outside the context; delaying the same filter performs worse\\
+\multicolumn{5}{@{}l}{\emph{Controlled comparisons of what is shown, shared or retained}}\\
+Fact selection~\citep{factselection2025} & -- & -- & $\circ$ & Repair success does not rise steadily with the number of facts in the prompt\\
+When does context help?~\citep{contexthelp2025} & -- & -- & $\circ$ & Five prompt-context settings compared for LLM bug fixing\\
+SE-Blackboard~\citep{seblackboard2026} & -- & -- & $\circ$ & Message passing, shared blackboard and hybrid compared within one SWE pipeline\\
+MemEngine~\citep{memengine2025} & -- & -- & $\circ$ & One library implementing many agent memory models\\
+\midrule
+\tool{} (this paper) & $\bullet$ & $\bullet$ & $\bullet$ & R1 and R2 by design (I1, I4); R3 by the study of Section~\ref{sec:study}\\
+\bottomrule\end{tabular}
+\end{table*}
+%<</tab_gap_matrix>>
+
+%<<gap_findings>>
+No rated record reports any of the three properties in full. For R1, thirteen of the 25 records report part of it. Hypothesis-centred agents keep hypotheses apart from the evidence that tests them. HypoDeduce evaluates competing hypotheses against evidence collected across classes and methods~\citep{hypodeduce2026}, Hero tracks an explicit belief state over competing root causes~\citep{hero2026}, and VerifyRCA decouples hypothesis generation from a non-LLM evidence verifier~\citep{verifyrca2026}. Governed memories attach a status or provenance to stored items, such as VISTA's typed belief graph and hypothesis trace~\citep{vista2026}, NMIC's truth, indeterminacy and falsity degrees~\citep{nmic2026} and VAIL's append-only ledger~\citep{vail2026}. None of these abstracts reports a status that is fixed when an element is created and that no later operation can change. For R2, five records specify retention per part of the state. ClawVM keeps typed pages with minimum-fidelity invariants and validates writeback at compaction and reset~\citep{clawvm2026}, CAT maintains a structured workspace for software-engineering agents~\citep{cat2026}, Graph-of-Context folds inactive episodes while keeping the originals recoverable~\citep{goc2026}, and JIT-Forget stores full observations outside the context~\citep{jitforget2026}. None of them distinguishes observations from conjectures in what it retains. For R3, eight records compare variants within one implementation, but each varies a single dimension. They vary the facts or context placed in a repair prompt~\citep{factselection2025,contexthelp2025}, how agents share state~\citep{seblackboard2026}, which memory model is used~\citep{memengine2025}, or, in JIT-Forget's delay experiment, when the same filter is applied~\citep{jitforget2026}.
+%<</gap_findings>>
+
+The search therefore narrows rather than overturns the positioning below. Keeping hypotheses apart from evidence, giving parts of an agent's state their own retention rules and comparing context variants under matched settings each have precedents that the narrative review had not covered, and Section~\ref{sec:positioning} now credits them. What we did not find is the combination that our study needs: a status per element that distinguishes observations from conjectures, a reset defined in terms of that status, and a comparison that varies when the reset happens together with what it retains. The \tool{} row of Table~\ref{tab:gap-matrix} rates R1 and R2 by design, as runtime-checked invariants rather than proved properties, and R3 by the evidence of this study. The ratings rest on titles and abstracts, a single rater produced them, and the search did not cover the ACM Digital Library or preprint servers. Section~\ref{sec:threats_search} discusses these limits.
+
+\subsection{Positioning}\label{sec:positioning}
+We close the review by stating what it leaves for \tool{} to contribute. Across the five lines and the records of the systematic search (Section~\ref{sec:gap-analysis}), three mechanisms of \tool{} are not, to our knowledge, provided by existing work. (1) \emph{Epistemic separation of investigation state:} localization agents and memory systems keep intermediate state, and hypothesis-centred agents and governed memories keep hypotheses apart from evidence or attach a truth or provenance status to stored items~\citep{hero2026,verifyrca2026,vista2026,nmic2026}, but none of the examined versions marks each element as observed, derived or conjectured and prevents an operation from changing that mark (I1). (2) \emph{A reset with per-part semantics:} restart policies clear everything except the best candidate, and most memory systems evict or compress text. The closest, such as ClawVM and CAT, keep typed or structured parts of an agent's state across compaction~\citep{clawvm2026,cat2026}, but without distinguishing observations from conjectures. \tool{} specifies separately what a reset does to the dialogue, the hypotheses and the observations and checks that observations survive (I4). (3) \emph{Context policies as configurations of one controller:} the comparisons we found vary one mechanism at a time, such as masking against summarization at fixed timing~\citep{complexitytrap2025}, restart against continuation in optimization~\citep{forgetting2026}, the facts placed in a repair prompt~\citep{factselection2025} or the delay of a forgetting filter~\citep{jitforget2026}. Among the cited works and the records of our search, none varies when the context is reset and what survives it within one implementation, which is the contrast our study requires. The remaining components (lexical candidate retrieval, structural expansion, the hypothesis--prediction--observation cycle and probe execution) integrate existing ideas and are not claimed as contributions.
+
+\section{Conclusion}\label{sec:conclusion}
+We asked what an LLM agent that localizes faults should keep in view, the evidence it has gathered or its own reasoning about it, and whether clearing its context when it stalls helps. We built \tool{} so that these questions could be asked precisely. Observations, hypotheses and dialogue live in separate runtime models, a reset can clear one while preserving another, and every request is a view of explicit state. An earlier, exploratory version of this study found no benefit from resets and a better result for an observation-only view, but it could not say whether that result was real or why it occurred. We therefore explored the result on the original 50 issues and then tested pre-registered hypotheses on 249 new issues.
+
+The answers are clear for the questions we could test. Resetting the context when the investigation stagnated, or on a fixed schedule, was equivalent to never resetting, and a reset changed almost no outcome at the moment it fired. Keeping the evidence in each request and dropping the investigator's own reasoning from it, that is, its hypotheses, its dialogue and its interpretation of the report, improved file Top-1 by 9.6\,pp with Qwen and 7.8\,pp with DeepSeek, across seeds, repositories and budgets. The reason is less clear. No single dropped component carries the improvement, and shorter requests may explain much of it.
+
+Two lessons follow. For agent design, a reset policy alone is unlikely to improve a small LLM's localization, while a request that keeps the evidence and drops the reasoning can. The reasoning need not be lost, because \tool{} kept its hypotheses in the investigation state, checked them and ranked with them, while leaving them out of view. For evaluation, file rankings alone can hide failed investigations behind a retrieval fallback, so hypothesis-backed accuracy, reset exposure and cost should be reported alongside accuracy. We hope that the architecture, the pre-registration and the replication package make the next experiments, with larger models, informative length controls and execution-based evidence, straightforward to run.
+
+\begin{table}[width=\FullWidth,pos=!htbp]
+\caption{Where each step of Algorithm~\ref{alg:controller} is realized in the implementation. Paths are relative to \code{src/morph_fl/}. All steps execute inside \code{LocalizationController.run} (\code{search/controller.py}).}\label{tab:impl}
+\centering\small\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}@{}}\toprule
+Algorithm lines & Step & Implementation & Invariant or check\\\midrule
+\ref{alg:prep-start} & \textsc{ExtractStructure} & \code{analyze_python} (\code{program_analysis/python.py}) & I2: file digests recorded\\
+\ref{alg:behavior} & \textsc{ExtractBehavior} & \code{complaint_to_contract} (\code{transformations/pipeline.py}) & I1: fields conjectured\\
+\ref{alg:pool} & \textsc{BM25}, \textsc{Expand}, \textsc{Pool} & \code{bm25} (\code{program_analysis/}\allowbreak\code{retrieval.py}), \code{compose_slice} (\code{pipeline.py}) & Pool fixed for the run\\
+\ref{alg:admit} & \textsc{Exhausted} & token, probe and time checks at the top of the loop & 64-token admission floor\\
+\ref{alg:select} & \textsc{Role}, \textsc{Portfolio} & role schedule in \code{SearchConfig}; \code{select_portfolio} (\code{search/policies.py}) & Eq.~\eqref{eq:portfolio}\\
+\ref{alg:project} & \textsc{Project}, \textsc{Excerpts} & \code{fresh_context} (\code{pipeline.py}); \code{source_window} (\code{controller.py}) & I3: links checked on projection\\
+\ref{alg:ask}--\ref{alg:reject} & \textsc{Ask} & \code{InvestigatorSessions} (\code{agents/sessions.py}); BF16 Transformers backend (\code{experiments/full/}\allowbreak\code{inference.py}) & Budget charged per call\\
+\ref{alg:ground} & \textsc{Ground}, \textsc{Plan} & \code{synthesize}, \code{hypothesis_to_probe} (\code{pipeline.py}) & I1, I2: causal edges conjectured\\
+\ref{alg:run} & \textsc{RunAndAssess} & \code{rank_probes} (\code{policies.py}); \code{ProbeExecutor} (\code{investigation/executor.py}); \code{evidence_update} (\code{pipeline.py}); \code{EvidenceLedger} (\code{investigation/ledger.py}) & I2, I4: insertion checks; Eq.~\eqref{eq:score}\\
+\ref{alg:record}--\ref{alg:stagnated} & \textsc{Record}, \textsc{Stagnated} & \code{PlateauMonitor.update}, \code{PlateauMonitor.evaluate} (\code{policies.py}) & Eq.~\eqref{eq:reset}\\
+\ref{alg:reset} & Reset & reset branch of the controller; \code{select_portfolio} & I4: runtime assertion on observation identifiers\\
+\ref{alg:rank} & \textsc{Rank} & ranking construction at the end of \code{run} & BM25 fallback for files\\
+\bottomrule\end{tabular}
+\end{table}
+
+\appendix
+\section{Implementation Details}\label{app:implementation}
+The working repository identifies \url{https://github.com/ai4se4ai-lab/MORPH-FL} as the project location. This appendix documents the operational details of the prototype that the main text summarizes. Paths are relative to \code{src/morph_fl/}.
+
+% \subsection{Code Correspondence}\label{app:code-correspondence}
+
+A reader who wants to check a claim about \tool{} against its code needs to know where each step of the algorithm lives. The prototype is a Python package, \code{morph_fl}, and Table~\ref{tab:impl} maps each line group of Algorithm~\ref{alg:controller} and each operation of Table~\ref{tab:operations} to the function that realizes it. All policies of Table~\ref{tab:variants} run through the same controller, \code{LocalizationController.run} in \code{search/controller.py}, and a policy is a configuration object (\code{search/config.py}), not separate code. The observation-only view, for example, is the configuration \code{forgetting="stateless", model_memory=False}. In it, the controller still calls \textsc{Project} but replaces the projected view with the report and the list of accessible observations before sending the request, and it rebuilds each request from scratch instead of appending to a dialogue.
+
+
+\emph{Data model and integrity.} The metamodel of Fig.~\ref{fig:metamodel} is implemented in \code{domain/models.py} as the dataclasses \code{BehavioralModel}, \code{SystemModel}, \code{Relation}, \code{SourceLocation}, \code{FaultHypothesis}, \code{Prediction}, \code{Probe}, \code{Evidence} (an observation) and \code{Assessment}, with a \code{Status} enumeration holding the values observed, derived and conjectured. Dataclass annotations are not enforced at runtime, so I2--I4 rest on explicit checks: insertion checks in \code{EvidenceLedger}, digest comparisons in the controller, and a Python assertion after every reset that the set of observation identifiers is unchanged. Every request and response is stored as a content-addressed artifact, and a hash-linked audit log records each step, so a run can be replayed and inspected after the fact.
+
+
+
+\emph{A recorded request.} Listing~\ref{lst:request} abridges the request of round~5 of the running example (Table~\ref{tab:trace}), as recorded by the script that checks the table. The dialogue is gone after the reset, but the request still carries the behavior model, both hypotheses with their links to the observations that support or contradict them, both observations, the unresolved predictions and the remaining budget. Scores are not shown to the LLM.
+
+\begin{figure}[pos=!htbp]
+\refstepcounter{lstlisting}\label{lst:request}
+{\centering\sffamily\footnotesize Listing~\thelstlisting. Abridged request of round~5 of the running example, after the reset (JSON). Identifiers are shortened and the numbered source excerpts are elided; the full request is in the replication package.\par}
+\vspace{3pt}
+\begin{codebox}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,breaklines=true]
+{"role": "behavioral",
+ "behavior": {"expected": "the feature is hidden when enabled is false",
+              "observed": "the feature is displayed", "ambiguities": []},
+ "hypotheses": [
+  {"id": "41ff8391...", "candidate_locations": [{"path": "config.py", "line": 2, "symbol": "normalize"}],
+   "unverified_mechanism": "normalize replaces an explicit false with a default",
+   "predictions": [{"predicate": "ast_matches", "expected": true,
+                    "description": "a return expression in config.py contains 'or True'"}],
+   "source_observations": ["da3c8bf1..."], "contradiction_observations": []},
+  {"id": "e620ad3d...", "candidate_locations": [{"path": "handler.py", "line": 4, "symbol": "handle"}],
+   "unverified_mechanism": "the handler renders the raw option instead of the normalized value",
+   "predictions": [{"predicate": "ast_matches", "expected": true,
+                    "description": "the handler's return expression mentions options"}],
+   "source_observations": [], "contradiction_observations": ["678069d3..."]}],
+ "observations": [
+  {"id": "678069d3...", "kind": "ast_query", "location": {"path": "handler.py", "line": 4},
+   "query": {"node_type": "Return", "contains": "options"}, "observation": {"matched": false}},
+  {"id": "da3c8bf1...", "kind": "ast_query", "location": {"path": "config.py", "line": 2},
+   "query": {"node_type": "Return", "contains": "or True"}, "observation": {"matched": true}}],
+ "unresolved": ["a return expression in config.py contains 'or True'",
+                "the handler's return expression mentions options"],
+ "remaining_tokens": 25159,
+ "source": {"...": "numbered excerpts of config.py and handler.py"}}
+\end{lstlisting}
+\end{codebox}
+\end{figure}
+
+\section*{Data Availability}
+The pre-registration of the confirmatory phase is deposited on Zenodo~\citep{prereg2026}. The source code of \tool{}, the policy configurations, the subject lists with their digests, the run records of all experiments, the job ledger, and the scripts that rebuild every table and figure are available in the project repository~\citep{repo-morphfl} and in an archived replication package, \authoraction{DOI of the archived replication package (Zenodo)}. The LLM requests and responses are outputs of public models on public SWE-bench data and are included in the run records.
+
+\section*{CRediT Authorship Contribution Statement}
+\authoraction{CRediT roles, for example: Majid Babaei: Conceptualization, Methodology, Software, Investigation, Formal analysis, Writing -- original draft, Writing -- review and editing}
+
+\section*{Declaration of Competing Interest}
+\authoraction{competing interests statement, for example: The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.}
+
+\section*{Funding}
+\authoraction{funding sources and the computing allocation (Digital Research Alliance of Canada), or a statement that the work received no specific funding}
+
+\section*{Declaration on the Use of AI}
+Generative AI tools such as Claude Sonnet 5.5 were used to assist with organizing the repository code and checking the manuscript for grammatical errors. For the systematic search of Section~\ref{sec:gap-analysis}, an LLM-based assistant (Claude Opus 5.5) ran the scripted database queries, screened titles and abstracts and proposed the ratings of Table~\ref{tab:gap-matrix}, recording for each rating the abstract passage that supports it. \authoraction{state that you checked the ratings and the cited records against their sources, once you have done so} The author reviewed the generated suggestions and takes full responsibility for the accuracy and integrity of all claims, proofs, references, and the final manuscript.
+
+% \emph{Checking the paper against the code.} Two scripts in the replication package check the running example of Table~\ref{tab:trace} and the reset arithmetic of Table~\ref{tab:synthetic} against the implementation, so the worked examples in this paper are executable rather than merely illustrative.
+
+% \subsection{Realization of the Ledger and Reset}\label{app:realization}
+% Two details complete the mapping of Table~\ref{tab:impl}. The ledger rejects a changed observation under an existing identifier, except for the identifier of the originating probe, and nested result dictionaries are not deeply immutable. The reset itself combines \code{select_portfolio} with the controller's reset branch, which clears the role sessions and the monitor window.
+
+% \subsection{Structure Extraction and Requests}
+% Structure extraction skips symbolic links, files whose names start with \code{test_}, and the directories \code{tests}, \code{test}, \code{.git}, \code{venv}, \code{.venv}, \code{__pycache__} and \code{node_modules}. A file with a syntax error stays in the source map with a diagnostic but contributes no symbols or relations. Import relations and syntactically resolved calls are marked resolved even when their target lies outside the repository. \textsc{Expand} traverses such targets but returns only repository files, so two files that import the same external module become neighbors at the second hop.
+
+% Each excerpt holds 40 numbered lines, capped at 4,500 characters. When the report names a function of the file, the excerpt starts at that function's body, after any docstring; otherwise it is centered on a stack-trace line for the file, if the report gives one, and else on the line with the greatest identifier overlap with the report. The relations shown are the first twelve import, call or data-flow relations, in extraction order, whose source file is displayed. A proposal's file must be displayed, but its line need only exist in the file. Requests also carry the revision, the identifiers of registered procedures and a fixed instruction to recheck recorded contradictions and to quote numbered source.
+
+% \subsection{Grounding, Identity and Reuse}
+% The proposed line defaults to 1. The enclosing symbol is the narrowest class or function whose line range contains the line, so a location inside a class but outside its methods yields a class-only entry. A prediction given as a plain string defaults to the predicate \code{source_contains} with expected value true. Hypothesis identity hashes the file, the case-folded mechanism and the probe kind, so the same mechanism checked by two probe kinds yields two hypotheses. Logical probe identity hashes the hypothesis identity, the kind and the parameters but not the prediction. The physical cache key is the kind, file and parameters, and an observation's identity additionally covers the file digest, the procedure and the result. Handled logical probes survive resets, so changing only a prediction does not cause a probe to run again. Assessment records contain the hypothesis and observation identifiers but no prediction or probe identifier; recovering the exact prediction requires the ordered proposal artifacts in the audit log.
+
+% \subsection{Probe Ordering}\label{app:ordering}
+% For a probe $p$ of hypothesis $h_p$, let $\alpha(p)$ count the other live hypotheses that, when $p$ was proposed, had a prediction whose predicate or expected value differs from $p$'s prediction. Probes in a round run in decreasing order of
+% \begin{equation}\label{eq:utility}
+% U(p)=\frac{q(p)\Bigl(\max\{1,\alpha(p)\}+\sum_{h'\in H\setminus\{h_p\}}D(h_p,h')\Bigr)}{\max\{10^{-3},c(p)\}},
+% \end{equation}
+% with ties broken by identifier. The reliability weight $q(p)$ is 0.9 for a source quote and 0.7 otherwise, and the estimated cost $c(p)$ is 1 for static probes and 30 for tests, traces and counterfactuals. Both are chosen ordering parameters. Because $\alpha(p)$ is captured as proposals are processed, an earlier proposal does not count an alternative introduced later in the same response. Probes stopped by the probe or time ceiling are not marked as handled.
+
+% \subsection{Assessment Rules}
+% For \code{source_contains}, the observed value is the result's \code{matched} field, whatever the probe kind, and the weight is 0.25; an AST probe paired with this predicate therefore receives source-presence scope. For \code{ast_matches} on an AST query, the value is \code{matched} and the weight is 1. For \code{exit_code}, \code{test_fails} and \code{output_contains} on a test, trace or counterfactual, and for \code{counterfactual_changes_outcome} on a counterfactual, the value comes from the procedure's return code or output, and the weight is 2. Any other combination is inconclusive. AST matching compares against the unparsed node text, which normalizes quotes and spacing.
+
+% \subsection{Reset Conditions and Variants}\label{app:reset}
+% Besides the conditions of Eq.~\eqref{eq:reset}, the monitor requires that the window's token total reach the reserve $\kappa_0$ and, optionally, that the consumed budget fraction $1-B_{\mathrm{rem}}/B_{\mathrm{tot}}$ reach a threshold $\phi$. With the default $\phi=0$, the second condition always holds. The repetition fraction $u_t$ divides by the number of the round's validly grounded probes, and duplicates within one response do not count against each other. The fixed-reset variant resets after every third attempt, provided that attempt was accepted, and applies none of the monitor's conditions.
+
+% Table~\ref{tab:synthetic} checks the reset conditions on the running example with the library defaults. Four accepted rounds each consume 512 tokens. The first yields two observations, and the next three yield none and propose only executed checks, so each recent sample is $(g_t,u_t,d_t,\kappa_t)=(0,1,1,512)$. The 16,000-token budget is the library default, separate from the study's 32,000-token ceiling.
+
+% \begin{table}[pos=!htbp]
+% \caption{Constructed reset calculation for the running example.}\label{tab:synthetic}
+% \centering\small
+% \begin{tabular}{@{}p{.41\columnwidth}p{.52\columnwidth}@{}}\toprule
+% Condition or quantity & Value and check\\\midrule
+% Accepted rounds, window & $n=4\ge n_0=4$; $|\Omega|=3=W$\\
+% Budget total, remaining & $B_{\mathrm{tot}}=16{,}000$; $B_{\mathrm{rem}}=13{,}952$\\
+% Consumed fraction & $0.128\ge\phi=0$\\
+% Window tokens & $3\times512=1{,}536\ge\kappa_0=256$\\
+% Mean gain & $\bar g=0\le\theta_g=0$\\
+% Repetition or diversity & $\bar u=1\ge0.5$ holds; $\bar d=1<0.5$ fails\\
+% Restart estimate & $\max(256,\lfloor512/2\rfloor)=256$\\
+% Affordability & $13{,}952>256+256$\\
+% \bottomrule\end{tabular}
+% \end{table}
+
+% The library also supports an independent-role configuration, which the study does not evaluate. In it, each role has its own hypothesis pool, behavior model and accessible observations, while the probe cache is shared. A reset prunes every pool and clears every dialogue. Handled-probe filtering is disabled in this configuration, one progress window collects the samples of all roles, and an observation reused from another role's check counts as new for the receiving role's progress sample.
+
+% \subsection{Termination and Output}\label{app:termination}
+% A new attempt requires at least 64 remaining tokens, and the probe and time ceilings are tested before each attempt and between probes. The controller does not impose a hard deadline on an LLM call. The execution-based stop requires support for the leading hypothesis from at least two distinct registered procedure identifiers, nonempty assumptions and no contradiction. It does not filter by assessment scope, and because it inspects the pool as it was before a reset in the same round, it sees hypotheses that the reset has just pruned, although the leading hypothesis itself is never pruned. The output's abstention flag is cleared by any supporting execution-based assessment in the run, even for a pruned or non-leading hypothesis, and the confidence field is always empty. Neither the stop nor the flag certifies the leading location. In the \code{no_probes} variant, the $j$-th proposal of a response receives the score $\max(\mathrm{score},0.01(4-j))$ for $j=0,\ldots,3$. A function ranking keeps the first occurrence of each symbol and may contain class-only entries, which exact-function scoring must keep apart from functions. Artifact digests and a hash-linked audit log provide integrity and provenance, not a proof of diagnostic correctness.
+
+% \subsection{Library Defaults and Configuration Scope}\label{app:configuration-catalog}
+% Table~\ref{tab:defaults} lists the library defaults. The study settings of Section~\ref{sec:runtime} override the ceilings; all other values apply as listed. The library also provides controls outside this article, including \artifactpath{context_only}, \artifactpath{single_hypothesis}, \artifactpath{no_mde} and \artifactpath{independent_agents}; their implementation is not performance evidence.
+
+% \begin{table*}[width=\FullWidth,pos=!htbp]
+% \caption{Library defaults. All values are chosen, not tuned or calibrated; study settings override some of them.}\label{tab:defaults}
+% \centering\small
+% \begin{tabular}{@{}p{.31\textwidth}p{.19\textwidth}p{.30\textwidth}p{.12\textwidth}@{}}\toprule
+% Parameter & Default & Role & Module\\\midrule
+% Attempt / token / probe / time ceilings & 12 / 16,000 / 48 / 3,600\,s & Cumulative limits & config\\
+% Portfolio bound $m$ / pool size / files per request & 3 / 20 / 4 & Visible hypotheses and files & config\\
+% Seed files / neighborhood hops & 5 / 2 & Candidate preparation & controller, pipeline\\
+% Excerpt lines / characters / relations & 40 / 4,500 / 12 & Request excerpts & config, controller\\
+% Proposals per response / admission floor & 4 / 64 tokens & Proposal processing; loop admission & controller\\
+% $W$, $n_0$, $\kappa_0$, $\phi$ & 3, 4, 256, 0 & Window, rounds, reserve, consumed fraction & config\\
+% $\theta_g$, $\theta_u$, $\theta_d$ & 0, 0.5, 0.5 & Gain, repetition, diversity thresholds & config\\
+% Fixed reset interval & 3 attempts & \code{fixed_reset} variant & config\\
+% Dissimilarity weights (words / file) & 0.6 / 0.4 & Eq.~\eqref{eq:distance} & policies\\
+% Probe reliability $q$ (source quote / other) & 0.9 / 0.7 & Eq.~\eqref{eq:utility} & pipeline\\
+% Probe cost $c$ (static / execution) & 1 / 30; floor $10^{-3}$ & Eq.~\eqref{eq:utility} & pipeline, policies\\
+% Assessment weight $w$ & 0.25 / 1 / 2 & Eq.~\eqref{eq:score}; inconclusive 0 & pipeline\\
+% \code{no_probes} proposal scores & $0.01(4-j)$, $j=0,\ldots,3$ & Proposal-order scores & controller\\
+% \bottomrule\end{tabular}
+% \end{table*}
+
+% \section{Evidence and Reproduction Map}\label{app:reproduction}
+% All empirical tables derive from the fixed study under \artifactpath{experiments/pilot/results/analysis/}; paths keep their original collection identifiers. The inputs are \artifactpath{scores.csv}, \artifactpath{summary.json}, \artifactpath{controls.json}, \artifactpath{quality.json}, \artifactpath{completeness.json} and \artifactpath{final-verification.json}, and the selection and protocol identity is recorded in \artifactpath{experiments/pilot/results/pilot.json}. Collection and reuse are documented in \artifactpath{experiments/pilot/README.md}. Together these specify the fifty issue identifiers, the 400 investigation scores and the 100 controls. Earlier benchmark aggregates and other cohorts are not inputs to the tables of this paper.
+
+% From the repository root, \artifactpath{docs/JSS/scripts/analyze_completed_study.mjs} checks every model, workflow, issue and seed key, eligibility, tokens, saved means, controls, reset exposure and paired hit and pool changes. With \code{--write} it emits the six result tables under \artifactpath{docs/JSS/generated/}, which are reproduced verbatim in this paper; otherwise it checks their deterministic reconstruction. It writes \artifactpath{docs/JSS/validation/completed-study-audit.json} with input digests. This is a reconstruction of the score tables, not a fresh validation of raw outputs and signatures, and the original cluster intervals remain tied to their saved report and stated procedure.
+
+% The frozen protocol SHA-256 is \sourceid{3afba2e46e120a3e35fc585e16ab9ddd474605ec93a5294abd8c618ad740f076}. Model and dataset pins are in \artifactpath{experiments/full/pins.json}. The checkpoint commits are \sourceid{c03e6d358207e414f1eca0bb1891e29f1db0e242} (Qwen) and \sourceid{e5d64addd26a6a1db0f9b863abf6ee3141936807} (DeepSeek), and the dataset commits are \sourceid{6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2} (Lite) and \sourceid{c104f840cc67f8b6eec6f759ebc8b2693d585d4a} (Verified). Large raw archives must be deposited or durably linked. \authoraction{archive exact frozen source/environment, raw predictions and permissible traces, receipts, labels and clean-environment reproduction instructions.}
+
+% \section*{Data Availability}
+% The working repository identifies \url{https://github.com/ai4se4ai-lab/MORPH-FL} as the project location. Public accessibility and completeness of the evaluated-source and result archive have not been independently established in this revision. 
+
+% \section*{CRediT authorship contribution statement}
+% \authoraction{confirm the full author list and each author's applicable CRediT roles.}
+
+% \section*{Declaration of competing interests}
+% \authoraction{provide the verified competing-interest declaration or confirm no competing interests.}
+
+% \section*{Funding}
+% \authoraction{provide funder names, grant numbers and sponsor roles, or confirm no specific funding.}
+
+
+\bibliographystyle{cas-model2-names}
+\bibliography{references}
+\end{document}

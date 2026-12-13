@@ -1,6 +1,6 @@
 # MORPH-FL — JSS Major Revision Plan, Tests and Tracker
 
-Manuscript: *Does Forgetting Help? Studying Context Reset Policies in LLM Fault Localization* ([main.tex](main.tex)).
+Manuscript: *Keep the Evidence, Drop the Reasoning: Context Policies in LLM-Based Fault Localization* ([main.tex](main.tex)).
 Reviews: [MORPH_FL_Reviewer_Feedback.md](MORPH_FL_Reviewer_Feedback.md) (R1 Dec 3, R2 Dec 3, R3 Nov 19, R4 Dec 2; all four ask for major revision or more).
 Created 2026-12-04. Owner: author. This file is the single source of truth for the revision. Update the tracker (§9) and the logs (§13) after every working session.
 

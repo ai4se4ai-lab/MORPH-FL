@@ -6,7 +6,9 @@ F1 paired file Top-1 difference to continuous context, per policy and model (and
    records contain it), with 95% repository-cluster bootstrap intervals.
 F2 file Top-1 split into hypothesis-backed hits and retrieval-fallback hits, with the share of
    runs that end with a nonempty hypothesis pool.
-F3 median cumulative tokens by attempt, with the budget.
+F3 median cumulative tokens by attempt, with the budget (E2 drafts). For E6 the paper uses
+   rev_f3_violins_e6: per-run violins of requests, request length, output length and seconds,
+   per model and policy (with O*), annotated with A12 against continuous context.
 F4 (--experiment e3) main effects of the five E3 factors on file Top-1 and on ending with a
    nonempty hypothesis pool, per model, with 95% repository-cluster bootstrap intervals.
 F5 (--experiment e5) forked branches at the first trigger: paired file Top-1 of reset minus
@@ -183,6 +185,104 @@ def f3(rows, ax_row):
         ax.set_xlim(0.5, ATTEMPTS + 0.5)
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
+
+
+def a12(x, y) -> float:
+    """Vargha-Delaney A12: the probability that a value drawn from x exceeds one drawn from y,
+    counting ties as one half."""
+    import bisect
+
+    ys = sorted(y)
+    wins = 0.0
+    for a in x:
+        lo, hi = bisect.bisect_left(ys, a), bisect.bisect_right(ys, a)
+        wins += lo + 0.5 * (hi - lo)
+    return wins / (len(x) * len(ys))
+
+
+def _mean_per_request(key):
+    return lambda r: statistics.mean(q.get(key) or 0 for q in r["requests"]) if r["requests"] else 0
+
+
+# Per-run cost measures of the violin figure: (title, value of a run, divisor).
+COST_MEASURES = [
+    ("LLM requests per run", lambda r: len(r["requests"]), 1),
+    ("Request length, k tokens", _mean_per_request("input_tokens"), 1000),
+    ("Output tokens per request", _mean_per_request("output_tokens"), 1),
+    ("Seconds per run", lambda r: r["seconds"], 1),
+]
+
+
+def violin_conditions(rows):
+    """The four published policies, plus O* (E6) when the records contain it."""
+    extra = sorted({r["variant"] for r in rows if r["variant"].startswith("cell_")})
+    return POLICIES + [(c, "O*", MUTED, "v") for c in extra]
+
+
+def f3_violins(rows, out: Path, name: str) -> Path:
+    """Per-run distributions of four cost measures (columns) per LLM (rows) and policy, as
+    violins with the median and interquartile range, and A12 against continuous context."""
+    import numpy as np
+
+    cells = by_cell(rows)
+    conds = violin_conditions(rows)
+    fig, axes = plt.subplots(
+        len(MODELS), len(COST_MEASURES), figsize=(7.2, 4.0), sharex=True, squeeze=False
+    )
+    for i, (model, mtitle) in enumerate(MODELS):
+        for j, (title, value, scale) in enumerate(COST_MEASURES):
+            ax = axes[i][j]
+            data = [
+                np.array([value(r) / scale for r in cells[(model, v)]], dtype=float)
+                for v, *_ in conds
+            ]
+            ref = data[0]
+            pos = np.arange(1, len(conds) + 1)
+            # Axis range from the 1st to 99th percentile of all runs, so that a few very long
+            # runs do not flatten the bodies; the violins themselves use every run.
+            pooled = np.concatenate([d for d in data if d.size])
+            lo, hi = np.percentile(pooled, [1, 99])
+            pad = 0.08 * (hi - lo)
+            discrete = j == 0
+            for k, ((_, _, color, _), d) in enumerate(zip(conds, data)):
+                if not d.size:
+                    continue
+                body = ax.violinplot(
+                    d, [pos[k]], widths=0.82, showextrema=False,
+                    bw_method=0.45 if discrete else "scott",
+                )["bodies"][0]
+                body.set_facecolor(color)
+                body.set_edgecolor(color)
+                body.set_alpha(0.35)
+                body.set_linewidth(0.8)
+                q1, med, q3 = np.percentile(d, [25, 50, 75])
+                ax.vlines(pos[k], q1, q3, color=color, lw=3.2, zorder=3)
+                ax.scatter(pos[k], med, s=16, color="white", edgecolor=TEXT, lw=0.7, zorder=4)
+                label = "ref." if k == 0 else f"{a12(d, ref):.2f}"
+                ax.annotate(
+                    label, (pos[k], hi + 0.55 * pad), ha="center", va="bottom", fontsize=6,
+                    color=MUTED if k == 0 else TEXT,
+                )
+            ax.set_ylim(max(0, lo - pad), hi + 2.6 * pad)
+            ax.set_xticks(pos)
+            ax.set_xticklabels(
+                [c[1].replace("Observation-only", "Obs.-only").replace("Full adaptive", "Adaptive")
+                 .replace("Fixed reset", "Fixed").replace("Continuous", "Cont.") for c in conds],
+                rotation=40, ha="right",
+            )
+            ax.grid(axis="y", color=GRID, lw=0.8)
+            ax.set_axisbelow(True)
+            ax.tick_params(axis="x", length=0)
+            if i == 0:
+                ax.set_title(f"({'abcd'[j]}) {title}", color=TEXT, loc="left", fontsize=7.5)
+            if j == 0:
+                ax.set_ylabel(mtitle, fontsize=8.5, color=TEXT, labelpad=6)
+    fig.tight_layout(h_pad=0.6, w_pad=0.8)
+    path = out / f"{name}.pdf"
+    fig.savefig(path, metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(out / f"{name}.png", dpi=160)
+    plt.close(fig)
+    return path
 
 
 FACTORS = [
@@ -454,6 +554,7 @@ def main(argv=None) -> int:
         ]
         if a.experiment == "e6":
             made.append(draw("rev_f7_repos_e6", f7, rows, a.out, 4.0))
+            made.append(f3_violins(rows, a.out, "rev_f3_violins_e6"))
     digests = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in made}
     index = a.out / "figures.json"
     old = json.loads(index.read_text()) if index.exists() else {}

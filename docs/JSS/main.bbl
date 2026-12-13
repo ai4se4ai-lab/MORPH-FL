@@ -1,4 +1,4 @@
-\begin{thebibliography}{98}
+\begin{thebibliography}{101}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -70,6 +70,11 @@
 \bibinfo{author}{Bouzenia, I.}, \bibinfo{author}{Devanbu, P.}, \bibinfo{author}{Pradel, M.}, \bibinfo{year}{2025}.
 \newblock \bibinfo{title}{{RepairAgent}: An autonomous, {LLM}-based agent for program repair}, in: \bibinfo{booktitle}{Proceedings of the 47th IEEE/ACM International Conference on Software Engineering (ICSE)}, \bibinfo{publisher}{IEEE}. pp. \bibinfo{pages}{2188--2200}.
 \newblock \DOIprefix\doi{10.1109/ICSE55347.2025.00157}.
+%Type = Book
+\bibitem[{Box et~al.(2005)Box, Hunter and Hunter}]{boxhunter2005}
+\bibinfo{author}{Box, G.E.P.}, \bibinfo{author}{Hunter, J.S.}, \bibinfo{author}{Hunter, W.G.}, \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{Statistics for Experimenters: Design, Innovation, and Discovery}.
+\newblock \bibinfo{edition}{2nd} ed., \bibinfo{publisher}{Wiley}, \bibinfo{address}{Hoboken, NJ}.
 %Type = Article
 \bibitem[{Cai et~al.(2025)Cai, Zou, Meng, Xu and Zhang}]{kbl2025}
 \bibinfo{author}{Cai, B.}, \bibinfo{author}{Zou, W.}, \bibinfo{author}{Meng, Q.}, \bibinfo{author}{Xu, H.}, \bibinfo{author}{Zhang, J.}, \bibinfo{year}{2025}.
@@ -154,6 +159,11 @@
 \newblock \bibinfo{title}{Context Rot: How Increasing Input Tokens Impacts {LLM} Performance}.
 \newblock \bibinfo{type}{Technical Report}. Chroma.
 \newblock \URLprefix \url{https://research.trychroma.com/context-rot}.
+%Type = Inproceedings
+\bibitem[{Hong et~al.(2024)Hong, Zhuge, Chen, Zheng, Cheng, Zhang, Wang, Wang, Yau, Lin, Zhou, Ran, Xiao, Wu and Schmidhuber}]{metagpt2024}
+\bibinfo{author}{Hong, S.}, \bibinfo{author}{Zhuge, M.}, \bibinfo{author}{Chen, J.}, \bibinfo{author}{Zheng, X.}, \bibinfo{author}{Cheng, Y.}, \bibinfo{author}{Zhang, C.}, \bibinfo{author}{Wang, J.}, \bibinfo{author}{Wang, Z.}, \bibinfo{author}{Yau, S.K.S.}, \bibinfo{author}{Lin, Z.}, \bibinfo{author}{Zhou, L.}, \bibinfo{author}{Ran, C.}, \bibinfo{author}{Xiao, L.}, \bibinfo{author}{Wu, C.}, \bibinfo{author}{Schmidhuber, J.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{MetaGPT}: Meta programming for a multi-agent collaborative framework}, in: \bibinfo{booktitle}{Proceedings of the Twelfth International Conference on Learning Representations (ICLR)}.
+\newblock \URLprefix \url{https://openreview.net/forum?id=VtmBAGCN7o}.
 %Type = Inproceedings
 \bibitem[{Hu et~al.(2025)Hu, Chen, Chen, Mu, Shao and Luo}]{hiagent2025}
 \bibinfo{author}{Hu, M.}, \bibinfo{author}{Chen, T.}, \bibinfo{author}{Chen, Q.}, \bibinfo{author}{Mu, Y.}, \bibinfo{author}{Shao, W.}, \bibinfo{author}{Luo, P.}, \bibinfo{year}{2025}.
@@ -498,6 +508,11 @@
 \bibinfo{author}{Yang, J.}, \bibinfo{author}{Jimenez, C.E.}, \bibinfo{author}{Wettig, A.}, \bibinfo{author}{Lieret, K.}, \bibinfo{author}{Yao, S.}, \bibinfo{author}{Narasimhan, K.}, \bibinfo{author}{Press, O.}, \bibinfo{year}{2024}.
 \newblock \bibinfo{title}{{SWE}-agent: Agent-computer interfaces enable automated software engineering}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 37 (NeurIPS)}, pp. \bibinfo{pages}{50528--50652}.
 \newblock \DOIprefix\doi{10.52202/079017-1601}.
+%Type = Inproceedings
+\bibitem[{Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan and Cao}]{react2023}
+\bibinfo{author}{Yao, S.}, \bibinfo{author}{Zhao, J.}, \bibinfo{author}{Yu, D.}, \bibinfo{author}{Du, N.}, \bibinfo{author}{Shafran, I.}, \bibinfo{author}{Narasimhan, K.}, \bibinfo{author}{Cao, Y.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{ReAct}: Synergizing reasoning and acting in language models}, in: \bibinfo{booktitle}{Proceedings of the Eleventh International Conference on Learning Representations (ICLR)}.
+\newblock \URLprefix \url{https://openreview.net/forum?id=WE_vluYUL-X}.
 %Type = Misc
 \bibitem[{Yeo et~al.(2025)Yeo, Ryu and Baik}]{memfl2025}
 \bibinfo{author}{Yeo, I.}, \bibinfo{author}{Ryu, D.}, \bibinfo{author}{Baik, J.}, \bibinfo{year}{2025}.

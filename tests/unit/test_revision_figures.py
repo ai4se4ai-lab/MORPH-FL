@@ -91,3 +91,29 @@ def test_f1_adds_o_star_only_when_present():
     assert [c[0] for c in f1_conditions(base)] == [v for v, *_ in POLICIES[1:]]
     names = [c[0] for c in f1_conditions(base + [dict(variant="cell_D0H0I0P0R0")])]
     assert names[-1] == "cell_D0H0I0P0R0" and len(names) == len(POLICIES)
+
+
+def test_a12_counts_ties_as_half():
+    from experiments.revision.figures import a12
+
+    assert a12([2, 2], [1, 1]) == 1.0
+    assert a12([1], [1]) == 0.5
+    assert a12([1, 3], [2]) == 0.5
+
+
+def test_f3_violins_draws_every_policy_and_o_star(tmp_path):
+    from experiments.revision.figures import MODELS, POLICIES, f3_violins
+
+    rows = [
+        dict(
+            model=model,
+            variant=variant,
+            seconds=10.0 + i + k,
+            requests=[dict(input_tokens=1000 * (k + 1), output_tokens=100 + i)] * (k + 2),
+        )
+        for model, _ in MODELS
+        for k, variant in enumerate([v for v, *_ in POLICIES] + ["cell_D0H0I0P0R0"])
+        for i in range(6)
+    ]
+    path = f3_violins(rows, tmp_path, "violins")
+    assert path.exists() and path.stat().st_size > 0
