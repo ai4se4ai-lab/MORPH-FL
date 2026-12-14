@@ -10,17 +10,20 @@ MORPH-FL is an LLM-based fault localizer for Python projects. Given a bug report
 
 Why does a feature still appear when the caller sets `enabled` to `False`? This animation follows the [paper’s two-file example](docs/EMSE/main.tex) through one investigation using the adaptive `morph` policy.
 
-![Six steps from a bug report to a ranked diagnosis. The handler renders the normalized value, but config.py overrides False with True.](docs/assets/morph-fl.gif)
+The diagram at the top follows [Figure 1 in the paper](docs/EMSE/main.tex#L253-L328). Follow the highlighted stage across the top row and the related investigation state below it. **Kept**, **cleared** and **pruned** describe what happens during a context reset.
+
+![The overview highlights each stage from preparation through ranking alongside the investigation state. The handler renders the normalized value, but config.py overrides False with True.](docs/assets/morph-fl.gif)
 
 <details>
-<summary>Read the six steps at your own pace</summary>
+<summary>Read the seven steps at your own pace</summary>
 
 1. **Read the report.** The behavior model records the trigger (`enabled=False`), the expected result (feature hidden) and the observed result (feature visible).
 2. **Find candidate files.** BM25 ranks files by how closely their text matches the report. MORPH-FL also follows imports and calls in its structure model. Here, `handle()` in `handler.py` calls `normalize()` in `config.py`.
-3. **Propose competing explanations.** The behavioral investigator asks whether the handler bypasses normalization or the default overrides an explicit `False`. MORPH-FL adds both hypotheses to the pool and ties each to a source line and a testable prediction.
-4. **Check the predictions.** MORPH-FL queries the Python syntax tree. The return on `handler.py:4` uses `config` instead of the predicted `options`, contradicting the bypass hypothesis (−1). The return on `config.py:2` contains the predicted `or True`, supporting the override hypothesis (+1). The evidence ledger records both results. These checks inspect source code without running it.
-5. **Keep the evidence through a reset.** In rounds 2–4, the skeptical, structural and dynamic investigators take turns and repeat the same checks. With no new observations and enough budget left, the adaptive policy clears the dialogue. Round 5 still has both hypotheses and their links to the evidence.
-6. **Rank the locations.** Each file gets its highest remaining hypothesis score. BM25 breaks file ties. Functions follow hypothesis scores alone. Here, `normalize()` ranks above `handle()` because `options.get("enabled") or True` turns even an explicit `False` into `True`.
+3. **Project the request.** MORPH-FL selects what the next investigator sees. The first request includes the report and excerpts from both files. Later requests can include earlier hypotheses and observations.
+4. **Query a role, then ground and plan.** The behavioral investigator asks whether the handler bypasses normalization or the default overrides an explicit `False`. MORPH-FL adds both hypotheses to the pool and ties each to a source line and a testable prediction.
+5. **Run and assess the checks.** MORPH-FL queries the Python syntax tree. The return on `handler.py:4` uses `config` instead of the predicted `options`, contradicting the bypass hypothesis (−1). The return on `config.py:2` contains the predicted `or True`, supporting the override hypothesis (+1). The evidence ledger records both results. These checks inspect source code without running it.
+6. **Monitor progress.** In rounds 2–4, the skeptical, structural and dynamic investigators take turns and repeat the same checks. With no new observations and enough budget left, the adaptive policy clears the role dialogues and progress window, trims the hypothesis pool to the selected portfolio and keeps all observations. The budget does not restart. Round 5 still has both hypotheses and their links to the evidence.
+7. **Rank the locations.** Each file gets its highest remaining hypothesis score. BM25 breaks file ties. Functions follow hypothesis scores alone. Here, `normalize()` ranks above `handle()` because `options.get("enabled") or True` turns even an explicit `False` into `True`.
 
 </details>
 
