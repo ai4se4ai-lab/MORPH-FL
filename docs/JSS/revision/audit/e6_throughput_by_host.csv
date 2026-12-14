@@ -1,0 +1,11 @@
+model,host_prefix,policy,runs,decode_tok_s
+deepseek7b,rg1,O*,747,44.1
+deepseek7b,rg1,Fixed reset,747,39.5
+deepseek7b,rg1,Full adaptive,747,29.9
+deepseek7b,rg1,Continuous,747,32.5
+deepseek7b,rg1,Observation-only,747,37.3
+qwen7b,fc1,O*,747,54.0
+qwen7b,fc1,Fixed reset,747,48.8
+qwen7b,fc1,Full adaptive,747,39.7
+qwen7b,fc1,Continuous,747,45.8
+qwen7b,fc1,Observation-only,747,49.9

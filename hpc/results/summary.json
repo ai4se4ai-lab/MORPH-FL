@@ -871,6 +871,28 @@
     "failed_ids": [],
     "missing_ids": []
   },
+  "e9-smoke__e9__20261213-150805": {
+    "tag": "e9-smoke",
+    "name": "e9",
+    "smoke": true,
+    "tasks": 2,
+    "done": 2,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "e9__e9__20261213-151849": {
+    "tag": "e9",
+    "name": "e9",
+    "smoke": false,
+    "tasks": 30,
+    "done": 30,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
   "move2__e3__20261206-090153": {
     "tag": "move2",
     "name": "e3",

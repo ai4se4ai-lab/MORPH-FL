@@ -1,0 +1,11 @@
+llm,policy,saved,1,2,3,5,8,16
+Qwen,Continuous,15.5,10.5,14.4,15.0,15.4,15.5,15.5
+Qwen,Full adaptive,15.5,10.9,13.4,15.0,15.4,15.5,15.5
+Qwen,Fixed reset,15.8,10.1,14.7,14.6,14.8,15.4,15.4
+Qwen,Observation-only,22.5,15.0,19.3,20.9,22.1,22.5,22.5
+Qwen,O*,22.8,16.5,19.9,21.7,22.5,22.8,22.8
+DeepSeek,Continuous,2.1,0.8,1.1,1.5,2.1,2.1,2.1
+DeepSeek,Full adaptive,2.2,1.0,1.3,1.7,2.2,2.2,2.2
+DeepSeek,Fixed reset,2.1,0.7,0.8,1.3,2.0,2.1,2.1
+DeepSeek,Observation-only,11.3,7.4,8.8,9.7,10.4,11.3,11.3
+DeepSeek,O*,12.2,7.7,8.7,9.8,10.6,12.2,12.2

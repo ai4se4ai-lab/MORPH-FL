@@ -1,0 +1,7 @@
+model,hypothesis,repo_signflip_p,issue_wins,issue_mcnemar_p,repo_signflip_p_holm,issue_mcnemar_p_holm
+qwen7b,H2a,0.0044,36 / 15,0.0046,0.0176,0.0184
+qwen7b,H2b,0.0020,34 / 16,0.0153,0.0098,0.0460
+qwen7b,H3,0.0049,16 / 1,0.0003,0.0176,0.0014
+deepseek7b,H2a,0.0166,32 / 15,0.0186,0.0332,0.0460
+deepseek7b,H2b,0.0640,26 / 13,0.0533,0.0640,0.0533
+deepseek7b,H3,0.0005,179 / 2,0.0000,0.0029,0.0000

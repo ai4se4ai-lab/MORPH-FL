@@ -1,0 +1,7 @@
+model,condition,runs,top1,pool,requests,accepted,files_shown
+deepseek7b,Continuous,150,37.3,18.0,6.03,3.95,15.77
+deepseek7b,Observation-only,150,42.7,90.7,7.82,5.95,14.47
+deepseek7b,"Observation-only, padded",150,34.7,95.3,6.76,4.77,14.37
+qwen7b,Continuous,150,43.3,98.7,4.97,3.95,13.38
+qwen7b,Observation-only,150,50.0,100.0,6.87,5.67,13.57
+qwen7b,"Observation-only, padded",150,46.0,98.0,5.47,4.33,13.15

@@ -1,0 +1,11 @@
+llm,policy,8000,16000,24000,32000
+Qwen,Continuous,44.7,43.8,43.5,43.4
+Qwen,Full adaptive,43.6,43.0,43.9,44.8
+Qwen,Fixed reset,44.4,43.8,44.2,44.3
+Qwen,Observation-only,49.1,51.3,51.7,53.0
+Qwen,O*,48.7,50.5,51.5,52.1
+DeepSeek,Continuous,39.5,38.8,38.4,38.0
+DeepSeek,Full adaptive,39.8,39.0,38.3,37.8
+DeepSeek,Fixed reset,39.4,38.3,37.2,36.8
+DeepSeek,Observation-only,44.2,44.4,45.8,45.8
+DeepSeek,O*,43.1,43.1,43.8,44.6

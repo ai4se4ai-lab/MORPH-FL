@@ -1,0 +1,11 @@
+model,policy,runs,top_positive,top_zero,top_zero_never_assessed,top_negative,top_retrieval,hits_positive,hits_zero,hits_negative,hits_retrieval,top1_positive_only,reproposed_refuted_runs,reproposed_refuted_top1
+deepseek7b,O*,747,92,379,0,117,159,46,170,58,59,41.1,0,0
+deepseek7b,Fixed reset,747,7,73,0,55,612,2,20,19,234,39.5,0,0
+deepseek7b,Full adaptive,747,11,65,0,53,618,2,17,18,245,39.4,0,0
+deepseek7b,Continuous,747,8,60,0,38,641,1,20,13,250,39.2,0,0
+deepseek7b,Observation-only,747,94,370,0,130,153,40,177,64,61,41.0,0,0
+qwen7b,O*,747,78,645,62,9,15,34,350,3,2,39.6,0,0
+qwen7b,Fixed reset,747,20,612,74,71,44,10,296,18,7,40.0,16,16
+qwen7b,Full adaptive,747,22,595,58,85,45,8,292,29,6,39.6,5,5
+qwen7b,Continuous,747,18,587,67,62,80,8,279,23,14,39.9,0,0
+qwen7b,Observation-only,747,91,632,56,9,15,41,348,4,3,40.0,0,0

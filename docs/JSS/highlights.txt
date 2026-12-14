@@ -1,5 +1,5 @@
-- MORPH-FL separates source observations, hypotheses and dialogue.
-- Adaptive resets add no file Top-1 hits over continuous context.
-- Observation-only views have higher observed Qwen file Top-1.
-- Retrieval fallback can hide empty hypothesis-based investigations.
-- A prompt-growth defect limits causal interpretation of the results.
+- A debugging agent can keep all its state but show the LLM a selective view.
+- Withholding hypotheses and dialogue raised file Top-1 by 7.8 to 9.6 points.
+- Context resets were equivalent to continuous context within five points.
+- Retrieval fallback can hide investigations that produced no hypothesis.
+- One direct ranking request matched or beat the full investigation on files.

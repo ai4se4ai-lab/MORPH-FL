@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797176889.0292 "main.aux" "main.bbl" "main" 1797176889.99755 0
+["bibtex main"] 1797206645.27074 "main.aux" "main.bbl" "main" 1797206646.3108 0
   "./cas-model2-names.bst" 1796438937.89679 32081 187bf956595f17add361d91c83f05ab7 ""
-  "./references.bib" 1797176234.12828 49005 b7a51384f1def4b15f1b8590f6a30d4b ""
-  "main.aux" 1797176889.90848 41265 b276d1b5c76005da7b6c7af63e8877ea "pdflatex"
+  "./references.bib" 1797190836.91384 50279 4a8f675555ea2a344dbe1de371896daf ""
+  "main.aux" 1797206646.22049 47219 49e20d8a5ccd5ee4a0f007f7f3171b73 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797176889.04392 "main.tex" "main.pdf" "main" 1797176889.99769 0
+["pdflatex"] 1797206645.28541 "main.tex" "main.pdf" "main" 1797206646.31095 0
   "/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free0.enc" 1622837620 3083 a707712f77b073b3833e4b1334a30e99 ""
   "/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free1.enc" 1622837620 3042 0e2b14b9be7d01075a4c4591d5d1781b ""
@@ -313,14 +313,15 @@
   "cas-sc.cls" 1796436705.52307 4410 65b518b1d7581e9c4ebe84b81471ee59 ""
   "figures/rev_f1_top1_diff_e6.pdf" 1797095256.81627 16252 922cade400c84d5aef8cba90de502f0b ""
   "figures/rev_f2_fallback_e6.pdf" 1797095256.95127 20247 d06de10eb006f6c20a794f36531a94ed ""
-  "figures/rev_f3_tokens_e6.pdf" 1797095257.20592 19530 67ca66d00fe0b9b1c3eb7f7c1a87248d ""
+  "figures/rev_f3_violins_e6.pdf" 1797182522.37785 94213 80d052bf6d93e28f53d7d742fa40ccf5 ""
   "figures/rev_f6_budget_e7.pdf" 1796741622.03677 19090 fe75eaea2654fd7a8a7f6bdf0e3c8b6a ""
   "figures/rev_f7_repos_e6.pdf" 1797095257.92225 32100 b57088b19716a5d337796aed0a4cae3c ""
-  "main.abs" 1797176889.51824 1892 122fb867048880d237f582f8fea0aca9 "pdflatex"
-  "main.aux" 1797176889.90848 41265 b276d1b5c76005da7b6c7af63e8877ea "pdflatex"
-  "main.bbl" 1797176889.04043 56161 3c0d4e51fb145ed226a5c756e40ff169 "bibtex main"
-  "main.out" 1797176889.50847 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.tex" 1797176888.01472 188028 802d5cd0b35b362212b522b056205b4d ""
+  "figures/rev_f8_anytime_e6.pdf" 1797198494.38588 27422 4667ed602c43a4403b0ae76c664232ca ""
+  "main.abs" 1797206645.76123 2068 c6c9c331f1b38c250877337616443aed "pdflatex"
+  "main.aux" 1797206646.22049 47219 49e20d8a5ccd5ee4a0f007f7f3171b73 "pdflatex"
+  "main.bbl" 1797206645.28179 53085 68edfd259932fac9c00a5e1ea1a9737c "bibtex main"
+  "main.out" 1797206645.75075 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.tex" 1797206636.47983 228610 3355b13a94e39e1507d72a7911ec03ca ""
   "thumbnails/cas-email.jpeg" 1796436705.53294 8764 ae276cc9956197082d008c18ae4cbb28 ""
   (generated)
   "main.abs"

@@ -1,0 +1,11 @@
+model,policy,runs,empty_pool,no_accepted,empty_lists,rejected_at_grounding,removed_later,invalid_response_share,empty_list_share,grounding_reject_share
+deepseek7b,O*,747,21.3,45,93,21,0,21.6,19.9,5.8
+deepseek7b,Fixed reset,747,81.9,53,532,27,0,25.3,84.7,8.3
+deepseek7b,Full adaptive,747,82.7,58,539,21,0,25.5,85.6,7.7
+deepseek7b,Continuous,747,85.8,59,560,22,0,26.0,86.6,8.9
+deepseek7b,Observation-only,747,20.5,43,89,21,0,21.1,19.0,5.6
+qwen7b,O*,747,1.5,2,0,9,0,4.5,2.6,22.9
+qwen7b,Fixed reset,747,4.0,2,15,13,0,2.8,14.3,19.6
+qwen7b,Full adaptive,747,4.0,3,16,11,0,2.4,14.7,21.1
+qwen7b,Continuous,747,8.3,2,44,16,0,2.9,15.6,20.3
+qwen7b,Observation-only,747,1.6,3,0,9,0,4.9,2.2,21.6

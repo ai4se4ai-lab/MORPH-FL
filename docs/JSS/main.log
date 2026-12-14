@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.25)  13 DEC 2026 10:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.25)  13 DEC 2026 17:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1006,132 +1006,148 @@ Package pgfplots notification 'compat/show suggested version=true': you might be
 \verbatim@out=\write5
 \openout5 = `main.abs'.
 
-LaTeX Font Info:    Trying to load font information for LS1+stixscr on input line 64.
+LaTeX Font Info:    Trying to load font information for LS1+stixscr on input line 67.
 (/home/majid/.TinyTeX/texmf-dist/tex/latex/stix/ls1stixscr.fd
 File: ls1stixscr.fd 2015/04/17 v1.1.2-latex STIX script LS1 font definitions
 )
-LaTeX Font Info:    Trying to load font information for LS2+stixex on input line 64.
+LaTeX Font Info:    Trying to load font information for LS2+stixex on input line 67.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/stix/ls2stixex.fd
 File: ls2stixex.fd 2015/04/17 v1.1.2-latex STIX extentions LS2 font definitions
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 64.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 67.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 64.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 67.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for LS1+stixfrak on input line 64.
+LaTeX Font Info:    Trying to load font information for LS1+stixfrak on input line 67.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/stix/ls1stixfrak.fd
 File: ls1stixfrak.fd 2015/04/17 v1.1.2-latex STIX fraktur LS1 font definitions
 )
-LaTeX Font Info:    Trying to load font information for LS1+stixbb on input line 64.
+LaTeX Font Info:    Trying to load font information for LS1+stixbb on input line 67.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/stix/ls1stixbb.fd
 File: ls1stixbb.fd 2015/04/17 v1.1.2-latex STIX blackboard LS1 font definitions
 )
-LaTeX Font Info:    Trying to load font information for LS2+stixcal on input line 64.
+LaTeX Font Info:    Trying to load font information for LS2+stixcal on input line 67.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/stix/ls2stixcal.fd
 File: ls2stixcal.fd 2015/04/17 v1.1.2-latex STIX calligraphic LS2 font definitions
 )
-LaTeX Font Info:    Trying to load font information for LS1+stixsf on input line 64.
+LaTeX Font Info:    Trying to load font information for LS1+stixsf on input line 67.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/stix/ls1stixsf.fd
 File: ls1stixsf.fd 2015/04/17 v1.1.2-latex STIX sans-serif LS1 font definitions
 )
-LaTeX Font Info:    Trying to load font information for LS2+stixtt on input line 64.
+LaTeX Font Info:    Trying to load font information for LS2+stixtt on input line 67.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/stix/ls2stixtt.fd
 File: ls2stixtt.fd 2015/04/17 v1.1.2-latex STIX typewriter LS2 font definitions
 )
-Overfull \hbox (117.0831pt too wide) detected at line 64
+Overfull \hbox (117.0831pt too wide) detected at line 67
 []
  []
 
 (./main.abs)
 
-Package hyperref Warning: Ignoring empty anchor on input line 64.
+Package hyperref Warning: Ignoring empty anchor on input line 67.
 
 
-Package hyperref Warning: Ignoring empty anchor on input line 64.
+Package hyperref Warning: Ignoring empty anchor on input line 67.
 
 <thumbnails/cas-email.jpeg, id=7, 225.84375pt x 225.84375pt>
 File: thumbnails/cas-email.jpeg Graphic file (type jpg)
 <use thumbnails/cas-email.jpeg>
-Package pdftex.def Info: thumbnails/cas-email.jpeg  used on input line 64.
+Package pdftex.def Info: thumbnails/cas-email.jpeg  used on input line 67.
 (pdftex.def)             Requested size: 7.99838pt x 8.0pt.
 
-Package hyperref Warning: Ignoring empty anchor on input line 64.
+Package hyperref Warning: Ignoring empty anchor on input line 67.
 
 [1
 
-{/home/majid/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/stix/stix-t1.enc}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./thumbnails/cas-email.jpeg>]
-LaTeX Font Info:    Trying to load font information for TS1+stix on input line 91.
+{/home/majid/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/stix/stix-t1.enc}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./thumbnails/cas-email.jpeg>] [2]
+LaTeX Font Info:    Trying to load font information for TS1+stix on input line 103.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/stix/ts1stix.fd
 File: ts1stix.fd 2015/04/17 v1.1.2-latex STIX TS1 font definitions
-) [2{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/stix/stix-ts1.enc}] [3] [4] (/home/majid/.TinyTeX/texmf-dist/tex/latex/listings/lstlang1.sty
+) [3{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/stix/stix-ts1.enc}] [4] (/home/majid/.TinyTeX/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 149.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 161.
  [5]
-LaTeX Font Info:    Trying to load font information for U+fontawesomefree1 on input line 308.
+LaTeX Font Info:    Trying to load font information for U+fontawesomefree1 on input line 320.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/fontawesome5/ufontawesomefree1.fd)
-LaTeX Font Info:    Calculating math sizes for size <6.2> on input line 308.
-LaTeX Font Info:    Trying to load font information for U+fontawesomefree2 on input line 308.
+LaTeX Font Info:    Calculating math sizes for size <6.2> on input line 320.
+LaTeX Font Info:    Trying to load font information for U+fontawesomefree2 on input line 320.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/fontawesome5/ufontawesomefree2.fd)
-LaTeX Font Info:    Trying to load font information for U+fontawesomefree0 on input line 308.
+LaTeX Font Info:    Trying to load font information for U+fontawesomefree0 on input line 320.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/fontawesome5/ufontawesomefree0.fd)
-LaTeX Font Info:    Trying to load font information for U+fontawesomefree3 on input line 308.
+LaTeX Font Info:    Trying to load font information for U+fontawesomefree3 on input line 320.
  (/home/majid/.TinyTeX/texmf-dist/tex/latex/fontawesome5/ufontawesomefree3.fd)
 
 LaTeX Font Warning: Font shape `T1/cmss/m/n' in size <5.5> not available
-(Font)              size <5> substituted on input line 308.
+(Font)              size <5> substituted on input line 320.
 
 
 LaTeX Font Warning: Font shape `T1/cmss/m/it' in size <5.5> not available
-(Font)              size <5> substituted on input line 308.
+(Font)              size <5> substituted on input line 320.
 
-[6] [7{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free1.enc}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free2.enc}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free0.enc}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free3.enc}] [8]
-Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 407.
- [9] [10] [11] [12] [13] [14] [15]
-<figures/rev_f1_top1_diff_e6.pdf, id=342, 520.34402pt x 162.6075pt>
+[6] [7{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free1.enc}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free2.enc}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free0.enc}{/home/majid/.TinyTeX/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free3.enc}] [8] [9]
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 419.
+ [10] [11] [12] [13] [14] [15] [16] [17]
+<figures/rev_f1_top1_diff_e6.pdf, id=362, 520.34402pt x 162.6075pt>
 File: figures/rev_f1_top1_diff_e6.pdf Graphic file (type pdf)
 <use figures/rev_f1_top1_diff_e6.pdf>
-Package pdftex.def Info: figures/rev_f1_top1_diff_e6.pdf  used on input line 637.
+Package pdftex.def Info: figures/rev_f1_top1_diff_e6.pdf  used on input line 660.
 (pdftex.def)             Requested size: 421.49629pt x 131.72375pt.
- [16] [17 <./figures/rev_f1_top1_diff_e6.pdf>] [18]
-<figures/rev_f3_violins_e6.pdf, id=388, 520.34402pt x 289.08pt>
-File: figures/rev_f3_violins_e6.pdf Graphic file (type pdf)
-<use figures/rev_f3_violins_e6.pdf>
-Package pdftex.def Info: figures/rev_f3_violins_e6.pdf  used on input line 690.
-(pdftex.def)             Requested size: 468.3324pt x 260.19604pt.
- [19 <./figures/rev_f3_violins_e6.pdf>]
-<figures/rev_f2_fallback_e6.pdf, id=406, 520.34402pt x 158.99399pt>
+ [18]
+<figures/rev_f2_fallback_e6.pdf, id=372, 520.34402pt x 158.99399pt>
 File: figures/rev_f2_fallback_e6.pdf Graphic file (type pdf)
 <use figures/rev_f2_fallback_e6.pdf>
-Package pdftex.def Info: figures/rev_f2_fallback_e6.pdf  used on input line 711.
+Package pdftex.def Info: figures/rev_f2_fallback_e6.pdf  used on input line 675.
 (pdftex.def)             Requested size: 398.08539pt x 121.64212pt.
- [20 <./figures/rev_f2_fallback_e6.pdf>] [21]
-Overfull \hbox (3.95058pt too wide) in paragraph at lines 771--794
+ [19 <./figures/rev_f1_top1_diff_e6.pdf>]
+Overfull \hbox (2.68567pt too wide) in alignment at lines 686--700
+[] [] [] [] [] [] [] [] [] 
+ []
+
+[20 <./figures/rev_f2_fallback_e6.pdf>] [21] [22]
+<figures/rev_f3_violins_e6.pdf, id=441, 520.34402pt x 289.08pt>
+File: figures/rev_f3_violins_e6.pdf Graphic file (type pdf)
+<use figures/rev_f3_violins_e6.pdf>
+Package pdftex.def Info: figures/rev_f3_violins_e6.pdf  used on input line 758.
+(pdftex.def)             Requested size: 468.3324pt x 260.19604pt.
+ [23 <./figures/rev_f3_violins_e6.pdf>]
+<figures/rev_f8_anytime_e6.pdf, id=458, 520.34402pt x 195.129pt>
+File: figures/rev_f8_anytime_e6.pdf Graphic file (type pdf)
+<use figures/rev_f8_anytime_e6.pdf>
+Package pdftex.def Info: figures/rev_f8_anytime_e6.pdf  used on input line 768.
+(pdftex.def)             Requested size: 468.3324pt x 175.63232pt.
+ [24 <./figures/rev_f8_anytime_e6.pdf>] [25] [26] [27] [28]
+
+LaTeX Font Warning: Font shape `T1/cmss/m/sc' in size <9> not available
+(Font)              Font shape `T1/cmr/m/sc' tried instead on input line 889.
+
+[29] [30] [31]
+Overfull \hbox (3.95058pt too wide) in paragraph at lines 1006--1029
  [][] 
  []
 
-[22] [23] [24]
-
-LaTeX Font Warning: Font shape `T1/cmss/m/sc' in size <9> not available
-(Font)              Font shape `T1/cmr/m/sc' tried instead on input line 842.
-
-[25] [26] [27] [28] [29]
-<figures/rev_f7_repos_e6.pdf, id=733, 520.34402pt x 289.08pt>
+[32] [33] [34] [35]
+<figures/rev_f7_repos_e6.pdf, id=817, 520.34402pt x 289.08pt>
 File: figures/rev_f7_repos_e6.pdf Graphic file (type pdf)
 <use figures/rev_f7_repos_e6.pdf>
-Package pdftex.def Info: figures/rev_f7_repos_e6.pdf  used on input line 1057.
+Package pdftex.def Info: figures/rev_f7_repos_e6.pdf  used on input line 1163.
 (pdftex.def)             Requested size: 365.29869pt x 202.9545pt.
-<figures/rev_f6_budget_e7.pdf, id=734, 520.34402pt x 187.902pt>
+<figures/rev_f6_budget_e7.pdf, id=818, 520.34402pt x 187.902pt>
 File: figures/rev_f6_budget_e7.pdf Graphic file (type pdf)
 <use figures/rev_f6_budget_e7.pdf>
-Package pdftex.def Info: figures/rev_f6_budget_e7.pdf  used on input line 1063.
+Package pdftex.def Info: figures/rev_f6_budget_e7.pdf  used on input line 1169.
 (pdftex.def)             Requested size: 398.08539pt x 143.75888pt.
- [30] [31] [32 <./figures/rev_f7_repos_e6.pdf> <./figures/rev_f6_budget_e7.pdf>] [33] (./main.bbl [34] [35] [36] [37]) [38] (./main.aux)
+ [36] [37 <./figures/rev_f7_repos_e6.pdf> <./figures/rev_f6_budget_e7.pdf>]
+Underfull \hbox (badness 1394) in paragraph at lines 1189--1190
+[]\T1/stix/m/it/10 Withholding helped (django-11592). \T1/stix/m/n/10 The re-port states that \T1/cmtt/m/n/10 FileResponse.block_size \T1/stix/m/n/10 is not passed to
+ []
+
+[38] [39] (./main.bbl [40] [41] [42] [43]) [44] (./main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
@@ -1145,18 +1161,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 47824 strings out of 468997
- 1066767 string characters out of 5456034
- 2082331 words of memory out of 5000000
- 75928 multiletter control sequences out of 15000+600000
- 791979 words of font info for 252 fonts, out of 8000000 for 9000
+ 47826 strings out of 468997
+ 1066795 string characters out of 5456034
+ 2097962 words of memory out of 5000000
+ 75923 multiletter control sequences out of 15000+600000
+ 791165 words of font info for 251 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 92i,14n,98p,2039b,1908s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,14n,98p,2803b,1908s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/majid/.TinyTeX/texmf-dist/fonts/type1/public/fontawesome5/FontAwesome5Free-Solid.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/STIXGeneral-Bold.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/STIXGeneral-Italic.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/STIXGeneral-Regular.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfcc0900.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfsi0800.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfsi0900.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfss0900.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfsx0800.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfsx0900.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sftt0800.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sftt0900.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/stix-mathbb.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/stix-mathcal.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/stix-mathex.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/stix-mathit.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/stix-mathrm.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/stix-mathscr.pfb></home/majid/.TinyTeX/texmf-dist/fonts/type1/public/stix/stix-mathsf.pfb>
-Output written on main.pdf (38 pages, 848655 bytes).
+Output written on main.pdf (44 pages, 906032 bytes).
 PDF statistics:
- 1165 PDF objects out of 1200 (max. 8388607)
- 1028 compressed objects within 11 object streams
- 292 named destinations out of 1000 (max. 500000)
- 43 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1207 PDF objects out of 1440 (max. 8388607)
+ 1047 compressed objects within 11 object streams
+ 299 named destinations out of 1000 (max. 500000)
+ 48 words of extra memory for PDF output out of 10000 (max. 10000000)
 

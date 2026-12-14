@@ -1,0 +1,11 @@
+llm,policy,runs,top1,promoted,displaced,kept,both_miss,first_is_bm25_first,promoted_from_rank_2_4
+Qwen,Continuous,747,43.4,102,72,222,351,53.9,97
+Qwen,Full adaptive,747,44.8,108,67,227,345,53.1,103
+Qwen,Fixed reset,747,44.3,102,65,229,351,53.7,97
+Qwen,Observation-only,747,53.0,121,19,275,332,66.7,109
+Qwen,O*,747,52.1,116,21,273,337,68.0,107
+DeepSeek,Continuous,747,38.0,5,15,279,448,92.0,5
+DeepSeek,Full adaptive,747,37.8,7,19,275,446,90.6,7
+DeepSeek,Fixed reset,747,36.8,7,26,268,446,89.8,7
+DeepSeek,Observation-only,747,45.8,100,52,242,353,58.0,84
+DeepSeek,O*,747,44.6,93,54,240,360,59.2,78

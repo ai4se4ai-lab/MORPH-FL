@@ -1,0 +1,10 @@
+model,measure,runs
+deepseek7b,first divergence at the first response,441
+deepseek7b,first divergence: none (identical runs),23
+deepseek7b,first divergence: response,724
+deepseek7b,first request identical,747
+deepseek7b,pairs,747
+qwen7b,first divergence at the first response,611
+qwen7b,first divergence: response,747
+qwen7b,first request identical,747
+qwen7b,pairs,747

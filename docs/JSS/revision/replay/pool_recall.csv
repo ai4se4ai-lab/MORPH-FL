@@ -1,0 +1,8 @@
+measure,issues
+patch file at BM25 rank 1,98
+patch file at BM25 rank 2-4,76
+patch file at BM25 rank 5-20,47
+patch file in the 20-file pool,221
+patch file among the first 4 pool files,174
+no patch file in the pool,28
+issues,249

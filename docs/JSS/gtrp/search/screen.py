@@ -130,7 +130,7 @@ def main():
         f"limit. A first version of the queries was revised once, before screening, after a recall check: of the "
         f"{s['recall_indexed']} closest works of Table~\\ref{{tab:closest}} that these databases index, the revised queries "
         f"retrieve {s['recall_found']}, and two of the remaining five are not agents. All titles were screened, "
-        f"{s['abstract_read']} abstracts were read, and {s['included']} records were rated against the three requirements "
+        f"the abstracts of the potentially relevant records were read, and {s['included']} records were rated against the three requirements "
         f"below; {s['unresolved']} records without an available abstract remain unresolved. The queries, raw exports, recall "
         f"check and per-record decisions are in the replication package.\n")
     (GEN / 'gap_search_text.tex').write_text(text)

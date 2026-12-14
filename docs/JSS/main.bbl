@@ -1,4 +1,4 @@
-\begin{thebibliography}{101}
+\begin{thebibliography}{95}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -22,11 +22,6 @@
 \newblock \bibinfo{title}{{SWE-bench+}: Enhanced coding benchmark for {LLMs}}.
 \newblock \bibinfo{howpublished}{arXiv:2410.06992}.
 \newblock \URLprefix \url{https://arxiv.org/abs/2410.06992}, \DOIprefix\doi{10.48550/arXiv.2410.06992}.
-%Type = Inproceedings
-\bibitem[{Amarasinghe and Peiris(2026)}]{copr2026}
-\bibinfo{author}{Amarasinghe, C.}, \bibinfo{author}{Peiris, S.}, \bibinfo{year}{2026}.
-\newblock \bibinfo{title}{A cognitive architecture for {LLM-Based} automated program repair}, in: \bibinfo{booktitle}{2026 7th World Symposium on Artificial Intelligence (WSAI)}, pp. \bibinfo{pages}{41--45}.
-\newblock \DOIprefix\doi{10.1109/wsai70435.2026.11708641}.
 %Type = Article
 \bibitem[{Arcuri and Briand(2014)}]{arcuri2014hitchhiker}
 \bibinfo{author}{Arcuri, A.}, \bibinfo{author}{Briand, L.}, \bibinfo{year}{2014}.
@@ -136,12 +131,6 @@
 \bibitem[{Gomes et~al.(1998)Gomes, Selman and Kautz}]{restarts1998}
 \bibinfo{author}{Gomes, C.P.}, \bibinfo{author}{Selman, B.}, \bibinfo{author}{Kautz, H.}, \bibinfo{year}{1998}.
 \newblock \bibinfo{title}{Boosting combinatorial search through randomization}, in: \bibinfo{booktitle}{Proceedings of the 15th National Conference on Artificial Intelligence ({AAAI})}, \bibinfo{publisher}{AAAI Press}. pp. \bibinfo{pages}{431--437}.
-%Type = Article
-\bibitem[{Gummadavelli et~al.(2026)Gummadavelli, Qu, Li, Zhang, Song and Yang}]{contexthelp2025}
-\bibinfo{author}{Gummadavelli, D.K.}, \bibinfo{author}{Qu, X.}, \bibinfo{author}{Li, X.}, \bibinfo{author}{Zhang, X.}, \bibinfo{author}{Song, Y.}, \bibinfo{author}{Yang, B.}, \bibinfo{year}{2026}.
-\newblock \bibinfo{title}{When does context help? {A} controlled study of {LLM}-based bug fixing}.
-\newblock \bibinfo{journal}{EAI Endorsed Transactions on Internet of Things} \bibinfo{volume}{11}.
-\newblock \DOIprefix\doi{10.4108/eetiot.15050}.
 %Type = Misc
 \bibitem[{Guo et~al.(2024)Guo, Zhu, Yang, Xie, Dong, Zhang, Chen, Bi, Wu, Li, Luo, Xiong and Liang}]{deepseekcoder2024}
 \bibinfo{author}{Guo, D.}, \bibinfo{author}{Zhu, Q.}, \bibinfo{author}{Yang, D.}, \bibinfo{author}{Xie, Z.}, \bibinfo{author}{Dong, K.}, \bibinfo{author}{Zhang, W.}, \bibinfo{author}{Chen, G.}, \bibinfo{author}{Bi, X.}, \bibinfo{author}{Wu, Y.}, \bibinfo{author}{Li, Y.K.}, \bibinfo{author}{Luo, F.}, \bibinfo{author}{Xiong, Y.}, \bibinfo{author}{Liang, W.}, \bibinfo{year}{2024}.
@@ -244,12 +233,6 @@
 \bibinfo{author}{Le, M.T.}, \bibinfo{author}{Zheng, X.}, \bibinfo{author}{Kang, H.J.}, \bibinfo{year}{2026}.
 \newblock \bibinfo{title}{Abductive reasoning for neurosymbolic fault localization}, in: \bibinfo{booktitle}{Proceedings of the IEEE/ACM 48th International Conference on Software Engineering}, pp. \bibinfo{pages}{186--190}.
 \newblock \DOIprefix\doi{10.1145/3786582.3786836}.
-%Type = Article
-\bibitem[{Lee and Li(2026)}]{goc2026}
-\bibinfo{author}{Lee, J.}, \bibinfo{author}{Li, W.S.}, \bibinfo{year}{2026}.
-\newblock \bibinfo{title}{Graph-of-context: Recoverable fold/unfold and scoped fork for instrumented long-horizon multi-turn {LLM} agentic workflows}.
-\newblock \bibinfo{journal}{IEEE Access} \bibinfo{volume}{14}, \bibinfo{pages}{125889--125903}.
-\newblock \DOIprefix\doi{10.1109/access.2026.3721147}.
 %Type = Inproceedings
 \bibitem[{Li et~al.(2021)Li, Wang and Nguyen}]{deeprl4fl2021}
 \bibinfo{author}{Li, Y.}, \bibinfo{author}{Wang, S.}, \bibinfo{author}{Nguyen, T.N.}, \bibinfo{year}{2021}.
@@ -272,20 +255,14 @@
 \newblock \bibinfo{journal}{Software Testing, Verification and Reliability} \bibinfo{volume}{26}, \bibinfo{pages}{431--459}.
 \newblock \DOIprefix\doi{10.1002/stvr.1605}.
 %Type = Article
-\bibitem[{Liu et~al.(2026a)Liu, Zhu and Dong}]{seblackboard2026}
-\bibinfo{author}{Liu, E.}, \bibinfo{author}{Zhu, Q.}, \bibinfo{author}{Dong, X.}, \bibinfo{year}{2026}a.
-\newblock \bibinfo{title}{{SE-Blackboard}: A shared-state architecture for multi-agent software engineering pipelines}.
-\newblock \bibinfo{journal}{IEEE Access} \bibinfo{volume}{14}, \bibinfo{pages}{106477--106491}.
-\newblock \DOIprefix\doi{10.1109/access.2026.3695435}.
-%Type = Article
 \bibitem[{Liu et~al.(2024)Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni and Liang}]{lostmiddle2024}
 \bibinfo{author}{Liu, N.F.}, \bibinfo{author}{Lin, K.}, \bibinfo{author}{Hewitt, J.}, \bibinfo{author}{Paranjape, A.}, \bibinfo{author}{Bevilacqua, M.}, \bibinfo{author}{Petroni, F.}, \bibinfo{author}{Liang, P.}, \bibinfo{year}{2024}.
 \newblock \bibinfo{title}{Lost in the middle: How language models use long contexts}.
 \newblock \bibinfo{journal}{Transactions of the Association for Computational Linguistics} \bibinfo{volume}{12}, \bibinfo{pages}{157--173}.
 \newblock \DOIprefix\doi{10.1162/tacl_a_00638}.
 %Type = Inproceedings
-\bibitem[{Liu et~al.(2026b)Liu, Jiang, Yang, Li, Guo, Liu and Dai}]{cat2026}
-\bibinfo{author}{Liu, S.}, \bibinfo{author}{Jiang, B.}, \bibinfo{author}{Yang, J.}, \bibinfo{author}{Li, Y.}, \bibinfo{author}{Guo, J.}, \bibinfo{author}{Liu, X.}, \bibinfo{author}{Dai, B.}, \bibinfo{year}{2026}b.
+\bibitem[{Liu et~al.(2026)Liu, Jiang, Yang, Li, Guo, Liu and Dai}]{cat2026}
+\bibinfo{author}{Liu, S.}, \bibinfo{author}{Jiang, B.}, \bibinfo{author}{Yang, J.}, \bibinfo{author}{Li, Y.}, \bibinfo{author}{Guo, J.}, \bibinfo{author}{Liu, X.}, \bibinfo{author}{Dai, B.}, \bibinfo{year}{2026}.
 \newblock \bibinfo{title}{Context as a tool: Context management for long-horizon {SWE-Agents}}, in: \bibinfo{booktitle}{Findings of the Association for Computational Linguistics: ACL 2026}, pp. \bibinfo{pages}{20604--20617}.
 \newblock \DOIprefix\doi{10.18653/v1/2026.findings-acl.1032}.
 %Type = Misc
@@ -438,11 +415,6 @@
 \newblock \bibinfo{title}{Improving code localization with repository memory}, in: \bibinfo{booktitle}{Proceedings of the 14th International Conference on Learning Representations (ICLR)}.
 \newblock \URLprefix \url{https://openreview.net/forum?id=8yjWLJy2eX}.
 %Type = Inproceedings
-\bibitem[{Wang et~al.(2026)Wang, Han, Wang, Zhang, Zhao and Xu}]{vail2026}
-\bibinfo{author}{Wang, M.}, \bibinfo{author}{Han, K.}, \bibinfo{author}{Wang, R.}, \bibinfo{author}{Zhang, S.}, \bibinfo{author}{Zhao, Z.}, \bibinfo{author}{Xu, X.}, \bibinfo{year}{2026}.
-\newblock \bibinfo{title}{{VAIL}: Retrieval authorizes inspection, not use — governed memory for long-horizon multi-agent {LLM} systems}, in: \bibinfo{booktitle}{2026 12th International Conference on Big Data and Information Analytics (BigDIA)}, pp. \bibinfo{pages}{211--218}.
-\newblock \DOIprefix\doi{10.1109/bigdia71496.2026.11684708}.
-%Type = Inproceedings
 \bibitem[{Wang et~al.(2024)Wang, Chen, Yuan, Zhang, Li, Peng and Ji}]{codeact2024}
 \bibinfo{author}{Wang, X.}, \bibinfo{author}{Chen, Y.}, \bibinfo{author}{Yuan, L.}, \bibinfo{author}{Zhang, Y.}, \bibinfo{author}{Li, Y.}, \bibinfo{author}{Peng, H.}, \bibinfo{author}{Ji, H.}, \bibinfo{year}{2024}.
 \newblock \bibinfo{title}{Executable code actions elicit better {LLM} agents}, in: \bibinfo{booktitle}{Proceedings of the 41st International Conference on Machine Learning (ICML)}, pp. \bibinfo{pages}{50208--50232}.
@@ -540,11 +512,6 @@
 \bibinfo{author}{Zhang, Y.}, \bibinfo{author}{Ruan, H.}, \bibinfo{author}{Fan, Z.}, \bibinfo{author}{Roychoudhury, A.}, \bibinfo{year}{2024}.
 \newblock \bibinfo{title}{{AutoCodeRover}: Autonomous program improvement}, in: \bibinfo{booktitle}{Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)}, \bibinfo{publisher}{ACM}. pp. \bibinfo{pages}{1592--1604}.
 \newblock \DOIprefix\doi{10.1145/3650212.3680384}.
-%Type = Inproceedings
-\bibitem[{Zhang et~al.(2025)Zhang, Dai, Chen, Li, Li and Dong}]{memengine2025}
-\bibinfo{author}{Zhang, Z.}, \bibinfo{author}{Dai, Q.}, \bibinfo{author}{Chen, X.}, \bibinfo{author}{Li, R.}, \bibinfo{author}{Li, Z.}, \bibinfo{author}{Dong, Z.}, \bibinfo{year}{2025}.
-\newblock \bibinfo{title}{{MemEngine}: A unified and modular library for developing advanced memory of {LLM-based} agents}, in: \bibinfo{booktitle}{Companion Proceedings of the ACM on Web Conference 2025}, pp. \bibinfo{pages}{821--824}.
-\newblock \DOIprefix\doi{10.1145/3701716.3715299}.
 %Type = Inproceedings
 \bibitem[{Zhong et~al.(2024)Zhong, Guo, Gao, Ye and Wang}]{memorybank2024}
 \bibinfo{author}{Zhong, W.}, \bibinfo{author}{Guo, L.}, \bibinfo{author}{Gao, Q.}, \bibinfo{author}{Ye, H.}, \bibinfo{author}{Wang, Y.}, \bibinfo{year}{2024}.

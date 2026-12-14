@@ -227,6 +227,9 @@ def main(argv=None) -> int:
             raise ValueError(f"source archive digest differs for {iid}")
         with tempfile.TemporaryDirectory(prefix="morph-case-") as tmp:
             extract_python(archive, tmp)
+            if a.experiment == "e9":
+                run_rerank(a, case, Path(tmp), backend, labels[iid], rows_path, done)
+                continue
             if a.experiment == "e5":
                 run_fork_experiment(
                     a,
@@ -292,6 +295,39 @@ def main(argv=None) -> int:
                     flush=True,
                 )
     return 0
+
+
+def run_rerank(a, case, root, backend, label, rows_path, done):
+    """E9: one direct LLM reranking request over the agent's candidate pool."""
+    from experiments.revision.llm_rerank import run_case
+
+    iid = case["instance_id"]
+    k = key(iid, "llm_rerank", 0, {}, a.seed, a.model)
+    if k in done:
+        return
+    backend.input_tokens = backend.output_tokens = 0
+    backend.set_seed(case_seed(a.seed, iid))
+    started = time.monotonic()
+    result = run_case(root, case, backend)
+    row = dict(
+        key=k,
+        experiment="e9",
+        instance_id=iid,
+        repo=case["repo"],
+        variant="llm_rerank",
+        budget=0,
+        overrides={},
+        seed=a.seed,
+        model=a.model,
+        model_id=MODELS[a.model]["id"],
+        end_to_end_seconds=time.monotonic() - started,
+        smoke=a.smoke,
+        **result,
+    )
+    score(row, label)
+    append(rows_path, row)
+    done.add(k)
+    print(json.dumps(dict(event="done", key=k, top1=row["top1"], status=row["parse_status"])), flush=True)
 
 
 def run_fork_experiment(a, case, root, backend, label, rows_path, out, done, smoke):

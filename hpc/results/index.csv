@@ -1375,6 +1375,38 @@ e7-full__e7__20261205-081356,e7-full,e7,0,98,"{""model"": ""deepseek7b"", ""seed
 e7-full__e7__20261205-081356,e7-full,e7,0,99,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 24}",done,rorqual,0,1505,rg12501,1 NVIDIA H100 80GB HBM3,28607486_99,hpc/fetched/rorqual/runs/e7-full__e7__20261205-081356/tasks/99/out
 e7-smoke__e7__20261204-195442,e7-smoke,e7,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,342,fc10709,1 NVIDIA H100 80GB HBM3,8569302_0,hpc/fetched/fir/runs/e7-smoke__e7__20261204-195442/tasks/0/out
 e7-smoke__e7__20261204-195442,e7-smoke,e7,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,168,fc10902,1 NVIDIA H100 80GB HBM3,8569302_1,hpc/fetched/fir/runs/e7-smoke__e7__20261204-195442/tasks/1/out
+e9-smoke__e9__20261213-150805,e9-smoke,e9,1,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,107,fc11018,1 NVIDIA H100 80GB HBM3,10448338_0,hpc/fetched/fir/runs/e9-smoke__e9__20261213-150805/tasks/0/out
+e9-smoke__e9__20261213-150805,e9-smoke,e9,1,1,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,135,fc10718,1 NVIDIA H100 80GB HBM3,10448338_1,hpc/fetched/fir/runs/e9-smoke__e9__20261213-150805/tasks/1/out
+e9__e9__20261213-151849,e9,e9,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,523,fc11007,1 NVIDIA H100 80GB HBM3,10449936_0,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/0/out
+e9__e9__20261213-151849,e9,e9,0,1,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 1}",done,fir,0,488,fc11018,1 NVIDIA H100 80GB HBM3,10449936_1,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/1/out
+e9__e9__20261213-151849,e9,e9,0,2,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 2}",done,fir,0,670,fc10916,1 NVIDIA H100 80GB HBM3,10449936_2,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/2/out
+e9__e9__20261213-151849,e9,e9,0,3,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 3}",done,fir,0,523,fc10706,1 NVIDIA H100 80GB HBM3,10449936_3,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/3/out
+e9__e9__20261213-151849,e9,e9,0,4,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 4}",done,fir,0,489,fc10708,1 NVIDIA H100 80GB HBM3,10449936_4,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/4/out
+e9__e9__20261213-151849,e9,e9,0,5,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 0}",done,fir,0,534,fc10718,1 NVIDIA H100 80GB HBM3,10449936_5,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/5/out
+e9__e9__20261213-151849,e9,e9,0,6,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 1}",done,fir,0,571,fc11005,1 NVIDIA H100 80GB HBM3,10449936_6,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/6/out
+e9__e9__20261213-151849,e9,e9,0,7,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 2}",done,fir,0,660,fc11011,1 NVIDIA H100 80GB HBM3,10449936_7,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/7/out
+e9__e9__20261213-151849,e9,e9,0,8,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 3}",done,fir,0,513,fc11012,1 NVIDIA H100 80GB HBM3,10449936_8,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/8/out
+e9__e9__20261213-151849,e9,e9,0,9,"{""model"": ""qwen7b"", ""seed"": 2, ""shard"": 4}",done,fir,0,476,fc11015,1 NVIDIA H100 80GB HBM3,10449936_9,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/9/out
+e9__e9__20261213-151849,e9,e9,0,10,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 0}",done,fir,0,543,fc10917,1 NVIDIA H100 80GB HBM3,10449936_10,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/10/out
+e9__e9__20261213-151849,e9,e9,0,11,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 1}",done,fir,0,571,fc11010,1 NVIDIA H100 80GB HBM3,10449936_11,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/11/out
+e9__e9__20261213-151849,e9,e9,0,12,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 2}",done,fir,0,669,fc11016,1 NVIDIA H100 80GB HBM3,10449936_12,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/12/out
+e9__e9__20261213-151849,e9,e9,0,13,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 3}",done,fir,0,539,fc11017,1 NVIDIA H100 80GB HBM3,10449936_13,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/13/out
+e9__e9__20261213-151849,e9,e9,0,14,"{""model"": ""qwen7b"", ""seed"": 3, ""shard"": 4}",done,fir,0,485,fc11007,1 NVIDIA H100 80GB HBM3,10449936_14,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/14/out
+e9__e9__20261213-151849,e9,e9,0,15,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 0}",done,fir,0,1341,fc11018,1 NVIDIA H100 80GB HBM3,10449936_15,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/15/out
+e9__e9__20261213-151849,e9,e9,0,16,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 1}",done,fir,0,1203,fc10916,1 NVIDIA H100 80GB HBM3,10449936_16,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/16/out
+e9__e9__20261213-151849,e9,e9,0,17,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 2}",done,fir,0,1388,fc10702,1 NVIDIA H100 80GB HBM3,10449936_17,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/17/out
+e9__e9__20261213-151849,e9,e9,0,18,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 3}",done,fir,0,1201,fc10706,1 NVIDIA H100 80GB HBM3,10449936_18,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/18/out
+e9__e9__20261213-151849,e9,e9,0,19,"{""model"": ""deepseek7b"", ""seed"": 1, ""shard"": 4}",done,fir,0,1182,fc10904,1 NVIDIA H100 80GB HBM3,10449936_19,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/19/out
+e9__e9__20261213-151849,e9,e9,0,20,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 0}",done,fir,0,1187,fc10903,1 NVIDIA H100 80GB HBM3,10449936_20,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/20/out
+e9__e9__20261213-151849,e9,e9,0,21,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 1}",done,fir,0,1100,fc10708,1 NVIDIA H100 80GB HBM3,10449936_21,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/21/out
+e9__e9__20261213-151849,e9,e9,0,22,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 2}",done,fir,0,1321,fc10717,1 NVIDIA H100 80GB HBM3,10449936_22,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/22/out
+e9__e9__20261213-151849,e9,e9,0,23,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 3}",done,fir,0,1279,fc10718,1 NVIDIA H100 80GB HBM3,10449936_23,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/23/out
+e9__e9__20261213-151849,e9,e9,0,24,"{""model"": ""deepseek7b"", ""seed"": 2, ""shard"": 4}",done,fir,0,1260,fc10707,1 NVIDIA H100 80GB HBM3,10449936_24,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/24/out
+e9__e9__20261213-151849,e9,e9,0,25,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 0}",done,fir,0,1200,fc11005,1 NVIDIA H100 80GB HBM3,10449936_25,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/25/out
+e9__e9__20261213-151849,e9,e9,0,26,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 1}",done,fir,0,1204,fc11012,1 NVIDIA H100 80GB HBM3,10449936_26,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/26/out
+e9__e9__20261213-151849,e9,e9,0,27,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 2}",done,fir,0,1299,fc11015,1 NVIDIA H100 80GB HBM3,10449936_27,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/27/out
+e9__e9__20261213-151849,e9,e9,0,28,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 3}",done,fir,0,1254,fc10917,1 NVIDIA H100 80GB HBM3,10449936_28,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/28/out
+e9__e9__20261213-151849,e9,e9,0,29,"{""model"": ""deepseek7b"", ""seed"": 3, ""shard"": 4}",done,fir,0,1240,fc10720,1 NVIDIA H100 80GB HBM3,10449936_29,hpc/fetched/fir/runs/e9__e9__20261213-151849/tasks/29/out
 move2__e3__20261206-090153,move2,e3,0,0,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 0}",missing,,,,,,,
 move2__e3__20261206-090153,move2,e3,0,1,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 1}",missing,,,,,,,
 move2__e3__20261206-090153,move2,e3,0,2,"{""model"": ""qwen7b"", ""seed"": 1, ""shard"": 2}",missing,,,,,,,

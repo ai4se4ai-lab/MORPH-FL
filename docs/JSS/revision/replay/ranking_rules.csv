@@ -1,0 +1,11 @@
+llm,policy,published,positive_only,no_assessment,proposal_order,first_request_published,first_response_order
+Qwen,Continuous,43.4,39.9,45.6,43.9,45.5,47.0
+Qwen,Full adaptive,44.8,39.6,46.2,44.4,44.2,46.3
+Qwen,Fixed reset,44.3,40.0,46.6,43.8,45.8,48.2
+Qwen,Observation-only,53.0,40.0,54.1,54.1,49.1,52.7
+Qwen,O*,52.1,39.6,53.1,54.5,48.9,53.4
+DeepSeek,Continuous,38.0,39.2,38.0,38.0,39.5,39.5
+DeepSeek,Full adaptive,37.8,39.4,37.8,37.8,39.8,39.8
+DeepSeek,Fixed reset,36.8,39.5,36.8,36.8,39.4,39.4
+DeepSeek,Observation-only,45.8,41.0,45.8,43.9,44.7,44.8
+DeepSeek,O*,44.6,41.1,44.6,42.2,43.6,43.8

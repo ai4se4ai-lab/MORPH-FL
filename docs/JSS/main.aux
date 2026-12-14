@@ -5,29 +5,29 @@
 \orcidauthor{0000-0002-1394-4030}{Majid Babaei}
 \csgdef{mark@corau1}{1}
 \emailauthor{majid.babaei@ufv.ca}{Majid Babaei}
-\citation{autofl2024,soapfl2025,agentless2025}
+\citation{autofl2024,soapfl2025}
+\citation{agentless2025}
 \citation{lostmiddle2024,distract2023,multiturn2025,contextrot2025}
 \citation{memgpt2024,sweagent2024,complexitytrap2025,forgetting2026}
-\citation{modelsruntime2009}
-\citation{zeller2009}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section*.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{1}{Introduction}{section*.1}{}}
+\citation{modelsruntime2009}
+\citation{zeller2009}
 \citation{swebench2024}
 \citation{flsurvey2016}
 \citation{tarantula2005,ochiai2007}
 \citation{buglocator2012}
 \citation{llmflsurvey2025}
-\citation{bm25_2009}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Background and Motivation}{3}{section*.2}\protected@file@percent }
 \newlabel{sec:background}{{2}{3}{Background and Motivation}{section*.2}{}}
 \newlabel{sec:problem}{{2}{3}{Background and Motivation}{section*.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Report-Based Fault Localization}{3}{subsection*.3}\protected@file@percent }
 \newlabel{sec:bg-fl}{{2.1}{3}{Report-Based Fault Localization}{subsection*.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Static Evidence from Source Code}{3}{subsection*.4}\protected@file@percent }
-\newlabel{sec:bg-static}{{2.2}{3}{Static Evidence from Source Code}{subsection*.4}{}}
+\citation{bm25_2009}
 \citation{react2023}
 \citation{metagpt2024}
-\citation{autofl2024,soapfl2025,agentless2025}
+\citation{autofl2024,soapfl2025}
+\citation{agentless2025}
 \citation{lostmiddle2024}
 \citation{distract2023}
 \citation{multiturn2025}
@@ -36,12 +36,14 @@
 \citation{memgpt2024}
 \citation{forgetting2026}
 \citation{zeller2009}
-\citation{reiter1987,gde1987}
-\citation{mmr1998}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Static Evidence from Source Code}{4}{subsection*.4}\protected@file@percent }
+\newlabel{sec:bg-static}{{2.2}{4}{Static Evidence from Source Code}{subsection*.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}LLM Agents and Their Context}{4}{subsection*.5}\protected@file@percent }
 \newlabel{sec:bg-llm}{{2.3}{4}{LLM Agents and Their Context}{subsection*.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Hypothesis-Driven Debugging}{4}{subsection*.6}\protected@file@percent }
 \newlabel{sec:bg-debug}{{2.4}{4}{Hypothesis-Driven Debugging}{subsection*.6}{}}
+\citation{reiter1987,gde1987}
+\citation{mmr1998}
 \citation{mde2006}
 \citation{mde2006}
 \citation{modelsruntime2009}
@@ -57,21 +59,21 @@
 \newlabel{sec:approach}{{3}{6}{The MORPH-FL Approach}{section*.20}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Overview}{6}{subsection*.21}\protected@file@percent }
 \newlabel{sec:overview}{{3.1}{6}{Overview}{subsection*.21}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}The Investigation Metamodel}{6}{subsection*.24}\protected@file@percent }
-\newlabel{sec:metamodel}{{3.2}{6}{The Investigation Metamodel}{subsection*.24}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of MORPH-FL{}. The top row shows one attempt of the investigation, and the bottom panel shows the investigation state with what a context reset does to each part. Solid arrows carry information, and dashed arrows carry control.}}{7}{figure.23}\protected@file@percent }
 \newlabel{fig:flow}{{1}{7}{Overview of \tool {}. The top row shows one attempt of the investigation, and the bottom panel shows the investigation state with what a context reset does to each part. Solid arrows carry information, and dashed arrows carry control}{figure.23}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The investigation metamodel. Stereotypes give an element's epistemic status, diamonds denote containment, and dashed links are references by identifier. Role dialogues are not part of the metamodel.}}{7}{figure.26}\protected@file@percent }
-\newlabel{fig:metamodel}{{2}{7}{The investigation metamodel. Stereotypes give an element's epistemic status, diamonds denote containment, and dashed links are references by identifier. Role dialogues are not part of the metamodel}{figure.26}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}The Investigation Metamodel}{7}{subsection*.24}\protected@file@percent }
+\newlabel{sec:metamodel}{{3.2}{7}{The Investigation Metamodel}{subsection*.24}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The investigation metamodel. Stereotypes give an element's epistemic status, diamonds denote containment, and dashed links are references by identifier. Role dialogues are not part of the metamodel.}}{8}{figure.26}\protected@file@percent }
+\newlabel{fig:metamodel}{{2}{8}{The investigation metamodel. Stereotypes give an element's epistemic status, diamonds denote containment, and dashed links are references by identifier. Role dialogues are not part of the metamodel}{figure.26}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces The four runtime models of an investigation: what each holds, what it is used for, its epistemic status and what a context reset does to it. Role dialogues, which a reset clears, are shown for comparison but are not a model.}}{8}{table.28}\protected@file@percent }
 \newlabel{tab:models}{{2}{8}{The four runtime models of an investigation: what each holds, what it is used for, its epistemic status and what a context reset does to it. Role dialogues, which a reset clears, are shown for comparison but are not a model}{table.28}{}}
 \citation{bm25_2009}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Model Operations}{9}{subsection*.29}\protected@file@percent }
 \newlabel{sec:operations}{{3.3}{9}{Model Operations}{subsection*.29}{}}
 \newlabel{eq:score}{{1}{9}{Model Operations}{equation*.30}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}The Investigation Loop}{9}{subsection*.31}\protected@file@percent }
-\newlabel{sec:procedure}{{3.4}{9}{The Investigation Loop}{subsection*.31}{}}
 \citation{mmr1998}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}The Investigation Loop}{10}{subsection*.31}\protected@file@percent }
+\newlabel{sec:procedure}{{3.4}{10}{The Investigation Loop}{subsection*.31}{}}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces The MORPH-FL{} investigation loop}}{10}{algorithm*.32}\protected@file@percent }
 \newlabel{alg:controller}{{1}{10}{The Investigation Loop}{algorithm*.32}{}}
 \newlabel{alg:prep-start}{{1}{10}{The Investigation Loop}{algorithm*.32}{}}
@@ -91,40 +93,38 @@
 \newlabel{alg:reset}{{21}{10}{The Investigation Loop}{algorithm*.32}{}}
 \newlabel{alg:stop}{{22}{10}{The Investigation Loop}{algorithm*.32}{}}
 \newlabel{alg:rank}{{24}{10}{The Investigation Loop}{algorithm*.32}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}The Hypothesis Portfolio}{10}{subsection*.33}\protected@file@percent }
-\newlabel{sec:portfolio}{{3.5}{10}{The Hypothesis Portfolio}{subsection*.33}{}}
-\newlabel{eq:overlap}{{2}{10}{The Hypothesis Portfolio}{equation*.34}{}}
-\newlabel{eq:distance}{{3}{10}{The Hypothesis Portfolio}{equation*.35}{}}
-\newlabel{eq:portfolio}{{4}{10}{The Hypothesis Portfolio}{equation*.36}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}The Hypothesis Portfolio}{11}{subsection*.33}\protected@file@percent }
+\newlabel{sec:portfolio}{{3.5}{11}{The Hypothesis Portfolio}{subsection*.33}{}}
+\newlabel{eq:overlap}{{2}{11}{The Hypothesis Portfolio}{equation*.34}{}}
+\newlabel{eq:distance}{{3}{11}{The Hypothesis Portfolio}{equation*.35}{}}
+\newlabel{eq:portfolio}{{4}{11}{The Hypothesis Portfolio}{equation*.36}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Plateau Detection and Context Reset}{11}{subsection*.37}\protected@file@percent }
 \newlabel{sec:reset}{{3.6}{11}{Plateau Detection and Context Reset}{subsection*.37}{}}
-\newlabel{eq:reset}{{5}{11}{Plateau Detection and Context Reset}{equation*.38}{}}
 \citation{prereg2026}
-\citation{nosek2018,prereg2026}
+\newlabel{eq:reset}{{5}{12}{Plateau Detection and Context Reset}{equation*.38}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Producing the Ranking}{12}{subsection*.39}\protected@file@percent }
 \newlabel{sec:output}{{3.7}{12}{Producing the Ranking}{subsection*.39}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Study Design}{12}{section*.40}\protected@file@percent }
 \newlabel{sec:study}{{4}{12}{Study Design}{section*.40}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Design Rationale}{12}{subsection*.41}\protected@file@percent }
-\newlabel{sec:rationale}{{4.1}{12}{Design Rationale}{subsection*.41}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Context Policies}{12}{subsection*.42}\protected@file@percent }
-\newlabel{sec:variants}{{4.2}{12}{Context Policies}{subsection*.42}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Two Phases and Seven Experiments}{12}{subsection*.45}\protected@file@percent }
-\newlabel{sec:phases}{{4.3}{12}{Two Phases and Seven Experiments}{subsection*.45}{}}
-\citation{montgomery2017,boxhunter2005}
-\citation{montgomery2017}
+\citation{nosek2018,prereg2026}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Design Rationale}{13}{subsection*.41}\protected@file@percent }
+\newlabel{sec:rationale}{{4.1}{13}{Design Rationale}{subsection*.41}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Context Policies}{13}{subsection*.42}\protected@file@percent }
+\newlabel{sec:variants}{{4.2}{13}{Context Policies}{subsection*.42}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces The context policies of the confirmatory comparison and the two retrieval controls. Each policy is a configuration of the same controller (\texttt  {search/config.py}). The five alternative retention designs of the exploratory phase are described in Section~\ref {sec:phases}.}}{13}{table.44}\protected@file@percent }
 \newlabel{tab:variants}{{3}{13}{The context policies of the confirmatory comparison and the two retrieval controls. Each policy is a configuration of the same controller (\code {search/config.py}). The five alternative retention designs of the exploratory phase are described in Section~\ref {sec:phases}}{table.44}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces The experiments of the study. The exploratory phase uses the 50 original issues, and the confirmatory phase uses 249 new issues. Runs count investigations (policy $\times $ issue $\times $ model $\times $ seed); E5 counts both branches of every fork.}}{13}{table.47}\protected@file@percent }
-\newlabel{tab:experiments}{{4}{13}{The experiments of the study. The exploratory phase uses the 50 original issues, and the confirmatory phase uses 249 new issues. Runs count investigations (policy $\times $ issue $\times $ model $\times $ seed); E5 counts both branches of every fork}{table.47}{}}
+\citation{montgomery2017,boxhunter2005}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Research Stages and Experiments}{14}{subsection*.45}\protected@file@percent }
+\newlabel{sec:phases}{{4.3}{14}{Research Stages and Experiments}{subsection*.45}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces The experiments of the exploratory and confirmatory phases. The exploratory phase uses the 50 exploratory issues, and the confirmatory phase uses 249 new issues. Runs count investigations (policy $\times $ issue $\times $ model $\times $ seed). E5 counts the 750 shadow runs and both branches of each of the 583 forks. E8 counts single requests, not investigations. The preliminary experiments that preceded E1 are not listed.}}{14}{table.47}\protected@file@percent }
+\newlabel{tab:experiments}{{4}{14}{The experiments of the exploratory and confirmatory phases. The exploratory phase uses the 50 exploratory issues, and the confirmatory phase uses 249 new issues. Runs count investigations (policy $\times $ issue $\times $ model $\times $ seed). E5 counts the 750 shadow runs and both branches of each of the 583 forks. E8 counts single requests, not investigations. The preliminary experiments that preceded E1 are not listed}{table.47}{}}
+\citation{montgomery2017}
 \citation{memgpt2024}
 \citation{prereg2026}
 \citation{swebench2024}
 \citation{swebenchverified2024}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces The 16 configurations of the fractional factorial experiment E3 ($+$: component shown or active, $-$: not shown or inactive). R follows the generator $R=-DHIP$. $^{a}$Continuous context. $^{b}$$O^\ast $ (\texttt  {cell_D0H0I0P0R0} in the replication package).}}{14}{table.49}\protected@file@percent }
-\newlabel{tab:cells}{{5}{14}{The 16 configurations of the fractional factorial experiment E3 ($+$: component shown or active, $-$: not shown or inactive). R follows the generator $R=-DHIP$. $^{a}$Continuous context. $^{b}$$O^\ast $ (\code {cell_D0H0I0P0R0} in the replication package)}{table.49}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Subjects}{14}{subsection*.50}\protected@file@percent }
-\newlabel{sec:subjects}{{4.4}{14}{Subjects}{subsection*.50}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces The 16 configurations of the fractional factorial experiment E3 ($+$: component shown or active, $-$: not shown or inactive). R follows the generator $R=-DHIP$. $^{a}$Continuous context. $^{b}$$O^\ast $ (\texttt  {cell_D0H0I0P0R0} in the replication package).}}{15}{table.49}\protected@file@percent }
+\newlabel{tab:cells}{{5}{15}{The 16 configurations of the fractional factorial experiment E3 ($+$: component shown or active, $-$: not shown or inactive). R follows the generator $R=-DHIP$. $^{a}$Continuous context. $^{b}$$O^\ast $ (\code {cell_D0H0I0P0R0} in the replication package)}{table.49}{}}
 \citation{qwen25coder2024}
 \citation{deepseekcoder2024}
 \citation{efron1993,clusterbootstrap2007}
@@ -132,54 +132,131 @@
 \citation{schuirmann1987tost}
 \citation{vargha2000critique,arcuri2014hitchhiker}
 \citation{bouthillier2021variance}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Subjects}{16}{subsection*.50}\protected@file@percent }
+\newlabel{sec:subjects}{{4.4}{16}{Subjects}{subsection*.50}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}LLMs, Budget and Evidence}{16}{subsection*.51}\protected@file@percent }
+\newlabel{sec:runtime}{{4.5}{16}{LLMs, Budget and Evidence}{subsection*.51}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Measures and Analysis}{16}{subsection*.52}\protected@file@percent }
+\newlabel{sec:measures}{{4.6}{16}{Measures and Analysis}{subsection*.52}{}}
+\newlabel{eq:metrics}{{6}{16}{Measures and Analysis}{equation*.53}{}}
 \citation{statsmodels2010}
 \citation{repo-morphfl}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}LLMs, Budget and Evidence}{15}{subsection*.51}\protected@file@percent }
-\newlabel{sec:runtime}{{4.5}{15}{LLMs, Budget and Evidence}{subsection*.51}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Measures and Analysis}{15}{subsection*.52}\protected@file@percent }
-\newlabel{sec:measures}{{4.6}{15}{Measures and Analysis}{subsection*.52}{}}
-\newlabel{eq:metrics}{{6}{15}{Measures and Analysis}{equation*.53}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{16}{section*.54}\protected@file@percent }
-\newlabel{sec:results}{{5}{16}{Results}{section*.54}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Confirmatory outcomes on the 249 new issues (747 runs per LLM and policy). Backed: Top-1 hits whose first file comes from a hypothesis rather than the retrieval fallback. Pool: runs that end with a live hypothesis. Tokens and seconds are means per run.}}{16}{table.56}\protected@file@percent }
-\newlabel{tab:e6-outcomes}{{6}{16}{Confirmatory outcomes on the 249 new issues (747 runs per LLM and policy). Backed: Top-1 hits whose first file comes from a hypothesis rather than the retrieval fallback. Pool: runs that end with a live hypothesis. Tokens and seconds are means per run}{table.56}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Pre-registered tests on the 249 new issues, per LLM (747 pairs of runs on the same issue and seed). Wins: pairs that only the comparator localizes at Top-1 against pairs that only continuous context localizes (for H3, pairs in which only one side keeps a hypothesis).}}{16}{table.58}\protected@file@percent }
-\newlabel{tab:confirm}{{7}{16}{Pre-registered tests on the 249 new issues, per LLM (747 pairs of runs on the same issue and seed). Wins: pairs that only the comparator localizes at Top-1 against pairs that only continuous context localizes (for H3, pairs in which only one side keeps a hypothesis)}{table.58}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}RQ1: Do Resets Change Localization?}{16}{subsection*.59}\protected@file@percent }
-\newlabel{sec:rq1}{{5.1}{16}{RQ1: Do Resets Change Localization?}{subsection*.59}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Paired difference in file Top-1 between each policy and continuous context on the 249 new issues (747 pairs per LLM and policy), with 95\% repository-cluster bootstrap intervals. Values right of zero favor the policy.}}{17}{figure.61}\protected@file@percent }
-\newlabel{fig:f1}{{3}{17}{Paired difference in file Top-1 between each policy and continuous context on the 249 new issues (747 pairs per LLM and policy), with 95\% repository-cluster bootstrap intervals. Values right of zero favor the policy}{figure.61}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}RQ2: Does Withholding Hypotheses and Dialogue Help?}{17}{subsection*.62}\protected@file@percent }
-\newlabel{sec:rq2}{{5.2}{17}{RQ2: Does Withholding Hypotheses and Dialogue Help?}{subsection*.62}{}}
-\citation{vargha2000critique}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Main effects of the five request components (E3, exploratory, 4,800 runs): the mean outcome of the eight configurations of Table~\ref {tab:cells} with the component shown (for R, active) minus that of the eight without it, in percentage points, with 95\% repository-cluster intervals.}}{18}{table.64}\protected@file@percent }
-\newlabel{tab:factors}{{8}{18}{Main effects of the five request components (E3, exploratory, 4,800 runs): the mean outcome of the eight configurations of Table~\ref {tab:cells} with the component shown (for R, active) minus that of the eight without it, in percentage points, with 95\% repository-cluster intervals}{table.64}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}RQ3: Does the Separation of Investigation State Matter?}{18}{subsection*.65}\protected@file@percent }
-\newlabel{sec:rq3}{{5.3}{18}{RQ3: Does the Separation of Investigation State Matter?}{subsection*.65}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}RQ4: What Do the Policies Cost, and Does the Budget Matter?}{18}{subsection*.66}\protected@file@percent }
-\newlabel{sec:rq4}{{5.4}{18}{RQ4: What Do the Policies Cost, and Does the Budget Matter?}{subsection*.66}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Per-run cost of the five confirmatory policies on the 249 new issues (747 runs per LLM and policy). Dot: median. Bar: interquartile range. Number above a violin: Vargha--Delaney $\hat  {A}_{12}$ against continuous context (0.5: no difference).}}{19}{figure.68}\protected@file@percent }
-\newlabel{fig:f3}{{4}{19}{Per-run cost of the five confirmatory policies on the 249 new issues (747 runs per LLM and policy). Dot: median. Bar: interquartile range. Number above a violin: Vargha--Delaney $\hat {A}_{12}$ against continuous context (0.5: no difference)}{figure.68}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{17}{section*.54}\protected@file@percent }
+\newlabel{sec:results}{{5}{17}{Results}{section*.54}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}RQ1: How Do Resets and Withholding Change Accuracy?}{17}{subsection*.59}\protected@file@percent }
+\newlabel{sec:rq1}{{5.1}{17}{RQ1: How Do Resets and Withholding Change Accuracy?}{subsection*.59}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Confirmatory outcomes on the 249 new issues (747 runs per LLM and policy). Backed: Top-1 hits whose first file comes from a hypothesis rather than the retrieval fallback. Pool: runs that end with a live hypothesis. Fn.\ Top-1 uses the 238 issues whose patch changes a function. Tokens and seconds are means per run. Full adaptive ran first on each issue, which inflates its time (Section~\ref {sec:rq5}).}}{18}{table.56}\protected@file@percent }
+\newlabel{tab:e6-outcomes}{{6}{18}{Confirmatory outcomes on the 249 new issues (747 runs per LLM and policy). Backed: Top-1 hits whose first file comes from a hypothesis rather than the retrieval fallback. Pool: runs that end with a live hypothesis. Fn.\ Top-1 uses the 238 issues whose patch changes a function. Tokens and seconds are means per run. Full adaptive ran first on each issue, which inflates its time (Section~\ref {sec:rq5})}{table.56}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Pre-registered tests on the 249 new issues, per LLM (747 pairs of runs on the same issue and seed). Wins: pairs that only the comparator localizes at Top-1 against pairs that only continuous context localizes (for H3, pairs in which only one side keeps a hypothesis). $p$: pre-registered exact McNemar test. Cluster $p$: exact sign-flip test over the twelve repositories, added after the pre-registration. Both are Holm-corrected over the six tests. $^{a}$Supported by the pre-registered test but not significant under the cluster-aware test.}}{18}{table.58}\protected@file@percent }
+\newlabel{tab:confirm}{{7}{18}{Pre-registered tests on the 249 new issues, per LLM (747 pairs of runs on the same issue and seed). Wins: pairs that only the comparator localizes at Top-1 against pairs that only continuous context localizes (for H3, pairs in which only one side keeps a hypothesis). $p$: pre-registered exact McNemar test. Cluster $p$: exact sign-flip test over the twelve repositories, added after the pre-registration. Both are Holm-corrected over the six tests. $^{a}$Supported by the pre-registered test but not significant under the cluster-aware test}{table.58}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Paired difference in file Top-1 between each policy and continuous context on the 249 new issues (747 pairs per LLM and policy), with 95\% repository-cluster bootstrap intervals. Values right of zero favor the policy.}}{19}{figure.61}\protected@file@percent }
+\newlabel{fig:f1}{{3}{19}{Paired difference in file Top-1 between each policy and continuous context on the 249 new issues (747 pairs per LLM and policy), with 95\% repository-cluster bootstrap intervals. Values right of zero favor the policy}{figure.61}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}RQ2: What Does the Investigation Contribute to the Ranking?}{19}{subsection*.62}\protected@file@percent }
+\newlabel{sec:rq2}{{5.2}{19}{RQ2: What Does the Investigation Contribute to the Ranking?}{subsection*.62}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces File Top-1 on the 249 new issues, split into hits whose first file comes from a hypothesis (solid) and hits that come from the retrieval fallback (hatched), with the share of runs that end with a nonempty hypothesis pool in parentheses. A nonempty pool shows source-valid proposals, not correct explanations.}}{20}{figure.64}\protected@file@percent }
+\newlabel{fig:f2}{{4}{20}{File Top-1 on the 249 new issues, split into hits whose first file comes from a hypothesis (solid) and hits that come from the retrieval fallback (hatched), with the share of runs that end with a nonempty hypothesis pool in parentheses. A nonempty pool shows source-valid proposals, not correct explanations}{figure.64}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces File Top-1 of the confirmatory runs reranked from their audit logs under alternative rules (exploratory, 747 runs per row). Published: the controller's rule. No assessment: every live hypothesis scores 0. Positive only: only hypotheses with a positive score rank above retrieval. First response: only the files proposed in the first well-formed response, in proposal order, then BM25. Promoted and displaced: runs whose first file is a patch file although the BM25 first file is not, and the reverse (BM25 Top-1: 39.4\%). BM25 first: share of runs whose first file is the BM25 first file.}}{20}{table.66}\protected@file@percent }
+\newlabel{tab:replay}{{8}{20}{File Top-1 of the confirmatory runs reranked from their audit logs under alternative rules (exploratory, 747 runs per row). Published: the controller's rule. No assessment: every live hypothesis scores 0. Positive only: only hypotheses with a positive score rank above retrieval. First response: only the files proposed in the first well-formed response, in proposal order, then BM25. Promoted and displaced: runs whose first file is a patch file although the BM25 first file is not, and the reverse (BM25 Top-1: 39.4\%). BM25 first: share of runs whose first file is the BM25 first file}{table.66}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}RQ3: What Can Explain the Effect of Withholding?}{21}{subsection*.67}\protected@file@percent }
+\newlabel{sec:rq3}{{5.3}{21}{RQ3: What Can Explain the Effect of Withholding?}{subsection*.67}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Main effects of the five request components (E3, exploratory, 4,800 runs): the mean outcome of the eight configurations of Table~\ref {tab:cells} with the component shown (for R, active) minus that of the eight without it, in percentage points, with 95\% repository-cluster intervals.}}{21}{table.69}\protected@file@percent }
+\newlabel{tab:factors}{{9}{21}{Main effects of the five request components (E3, exploratory, 4,800 runs): the mean outcome of the eight configurations of Table~\ref {tab:cells} with the component shown (for R, active) minus that of the eight without it, in percentage points, with 95\% repository-cluster intervals}{table.69}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}RQ4: When Do Resets and Retention Choices Matter?}{22}{subsection*.70}\protected@file@percent }
+\newlabel{sec:rq4}{{5.4}{22}{RQ4: When Do Resets and Retention Choices Matter?}{subsection*.70}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Per-run cost of the five confirmatory policies on the 249 new issues (747 runs per LLM and policy). Dot: median. Bar: interquartile range. Number above a violin: Vargha--Delaney $\hat  {A}_{12}$ against continuous context (0.5: no difference).}}{23}{figure.73}\protected@file@percent }
+\newlabel{fig:f3}{{5}{23}{Per-run cost of the five confirmatory policies on the 249 new issues (747 runs per LLM and policy). Dot: median. Bar: interquartile range. Number above a violin: Vargha--Delaney $\hat {A}_{12}$ against continuous context (0.5: no difference)}{figure.73}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}RQ5: What Do the Policies Cost, and What Does the Architecture Provide?}{23}{subsection*.71}\protected@file@percent }
+\newlabel{sec:rq5}{{5.5}{23}{RQ5: What Do the Policies Cost, and What Does the Architecture Provide?}{subsection*.71}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces File Top-1 on the 249 new issues after a given cumulative LLM time per run (exploratory replay of the 747 runs per LLM and policy; a run that has finished keeps its final ranking). Full adaptive (dashed) ran first on every issue, which slowed its calls. The dotted line is BM25.}}{24}{figure.75}\protected@file@percent }
+\newlabel{fig:f8}{{6}{24}{File Top-1 on the 249 new issues after a given cumulative LLM time per run (exploratory replay of the 747 runs per LLM and policy; a run that has finished keeps its final ranking). Full adaptive (dashed) ran first on every issue, which slowed its calls. The dotted line is BM25}{figure.75}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{24}{section*.76}\protected@file@percent }
+\newlabel{sec:discussion}{{6}{24}{Discussion}{section*.76}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Retain Internally, Show Selectively}{24}{subsection*.77}\protected@file@percent }
+\newlabel{sec:keep-drop}{{6.1}{24}{Retain Internally, Show Selectively}{subsection*.77}{}}
 \citation{lostmiddle2024,contextrot2025}
 \citation{factselection2025}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}RQ5: What Does Accuracy Hide?}{20}{subsection*.69}\protected@file@percent }
-\newlabel{sec:rq5}{{5.5}{20}{RQ5: What Does Accuracy Hide?}{subsection*.69}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces File Top-1 on the 249 new issues, split into hits whose first file comes from a hypothesis (solid) and hits that come from the retrieval fallback (hatched), with the share of runs that end with a nonempty hypothesis pool in parentheses. A nonempty pool shows source-valid proposals, not correct explanations.}}{20}{figure.71}\protected@file@percent }
-\newlabel{fig:f2}{{5}{20}{File Top-1 on the 249 new issues, split into hits whose first file comes from a hypothesis (solid) and hits that come from the retrieval fallback (hatched), with the share of runs that end with a nonempty hypothesis pool in parentheses. A nonempty pool shows source-valid proposals, not correct explanations}{figure.71}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{20}{section*.72}\protected@file@percent }
-\newlabel{sec:discussion}{{6}{20}{Discussion}{section*.72}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Keep the Evidence, Drop the Reasoning}{20}{subsection*.73}\protected@file@percent }
-\newlabel{sec:keep-drop}{{6.1}{20}{Keep the Evidence, Drop the Reasoning}{subsection*.73}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Why Might Dropping the Reasoning Help?}{21}{subsection*.74}\protected@file@percent }
-\newlabel{sec:why}{{6.2}{21}{Why Might Dropping the Reasoning Help?}{subsection*.74}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Implications}{21}{subsection*.75}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Next Steps}{21}{subsection*.76}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Threats to Validity}{21}{section*.77}\protected@file@percent }
-\newlabel{sec:threats}{{7}{21}{Threats to Validity}{section*.77}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Construct Validity}{21}{subsection*.78}\protected@file@percent }
-\newlabel{sec:scope}{{7.1}{21}{Construct Validity}{subsection*.78}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Accuracy Can Conceal an Investigation That Contributed Little}{25}{subsection*.78}\protected@file@percent }
+\newlabel{sec:conceal}{{6.2}{25}{Accuracy Can Conceal an Investigation That Contributed Little}{subsection*.78}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Why Might the Selective View Help?}{25}{subsection*.79}\protected@file@percent }
+\newlabel{sec:why}{{6.3}{25}{Why Might the Selective View Help?}{subsection*.79}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Implications}{25}{subsection*.80}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Next Steps}{26}{subsection*.81}\protected@file@percent }
+\newlabel{sec:next}{{6.5}{26}{Next Steps}{subsection*.81}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Threats to Validity}{26}{section*.82}\protected@file@percent }
+\newlabel{sec:threats}{{7}{26}{Threats to Validity}{section*.82}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Construct Validity}{26}{subsection*.83}\protected@file@percent }
+\newlabel{sec:scope}{{7.1}{26}{Construct Validity}{subsection*.83}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Internal Validity}{26}{subsection*.84}\protected@file@percent }
 \citation{swebenchillusion2025,swebenchplus2024}
 \citation{swerebench2025}
+\citation{flsurvey2016,llmflsurvey2025}
+\citation{tarantula2005,ochiai2007}
+\citation{buglocator2012,kbl2025}
+\citation{deeprl4fl2021}
+\citation{smartfl2025}
+\citation{llmao2024,swerank2026}
+\citation{flexfl2025}
+\citation{llm4fl2024}
+\citation{autocoderover2024}
+\citation{sweagent2024,openhands2025,codeact2024}
+\citation{masai2024}
+\citation{cosil2025}
+\citation{cognigent2026}
+\citation{xu2026novice,wu2026sharerag}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}External Validity}{27}{subsection*.85}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{27}{section*.86}\protected@file@percent }
+\newlabel{sec:related}{{8}{27}{Related Work}{section*.86}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Ranking from Fixed Evidence}{27}{subsection*.87}\protected@file@percent }
+\newlabel{sec:related-ranking}{{8.1}{27}{Ranking from Fixed Evidence}{subsection*.87}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}LLM-Based Localization Agents}{27}{subsection*.88}\protected@file@percent }
+\newlabel{sec:related-agents}{{8.2}{27}{LLM-Based Localization Agents}{subsection*.88}{}}
+\citation{zeller2009}
+\citation{autosd2023,repairagent2025}
+\citation{hypodeduce2026,hero2026}
+\citation{reiter1987}
+\citation{gde1987}
+\citation{hearsay1980}
+\citation{atms1986}
+\citation{prov2013}
+\citation{lostmiddle2024,contextrot2025}
+\citation{llmlingua2023,acon2026}
+\citation{memgpt2024}
+\citation{generativeagents2023,memorybank2024,amem2025,hipporag2024,reflexion2023}
+\citation{ledger2026}
+\citation{sweagent2024}
+\citation{complexitytrap2025}
+\citation{hiagent2025}
+\citation{memfl2025,repomem2026,adarepair2026}
+\citation{restarts1998,forgetting2026}
+\citation{simfl2016,mtspectrum2018}
+\citation{modelsruntime2009}
+\citation{mapek2003}
+\citation{hero2026,verifyrca2026,vista2026,nmic2026}
+\citation{clawvm2026,cat2026}
+\citation{complexitytrap2025}
+\citation{forgetting2026}
+\citation{factselection2025}
+\citation{jitforget2026}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Hypothesis-Driven Debugging and Diagnosis}{28}{subsection*.89}\protected@file@percent }
+\newlabel{sec:related-debug}{{8.3}{28}{Hypothesis-Driven Debugging and Diagnosis}{subsection*.89}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Memory and Context Management for LLM Agents}{28}{subsection*.90}\protected@file@percent }
+\newlabel{sec:related-memory}{{8.4}{28}{Memory and Context Management for LLM Agents}{subsection*.90}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Models in Fault Localization and at Runtime}{28}{subsection*.91}\protected@file@percent }
+\newlabel{sec:related_mde}{{8.5}{28}{Models in Fault Localization and at Runtime}{subsection*.91}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.6}Positioning}{28}{subsection*.92}\protected@file@percent }
+\newlabel{sec:positioning}{{8.6}{28}{Positioning}{subsection*.92}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{29}{section*.93}\protected@file@percent }
+\newlabel{sec:conclusion}{{9}{29}{Conclusion}{section*.93}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Implementation Details}{29}{section*.94}\protected@file@percent }
+\newlabel{app:implementation}{{A}{29}{Implementation Details}{section*.94}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Where each step of Algorithm~\ref {alg:controller} is realized in the implementation. Paths are relative to \texttt  {src/morph_fl/}. All steps execute inside \texttt  {LocalizationController.run} (\texttt  {search/controller.py}).}}{30}{table.96}\protected@file@percent }
+\newlabel{tab:impl}{{10}{30}{Where each step of Algorithm~\ref {alg:controller} is realized in the implementation. Paths are relative to \code {src/morph_fl/}. All steps execute inside \code {LocalizationController.run} (\code {search/controller.py})}{table.96}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Model Fields}{30}{subsection*.97}\protected@file@percent }
+\newlabel{app:models}{{A.1}{30}{Model Fields}{subsection*.97}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Operation Details}{31}{subsection*.98}\protected@file@percent }
+\newlabel{app:operations}{{A.2}{31}{Operation Details}{subsection*.98}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces The operations that create or change the runtime models, with their transformation kind, their signature in the symbols of Section~\ref {sec:operations} and what each may create or change.}}{31}{table.100}\protected@file@percent }
+\newlabel{tab:operations}{{11}{31}{The operations that create or change the runtime models, with their transformation kind, their signature in the symbols of Section~\ref {sec:operations} and what each may create or change}{table.100}{}}
 \citation{autofl2024}
 \citation{soapfl2025}
 \citation{agentless2025,rgfl2026}
@@ -195,229 +272,138 @@
 \citation{llmlingua2023,acon2026}
 \citation{ledger2026}
 \citation{forgetting2026}
-\citation{flsurvey2016,llmflsurvey2025}
-\citation{tarantula2005,ochiai2007}
-\citation{buglocator2012,kbl2025}
-\citation{deeprl4fl2021}
-\citation{smartfl2025}
-\citation{llmao2024,swerank2026}
-\citation{flexfl2025}
-\citation{llm4fl2024}
-\citation{autocoderover2024}
-\citation{sweagent2024,openhands2025,codeact2024}
-\citation{masai2024}
-\citation{cosil2025}
-\citation{cognigent2026}
-\citation{xu2026novice,wu2026sharerag}
-\citation{zeller2009}
-\citation{autosd2023,repairagent2025}
-\citation{hypodeduce2026,hero2026}
-\citation{reiter1987}
-\citation{gde1987}
-\citation{hearsay1980}
-\citation{atms1986}
-\citation{prov2013}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Internal Validity}{22}{subsection*.79}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}External Validity}{22}{subsection*.80}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{22}{section*.81}\protected@file@percent }
-\newlabel{sec:related}{{8}{22}{Related Work}{section*.81}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Ranking from Fixed Evidence}{22}{subsection*.84}\protected@file@percent }
-\newlabel{sec:related-ranking}{{8.1}{22}{Ranking from Fixed Evidence}{subsection*.84}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}LLM-Based Localization Agents}{22}{subsection*.85}\protected@file@percent }
-\newlabel{sec:related-agents}{{8.2}{22}{LLM-Based Localization Agents}{subsection*.85}{}}
-\citation{lostmiddle2024,contextrot2025}
-\citation{llmlingua2023,acon2026}
-\citation{memgpt2024}
-\citation{generativeagents2023,memorybank2024,amem2025,hipporag2024,reflexion2023}
-\citation{ledger2026}
-\citation{sweagent2024}
-\citation{complexitytrap2025}
-\citation{hiagent2025}
-\citation{memfl2025,repomem2026,adarepair2026}
-\citation{restarts1998,forgetting2026}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces State and context policies of closely related approaches, as described in the examined versions. Columns give what each approach retains, how it manages its context and how it differs from MORPH-FL{}.}}{23}{table.83}\protected@file@percent }
-\newlabel{tab:closest}{{9}{23}{State and context policies of closely related approaches, as described in the examined versions. Columns give what each approach retains, how it manages its context and how it differs from \tool {}}{table.83}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Hypothesis-Driven Debugging and Diagnosis}{23}{subsection*.86}\protected@file@percent }
-\newlabel{sec:related-debug}{{8.3}{23}{Hypothesis-Driven Debugging and Diagnosis}{subsection*.86}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Memory and Context Management for LLM Agents}{23}{subsection*.87}\protected@file@percent }
-\newlabel{sec:related-memory}{{8.4}{23}{Memory and Context Management for LLM Agents}{subsection*.87}{}}
-\citation{simfl2016,mtspectrum2018}
-\citation{modelsruntime2009}
-\citation{mapek2003}
-\citation{hero2026,verifyrca2026,vista2026,nmic2026}
-\citation{clawvm2026,cat2026}
-\citation{complexitytrap2025}
-\citation{forgetting2026}
-\citation{factselection2025}
-\citation{jitforget2026}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Models in Fault Localization and at Runtime}{24}{subsection*.88}\protected@file@percent }
-\newlabel{sec:related_mde}{{8.5}{24}{Models in Fault Localization and at Runtime}{subsection*.88}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.6}Positioning}{24}{subsection*.89}\protected@file@percent }
-\newlabel{sec:positioning}{{8.6}{24}{Positioning}{subsection*.89}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{24}{section*.90}\protected@file@percent }
-\newlabel{sec:conclusion}{{9}{24}{Conclusion}{section*.90}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Implementation Details}{25}{section*.91}\protected@file@percent }
-\newlabel{app:implementation}{{A}{25}{Implementation Details}{section*.91}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Where each step of Algorithm~\ref {alg:controller} is realized in the implementation. Paths are relative to \texttt  {src/morph_fl/}. All steps execute inside \texttt  {LocalizationController.run} (\texttt  {search/controller.py}).}}{25}{table.93}\protected@file@percent }
-\newlabel{tab:impl}{{10}{25}{Where each step of Algorithm~\ref {alg:controller} is realized in the implementation. Paths are relative to \code {src/morph_fl/}. All steps execute inside \code {LocalizationController.run} (\code {search/controller.py})}{table.93}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Model Fields}{26}{subsection*.94}\protected@file@percent }
-\newlabel{app:models}{{A.1}{26}{Model Fields}{subsection*.94}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Operation Details}{26}{subsection*.95}\protected@file@percent }
-\newlabel{app:operations}{{A.2}{26}{Operation Details}{subsection*.95}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces The operations that create or change the runtime models, with their transformation kind, their signature in the symbols of Section~\ref {sec:operations} and what each may create or change.}}{27}{table.97}\protected@file@percent }
-\newlabel{tab:operations}{{11}{27}{The operations that create or change the runtime models, with their transformation kind, their signature in the symbols of Section~\ref {sec:operations} and what each may create or change}{table.97}{}}
 \citation{connor1987}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}The Running Example, End to End}{28}{subsection*.98}\protected@file@percent }
-\newlabel{sec:trace}{{A.3}{28}{The Running Example, End to End}{subsection*.98}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces The running example traced through MORPH-FL{}, with hypotheses $h_b$ (bypass) and $h_d$ (defaulting).}}{28}{table.100}\protected@file@percent }
-\newlabel{tab:trace}{{12}{28}{The running example traced through \tool {}, with hypotheses $h_b$ (bypass) and $h_d$ (defaulting)}{table.100}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {B}Additional Tables and Figures}{28}{section*.126}\protected@file@percent }
-\newlabel{app:extra}{{B}{28}{Additional Tables and Figures}{section*.126}{}}
-\newlabel{eq:samplesize}{{7}{28}{Additional Tables and Figures}{equation*.127}{}}
-\newlabel{lst:request}{{2}{29}{The Running Example, End to End}{lstlisting*.101}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Repository composition of the two samples (Expl.\ exploratory, Conf.\ confirmation). Function measures use the issues whose patch changes at least one function (48 of 50 exploratory issues).}}{30}{table.129}\protected@file@percent }
-\newlabel{tab:eval-coverage}{{13}{30}{Repository composition of the two samples (Expl.\ exploratory, Conf.\ confirmation). Function measures use the issues whose patch changes at least one function (48 of 50 exploratory issues)}{table.129}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Systematic Gap Analysis}{30}{section*.142}\protected@file@percent }
-\newlabel{sec:gap-analysis}{{C}{30}{Systematic Gap Analysis}{section*.142}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Sensitivity of file Top-1 to the assessment weights of Eq.~\eqref  {eq:score} on the 1,200 runs of E2. Flipped: runs whose Top-1 outcome changes, in total and in the most affected model--policy cell. Largest change: the largest absolute Top-1 difference of a cell, in percentage points.}}{31}{table.131}\protected@file@percent }
-\newlabel{tab:weights}{{14}{31}{Sensitivity of file Top-1 to the assessment weights of Eq.~\eqref {eq:score} on the 1,200 runs of E2. Flipped: runs whose Top-1 outcome changes, in total and in the most affected model--policy cell. Largest change: the largest absolute Top-1 difference of a cell, in percentage points}{table.131}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Reset versus continue at the first trigger (E5, exploratory, 50 issues $\times $ 3 seeds). Triggered: shadow runs in which the monitor decided to reset. Wins: branch pairs that only the reset or only the continue branch localizes at Top-1. Pool: share of branches that end with a hypothesis.}}{31}{table.133}\protected@file@percent }
-\newlabel{tab:forks}{{15}{31}{Reset versus continue at the first trigger (E5, exploratory, 50 issues $\times $ 3 seeds). Triggered: shadow runs in which the monitor decided to reset. Wins: branch pairs that only the reset or only the continue branch localizes at Top-1. Pool: share of branches that end with a hypothesis}{table.133}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces File Top-1 and final-pool availability of the four original policies on the 50 exploratory issues (150 runs per cell: 50 issues $\times $ 3 seeds), on the original runtime with its defect (E1) and on the corrected runtime (E2), and of the observation-only view padded to the length of continuous context (E3b).}}{31}{table.135}\protected@file@percent }
-\newlabel{tab:explore}{{16}{31}{File Top-1 and final-pool availability of the four original policies on the 50 exploratory issues (150 runs per cell: 50 issues $\times $ 3 seeds), on the original runtime with its defect (E1) and on the corrected runtime (E2), and of the observation-only view padded to the length of continuous context (E3b)}{table.135}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Alternative retention designs against full adaptive (E4, exploratory, 50 issues $\times $ 3 seeds, corrected runtime). Top-1 is the share of runs. The difference is design minus full adaptive in percentage points, with a 95\% repository-cluster interval. Full adaptive reached 42.0\% (Qwen) and 42.7\% (DeepSeek).}}{32}{table.137}\protected@file@percent }
-\newlabel{tab:arms}{{17}{32}{Alternative retention designs against full adaptive (E4, exploratory, 50 issues $\times $ 3 seeds, corrected runtime). Top-1 is the share of runs. The difference is design minus full adaptive in percentage points, with a 95\% repository-cluster interval. Full adaptive reached 42.0\% (Qwen) and 42.7\% (DeepSeek)}{table.137}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Effect of the two withholding policies per repository on the 249 new issues: paired differences in file Top-1 against continuous context, with 95\% intervals. The diamonds at the bottom are the pooled estimates.}}{32}{figure.139}\protected@file@percent }
-\newlabel{fig:f7}{{6}{32}{Effect of the two withholding policies per repository on the 249 new issues: paired differences in file Top-1 against continuous context, with 95\% intervals. The diamonds at the bottom are the pooled estimates}{figure.139}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces File Top-1 by token budget on the 50 exploratory issues (E7, 50 issues $\times $ 2 seeds per point). The 32,000-token budget of the other experiments is not repeated here. Accuracy changes little with the budget, and the ordering of the policies is stable.}}{32}{figure.141}\protected@file@percent }
-\newlabel{fig:f6}{{7}{32}{File Top-1 by token budget on the 50 exploratory issues (E7, 50 issues $\times $ 2 seeds per point). The 32,000-token budget of the other experiments is not repeated here. Accuracy changes little with the budget, and the ordering of the policies is stable}{figure.141}{}}
-\citation{cognigent2026}
-\citation{hypodeduce2026}
-\citation{hero2026}
-\citation{verifyrca2026}
-\citation{copr2026}
-\citation{vista2026}
-\citation{nmic2026}
-\citation{vail2026}
-\citation{clawvm2026}
-\citation{cat2026}
-\citation{goc2026}
-\citation{jitforget2026}
-\citation{factselection2025}
-\citation{contexthelp2025}
-\citation{seblackboard2026}
-\citation{memengine2025}
-\citation{factselection2025,contexthelp2025}
-\citation{seblackboard2026}
-\citation{memengine2025}
-\citation{jitforget2026}
-\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Gap matrix from the systematic search, rated on titles and abstracts against requirements R1--R3 (Section~\ref {sec:gap-analysis}). $\bullet $: the abstract reports the property; $\circ $: it reports part of it; --: not reported.}}{33}{table.144}\protected@file@percent }
-\newlabel{tab:gap-matrix}{{18}{33}{Gap matrix from the systematic search, rated on titles and abstracts against requirements R1--R3 (Section~\ref {sec:gap-analysis}). $\bullet $: the abstract reports the property; $\circ $: it reports part of it; --: not reported}{table.144}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}The Running Example, End to End}{32}{subsection*.101}\protected@file@percent }
+\newlabel{sec:trace}{{A.3}{32}{The Running Example, End to End}{subsection*.101}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Additional Tables and Figures}{32}{section*.129}\protected@file@percent }
+\newlabel{app:extra}{{B}{32}{Additional Tables and Figures}{section*.129}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces The running example traced through MORPH-FL{}, with hypotheses $h_b$ (bypass) and $h_d$ (defaulting).}}{33}{table.103}\protected@file@percent }
+\newlabel{tab:trace}{{12}{33}{The running example traced through \tool {}, with hypotheses $h_b$ (bypass) and $h_d$ (defaulting)}{table.103}{}}
+\newlabel{lst:request}{{2}{33}{The Running Example, End to End}{lstlisting*.104}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces State and context policies of closely related approaches, as described in the examined versions. Columns give what each approach retains, how it manages its context and how it differs from MORPH-FL{}.}}{34}{table.131}\protected@file@percent }
+\newlabel{tab:closest}{{13}{34}{State and context policies of closely related approaches, as described in the examined versions. Columns give what each approach retains, how it manages its context and how it differs from \tool {}}{table.131}{}}
+\newlabel{eq:samplesize}{{7}{34}{Additional Tables and Figures}{equation*.132}{}}
+\citation{vargha2000critique}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Process diagnostics of the confirmatory runs (E6, 747 runs per LLM and policy). Empty: runs that end without a live hypothesis, in percent, split into runs whose well-formed responses all had empty hypothesis lists, runs without any well-formed response and runs whose proposals were all rejected at grounding (counts). Malformed: share of requests whose response was not well formed. First file: share of runs whose first-ranked file has a best hypothesis score above, at or below zero, or no hypothesis (retrieval). Positive only: file Top-1 if only hypotheses with a positive score could rank above retrieval (BM25: 39.4\%).}}{36}{table.134}\protected@file@percent }
+\newlabel{tab:process}{{14}{36}{Process diagnostics of the confirmatory runs (E6, 747 runs per LLM and policy). Empty: runs that end without a live hypothesis, in percent, split into runs whose well-formed responses all had empty hypothesis lists, runs without any well-formed response and runs whose proposals were all rejected at grounding (counts). Malformed: share of requests whose response was not well formed. First file: share of runs whose first-ranked file has a best hypothesis score above, at or below zero, or no hypothesis (retrieval). Positive only: file Top-1 if only hypotheses with a positive score could rank above retrieval (BM25: 39.4\%)}{table.134}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Repository composition of the two samples (Expl.\ exploratory, Conf.\ confirmation). Function measures use the issues whose patch changes at least one function (48 of 50 exploratory and 238 of 249 confirmation issues).}}{37}{table.136}\protected@file@percent }
+\newlabel{tab:eval-coverage}{{15}{37}{Repository composition of the two samples (Expl.\ exploratory, Conf.\ confirmation). Function measures use the issues whose patch changes at least one function (48 of 50 exploratory and 238 of 249 confirmation issues)}{table.136}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Effect of the two withholding policies per repository on the 249 new issues: paired differences in file Top-1 against continuous context, with 95\% intervals. The diamonds at the bottom are the pooled estimates.}}{37}{figure.146}\protected@file@percent }
+\newlabel{fig:f7}{{7}{37}{Effect of the two withholding policies per repository on the 249 new issues: paired differences in file Top-1 against continuous context, with 95\% intervals. The diamonds at the bottom are the pooled estimates}{figure.146}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces File Top-1 by token budget on the 50 exploratory issues (E7, 50 issues $\times $ 2 seeds per point). The 32,000-token budget of the other experiments is not repeated here. Accuracy changes little with the budget, and the ordering of the policies is stable.}}{37}{figure.148}\protected@file@percent }
+\newlabel{fig:f6}{{8}{37}{File Top-1 by token budget on the 50 exploratory issues (E7, 50 issues $\times $ 2 seeds per point). The 32,000-token budget of the other experiments is not repeated here. Accuracy changes little with the budget, and the ordering of the policies is stable}{figure.148}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Sensitivity of file Top-1 to the assessment weights of Eq.~\eqref  {eq:score} on the 1,200 runs of E2. Flipped: runs whose Top-1 outcome changes, in total and in the most affected model--policy cell. Largest change: the largest absolute Top-1 difference of a cell, in percentage points.}}{38}{table.138}\protected@file@percent }
+\newlabel{tab:weights}{{16}{38}{Sensitivity of file Top-1 to the assessment weights of Eq.~\eqref {eq:score} on the 1,200 runs of E2. Flipped: runs whose Top-1 outcome changes, in total and in the most affected model--policy cell. Largest change: the largest absolute Top-1 difference of a cell, in percentage points}{table.138}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Reset versus continue at the first trigger (E5, exploratory, 50 issues $\times $ 3 seeds). Triggered: shadow runs in which the monitor decided to reset. Wins: branch pairs that only the reset or only the continue branch localizes at Top-1. Pool: share of branches that end with a hypothesis.}}{38}{table.140}\protected@file@percent }
+\newlabel{tab:forks}{{17}{38}{Reset versus continue at the first trigger (E5, exploratory, 50 issues $\times $ 3 seeds). Triggered: shadow runs in which the monitor decided to reset. Wins: branch pairs that only the reset or only the continue branch localizes at Top-1. Pool: share of branches that end with a hypothesis}{table.140}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces File Top-1 and final-pool availability of the four base policies on the 50 exploratory issues (150 runs per cell: 50 issues $\times $ 3 seeds), on the initial runtime with its defect (E1) and on the corrected runtime (E2), and of the observation-only view padded to the length of continuous context (E3b).}}{38}{table.142}\protected@file@percent }
+\newlabel{tab:explore}{{18}{38}{File Top-1 and final-pool availability of the four base policies on the 50 exploratory issues (150 runs per cell: 50 issues $\times $ 3 seeds), on the initial runtime with its defect (E1) and on the corrected runtime (E2), and of the observation-only view padded to the length of continuous context (E3b)}{table.142}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Two Investigations from the Confirmatory Runs}{38}{section*.151}\protected@file@percent }
+\newlabel{app:examples}{{C}{38}{Two Investigations from the Confirmatory Runs}{section*.151}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces Alternative retention designs against full adaptive (E4, exploratory, 50 issues $\times $ 3 seeds, corrected runtime). Top-1 is the share of runs. The difference is design minus full adaptive in percentage points, with a 95\% repository-cluster interval. Pool: share of runs that end with a live hypothesis. Full adaptive reached 42.0\% Top-1 and 99.3\% pool (Qwen) and 42.7\% and 19.3\% (DeepSeek).}}{39}{table.144}\protected@file@percent }
+\newlabel{tab:arms}{{19}{39}{Alternative retention designs against full adaptive (E4, exploratory, 50 issues $\times $ 3 seeds, corrected runtime). Top-1 is the share of runs. The difference is design minus full adaptive in percentage points, with a 95\% repository-cluster interval. Pool: share of runs that end with a live hypothesis. Full adaptive reached 42.0\% Top-1 and 99.3\% pool (Qwen) and 42.7\% and 19.3\% (DeepSeek)}{table.144}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces The direct reranking baseline (E8, exploratory) against the observation-only investigation on the 249 new issues (747 runs per row). Function Top-1 counts the 714 runs whose patch changes a function. Fallback: responses without a usable list, ranked by BM25. Tokens and seconds are medians per run.}}{39}{table.150}\protected@file@percent }
+\newlabel{tab:rerank}{{20}{39}{The direct reranking baseline (E8, exploratory) against the observation-only investigation on the 249 new issues (747 runs per row). Function Top-1 counts the 714 runs whose patch changes a function. Fallback: responses without a usable list, ranked by BM25. Tokens and seconds are medians per run}{table.150}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {21}{\ignorespaces The investigation of django-11592 (Qwen, seed 1) under continuous context and the observation-only view, summarized from the audit logs. The patch file is \texttt  {wsgi.py}, the BM25 rank-2 file.}}{39}{table.153}\protected@file@percent }
+\newlabel{tab:example-real}{{21}{39}{The investigation of django-11592 (Qwen, seed 1) under continuous context and the observation-only view, summarized from the audit logs. The patch file is \code {wsgi.py}, the BM25 rank-2 file}{table.153}{}}
 \citation{prereg2026}
 \citation{repo-morphfl}
 \bibstyle{cas-model2-names}
 \bibdata{references}
 \bibcite{ochiai2007}{{1}{2007}{{Abreu et~al.}}{{Abreu, Zoeteweij and van Gemund}}}
 \bibcite{swebenchplus2024}{{2}{2024}{{Aleithan et~al.}}{{Aleithan, Xue, Mohajer, Nnorom, Uddin and Wang}}}
-\bibcite{copr2026}{{3}{2026}{{Amarasinghe and Peiris}}{{}}}
-\bibcite{arcuri2014hitchhiker}{{4}{2014}{{Arcuri and Briand}}{{}}}
-\bibcite{masai2024}{{5}{2024}{{Arora et~al.}}{{Arora, Sonwane, Wadhwa, Mehrotra, Utpala, Bairi, Kanade and Natarajan}}}
-\bibcite{repo-morphfl}{{6}{2026a}{{Babaei}}{{}}}
-\newlabel{sec:threats_search}{{C}{34}{Limits of the Search}{section*.146}{}}
-\bibcite{prereg2026}{{7}{2026b}{{Babaei}}{{}}}
-\bibcite{swerebench2025}{{8}{2025}{{Badertdinov et~al.}}{{Badertdinov, Golubev, Nekrashevich, Shevtsov, Karasik, Andriushchenko, Trofimova, Litvintseva and Yangel}}}
-\bibcite{modelsruntime2009}{{9}{2009}{{Blair et~al.}}{{Blair, Bencomo and France}}}
-\bibcite{bouthillier2021variance}{{10}{2021}{{Bouthillier et~al.}}{{Bouthillier, Delaunay, Bronzi, Trofimov, Nichyporuk, Szeto, Sepah, Raff, Madan, Voleti, Ebrahimi~Kahou, Michalski, Serdyuk, Arbel, Pal, Varoquaux and Vincent}}}
-\bibcite{repairagent2025}{{11}{2025}{{Bouzenia et~al.}}{{Bouzenia, Devanbu and Pradel}}}
-\bibcite{boxhunter2005}{{12}{2005}{{Box et~al.}}{{Box, Hunter and Hunter}}}
-\bibcite{kbl2025}{{13}{2025}{{Cai et~al.}}{{Cai, Zou, Meng, Xu and Zhang}}}
-\bibcite{mmr1998}{{14}{1998}{{Carbonell and Goldstein}}{{}}}
-\bibcite{llmflsurvey2025}{{15}{2025}{{Chang et~al.}}{{Chang, Li and Wong}}}
-\bibcite{locagent2025}{{16}{2025}{{Chen et~al.}}{{Chen, Tang, Deng, Wu, Wu, Jiang, Prasanna, Cohan and Wang}}}
-\bibcite{swebenchverified2024}{{17}{2024}{{Chowdhury et~al.}}{{Chowdhury, Aung, Shern, Jaffe, Sherburn, Starace, Mays, Dias, Aljubeh, Glaese, Jimenez, Yang, Ho, Patwardhan, Liu and Madry}}}
-\bibcite{connor1987}{{18}{1987}{{Connor}}{{}}}
-\bibcite{vista2026}{{19}{2026}{{Dai et~al.}}{{Dai, Chen, Huang, Dong and Fu}}}
-\bibcite{efron1993}{{20}{1993}{{Efron and Tibshirani}}{{}}}
-\bibcite{hearsay1980}{{21}{1980}{{Erman et~al.}}{{Erman, Hayes-Roth, Lesser and Reddy}}}
-\bibcite{clusterbootstrap2007}{{22}{2007}{{Field and Welsh}}{{}}}
-\bibcite{restarts1998}{{23}{1998}{{Gomes et~al.}}{{Gomes, Selman and Kautz}}}
-\bibcite{contexthelp2025}{{24}{2026}{{Gummadavelli et~al.}}{{Gummadavelli, Qu, Li, Zhang, Song and Yang}}}
-\bibcite{deepseekcoder2024}{{25}{2024}{{Guo et~al.}}{{Guo, Zhu, Yang, Xie, Dong, Zhang, Chen, Bi, Wu, Li, Luo, Xiong and Liang}}}
-\bibcite{holm1979}{{26}{1979}{{Holm}}{{}}}
-\bibcite{contextrot2025}{{27}{2025}{{Hong et~al.}}{{Hong, Troynikov and Huber}}}
-\bibcite{metagpt2024}{{28}{2024}{{Hong et~al.}}{{Hong, Zhuge, Chen, Zheng, Cheng, Zhang, Wang, Wang, Yau, Lin, Zhou, Ran, Xiao, Wu and Schmidhuber}}}
-\bibcite{hiagent2025}{{29}{2025}{{Hu et~al.}}{{Hu, Chen, Chen, Mu, Shao and Luo}}}
-\bibcite{qwen25coder2024}{{30}{2024}{{Hui et~al.}}{{Hui, Yang, Cui, Yang, Liu, Zhang, Liu, Zhang, Yu, Lu, Dang, Fan, Zhang, Yang, Men, Huang, Zheng, Miao, Quan, Feng, Ren, Ren, Zhou and Lin}}}
-\bibcite{llmlingua2023}{{31}{2023}{{Jiang et~al.}}{{Jiang, Wu, Lin, Yang and Qiu}}}
-\bibcite{cosil2025}{{32}{2025}{{Jiang et~al.}}{{Jiang, Ren, Yan, Jiang, Li and Liu}}}
-\bibcite{swebench2024}{{33}{2024}{{Jimenez et~al.}}{{Jimenez, Yang, Wettig, Yao, Pei, Press and Narasimhan}}}
-\bibcite{hipporag2024}{{34}{2024}{{Jim{\'e}nez~Guti{\'e}rrez et~al.}}{{Jim{\'e}nez~Guti{\'e}rrez, Shu, Gu, Yasunaga and Su}}}
-\bibcite{tarantula2005}{{35}{2005}{{Jones and Harrold}}{{}}}
-\bibcite{acon2026}{{36}{2026}{{Kang et~al.}}{{Kang, Chen, Han, Inan, Wutschitz, Chen, Sim and Rajmohan}}}
-\bibcite{autofl2024}{{37}{2024}{{Kang et~al.}}{{Kang, An and Yoo}}}
-\bibcite{autosd2023}{{38}{2025}{{Kang et~al.}}{{Kang, Chen, Yoo and Lou}}}
-\bibcite{mapek2003}{{39}{2003}{{Kephart and Chess}}{{}}}
-\bibcite{atms1986}{{40}{1986}{{de~Kleer}}{{}}}
-\bibcite{gde1987}{{41}{1987}{{de~Kleer and Williams}}{{}}}
-\bibcite{multiturn2025}{{42}{2026}{{Laban et~al.}}{{Laban, Hayashi, Zhou and Neville}}}
-\bibcite{hypodeduce2026}{{43}{2026}{{Le et~al.}}{{Le, Zheng and Kang}}}
-\bibcite{goc2026}{{44}{2026}{{Lee and Li}}{{}}}
-\bibcite{deeprl4fl2021}{{45}{2021}{{Li et~al.}}{{Li, Wang and Nguyen}}}
-\bibcite{swebenchillusion2025}{{46}{2026}{{Liang et~al.}}{{Liang, Garg and Zilouchian~Moghaddam}}}
-\bibcite{complexitytrap2025}{{47}{2025}{{Lindenbauer et~al.}}{{Lindenbauer, Slinko, Felder, Bogomolov and Zharov}}}
-\bibcite{simfl2016}{{48}{2016}{{Liu et~al.}}{{Liu, {Lucia}, Nejati, Briand and Bruckmann}}}
-\bibcite{seblackboard2026}{{49}{2026a}{{Liu et~al.}}{{Liu, Zhu and Dong}}}
-\bibcite{lostmiddle2024}{{50}{2024}{{Liu et~al.}}{{Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni and Liang}}}
-\bibcite{cat2026}{{51}{2026b}{{Liu et~al.}}{{Liu, Jiang, Yang, Li, Guo, Liu and Dai}}}
-\bibcite{adarepair2026}{{52}{2026}{{Luo et~al.}}{{Luo, Guo, He, Wang, Yu, Zhao, Chen, Cao, Liu, Zheng, Xu, Jiang and Zhao}}}
-\bibcite{hero2026}{{53}{2026}{{Lyu et~al.}}{{Lyu, Yi, Liang, Chen and Pan}}}
-\bibcite{verifyrca2026}{{54}{2026}{{Ma et~al.}}{{Ma, Yang, Liu, Jiang and Jiang}}}
-\bibcite{montgomery2017}{{55}{2017}{{Montgomery}}{{}}}
-\bibcite{prov2013}{{56}{2013}{{Moreau and Missier}}{{}}}
-\bibcite{nosek2018}{{57}{2018}{{Nosek et~al.}}{{Nosek, Ebersole, DeHaven and Mellor}}}
-\bibcite{memgpt2024}{{58}{2024}{{Packer et~al.}}{{Packer, Wooders, Lin, Fang, Patil, Stoica and Gonzalez}}}
-\bibcite{factselection2025}{{59}{2025}{{Parasaram et~al.}}{{Parasaram, Yan, Yang, Flahy, Qudsi, Ziaber, Barr and Mechtaev}}}
-\bibcite{generativeagents2023}{{60}{2023}{{Park et~al.}}{{Park, O'Brien, Cai, Morris, Liang and Bernstein}}}
-\bibcite{soapfl2025}{{61}{2025}{{Qin et~al.}}{{Qin, Wang, Lou, Dong, Wang, Li and Mao}}}
-\bibcite{llm4fl2024}{{62}{2024}{{Rafi et~al.}}{{Rafi, Kim, Chen and Wang}}}
-\bibcite{clawvm2026}{{63}{2026}{{Rafique and Bindschaedler}}{{}}}
-\bibcite{swerank2026}{{64}{2026}{{Reddy et~al.}}{{Reddy, Suresh, Doo, Liu, Nguyen, Zhou, Yavuz, Xiong, Ji and Joty}}}
-\bibcite{reiter1987}{{65}{1987}{{Reiter}}{{}}}
-\bibcite{bm25_2009}{{66}{2009}{{Robertson and Zaragoza}}{{}}}
-\bibcite{cognigent2026}{{67}{2026}{{Samir and Rahman}}{{}}}
-\bibcite{mde2006}{{68}{2006}{{Schmidt}}{{}}}
-\bibcite{schuirmann1987tost}{{69}{1987}{{Schuirmann}}{{}}}
-\bibcite{statsmodels2010}{{70}{2010}{{Seabold and Perktold}}{{}}}
-\bibcite{arise2026}{{71}{2026}{{Seddik et~al.}}{{Seddik, Seddik, Esmaeili, Sadatbenis and Fard}}}
-\bibcite{rgfl2026}{{72}{2026}{{Sepidband et~al.}}{{Sepidband, Taherkhani, Pham and Hemmati}}}
-\bibcite{distract2023}{{73}{2023}{{Shi et~al.}}{{Shi, Chen, Misra, Scales, Dohan, Chi, Sch{\"a}rli and Zhou}}}
-\bibcite{reflexion2023}{{74}{2023}{{Shinn et~al.}}{{Shinn, Cassano, Gopinath, Narasimhan and Yao}}}
-\bibcite{forgetting2026}{{75}{2026}{{Tan et~al.}}{{Tan, Zhou, Agrawal, Zhang, Chen, Mang, Lee, Jacob, Sen, Dimakis and Zaharia}}}
-\bibcite{mtspectrum2018}{{76}{2018}{{Troya et~al.}}{{Troya, Segura, Parejo and Ruiz-Cort{\'e}s}}}
-\bibcite{vargha2000critique}{{77}{2000}{{Vargha and Delaney}}{{}}}
-\bibcite{repomem2026}{{78}{2026}{{B.~Wang et~al.}}{{Wang, Xu, Li, Gao, Xie, Sun and Chen}}}
-\bibcite{vail2026}{{79}{2026}{{Wang et~al.}}{{Wang, Han, Wang, Zhang, Zhao and Xu}}}
-\bibcite{codeact2024}{{80}{2024}{{Wang et~al.}}{{Wang, Chen, Yuan, Zhang, Li, Peng and Ji}}}
-\bibcite{openhands2025}{{81}{2025}{{Wang et~al.}}{{Wang, Li, Song, Xu, Tang, Zhuge, Pan, Song, Li, Singh, Tran, Li, Ma, Zheng, Qian, Shao, Muennighoff, Zhang, Hui, Lin, Brennan, Peng, Ji and Neubig}}}
-\bibcite{ledger2026}{{82}{2026}{{Z.~Wang et~al.}}{{Wang, Xu, Li, Peng, Adams, Hassan and Chen}}}
-\bibcite{flsurvey2016}{{83}{2016}{{Wong et~al.}}{{Wong, Gao, Li, Abreu and Wotawa}}}
-\bibcite{wu2026sharerag}{{84}{2026}{{Wu et~al.}}{{Wu, Wei, Wu, Du, Zhao and Liu}}}
-\bibcite{smartfl2025}{{85}{2025}{{Wu et~al.}}{{Wu, Liu, Yin, Zeng, Ye, Zhang, Xiong and Zhang}}}
-\bibcite{agentless2025}{{86}{2025}{{Xia et~al.}}{{Xia, Deng, Dunn and Zhang}}}
-\bibcite{flexfl2025}{{87}{2025}{{C.~Xu et~al.}}{{Xu, Liu, Ren, Zhang, Liang and Lo}}}
-\bibcite{xu2026novice}{{88}{2026}{{Xu et~al.}}{{Xu, Liu, Wu, Kang, Chen and Liu}}}
-\bibcite{amem2025}{{89}{2025}{{W.~Xu et~al.}}{{Xu, Liang, Mei, Gao, Tan and Zhang}}}
-\bibcite{llmao2024}{{90}{2024}{{A.~Z.~H.~Yang et~al.}}{{Yang, Le~Goues, Martins and Hellendoorn}}}
-\bibcite{sweagent2024}{{91}{2024}{{J.~Yang et~al.}}{{Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan and Press}}}
-\bibcite{react2023}{{92}{2023}{{Yao et~al.}}{{Yao, Zhao, Yu, Du, Shafran, Narasimhan and Cao}}}
-\bibcite{memfl2025}{{93}{2025}{{Yeo et~al.}}{{Yeo, Ryu and Baik}}}
-\bibcite{orcaloca2025}{{94}{2025}{{Yu et~al.}}{{Yu, Zhang, Zhao, Huang, Yao, Ding and Zhao}}}
-\bibcite{zeller2009}{{95}{2009}{{Zeller}}{{}}}
-\bibcite{jitforget2026}{{96}{2026}{{Zhang et~al.}}{{Zhang, Geng, Wang, Li, Yan and Mu}}}
-\bibcite{autocoderover2024}{{97}{2024}{{Zhang et~al.}}{{Zhang, Ruan, Fan and Roychoudhury}}}
-\bibcite{memengine2025}{{98}{2025}{{Zhang et~al.}}{{Zhang, Dai, Chen, Li, Li and Dong}}}
-\bibcite{memorybank2024}{{99}{2024}{{Zhong et~al.}}{{Zhong, Guo, Gao, Ye and Wang}}}
-\bibcite{buglocator2012}{{100}{2012}{{Zhou et~al.}}{{Zhou, Zhang and Lo}}}
-\bibcite{nmic2026}{{101}{2026}{{Zulqarnain and Ali}}{{}}}
-\csxdef{lastpage}{38}
-\gdef \@abspage@last{38}
+\bibcite{arcuri2014hitchhiker}{{3}{2014}{{Arcuri and Briand}}{{}}}
+\bibcite{masai2024}{{4}{2024}{{Arora et~al.}}{{Arora, Sonwane, Wadhwa, Mehrotra, Utpala, Bairi, Kanade and Natarajan}}}
+\bibcite{repo-morphfl}{{5}{2026a}{{Babaei}}{{}}}
+\bibcite{prereg2026}{{6}{2026b}{{Babaei}}{{}}}
+\bibcite{swerebench2025}{{7}{2025}{{Badertdinov et~al.}}{{Badertdinov, Golubev, Nekrashevich, Shevtsov, Karasik, Andriushchenko, Trofimova, Litvintseva and Yangel}}}
+\bibcite{modelsruntime2009}{{8}{2009}{{Blair et~al.}}{{Blair, Bencomo and France}}}
+\bibcite{bouthillier2021variance}{{9}{2021}{{Bouthillier et~al.}}{{Bouthillier, Delaunay, Bronzi, Trofimov, Nichyporuk, Szeto, Sepah, Raff, Madan, Voleti, Ebrahimi~Kahou, Michalski, Serdyuk, Arbel, Pal, Varoquaux and Vincent}}}
+\bibcite{repairagent2025}{{10}{2025}{{Bouzenia et~al.}}{{Bouzenia, Devanbu and Pradel}}}
+\bibcite{boxhunter2005}{{11}{2005}{{Box et~al.}}{{Box, Hunter and Hunter}}}
+\bibcite{kbl2025}{{12}{2025}{{Cai et~al.}}{{Cai, Zou, Meng, Xu and Zhang}}}
+\bibcite{mmr1998}{{13}{1998}{{Carbonell and Goldstein}}{{}}}
+\bibcite{llmflsurvey2025}{{14}{2025}{{Chang et~al.}}{{Chang, Li and Wong}}}
+\bibcite{locagent2025}{{15}{2025}{{Chen et~al.}}{{Chen, Tang, Deng, Wu, Wu, Jiang, Prasanna, Cohan and Wang}}}
+\bibcite{swebenchverified2024}{{16}{2024}{{Chowdhury et~al.}}{{Chowdhury, Aung, Shern, Jaffe, Sherburn, Starace, Mays, Dias, Aljubeh, Glaese, Jimenez, Yang, Ho, Patwardhan, Liu and Madry}}}
+\bibcite{connor1987}{{17}{1987}{{Connor}}{{}}}
+\bibcite{vista2026}{{18}{2026}{{Dai et~al.}}{{Dai, Chen, Huang, Dong and Fu}}}
+\bibcite{efron1993}{{19}{1993}{{Efron and Tibshirani}}{{}}}
+\bibcite{hearsay1980}{{20}{1980}{{Erman et~al.}}{{Erman, Hayes-Roth, Lesser and Reddy}}}
+\bibcite{clusterbootstrap2007}{{21}{2007}{{Field and Welsh}}{{}}}
+\bibcite{restarts1998}{{22}{1998}{{Gomes et~al.}}{{Gomes, Selman and Kautz}}}
+\bibcite{deepseekcoder2024}{{23}{2024}{{Guo et~al.}}{{Guo, Zhu, Yang, Xie, Dong, Zhang, Chen, Bi, Wu, Li, Luo, Xiong and Liang}}}
+\bibcite{holm1979}{{24}{1979}{{Holm}}{{}}}
+\bibcite{contextrot2025}{{25}{2025}{{Hong et~al.}}{{Hong, Troynikov and Huber}}}
+\bibcite{metagpt2024}{{26}{2024}{{Hong et~al.}}{{Hong, Zhuge, Chen, Zheng, Cheng, Zhang, Wang, Wang, Yau, Lin, Zhou, Ran, Xiao, Wu and Schmidhuber}}}
+\bibcite{hiagent2025}{{27}{2025}{{Hu et~al.}}{{Hu, Chen, Chen, Mu, Shao and Luo}}}
+\bibcite{qwen25coder2024}{{28}{2024}{{Hui et~al.}}{{Hui, Yang, Cui, Yang, Liu, Zhang, Liu, Zhang, Yu, Lu, Dang, Fan, Zhang, Yang, Men, Huang, Zheng, Miao, Quan, Feng, Ren, Ren, Zhou and Lin}}}
+\bibcite{llmlingua2023}{{29}{2023}{{Jiang et~al.}}{{Jiang, Wu, Lin, Yang and Qiu}}}
+\bibcite{cosil2025}{{30}{2025}{{Jiang et~al.}}{{Jiang, Ren, Yan, Jiang, Li and Liu}}}
+\bibcite{swebench2024}{{31}{2024}{{Jimenez et~al.}}{{Jimenez, Yang, Wettig, Yao, Pei, Press and Narasimhan}}}
+\bibcite{hipporag2024}{{32}{2024}{{Jim{\'e}nez~Guti{\'e}rrez et~al.}}{{Jim{\'e}nez~Guti{\'e}rrez, Shu, Gu, Yasunaga and Su}}}
+\bibcite{tarantula2005}{{33}{2005}{{Jones and Harrold}}{{}}}
+\bibcite{acon2026}{{34}{2026}{{Kang et~al.}}{{Kang, Chen, Han, Inan, Wutschitz, Chen, Sim and Rajmohan}}}
+\bibcite{autofl2024}{{35}{2024}{{Kang et~al.}}{{Kang, An and Yoo}}}
+\bibcite{autosd2023}{{36}{2025}{{Kang et~al.}}{{Kang, Chen, Yoo and Lou}}}
+\bibcite{mapek2003}{{37}{2003}{{Kephart and Chess}}{{}}}
+\bibcite{atms1986}{{38}{1986}{{de~Kleer}}{{}}}
+\bibcite{gde1987}{{39}{1987}{{de~Kleer and Williams}}{{}}}
+\bibcite{multiturn2025}{{40}{2026}{{Laban et~al.}}{{Laban, Hayashi, Zhou and Neville}}}
+\bibcite{hypodeduce2026}{{41}{2026}{{Le et~al.}}{{Le, Zheng and Kang}}}
+\bibcite{deeprl4fl2021}{{42}{2021}{{Li et~al.}}{{Li, Wang and Nguyen}}}
+\bibcite{swebenchillusion2025}{{43}{2026}{{Liang et~al.}}{{Liang, Garg and Zilouchian~Moghaddam}}}
+\bibcite{complexitytrap2025}{{44}{2025}{{Lindenbauer et~al.}}{{Lindenbauer, Slinko, Felder, Bogomolov and Zharov}}}
+\bibcite{simfl2016}{{45}{2016}{{Liu et~al.}}{{Liu, {Lucia}, Nejati, Briand and Bruckmann}}}
+\bibcite{lostmiddle2024}{{46}{2024}{{Liu et~al.}}{{Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni and Liang}}}
+\bibcite{cat2026}{{47}{2026}{{Liu et~al.}}{{Liu, Jiang, Yang, Li, Guo, Liu and Dai}}}
+\bibcite{adarepair2026}{{48}{2026}{{Luo et~al.}}{{Luo, Guo, He, Wang, Yu, Zhao, Chen, Cao, Liu, Zheng, Xu, Jiang and Zhao}}}
+\bibcite{hero2026}{{49}{2026}{{Lyu et~al.}}{{Lyu, Yi, Liang, Chen and Pan}}}
+\bibcite{verifyrca2026}{{50}{2026}{{Ma et~al.}}{{Ma, Yang, Liu, Jiang and Jiang}}}
+\bibcite{montgomery2017}{{51}{2017}{{Montgomery}}{{}}}
+\bibcite{prov2013}{{52}{2013}{{Moreau and Missier}}{{}}}
+\bibcite{nosek2018}{{53}{2018}{{Nosek et~al.}}{{Nosek, Ebersole, DeHaven and Mellor}}}
+\bibcite{memgpt2024}{{54}{2024}{{Packer et~al.}}{{Packer, Wooders, Lin, Fang, Patil, Stoica and Gonzalez}}}
+\bibcite{factselection2025}{{55}{2025}{{Parasaram et~al.}}{{Parasaram, Yan, Yang, Flahy, Qudsi, Ziaber, Barr and Mechtaev}}}
+\bibcite{generativeagents2023}{{56}{2023}{{Park et~al.}}{{Park, O'Brien, Cai, Morris, Liang and Bernstein}}}
+\bibcite{soapfl2025}{{57}{2025}{{Qin et~al.}}{{Qin, Wang, Lou, Dong, Wang, Li and Mao}}}
+\bibcite{llm4fl2024}{{58}{2024}{{Rafi et~al.}}{{Rafi, Kim, Chen and Wang}}}
+\bibcite{clawvm2026}{{59}{2026}{{Rafique and Bindschaedler}}{{}}}
+\bibcite{swerank2026}{{60}{2026}{{Reddy et~al.}}{{Reddy, Suresh, Doo, Liu, Nguyen, Zhou, Yavuz, Xiong, Ji and Joty}}}
+\bibcite{reiter1987}{{61}{1987}{{Reiter}}{{}}}
+\bibcite{bm25_2009}{{62}{2009}{{Robertson and Zaragoza}}{{}}}
+\bibcite{cognigent2026}{{63}{2026}{{Samir and Rahman}}{{}}}
+\bibcite{mde2006}{{64}{2006}{{Schmidt}}{{}}}
+\bibcite{schuirmann1987tost}{{65}{1987}{{Schuirmann}}{{}}}
+\bibcite{statsmodels2010}{{66}{2010}{{Seabold and Perktold}}{{}}}
+\bibcite{arise2026}{{67}{2026}{{Seddik et~al.}}{{Seddik, Seddik, Esmaeili, Sadatbenis and Fard}}}
+\bibcite{rgfl2026}{{68}{2026}{{Sepidband et~al.}}{{Sepidband, Taherkhani, Pham and Hemmati}}}
+\bibcite{distract2023}{{69}{2023}{{Shi et~al.}}{{Shi, Chen, Misra, Scales, Dohan, Chi, Sch{\"a}rli and Zhou}}}
+\bibcite{reflexion2023}{{70}{2023}{{Shinn et~al.}}{{Shinn, Cassano, Gopinath, Narasimhan and Yao}}}
+\bibcite{forgetting2026}{{71}{2026}{{Tan et~al.}}{{Tan, Zhou, Agrawal, Zhang, Chen, Mang, Lee, Jacob, Sen, Dimakis and Zaharia}}}
+\bibcite{mtspectrum2018}{{72}{2018}{{Troya et~al.}}{{Troya, Segura, Parejo and Ruiz-Cort{\'e}s}}}
+\bibcite{vargha2000critique}{{73}{2000}{{Vargha and Delaney}}{{}}}
+\bibcite{repomem2026}{{74}{2026}{{B.~Wang et~al.}}{{Wang, Xu, Li, Gao, Xie, Sun and Chen}}}
+\bibcite{codeact2024}{{75}{2024}{{Wang et~al.}}{{Wang, Chen, Yuan, Zhang, Li, Peng and Ji}}}
+\bibcite{openhands2025}{{76}{2025}{{Wang et~al.}}{{Wang, Li, Song, Xu, Tang, Zhuge, Pan, Song, Li, Singh, Tran, Li, Ma, Zheng, Qian, Shao, Muennighoff, Zhang, Hui, Lin, Brennan, Peng, Ji and Neubig}}}
+\bibcite{ledger2026}{{77}{2026}{{Z.~Wang et~al.}}{{Wang, Xu, Li, Peng, Adams, Hassan and Chen}}}
+\bibcite{flsurvey2016}{{78}{2016}{{Wong et~al.}}{{Wong, Gao, Li, Abreu and Wotawa}}}
+\bibcite{wu2026sharerag}{{79}{2026}{{Wu et~al.}}{{Wu, Wei, Wu, Du, Zhao and Liu}}}
+\bibcite{smartfl2025}{{80}{2025}{{Wu et~al.}}{{Wu, Liu, Yin, Zeng, Ye, Zhang, Xiong and Zhang}}}
+\bibcite{agentless2025}{{81}{2025}{{Xia et~al.}}{{Xia, Deng, Dunn and Zhang}}}
+\bibcite{flexfl2025}{{82}{2025}{{C.~Xu et~al.}}{{Xu, Liu, Ren, Zhang, Liang and Lo}}}
+\bibcite{xu2026novice}{{83}{2026}{{Xu et~al.}}{{Xu, Liu, Wu, Kang, Chen and Liu}}}
+\bibcite{amem2025}{{84}{2025}{{W.~Xu et~al.}}{{Xu, Liang, Mei, Gao, Tan and Zhang}}}
+\bibcite{llmao2024}{{85}{2024}{{A.~Z.~H.~Yang et~al.}}{{Yang, Le~Goues, Martins and Hellendoorn}}}
+\bibcite{sweagent2024}{{86}{2024}{{J.~Yang et~al.}}{{Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan and Press}}}
+\bibcite{react2023}{{87}{2023}{{Yao et~al.}}{{Yao, Zhao, Yu, Du, Shafran, Narasimhan and Cao}}}
+\bibcite{memfl2025}{{88}{2025}{{Yeo et~al.}}{{Yeo, Ryu and Baik}}}
+\bibcite{orcaloca2025}{{89}{2025}{{Yu et~al.}}{{Yu, Zhang, Zhao, Huang, Yao, Ding and Zhao}}}
+\bibcite{zeller2009}{{90}{2009}{{Zeller}}{{}}}
+\bibcite{jitforget2026}{{91}{2026}{{Zhang et~al.}}{{Zhang, Geng, Wang, Li, Yan and Mu}}}
+\bibcite{autocoderover2024}{{92}{2024}{{Zhang et~al.}}{{Zhang, Ruan, Fan and Roychoudhury}}}
+\bibcite{memorybank2024}{{93}{2024}{{Zhong et~al.}}{{Zhong, Guo, Gao, Ye and Wang}}}
+\bibcite{buglocator2012}{{94}{2012}{{Zhou et~al.}}{{Zhou, Zhang and Lo}}}
+\bibcite{nmic2026}{{95}{2026}{{Zulqarnain and Ali}}{{}}}
+\csxdef{lastpage}{44}
+\gdef \@abspage@last{44}
